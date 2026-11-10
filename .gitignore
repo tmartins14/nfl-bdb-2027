@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- nfl-bdb-2027 ---
+# Competition data is ~2.2 GB. Never committed; each environment downloads it with scripts/get_data.sh.
+data/
+# Kaggle API credentials. Never committed.
+kaggle.json
+.env
+.DS_Store
