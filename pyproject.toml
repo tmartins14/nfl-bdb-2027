@@ -17,6 +17,8 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
     "kaggle>=1.6",
+    # kaggle imports six but does not declare it as a dependency.
+    "six>=1.16",
 ]
 
 [tool.uv]
