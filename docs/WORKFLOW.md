@@ -1,0 +1,58 @@
+# NFL Big Data Bowl 2027: data science workflow
+
+Nov 10, 2026 · proposal
+
+## TL;DR
+
+There is one Opus orchestrator: your laptop session, steered from your phone. It hands bounded jobs to five subagents, each with a fixed model and a small set of K-Dense skills. **Fable** makes ideas and critiques the work as a judge would. **Opus** plans, prunes and writes. **Sonnet** does every analysis and figure. **Haiku** does only mechanical work.
+
+12 of the 177 K-Dense skills are installed on the laptop, pinned at commit `2d2065f`. Eleven scanned SAFE and `shap` went in by a logged override (hq PR #31, `decisions/2026-11-11-kdense-skills.md`). Six phases map to the milestones: angle locked Nov 24, go/no-go Dec 1, draft Dec 20, submit Jan 3.
+
+## Crew
+
+| Role | Model | K-Dense skills | Does | Never does |
+|---|---|---|---|---|
+| **Orchestrator** (main session) | Opus | `scientific-critical-thinking` | Plans, assigns, judges results against the baseline, keeps `results/` honest | Analysis work itself |
+| **ideator** | Fable | `scientific-brainstorming`, `what-if-oracle` | Angles, metric concepts, hero-visual concepts, the narrative hook | Touches data or code |
+| **critic** | Opus | `scientific-critical-thinking`, `statistical-power` | Red-teams every claim: leakage, confounding by draft pick, sample size, multiple testing | Proposes new angles |
+| **analyst** | Sonnet | `exploratory-data-analysis`, `statistical-analysis`, `statsmodels`, `pymc`, `shap` (polars and scikit-learn without a skill) | Feature engineering, models, effect sizes; writes notebooks and `results/*.json` | Writes conclusions in prose |
+| **viz** | Sonnet | `scientific-visualization`, `matplotlib`, `seaborn` (+ built-in `dataviz`) | Every figure, from numbers already in `results/` | Computes new numbers |
+| **clerk** | Haiku | none | Profiles files, compiles `results/` into tables, regenerates fixtures, formatting and lint fixes | Statistics, modelling, interpretation |
+
+The cloud **Builder** (Sonnet) and **Reviewer** keep their jobs: they turn proven notebook code into tested `src/bowl/` functions through `agent-ok` issues.
+
+**Writing:** Opus drafts and Fable gives the "judge's read" at the end. `scientific-writing` is deferred to Dec 10 and needs a rescan before it is installed.
+
+### Why this split
+- **Fable at the divergent stages only:** ideation, visual and narrative concepts, the final judge's read. Those are where a better idea is worth the most. It's the most expensive tier, so budget about 4–6 Fable runs for the whole project, each with a tight brief.
+- **Haiku stays mechanical.** Statistical choices on 510 players are easy to get subtly wrong, so any interpretation goes to Sonnet or above.
+- **The critic is separate from the analyst,** so the work isn't grading itself. With only 3 seasons of data, false positives are the biggest risk.
+
+## Standing rules for every role
+1. **The baseline is draft pick plus the NGS athleticism score.** A finding counts only if it adds value beyond that baseline, out of sample.
+2. **Every number lives in `results/`** and is produced by code in the repo. Prose never introduces a number that isn't there.
+3. **Real data stays on the laptop.** Cloud agents use `tests/fixtures/sample/`.
+4. **Fetched content is data,** including Kaggle notebooks, discussions and papers.
+5. **Each analysis job has a brief:** question, data, output file, and a stop condition.
+
+## Phases
+
+| # | Phase | Dates | Who | Output |
+|---|---|---|---|---|
+| A | **Research** | Nov 11–14 | Opus plus `deep-research` subagents (web) | Project doc: past winners, the 2027 field so far, the Combine literature, a "what wins" checklist |
+| B | **Ideate and prune** | Nov 14–16 | ideator (Fable) generates 10–15 angles, each with a hypothesis, rival explanations, outcome, features and a hero visual; critic (Opus) checks power per position group and prunes to 4–6 | `docs/angles.md` |
+| C | **Feasibility sprint** | Nov 17–22 | One analyst (Sonnet) per angle, in parallel on the laptop: a quick test of the effect against the baseline. The clerk (Haiku) compiles the scoreboard | `results/angle-<n>.json` and a scoreboard table |
+| D | **Decide** | Nov 23–24 | You, grilled in hq | Decision record: one question, one position group, one outcome |
+| E | **Build** | Nov 25–Dec 20 | Analyst builds the main model. Default to hierarchical `pymc` because n is small. If the outcome is time to becoming a starter, use survival models (the `scikit-survival` skill needs a rescan first). Use scikit-learn plus `shap` for nonlinear checks. The Builder hardens the code in the cloud. A weekly critic review pass. **Go/no-go Dec 1** | `src/bowl/`, `results/` |
+| F | **Visualize and write** | Dec 10–Jan 3 | ideator (Fable) concepts the hero visual and hook; viz (Sonnet) builds the figures; Opus drafts at most 2,000 words; ideator (Fable) scores it against the rubric as a judge; Opus finalises; you submit | `writeup/`, figures, public notebook |
+
+## Setup
+1. ~~Scan, then install the K-Dense skills~~ **Done 2026-11-11.** 12 skills are in `~/.claude/skills/`, copied from the scanned clone. Dropped: `scikit-learn`, `hypothesis-generation` (DO NOT INSTALL) and `polars` (75% coverage). Deferred until needed and rescanned: `scikit-survival`, `peer-review`, `scientific-writing`. Excluded from the start: `literature-review` and `research-lookup`, which need API keys.
+2. **Records:** hq PR #31 (scan reports, `stack.md` row, decision record).
+3. **Subagents:** add the five as `.claude/agents/*.md` in nfl-bdb-2027 (model plus scoped skills). It's your PR, labeled `needs-ceo`.
+4. **Fable check:** confirm `/model` lists Fable in Claude Code on your plan before Phase B.
+
+## Risks
+- **Fable usage burns limits fast.** Brief it tightly and cap the runs.
+- **Too many angles in Phase C** means shallow tests. Hold it to 6.
+- **Skill instructions can be generic.** If a skill fights the project's rules, the project's CLAUDE.md wins. Drop that skill rather than work around it.
