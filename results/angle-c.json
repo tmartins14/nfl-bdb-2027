@@ -1,0 +1,36 @@
+{
+  "kill_reason": "n=44 < 45",
+  "n_boot": 2000,
+  "n_drafted_combine_wr": 77,
+  "p_value_for_fdr": 1.0,
+  "rules": {
+    "folds_improved_needed": 2,
+    "icc_floor": 0.6,
+    "min_n": 45,
+    "partial_r_floor": 0.15
+  },
+  "seed": 20261111,
+  "status": "kill",
+  "steps": {
+    "1_effect_population": {
+      "drafted_combine_wr": 77,
+      "eligible_without_tracked_forty": {
+        "n": 5,
+        "n_with_official_forty": 1,
+        "n_without_official_forty": 4,
+        "note": "official forty = combine_results.forty (non-null)"
+      },
+      "k_receptions": 10,
+      "min_n": 45,
+      "n_effect_population": 44,
+      "of_which_tracked_forty": 44,
+      "of_which_tracked_gauntlet": 49,
+      "pass": false,
+      "receptions_all_reg_before_complete_case": 5045,
+      "receptions_complete_case": 4720,
+      "with_ge_10_complete_case_receptions_and_ngs": 49,
+      "with_non_null_ngs": 77
+    }
+  },
+  "test": "C_Gauntlet_Retention_WR"
+}

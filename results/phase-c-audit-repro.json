@@ -1,0 +1,1227 @@
+{
+  "data": "Combine only: combine_tracking (FORTY_YARD_DASH), combine_results, players. No game tracking.",
+  "diagnostics": {
+    "attempt_rows": 793,
+    "attempts_per_player_hist": {
+      "1": 43,
+      "2": 375
+    },
+    "attempts_started_moving": 677,
+    "attempts_unusable": 0,
+    "attempts_wrong_direction": 0,
+    "frame_rate_hz": 10,
+    "grid_snap_yd": 0.016666666666666666,
+    "players_missing_position": 0,
+    "t40_range": [
+      4.3,
+      8.77
+    ],
+    "x_first_median": 10.67,
+    "x_last_min": 50.12
+  },
+  "leads": {
+    "first10_vs_official_ten_yd_split_r": 0.28,
+    "forty_10to40_vs_official_forty_r": 0.95,
+    "peak_start_accel_test_retest_r": {
+      "DB": 0.26,
+      "DL": 0.65,
+      "WR": 0.02
+    },
+    "top_speed_test_retest_r": "0.89-0.98"
+  },
+  "method": {
+    "acceleration": "ds/dt from s: 5-point local least-squares slope (0.5 s window); peak from start to x=20 (first 10 yd); central-difference sensitivity",
+    "bootstrap": "2000 player resamples, seed 20270106, percentile 95%",
+    "distance": "fixed lines x=20 and x=50 (start line x=10), 2025 x snapped to 1/60 yd, linear interpolation at 10 Hz",
+    "drafted": "players.draft_overall_pick not null",
+    "icc": "ICC(2,1) absolute agreement",
+    "official_comparison": "player's best (minimum) tracked time across attempts vs official best",
+    "pairing": "attempt 1 vs attempt 2 (max 2 attempts per player; attempt and event_id 1:1)",
+    "start": "last frame with s<=0.5 before first s>=1.0; frame 0 if already moving"
+  },
+  "n_players_with_tracked_forty_all": 418,
+  "n_players_with_tracked_forty_drafted": 319,
+  "question": "Do Combine tracking features repeat across attempts, per position group?",
+  "results": {
+    "all": {
+      "ALL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9912,
+          "hi": 0.9926,
+          "lo": 0.9897,
+          "n": 418
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9798,
+          "hi": 0.9833,
+          "lo": 0.9757,
+          "n": 418
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.4234,
+          "hi": 0.4979,
+          "lo": 0.347,
+          "n": 418
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.8829,
+          "hi": 0.9012,
+          "lo": 0.8606,
+          "n": 418
+        },
+        "n_players_two_attempts": 302,
+        "n_players_with_tracked_forty": 418,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.4724,
+            "hi": 0.5947,
+            "lo": 0.3375,
+            "n": 302
+          },
+          "pearson": {
+            "est": 0.487,
+            "hi": 0.6088,
+            "lo": 0.3685,
+            "n": 302
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.4893,
+            "hi": 0.6304,
+            "lo": 0.3493,
+            "n": 302
+          },
+          "pearson": {
+            "est": 0.4897,
+            "hi": 0.6283,
+            "lo": 0.3524,
+            "n": 302
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.4569,
+            "hi": 0.5924,
+            "lo": 0.323,
+            "n": 302
+          },
+          "pearson": {
+            "est": 0.4574,
+            "hi": 0.6055,
+            "lo": 0.3221,
+            "n": 302
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9921,
+            "hi": 0.9938,
+            "lo": 0.9903,
+            "n": 302
+          },
+          "pearson": {
+            "est": 0.9923,
+            "hi": 0.994,
+            "lo": 0.9905,
+            "n": 302
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9864,
+            "hi": 0.9895,
+            "lo": 0.9829,
+            "n": 302
+          },
+          "pearson": {
+            "est": 0.9869,
+            "hi": 0.9897,
+            "lo": 0.9833,
+            "n": 302
+          }
+        }
+      },
+      "DB": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9086,
+          "hi": 0.9439,
+          "lo": 0.8651,
+          "n": 102
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8492,
+          "hi": 0.9012,
+          "lo": 0.7761,
+          "n": 102
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.0089,
+          "hi": 0.1947,
+          "lo": -0.1725,
+          "n": 102
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.4246,
+          "hi": 0.5535,
+          "lo": 0.2813,
+          "n": 102
+        },
+        "n_players_two_attempts": 69,
+        "n_players_with_tracked_forty": 102,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.3047,
+            "hi": 0.6294,
+            "lo": 0.1141,
+            "n": 69
+          },
+          "pearson": {
+            "est": 0.3689,
+            "hi": 0.6605,
+            "lo": 0.1711,
+            "n": 69
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.4354,
+            "hi": 0.6326,
+            "lo": 0.1883,
+            "n": 69
+          },
+          "pearson": {
+            "est": 0.449,
+            "hi": 0.6544,
+            "lo": 0.2163,
+            "n": 69
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.3706,
+            "hi": 0.6018,
+            "lo": 0.1257,
+            "n": 69
+          },
+          "pearson": {
+            "est": 0.3845,
+            "hi": 0.6299,
+            "lo": 0.1341,
+            "n": 69
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9379,
+            "hi": 0.9604,
+            "lo": 0.9004,
+            "n": 69
+          },
+          "pearson": {
+            "est": 0.9442,
+            "hi": 0.9681,
+            "lo": 0.9105,
+            "n": 69
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9216,
+            "hi": 0.9484,
+            "lo": 0.8803,
+            "n": 69
+          },
+          "pearson": {
+            "est": 0.9261,
+            "hi": 0.9536,
+            "lo": 0.8912,
+            "n": 69
+          }
+        }
+      },
+      "DL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.987,
+          "hi": 0.991,
+          "lo": 0.982,
+          "n": 93
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9855,
+          "hi": 0.9903,
+          "lo": 0.9794,
+          "n": 93
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.3277,
+          "hi": 0.4772,
+          "lo": 0.1666,
+          "n": 93
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.8574,
+          "hi": 0.8991,
+          "lo": 0.8093,
+          "n": 93
+        },
+        "n_players_two_attempts": 63,
+        "n_players_with_tracked_forty": 93,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.6685,
+            "hi": 0.7841,
+            "lo": 0.5123,
+            "n": 63
+          },
+          "pearson": {
+            "est": 0.6774,
+            "hi": 0.7976,
+            "lo": 0.526,
+            "n": 63
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.6582,
+            "hi": 0.7939,
+            "lo": 0.492,
+            "n": 63
+          },
+          "pearson": {
+            "est": 0.6589,
+            "hi": 0.8062,
+            "lo": 0.5043,
+            "n": 63
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.6216,
+            "hi": 0.7649,
+            "lo": 0.4442,
+            "n": 63
+          },
+          "pearson": {
+            "est": 0.6203,
+            "hi": 0.7806,
+            "lo": 0.4362,
+            "n": 63
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.988,
+            "hi": 0.9929,
+            "lo": 0.9794,
+            "n": 63
+          },
+          "pearson": {
+            "est": 0.9904,
+            "hi": 0.9944,
+            "lo": 0.9846,
+            "n": 63
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9749,
+            "hi": 0.9846,
+            "lo": 0.9588,
+            "n": 63
+          },
+          "pearson": {
+            "est": 0.9792,
+            "hi": 0.9871,
+            "lo": 0.9673,
+            "n": 63
+          }
+        }
+      },
+      "OL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9548,
+          "hi": 0.969,
+          "lo": 0.9357,
+          "n": 95
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9731,
+          "hi": 0.9836,
+          "lo": 0.9581,
+          "n": 95
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.3014,
+          "hi": 0.4579,
+          "lo": 0.1265,
+          "n": 95
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.655,
+          "hi": 0.7338,
+          "lo": 0.5674,
+          "n": 95
+        },
+        "n_players_two_attempts": 78,
+        "n_players_with_tracked_forty": 95,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.5595,
+            "hi": 0.7009,
+            "lo": 0.3661,
+            "n": 78
+          },
+          "pearson": {
+            "est": 0.5642,
+            "hi": 0.7112,
+            "lo": 0.386,
+            "n": 78
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.5993,
+            "hi": 0.7201,
+            "lo": 0.3598,
+            "n": 78
+          },
+          "pearson": {
+            "est": 0.6386,
+            "hi": 0.7864,
+            "lo": 0.3742,
+            "n": 78
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.5925,
+            "hi": 0.7259,
+            "lo": 0.3527,
+            "n": 78
+          },
+          "pearson": {
+            "est": 0.6311,
+            "hi": 0.7762,
+            "lo": 0.3711,
+            "n": 78
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9451,
+            "hi": 0.9629,
+            "lo": 0.9207,
+            "n": 78
+          },
+          "pearson": {
+            "est": 0.9448,
+            "hi": 0.9647,
+            "lo": 0.9234,
+            "n": 78
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.916,
+            "hi": 0.9489,
+            "lo": 0.8681,
+            "n": 78
+          },
+          "pearson": {
+            "est": 0.9152,
+            "hi": 0.9519,
+            "lo": 0.8689,
+            "n": 78
+          }
+        }
+      },
+      "TE": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9379,
+          "hi": 0.9689,
+          "lo": 0.887,
+          "n": 34
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8667,
+          "hi": 0.9416,
+          "lo": 0.7265,
+          "n": 34
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.0284,
+          "hi": 0.3428,
+          "lo": -0.3107,
+          "n": 34
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.4612,
+          "hi": 0.6786,
+          "lo": 0.2071,
+          "n": 34
+        },
+        "n_players_two_attempts": 26,
+        "n_players_with_tracked_forty": 34,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.3067,
+            "hi": 0.6172,
+            "lo": -0.0976,
+            "n": 26
+          },
+          "pearson": {
+            "est": 0.3018,
+            "hi": 0.6514,
+            "lo": -0.109,
+            "n": 26
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.1068,
+            "hi": 0.4379,
+            "lo": -0.1991,
+            "n": 26
+          },
+          "pearson": {
+            "est": 0.1047,
+            "hi": 0.4595,
+            "lo": -0.2137,
+            "n": 26
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": -0.0477,
+            "hi": 0.3581,
+            "lo": -0.4035,
+            "n": 26
+          },
+          "pearson": {
+            "est": -0.0464,
+            "hi": 0.3958,
+            "lo": -0.4072,
+            "n": 26
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9447,
+            "hi": 0.9754,
+            "lo": 0.8678,
+            "n": 26
+          },
+          "pearson": {
+            "est": 0.943,
+            "hi": 0.9791,
+            "lo": 0.8691,
+            "n": 26
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9322,
+            "hi": 0.9752,
+            "lo": 0.7995,
+            "n": 26
+          },
+          "pearson": {
+            "est": 0.9308,
+            "hi": 0.9764,
+            "lo": 0.8157,
+            "n": 26
+          }
+        }
+      },
+      "WR": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9037,
+          "hi": 0.929,
+          "lo": 0.876,
+          "n": 94
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8526,
+          "hi": 0.8936,
+          "lo": 0.8041,
+          "n": 94
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": -0.017,
+          "hi": 0.1564,
+          "lo": -0.1958,
+          "n": 94
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.3993,
+          "hi": 0.5496,
+          "lo": 0.227,
+          "n": 94
+        },
+        "n_players_two_attempts": 66,
+        "n_players_with_tracked_forty": 94,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.2301,
+            "hi": 0.4687,
+            "lo": -0.0263,
+            "n": 66
+          },
+          "pearson": {
+            "est": 0.2393,
+            "hi": 0.4977,
+            "lo": -0.023,
+            "n": 66
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": -0.1243,
+            "hi": 0.2479,
+            "lo": -0.2663,
+            "n": 66
+          },
+          "pearson": {
+            "est": -0.1394,
+            "hi": 0.2731,
+            "lo": -0.3359,
+            "n": 66
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": -0.1301,
+            "hi": 0.2227,
+            "lo": -0.2727,
+            "n": 66
+          },
+          "pearson": {
+            "est": -0.1461,
+            "hi": 0.2209,
+            "lo": -0.3453,
+            "n": 66
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9153,
+            "hi": 0.949,
+            "lo": 0.8636,
+            "n": 66
+          },
+          "pearson": {
+            "est": 0.9189,
+            "hi": 0.9554,
+            "lo": 0.8642,
+            "n": 66
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.8821,
+            "hi": 0.9331,
+            "lo": 0.8049,
+            "n": 66
+          },
+          "pearson": {
+            "est": 0.886,
+            "hi": 0.938,
+            "lo": 0.806,
+            "n": 66
+          }
+        }
+      }
+    },
+    "drafted": {
+      "ALL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9904,
+          "hi": 0.9921,
+          "lo": 0.9884,
+          "n": 319
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9786,
+          "hi": 0.9828,
+          "lo": 0.9735,
+          "n": 319
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.4131,
+          "hi": 0.4988,
+          "lo": 0.3222,
+          "n": 319
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.8739,
+          "hi": 0.8967,
+          "lo": 0.8482,
+          "n": 319
+        },
+        "n_players_two_attempts": 223,
+        "n_players_with_tracked_forty": 319,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.4483,
+            "hi": 0.6033,
+            "lo": 0.3137,
+            "n": 223
+          },
+          "pearson": {
+            "est": 0.4794,
+            "hi": 0.6176,
+            "lo": 0.3464,
+            "n": 223
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.4482,
+            "hi": 0.6152,
+            "lo": 0.2815,
+            "n": 223
+          },
+          "pearson": {
+            "est": 0.4497,
+            "hi": 0.6376,
+            "lo": 0.2986,
+            "n": 223
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.414,
+            "hi": 0.5793,
+            "lo": 0.2541,
+            "n": 223
+          },
+          "pearson": {
+            "est": 0.4154,
+            "hi": 0.5979,
+            "lo": 0.2575,
+            "n": 223
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9916,
+            "hi": 0.9935,
+            "lo": 0.9894,
+            "n": 223
+          },
+          "pearson": {
+            "est": 0.9918,
+            "hi": 0.9938,
+            "lo": 0.9895,
+            "n": 223
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9859,
+            "hi": 0.9893,
+            "lo": 0.9813,
+            "n": 223
+          },
+          "pearson": {
+            "est": 0.9863,
+            "hi": 0.9899,
+            "lo": 0.9821,
+            "n": 223
+          }
+        }
+      },
+      "DB": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.8856,
+          "hi": 0.9292,
+          "lo": 0.8232,
+          "n": 84
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8077,
+          "hi": 0.8775,
+          "lo": 0.7166,
+          "n": 84
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": -0.0575,
+          "hi": 0.1437,
+          "lo": -0.2611,
+          "n": 84
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.3517,
+          "hi": 0.5112,
+          "lo": 0.1674,
+          "n": 84
+        },
+        "n_players_two_attempts": 55,
+        "n_players_with_tracked_forty": 84,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.228,
+            "hi": 0.5577,
+            "lo": 0.0595,
+            "n": 55
+          },
+          "pearson": {
+            "est": 0.301,
+            "hi": 0.6115,
+            "lo": 0.105,
+            "n": 55
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.4084,
+            "hi": 0.6296,
+            "lo": 0.1118,
+            "n": 55
+          },
+          "pearson": {
+            "est": 0.4248,
+            "hi": 0.6541,
+            "lo": 0.1322,
+            "n": 55
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.3267,
+            "hi": 0.6004,
+            "lo": 0.0386,
+            "n": 55
+          },
+          "pearson": {
+            "est": 0.342,
+            "hi": 0.6189,
+            "lo": 0.0482,
+            "n": 55
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9284,
+            "hi": 0.9535,
+            "lo": 0.8844,
+            "n": 55
+          },
+          "pearson": {
+            "est": 0.9431,
+            "hi": 0.9658,
+            "lo": 0.9094,
+            "n": 55
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9113,
+            "hi": 0.9491,
+            "lo": 0.8468,
+            "n": 55
+          },
+          "pearson": {
+            "est": 0.9182,
+            "hi": 0.9553,
+            "lo": 0.8581,
+            "n": 55
+          }
+        }
+      },
+      "DL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9876,
+          "hi": 0.9921,
+          "lo": 0.9821,
+          "n": 68
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9849,
+          "hi": 0.9905,
+          "lo": 0.9779,
+          "n": 68
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.2236,
+          "hi": 0.4079,
+          "lo": 0.0392,
+          "n": 68
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.8243,
+          "hi": 0.8792,
+          "lo": 0.7527,
+          "n": 68
+        },
+        "n_players_two_attempts": 43,
+        "n_players_with_tracked_forty": 68,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.6666,
+            "hi": 0.8052,
+            "lo": 0.4725,
+            "n": 43
+          },
+          "pearson": {
+            "est": 0.6875,
+            "hi": 0.8312,
+            "lo": 0.4924,
+            "n": 43
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.6317,
+            "hi": 0.8371,
+            "lo": 0.3811,
+            "n": 43
+          },
+          "pearson": {
+            "est": 0.6338,
+            "hi": 0.84,
+            "lo": 0.4033,
+            "n": 43
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.5951,
+            "hi": 0.8197,
+            "lo": 0.3449,
+            "n": 43
+          },
+          "pearson": {
+            "est": 0.5994,
+            "hi": 0.8116,
+            "lo": 0.3765,
+            "n": 43
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9851,
+            "hi": 0.9933,
+            "lo": 0.9709,
+            "n": 43
+          },
+          "pearson": {
+            "est": 0.9879,
+            "hi": 0.9937,
+            "lo": 0.979,
+            "n": 43
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.968,
+            "hi": 0.9829,
+            "lo": 0.9376,
+            "n": 43
+          },
+          "pearson": {
+            "est": 0.9734,
+            "hi": 0.9852,
+            "lo": 0.9545,
+            "n": 43
+          }
+        }
+      },
+      "OL": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9391,
+          "hi": 0.9614,
+          "lo": 0.9097,
+          "n": 71
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.9621,
+          "hi": 0.9782,
+          "lo": 0.9374,
+          "n": 71
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.3376,
+          "hi": 0.4914,
+          "lo": 0.1495,
+          "n": 71
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.6263,
+          "hi": 0.7266,
+          "lo": 0.5062,
+          "n": 71
+        },
+        "n_players_two_attempts": 58,
+        "n_players_with_tracked_forty": 71,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.6358,
+            "hi": 0.7673,
+            "lo": 0.4423,
+            "n": 58
+          },
+          "pearson": {
+            "est": 0.6582,
+            "hi": 0.7966,
+            "lo": 0.4671,
+            "n": 58
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.6097,
+            "hi": 0.7432,
+            "lo": 0.3393,
+            "n": 58
+          },
+          "pearson": {
+            "est": 0.6734,
+            "hi": 0.827,
+            "lo": 0.3745,
+            "n": 58
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": 0.6081,
+            "hi": 0.7433,
+            "lo": 0.3648,
+            "n": 58
+          },
+          "pearson": {
+            "est": 0.6714,
+            "hi": 0.8182,
+            "lo": 0.3868,
+            "n": 58
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9245,
+            "hi": 0.9511,
+            "lo": 0.8885,
+            "n": 58
+          },
+          "pearson": {
+            "est": 0.9237,
+            "hi": 0.9522,
+            "lo": 0.8946,
+            "n": 58
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.8848,
+            "hi": 0.9365,
+            "lo": 0.8002,
+            "n": 58
+          },
+          "pearson": {
+            "est": 0.8835,
+            "hi": 0.9379,
+            "lo": 0.8088,
+            "n": 58
+          }
+        }
+      },
+      "TE": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.9378,
+          "hi": 0.9715,
+          "lo": 0.883,
+          "n": 26
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8649,
+          "hi": 0.9553,
+          "lo": 0.715,
+          "n": 26
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.0897,
+          "hi": 0.4464,
+          "lo": -0.3831,
+          "n": 26
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.5559,
+          "hi": 0.7317,
+          "lo": 0.3563,
+          "n": 26
+        },
+        "n_players_two_attempts": 20,
+        "n_players_with_tracked_forty": 26,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.4183,
+            "hi": 0.7149,
+            "lo": -0.0541,
+            "n": 20
+          },
+          "pearson": {
+            "est": 0.4182,
+            "hi": 0.8016,
+            "lo": -0.0706,
+            "n": 20
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": 0.1673,
+            "hi": 0.5378,
+            "lo": -0.1993,
+            "n": 20
+          },
+          "pearson": {
+            "est": 0.1617,
+            "hi": 0.5536,
+            "lo": -0.1975,
+            "n": 20
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": -0.0295,
+            "hi": 0.4623,
+            "lo": -0.4236,
+            "n": 20
+          },
+          "pearson": {
+            "est": -0.0282,
+            "hi": 0.4937,
+            "lo": -0.451,
+            "n": 20
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.9505,
+            "hi": 0.9811,
+            "lo": 0.8787,
+            "n": 20
+          },
+          "pearson": {
+            "est": 0.9485,
+            "hi": 0.9853,
+            "lo": 0.8763,
+            "n": 20
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.9413,
+            "hi": 0.9823,
+            "lo": 0.8076,
+            "n": 20
+          },
+          "pearson": {
+            "est": 0.9395,
+            "hi": 0.9852,
+            "lo": 0.8378,
+            "n": 20
+          }
+        }
+      },
+      "WR": {
+        "agree_10to40_vs_official_forty": {
+          "est": 0.8813,
+          "hi": 0.9173,
+          "lo": 0.8356,
+          "n": 70
+        },
+        "agree_10to40_vs_official_forty_minus_10": {
+          "est": 0.8242,
+          "hi": 0.8835,
+          "lo": 0.7404,
+          "n": 70
+        },
+        "agree_first10_vs_official_ten_yd_split": {
+          "est": 0.0323,
+          "hi": 0.2171,
+          "lo": -0.1529,
+          "n": 70
+        },
+        "agree_tracked40_vs_official_forty": {
+          "est": 0.3823,
+          "hi": 0.5676,
+          "lo": 0.159,
+          "n": 70
+        },
+        "n_players_two_attempts": 47,
+        "n_players_with_tracked_forty": 70,
+        "retest_first10_time": {
+          "icc21": {
+            "est": 0.196,
+            "hi": 0.4714,
+            "lo": -0.0829,
+            "n": 47
+          },
+          "pearson": {
+            "est": 0.2122,
+            "hi": 0.4866,
+            "lo": -0.099,
+            "n": 47
+          }
+        },
+        "retest_peak_start_accel": {
+          "icc21": {
+            "est": -0.1742,
+            "hi": 0.2724,
+            "lo": -0.3157,
+            "n": 47
+          },
+          "pearson": {
+            "est": -0.2033,
+            "hi": 0.2389,
+            "lo": -0.4076,
+            "n": 47
+          }
+        },
+        "retest_peak_start_accel_centraldiff": {
+          "icc21": {
+            "est": -0.1798,
+            "hi": 0.2011,
+            "lo": -0.3249,
+            "n": 47
+          },
+          "pearson": {
+            "est": -0.2092,
+            "hi": 0.2215,
+            "lo": -0.4087,
+            "n": 47
+          }
+        },
+        "retest_time_10to40": {
+          "icc21": {
+            "est": 0.8967,
+            "hi": 0.9489,
+            "lo": 0.8108,
+            "n": 47
+          },
+          "pearson": {
+            "est": 0.8981,
+            "hi": 0.9505,
+            "lo": 0.8143,
+            "n": 47
+          }
+        },
+        "retest_top_speed": {
+          "icc21": {
+            "est": 0.8741,
+            "hi": 0.9288,
+            "lo": 0.7896,
+            "n": 47
+          },
+          "pearson": {
+            "est": 0.8748,
+            "hi": 0.9378,
+            "lo": 0.7898,
+            "n": 47
+          }
+        }
+      }
+    }
+  }
+}

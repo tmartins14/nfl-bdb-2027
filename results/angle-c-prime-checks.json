@@ -1,0 +1,46 @@
+{
+  "a_residual_reliability": {
+    "icc_2_1_peak_speed": 0.6684682882078469,
+    "icc_2_1_peak_speed_ci95": [
+      0.4905407250485496,
+      0.7903850937600824
+    ],
+    "icc_2_1_residual": 0.38828412657999295,
+    "icc_2_1_residual_ci95": [
+      0.09041794882455255,
+      0.6148375320462466
+    ],
+    "icc_2_1_retention_for_reference": 0.7634510829671978,
+    "n_attempts_pooled": 86,
+    "n_players_paired": 43,
+    "pooled_r2": 0.6256829420929862,
+    "regression": "per-attempt retention ~ per-attempt smoothed peak (5-frame), pooled over paired attempts"
+  },
+  "b_zero_order": {
+    "n_players": 49,
+    "outcome_vs_gauntlet_peak": 0.09523209386398646,
+    "outcome_vs_gauntlet_peak_ci95": [
+      -0.20164662249644483,
+      0.38802317233766526
+    ],
+    "outcome_vs_retention": 0.22859009719462717,
+    "outcome_vs_retention_ci95": [
+      -0.03930728617856921,
+      0.4825000866892412
+    ]
+  },
+  "c_pooled_loco_rmse": {
+    "difference_plus_retention_minus_baseline": 0.026836157900045676,
+    "n_test_total": 49,
+    "per_fold_n_test": {
+      "2023": 22,
+      "2024": 15,
+      "2025": 12
+    },
+    "rmse_baseline": 0.73931143282748,
+    "rmse_plus_retention": 0.7661475907275257
+  },
+  "n_boot": 2000,
+  "note": "descriptive follow-ups to C_PRIME; no p-values, no refits of the estimand",
+  "seed": 20261111
+}

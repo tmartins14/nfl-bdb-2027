@@ -1,4 +1,1501 @@
 {
+  "draft_year_by_season_players": {
+    "2023": {
+      "2023": 122,
+      "2024": 116,
+      "2025": 106
+    },
+    "2024": {
+      "2024": 131,
+      "2025": 122
+    },
+    "2025": {
+      "2025": 125
+    }
+  },
+  "drafted_drill_players": {
+    "DB": {
+      "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": 97,
+      "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": 97,
+      "BOX_DRILL": 97,
+      "FORTY_YARD_DASH": 84,
+      "GAUNTLET_DRILL": 95,
+      "LINE_DRILL": 94,
+      "SHORT_SHUTTLE": 24,
+      "TERYL_AUSTIN_DRILL_1": 84,
+      "TERYL_AUSTIN_DRILL_2": 90,
+      "THREE_CONE_DRILL": 22,
+      "W_DRILL": 96
+    },
+    "DL": {
+      "BACK_PEDAL_AND_REACT": 46,
+      "BODY_CONTROL_DRILL": 85,
+      "FORTY_YARD_DASH": 68,
+      "FOUR_BAG_AGILITY_DRILL": 85,
+      "FOUR_BAG_SHUFFLE_DRILL": 2,
+      "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": 85,
+      "PASS_RUSH_DRILL": 89,
+      "RUN_AND_CLUB_DRILL": 85,
+      "RUN_THE_HOOP_DRILL": 83,
+      "SHORT_SHUTTLE": 26,
+      "SHORT_ZONE_BREAKS": 29,
+      "SHORT_ZONE_BREAK_FLAT_WHEEL": 17,
+      "SHORT_ZONE_BREAK_FORWARD": 17,
+      "SHORT_ZONE_BREAK_INSIDE": 15,
+      "SHUFFLE_SPRINT_AND_COD_DRILL": 2,
+      "THREE_CONE_DRILL": 31,
+      "WAVE_DRILL": 2
+    },
+    "OL": {
+      "FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE": 88,
+      "FORTY_YARD_DASH": 71,
+      "OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT": 75,
+      "OL_PULL_DRILL_FOLD_BLOCK_RIGHT": 88,
+      "OL_PULL_DRILL_LONG_PULL_RIGHT": 72,
+      "PASS_PRO_MIRROR_DRILL": 89,
+      "PASS_RUSH_DROP": 89,
+      "SCREEN_DRILL": 87,
+      "SHORT_SHUTTLE": 40,
+      "THREE_CONE_DRILL": 33
+    },
+    "TE": {
+      "BLOCK_EXPLOSION": 28,
+      "CORNER_ROUTE": 22,
+      "END_ZONE_FADE_RIGHT": 20,
+      "FLAT_ROUTE_LEFT": 31,
+      "FORTY_YARD_DASH": 26,
+      "GAUNTLET_DRILL": 30,
+      "HOOK_ROUTE_RIGHT": 31,
+      "IN_ROUTE_LEFT": 29,
+      "OVER_THE_SHOULDER_ADJUST": 31,
+      "SHORT_SHUTTLE": 17,
+      "THREE_CONE_DRILL": 15,
+      "WHEEL_ROUTE_LEFT": 29
+    },
+    "WR": {
+      "CIRCUS_ROUTE_LEFT": 23,
+      "COMEBACK_ROUTE_RIGHT": 68,
+      "CURL_ROUTE_RIGHT": 73,
+      "DAGGER_ROUTE_LEFT": 77,
+      "FORTY_YARD_DASH": 70,
+      "GAUNTLET_DRILL": 77,
+      "GO_ROUTE_RIGHT": 68,
+      "OVER_THE_SHOULDER_ADJUST": 73,
+      "POST_CORNER_ROUTE_LEFT": 54,
+      "POST_CORNER_ROUTE_RIGHT": 67,
+      "RED_ZONE_FADE_RIGHT": 69,
+      "SHORT_SHUTTLE": 20,
+      "SLANT_ROUTE_LEFT": 77,
+      "SLOT_SAIL_ROUTE_RIGHT": 70,
+      "SLOT_STRIKE_ROUTE_LEFT": 72,
+      "SPEED_OUT_ROUTE_LEFT": 77,
+      "THREE_CONE_DRILL": 16
+    }
+  },
+  "drill_durations_s": {
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.0,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 6.65,
+          "p75_s": 7.3
+        },
+        "2024": {
+          "median_s": 6.2,
+          "n_attempts": 51,
+          "n_zero_span": 0,
+          "p25_s": 5.6000000000000005,
+          "p75_s": 6.8
+        },
+        "2025": {
+          "median_s": 6.5,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 6.4,
+          "p75_s": 6.875
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "BACK_PEDAL_AND_REACT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 11.25,
+          "n_attempts": 4,
+          "n_zero_span": 0,
+          "p25_s": 11.025,
+          "p75_s": 11.325000000000001
+        },
+        "2024": {
+          "median_s": 10.55,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 10.225000000000001,
+          "p75_s": 10.8
+        },
+        "2025": {
+          "median_s": 9.95,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 9.625,
+          "p75_s": 10.5
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL",
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 11.5,
+          "n_attempts": 69,
+          "n_zero_span": 0,
+          "p25_s": 10.9,
+          "p75_s": 12.1
+        },
+        "2024": {
+          "median_s": 5.9,
+          "n_attempts": 99,
+          "n_zero_span": 0,
+          "p25_s": 5.7,
+          "p75_s": 6.2
+        },
+        "2025": {
+          "median_s": 10.0,
+          "n_attempts": 73,
+          "n_zero_span": 0,
+          "p25_s": 9.6,
+          "p75_s": 10.6
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "BLOCK_EXPLOSION": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.25,
+          "n_attempts": 10,
+          "n_zero_span": 0,
+          "p25_s": 6.025,
+          "p75_s": 8.15
+        },
+        "2024": {
+          "median_s": 5.8,
+          "n_attempts": 13,
+          "n_zero_span": 0,
+          "p25_s": 4.6000000000000005,
+          "p75_s": 6.9
+        },
+        "2025": {
+          "median_s": 4.6000000000000005,
+          "n_attempts": 17,
+          "n_zero_span": 0,
+          "p25_s": 4.2,
+          "p75_s": 5.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "BODY_CONTROL_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.1000000000000005,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 5.0,
+          "p75_s": 5.375
+        },
+        "2024": {
+          "median_s": 6.25,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 5.8,
+          "p75_s": 6.725
+        },
+        "2025": {
+          "median_s": 5.5,
+          "n_attempts": 43,
+          "n_zero_span": 0,
+          "p25_s": 5.4,
+          "p75_s": 5.85
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "BOX_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.1000000000000005,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 6.9,
+          "p75_s": 7.3
+        },
+        "2024": {
+          "median_s": 7.5,
+          "n_attempts": 51,
+          "n_zero_span": 0,
+          "p25_s": 7.2,
+          "p75_s": 7.85
+        },
+        "2025": {
+          "median_s": 7.550000000000001,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 7.4,
+          "p75_s": 7.8
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "CIRCUS_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2025": {
+          "median_s": 5.5,
+          "n_attempts": 43,
+          "n_zero_span": 0,
+          "p25_s": 5.3,
+          "p75_s": 6.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "COMEBACK_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.2,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 5.0,
+          "p75_s": 5.4
+        },
+        "2024": {
+          "median_s": 5.0,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 4.9,
+          "p75_s": 5.3
+        },
+        "2025": {
+          "median_s": 6.9,
+          "n_attempts": 40,
+          "n_zero_span": 0,
+          "p25_s": 6.775,
+          "p75_s": 7.625
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "CORNER_ROUTE": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.5,
+          "n_attempts": 1,
+          "n_zero_span": 0,
+          "p25_s": 6.5,
+          "p75_s": 6.5
+        },
+        "2024": {
+          "median_s": 7.3,
+          "n_attempts": 26,
+          "n_zero_span": 0,
+          "p25_s": 7.0,
+          "p75_s": 7.5
+        },
+        "2025": {
+          "median_s": 6.35,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 6.2,
+          "p75_s": 6.8
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "CURL_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.3,
+          "n_attempts": 43,
+          "n_zero_span": 0,
+          "p25_s": 4.95,
+          "p75_s": 5.7
+        },
+        "2024": {
+          "median_s": 6.1000000000000005,
+          "n_attempts": 31,
+          "n_zero_span": 0,
+          "p25_s": 5.9,
+          "p75_s": 6.3
+        },
+        "2025": {
+          "median_s": 5.3,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 5.1000000000000005,
+          "p75_s": 5.525
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "DAGGER_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.4,
+          "n_attempts": 43,
+          "n_zero_span": 0,
+          "p25_s": 6.15,
+          "p75_s": 6.6000000000000005
+        },
+        "2024": {
+          "median_s": 6.2,
+          "n_attempts": 32,
+          "n_zero_span": 0,
+          "p25_s": 6.0,
+          "p75_s": 6.4
+        },
+        "2025": {
+          "median_s": 6.2,
+          "n_attempts": 40,
+          "n_zero_span": 0,
+          "p25_s": 5.9,
+          "p75_s": 6.425000000000001
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "END_ZONE_FADE_RIGHT": {
+      "by_draft_year": {
+        "2024": {
+          "median_s": 3.95,
+          "n_attempts": 16,
+          "n_zero_span": 0,
+          "p25_s": 3.8000000000000003,
+          "p75_s": 4.125
+        },
+        "2025": {
+          "median_s": 4.2,
+          "n_attempts": 19,
+          "n_zero_span": 0,
+          "p25_s": 3.9000000000000004,
+          "p75_s": 4.5
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 15.75,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 15.275,
+          "p75_s": 16.75
+        },
+        "2024": {
+          "median_s": 16.0,
+          "n_attempts": 46,
+          "n_zero_span": 0,
+          "p25_s": 15.25,
+          "p75_s": 17.5
+        },
+        "2025": {
+          "median_s": 12.100000000000001,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 11.25,
+          "p75_s": 13.075
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "FLAT_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.0,
+          "n_attempts": 12,
+          "n_zero_span": 0,
+          "p25_s": 4.9,
+          "p75_s": 5.125
+        },
+        "2024": {
+          "median_s": 5.6000000000000005,
+          "n_attempts": 13,
+          "n_zero_span": 0,
+          "p25_s": 5.3,
+          "p75_s": 6.0
+        },
+        "2025": {
+          "median_s": 4.8,
+          "n_attempts": 17,
+          "n_zero_span": 0,
+          "p25_s": 4.7,
+          "p75_s": 5.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "FORTY_YARD_DASH": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.0,
+          "n_attempts": 262,
+          "n_zero_span": 0,
+          "p25_s": 4.8,
+          "p75_s": 5.275
+        },
+        "2024": {
+          "median_s": 5.0,
+          "n_attempts": 269,
+          "n_zero_span": 0,
+          "p25_s": 4.9,
+          "p75_s": 5.3
+        },
+        "2025": {
+          "median_s": 5.1000000000000005,
+          "n_attempts": 262,
+          "n_zero_span": 0,
+          "p25_s": 5.0,
+          "p75_s": 5.4
+        }
+      },
+      "drill_types": [
+        "FORTY_YARD_DASH"
+      ],
+      "is_db": false
+    },
+    "FOUR_BAG_AGILITY_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 10.8,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 10.6,
+          "p75_s": 11.4
+        },
+        "2024": {
+          "median_s": 11.0,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 10.3,
+          "p75_s": 12.05
+        },
+        "2025": {
+          "median_s": 9.3,
+          "n_attempts": 44,
+          "n_zero_span": 0,
+          "p25_s": 8.975,
+          "p75_s": 9.625
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "FOUR_BAG_SHUFFLE_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 12.3,
+          "n_attempts": 3,
+          "n_zero_span": 0,
+          "p25_s": 11.75,
+          "p75_s": 12.5
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 11.65,
+          "n_attempts": 32,
+          "n_zero_span": 0,
+          "p25_s": 11.075,
+          "p75_s": 12.225000000000001
+        },
+        "2024": {
+          "median_s": 13.1,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 12.700000000000001,
+          "p75_s": 13.8
+        },
+        "2025": {
+          "median_s": 9.600000000000001,
+          "n_attempts": 44,
+          "n_zero_span": 0,
+          "p25_s": 9.275,
+          "p75_s": 10.1
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "GAUNTLET_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 8.9,
+          "n_attempts": 71,
+          "n_zero_span": 0,
+          "p25_s": 8.700000000000001,
+          "p75_s": 9.200000000000001
+        },
+        "2024": {
+          "median_s": 9.200000000000001,
+          "n_attempts": 58,
+          "n_zero_span": 0,
+          "p25_s": 9.0,
+          "p75_s": 9.4
+        },
+        "2025": {
+          "median_s": 9.0,
+          "n_attempts": 71,
+          "n_zero_span": 0,
+          "p25_s": 8.65,
+          "p75_s": 9.200000000000001
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB",
+        "SKILL_DRILLS_TE",
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": true
+    },
+    "GO_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.2,
+          "n_attempts": 41,
+          "n_zero_span": 0,
+          "p25_s": 7.0,
+          "p75_s": 7.5
+        },
+        "2024": {
+          "median_s": 6.9,
+          "n_attempts": 30,
+          "n_zero_span": 0,
+          "p25_s": 6.725,
+          "p75_s": 7.1000000000000005
+        },
+        "2025": {
+          "median_s": 7.1000000000000005,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 6.9,
+          "p75_s": 7.375
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "HOOK_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.95,
+          "n_attempts": 14,
+          "n_zero_span": 0,
+          "p25_s": 5.6000000000000005,
+          "p75_s": 6.3
+        },
+        "2024": {
+          "median_s": 6.6000000000000005,
+          "n_attempts": 13,
+          "n_zero_span": 0,
+          "p25_s": 6.4,
+          "p75_s": 7.0
+        },
+        "2025": {
+          "median_s": 6.3,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 6.125,
+          "p75_s": 6.475
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "IN_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.1000000000000005,
+          "n_attempts": 11,
+          "n_zero_span": 0,
+          "p25_s": 5.9,
+          "p75_s": 6.300000000000001
+        },
+        "2024": {
+          "median_s": 6.65,
+          "n_attempts": 14,
+          "n_zero_span": 0,
+          "p25_s": 6.5,
+          "p75_s": 6.8
+        },
+        "2025": {
+          "median_s": 6.0,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 5.9,
+          "p75_s": 6.2
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "LINE_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.0,
+          "n_attempts": 50,
+          "n_zero_span": 0,
+          "p25_s": 6.9,
+          "p75_s": 7.1000000000000005
+        },
+        "2024": {
+          "median_s": 6.9,
+          "n_attempts": 95,
+          "n_zero_span": 0,
+          "p25_s": 6.2,
+          "p75_s": 7.8
+        },
+        "2025": {
+          "median_s": 6.6000000000000005,
+          "n_attempts": 72,
+          "n_zero_span": 0,
+          "p25_s": 6.2,
+          "p75_s": 7.825
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.6000000000000005,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 4.5,
+          "p75_s": 4.9
+        },
+        "2024": {
+          "median_s": 3.8000000000000003,
+          "n_attempts": 23,
+          "n_zero_span": 0,
+          "p25_s": 3.7,
+          "p75_s": 4.1
+        },
+        "2025": {
+          "median_s": 4.2,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 4.1,
+          "p75_s": 4.3
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "OL_PULL_DRILL_FOLD_BLOCK_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 3.9,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 3.6,
+          "p75_s": 4.199999999999999
+        },
+        "2024": {
+          "median_s": 3.3000000000000003,
+          "n_attempts": 46,
+          "n_zero_span": 0,
+          "p25_s": 2.9,
+          "p75_s": 3.5
+        },
+        "2025": {
+          "median_s": 3.85,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 3.7,
+          "p75_s": 4.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "OL_PULL_DRILL_LONG_PULL_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.3,
+          "n_attempts": 32,
+          "n_zero_span": 0,
+          "p25_s": 5.075,
+          "p75_s": 5.5
+        },
+        "2024": {
+          "median_s": 4.9,
+          "n_attempts": 23,
+          "n_zero_span": 0,
+          "p25_s": 4.65,
+          "p75_s": 5.1000000000000005
+        },
+        "2025": {
+          "median_s": 4.7,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 4.6000000000000005,
+          "p75_s": 4.9
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "OVER_THE_SHOULDER_ADJUST": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.1000000000000005,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 5.825,
+          "p75_s": 6.475
+        },
+        "2024": {
+          "median_s": 6.3,
+          "n_attempts": 29,
+          "n_zero_span": 0,
+          "p25_s": 6.0,
+          "p75_s": 6.5
+        },
+        "2025": {
+          "median_s": 6.7,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 6.425000000000001,
+          "p75_s": 7.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE",
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "PASS_PRO_MIRROR_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 8.8,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 8.2,
+          "p75_s": 9.8
+        },
+        "2024": {
+          "median_s": 8.6,
+          "n_attempts": 46,
+          "n_zero_span": 0,
+          "p25_s": 8.1,
+          "p75_s": 9.3
+        },
+        "2025": {
+          "median_s": 7.95,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 7.55,
+          "p75_s": 8.375
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "PASS_RUSH_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.75,
+          "n_attempts": 8,
+          "n_zero_span": 0,
+          "p25_s": 4.550000000000001,
+          "p75_s": 5.0
+        },
+        "2024": {
+          "median_s": 4.4,
+          "n_attempts": 67,
+          "n_zero_span": 0,
+          "p25_s": 4.3,
+          "p75_s": 4.6000000000000005
+        },
+        "2025": {
+          "median_s": 4.6000000000000005,
+          "n_attempts": 89,
+          "n_zero_span": 0,
+          "p25_s": 4.3,
+          "p75_s": 4.8
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL",
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "PASS_RUSH_DROP": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.5,
+          "n_attempts": 72,
+          "n_zero_span": 0,
+          "p25_s": 4.3,
+          "p75_s": 4.7
+        },
+        "2024": {
+          "median_s": 4.3,
+          "n_attempts": 91,
+          "n_zero_span": 0,
+          "p25_s": 4.2,
+          "p75_s": 4.5
+        },
+        "2025": {
+          "median_s": 4.2,
+          "n_attempts": 76,
+          "n_zero_span": 0,
+          "p25_s": 4.0,
+          "p75_s": 4.4
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "POST_CORNER_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.2,
+          "n_attempts": 41,
+          "n_zero_span": 0,
+          "p25_s": 5.0,
+          "p75_s": 5.4
+        },
+        "2024": {
+          "median_s": 5.2,
+          "n_attempts": 39,
+          "n_zero_span": 0,
+          "p25_s": 5.0,
+          "p75_s": 5.6000000000000005
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "POST_CORNER_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.4,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 6.2,
+          "p75_s": 6.6000000000000005
+        },
+        "2024": {
+          "median_s": 7.6000000000000005,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 7.3,
+          "p75_s": 8.1
+        },
+        "2025": {
+          "median_s": 7.0,
+          "n_attempts": 40,
+          "n_zero_span": 0,
+          "p25_s": 6.775,
+          "p75_s": 7.3
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "RED_ZONE_FADE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.4,
+          "n_attempts": 43,
+          "n_zero_span": 0,
+          "p25_s": 4.15,
+          "p75_s": 4.7
+        },
+        "2024": {
+          "median_s": 4.35,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 4.1,
+          "p75_s": 4.725
+        },
+        "2025": {
+          "median_s": 4.1,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 3.8000000000000003,
+          "p75_s": 4.2
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "RUN_AND_CLUB_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.7,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 6.5,
+          "p75_s": 7.0
+        },
+        "2024": {
+          "median_s": 6.75,
+          "n_attempts": 36,
+          "n_zero_span": 0,
+          "p25_s": 6.45,
+          "p75_s": 7.0
+        },
+        "2025": {
+          "median_s": 7.5,
+          "n_attempts": 44,
+          "n_zero_span": 0,
+          "p25_s": 7.3,
+          "p75_s": 7.9
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "RUN_THE_HOOP_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.4,
+          "n_attempts": 32,
+          "n_zero_span": 0,
+          "p25_s": 7.3,
+          "p75_s": 7.725
+        },
+        "2024": {
+          "median_s": 7.35,
+          "n_attempts": 40,
+          "n_zero_span": 0,
+          "p25_s": 7.2,
+          "p75_s": 7.625
+        },
+        "2025": {
+          "median_s": 7.6000000000000005,
+          "n_attempts": 47,
+          "n_zero_span": 0,
+          "p25_s": 7.3,
+          "p75_s": 8.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "SCREEN_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.1000000000000005,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 6.6000000000000005,
+          "p75_s": 7.3
+        },
+        "2024": {
+          "median_s": 6.6000000000000005,
+          "n_attempts": 47,
+          "n_zero_span": 0,
+          "p25_s": 5.75,
+          "p75_s": 7.0
+        },
+        "2025": {
+          "median_s": 6.3,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 6.025,
+          "p75_s": 6.7
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_OL"
+      ],
+      "is_db": false
+    },
+    "SHORT_SHUTTLE": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.9,
+          "n_attempts": 65,
+          "n_zero_span": 0,
+          "p25_s": 4.7,
+          "p75_s": 5.1000000000000005
+        },
+        "2024": {
+          "median_s": 5.2,
+          "n_attempts": 84,
+          "n_zero_span": 0,
+          "p25_s": 4.975,
+          "p75_s": 5.425000000000001
+        },
+        "2025": {
+          "median_s": 5.0,
+          "n_attempts": 74,
+          "n_zero_span": 0,
+          "p25_s": 4.8,
+          "p75_s": 5.4
+        }
+      },
+      "drill_types": [
+        "SHORT_SHUTTLE"
+      ],
+      "is_db": false
+    },
+    "SHORT_ZONE_BREAKS": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 8.05,
+          "n_attempts": 14,
+          "n_zero_span": 0,
+          "p25_s": 6.625,
+          "p75_s": 8.925
+        },
+        "2024": {
+          "median_s": 6.0,
+          "n_attempts": 57,
+          "n_zero_span": 0,
+          "p25_s": 5.5,
+          "p75_s": 8.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL",
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "SHORT_ZONE_BREAK_FLAT_WHEEL": {
+      "by_draft_year": {
+        "2025": {
+          "median_s": 11.4,
+          "n_attempts": 20,
+          "n_zero_span": 0,
+          "p25_s": 10.875,
+          "p75_s": 12.8
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "SHORT_ZONE_BREAK_FORWARD": {
+      "by_draft_year": {
+        "2025": {
+          "median_s": 5.75,
+          "n_attempts": 20,
+          "n_zero_span": 0,
+          "p25_s": 5.3,
+          "p75_s": 6.45
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "SHORT_ZONE_BREAK_INSIDE": {
+      "by_draft_year": {
+        "2025": {
+          "median_s": 7.8,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 7.225,
+          "p75_s": 8.8
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DL"
+      ],
+      "is_db": false
+    },
+    "SHUFFLE_SPRINT_AND_COD_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 9.600000000000001,
+          "n_attempts": 4,
+          "n_zero_span": 0,
+          "p25_s": 9.3,
+          "p75_s": 9.850000000000001
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "SLANT_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 4.5,
+          "n_attempts": 39,
+          "n_zero_span": 0,
+          "p25_s": 4.4,
+          "p75_s": 4.7
+        },
+        "2024": {
+          "median_s": 4.2,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 4.1,
+          "p75_s": 4.3
+        },
+        "2025": {
+          "median_s": 2.7,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 2.6,
+          "p75_s": 2.8000000000000003
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "SLOT_SAIL_ROUTE_RIGHT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.3,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 7.1000000000000005,
+          "p75_s": 7.5
+        },
+        "2024": {
+          "median_s": 6.5,
+          "n_attempts": 33,
+          "n_zero_span": 0,
+          "p25_s": 6.1000000000000005,
+          "p75_s": 6.8
+        },
+        "2025": {
+          "median_s": 6.7,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 6.5,
+          "p75_s": 7.1000000000000005
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "SLOT_STRIKE_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 6.2,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 6.0,
+          "p75_s": 6.4
+        },
+        "2024": {
+          "median_s": 5.9,
+          "n_attempts": 28,
+          "n_zero_span": 0,
+          "p25_s": 5.6000000000000005,
+          "p75_s": 6.0
+        },
+        "2025": {
+          "median_s": 6.1000000000000005,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 6.0,
+          "p75_s": 6.3
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "SPEED_OUT_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 3.9,
+          "n_attempts": 46,
+          "n_zero_span": 0,
+          "p25_s": 3.7,
+          "p75_s": 4.0
+        },
+        "2024": {
+          "median_s": 4.4,
+          "n_attempts": 37,
+          "n_zero_span": 0,
+          "p25_s": 4.2,
+          "p75_s": 4.6000000000000005
+        },
+        "2025": {
+          "median_s": 4.6000000000000005,
+          "n_attempts": 41,
+          "n_zero_span": 0,
+          "p25_s": 4.4,
+          "p75_s": 5.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_WR"
+      ],
+      "is_db": false
+    },
+    "TERYL_AUSTIN_DRILL_1": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 8.1,
+          "n_attempts": 18,
+          "n_zero_span": 0,
+          "p25_s": 7.925000000000001,
+          "p75_s": 8.5
+        },
+        "2024": {
+          "median_s": 6.8,
+          "n_attempts": 47,
+          "n_zero_span": 0,
+          "p25_s": 6.550000000000001,
+          "p75_s": 7.2
+        },
+        "2025": {
+          "median_s": 7.6000000000000005,
+          "n_attempts": 38,
+          "n_zero_span": 0,
+          "p25_s": 7.425000000000001,
+          "p75_s": 8.075
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "TERYL_AUSTIN_DRILL_2": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 8.0,
+          "n_attempts": 34,
+          "n_zero_span": 0,
+          "p25_s": 7.7,
+          "p75_s": 8.3
+        },
+        "2024": {
+          "median_s": 8.6,
+          "n_attempts": 47,
+          "n_zero_span": 0,
+          "p25_s": 8.4,
+          "p75_s": 9.0
+        },
+        "2025": {
+          "median_s": 7.85,
+          "n_attempts": 32,
+          "n_zero_span": 0,
+          "p25_s": 7.4,
+          "p75_s": 8.325000000000001
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    },
+    "THREE_CONE_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.8,
+          "n_attempts": 59,
+          "n_zero_span": 0,
+          "p25_s": 7.5,
+          "p75_s": 8.0
+        },
+        "2024": {
+          "median_s": 7.8,
+          "n_attempts": 77,
+          "n_zero_span": 0,
+          "p25_s": 7.4,
+          "p75_s": 8.0
+        },
+        "2025": {
+          "median_s": 7.8,
+          "n_attempts": 67,
+          "n_zero_span": 0,
+          "p25_s": 7.4,
+          "p75_s": 8.1
+        }
+      },
+      "drill_types": [
+        "THREE_CONE_DRILL"
+      ],
+      "is_db": false
+    },
+    "WAVE_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 11.75,
+          "n_attempts": 4,
+          "n_zero_span": 0,
+          "p25_s": 11.575000000000001,
+          "p75_s": 12.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_LB"
+      ],
+      "is_db": false
+    },
+    "WHEEL_ROUTE_LEFT": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 5.65,
+          "n_attempts": 14,
+          "n_zero_span": 0,
+          "p25_s": 5.6000000000000005,
+          "p75_s": 5.775
+        },
+        "2024": {
+          "median_s": 6.0,
+          "n_attempts": 15,
+          "n_zero_span": 0,
+          "p25_s": 6.0,
+          "p75_s": 6.15
+        },
+        "2025": {
+          "median_s": 4.9,
+          "n_attempts": 16,
+          "n_zero_span": 0,
+          "p25_s": 4.775,
+          "p75_s": 5.0
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_TE"
+      ],
+      "is_db": false
+    },
+    "W_DRILL": {
+      "by_draft_year": {
+        "2023": {
+          "median_s": 7.6000000000000005,
+          "n_attempts": 35,
+          "n_zero_span": 0,
+          "p25_s": 7.35,
+          "p75_s": 7.9
+        },
+        "2024": {
+          "median_s": 8.1,
+          "n_attempts": 50,
+          "n_zero_span": 0,
+          "p25_s": 7.8,
+          "p75_s": 8.4
+        },
+        "2025": {
+          "median_s": 8.1,
+          "n_attempts": 39,
+          "n_zero_span": 0,
+          "p25_s": 7.9,
+          "p75_s": 8.600000000000001
+        }
+      },
+      "drill_types": [
+        "SKILL_DRILLS_DB"
+      ],
+      "is_db": true
+    }
+  },
+  "drill_merge_map": {
+    "LINE": "LINE_DRILL",
+    "OVER_SHOULDER_ADJUST": "OVER_THE_SHOULDER_ADJUST",
+    "PASS_PRO-MIRROR_DRILL": "PASS_PRO_MIRROR_DRILL",
+    "SPEED_OUT_LEFT": "SPEED_OUT_ROUTE_LEFT"
+  },
+  "drill_merge_overlap_players": {},
   "drill_names": [
     "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
     "BACK_PEDAL_AND_REACT",
@@ -57,6 +1554,286 @@
     "WHEEL_ROUTE_LEFT",
     "W_DRILL"
   ],
+  "drills_merged": {
+    "DB": {
+      "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+        "n_players": 122,
+        "n_players_ge_2_attempts": 2
+      },
+      "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": {
+        "n_players": 122,
+        "n_players_ge_2_attempts": 119
+      },
+      "BOX_DRILL": {
+        "n_players": 122,
+        "n_players_ge_2_attempts": 3
+      },
+      "FORTY_YARD_DASH": {
+        "n_players": 102,
+        "n_players_ge_2_attempts": 93
+      },
+      "GAUNTLET_DRILL": {
+        "n_players": 119,
+        "n_players_ge_2_attempts": 4
+      },
+      "LINE_DRILL": {
+        "n_players": 118,
+        "n_players_ge_2_attempts": 93
+      },
+      "SHORT_SHUTTLE": {
+        "n_players": 28,
+        "n_players_ge_2_attempts": 8
+      },
+      "TERYL_AUSTIN_DRILL_1": {
+        "n_players": 101,
+        "n_players_ge_2_attempts": 1
+      },
+      "TERYL_AUSTIN_DRILL_2": {
+        "n_players": 111,
+        "n_players_ge_2_attempts": 2
+      },
+      "THREE_CONE_DRILL": {
+        "n_players": 24,
+        "n_players_ge_2_attempts": 7
+      },
+      "W_DRILL": {
+        "n_players": 121,
+        "n_players_ge_2_attempts": 3
+      }
+    },
+    "DL": {
+      "BACK_PEDAL_AND_REACT": {
+        "n_players": 59,
+        "n_players_ge_2_attempts": 3
+      },
+      "BODY_CONTROL_DRILL": {
+        "n_players": 111,
+        "n_players_ge_2_attempts": 2
+      },
+      "FORTY_YARD_DASH": {
+        "n_players": 93,
+        "n_players_ge_2_attempts": 84
+      },
+      "FOUR_BAG_AGILITY_DRILL": {
+        "n_players": 112,
+        "n_players_ge_2_attempts": 0
+      },
+      "FOUR_BAG_SHUFFLE_DRILL": {
+        "n_players": 3,
+        "n_players_ge_2_attempts": 0
+      },
+      "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": {
+        "n_players": 112,
+        "n_players_ge_2_attempts": 0
+      },
+      "PASS_RUSH_DRILL": {
+        "n_players": 118,
+        "n_players_ge_2_attempts": 106
+      },
+      "RUN_AND_CLUB_DRILL": {
+        "n_players": 112,
+        "n_players_ge_2_attempts": 1
+      },
+      "RUN_THE_HOOP_DRILL": {
+        "n_players": 109,
+        "n_players_ge_2_attempts": 10
+      },
+      "SHORT_SHUTTLE": {
+        "n_players": 38,
+        "n_players_ge_2_attempts": 4
+      },
+      "SHORT_ZONE_BREAKS": {
+        "n_players": 40,
+        "n_players_ge_2_attempts": 39
+      },
+      "SHORT_ZONE_BREAK_FLAT_WHEEL": {
+        "n_players": 20,
+        "n_players_ge_2_attempts": 0
+      },
+      "SHORT_ZONE_BREAK_FORWARD": {
+        "n_players": 20,
+        "n_players_ge_2_attempts": 0
+      },
+      "SHORT_ZONE_BREAK_INSIDE": {
+        "n_players": 18,
+        "n_players_ge_2_attempts": 0
+      },
+      "SHUFFLE_SPRINT_AND_COD_DRILL": {
+        "n_players": 4,
+        "n_players_ge_2_attempts": 0
+      },
+      "THREE_CONE_DRILL": {
+        "n_players": 45,
+        "n_players_ge_2_attempts": 12
+      },
+      "WAVE_DRILL": {
+        "n_players": 4,
+        "n_players_ge_2_attempts": 0
+      }
+    },
+    "OL": {
+      "FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE": {
+        "n_players": 120,
+        "n_players_ge_2_attempts": 0
+      },
+      "FORTY_YARD_DASH": {
+        "n_players": 95,
+        "n_players_ge_2_attempts": 84
+      },
+      "OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT": {
+        "n_players": 98,
+        "n_players_ge_2_attempts": 0
+      },
+      "OL_PULL_DRILL_FOLD_BLOCK_RIGHT": {
+        "n_players": 119,
+        "n_players_ge_2_attempts": 0
+      },
+      "OL_PULL_DRILL_LONG_PULL_RIGHT": {
+        "n_players": 93,
+        "n_players_ge_2_attempts": 0
+      },
+      "PASS_PRO_MIRROR_DRILL": {
+        "n_players": 121,
+        "n_players_ge_2_attempts": 0
+      },
+      "PASS_RUSH_DROP": {
+        "n_players": 120,
+        "n_players_ge_2_attempts": 118
+      },
+      "SCREEN_DRILL": {
+        "n_players": 119,
+        "n_players_ge_2_attempts": 1
+      },
+      "SHORT_SHUTTLE": {
+        "n_players": 54,
+        "n_players_ge_2_attempts": 13
+      },
+      "THREE_CONE_DRILL": {
+        "n_players": 48,
+        "n_players_ge_2_attempts": 7
+      }
+    },
+    "TE": {
+      "BLOCK_EXPLOSION": {
+        "n_players": 39,
+        "n_players_ge_2_attempts": 1
+      },
+      "CORNER_ROUTE": {
+        "n_players": 30,
+        "n_players_ge_2_attempts": 29
+      },
+      "END_ZONE_FADE_RIGHT": {
+        "n_players": 28,
+        "n_players_ge_2_attempts": 7
+      },
+      "FLAT_ROUTE_LEFT": {
+        "n_players": 42,
+        "n_players_ge_2_attempts": 0
+      },
+      "FORTY_YARD_DASH": {
+        "n_players": 34,
+        "n_players_ge_2_attempts": 32
+      },
+      "GAUNTLET_DRILL": {
+        "n_players": 41,
+        "n_players_ge_2_attempts": 39
+      },
+      "HOOK_ROUTE_RIGHT": {
+        "n_players": 41,
+        "n_players_ge_2_attempts": 4
+      },
+      "IN_ROUTE_LEFT": {
+        "n_players": 40,
+        "n_players_ge_2_attempts": 3
+      },
+      "OVER_THE_SHOULDER_ADJUST": {
+        "n_players": 42,
+        "n_players_ge_2_attempts": 4
+      },
+      "SHORT_SHUTTLE": {
+        "n_players": 21,
+        "n_players_ge_2_attempts": 11
+      },
+      "THREE_CONE_DRILL": {
+        "n_players": 19,
+        "n_players_ge_2_attempts": 7
+      },
+      "WHEEL_ROUTE_LEFT": {
+        "n_players": 40,
+        "n_players_ge_2_attempts": 5
+      }
+    },
+    "WR": {
+      "CIRCUS_ROUTE_LEFT": {
+        "n_players": 37,
+        "n_players_ge_2_attempts": 6
+      },
+      "COMEBACK_ROUTE_RIGHT": {
+        "n_players": 98,
+        "n_players_ge_2_attempts": 12
+      },
+      "CURL_ROUTE_RIGHT": {
+        "n_players": 103,
+        "n_players_ge_2_attempts": 7
+      },
+      "DAGGER_ROUTE_LEFT": {
+        "n_players": 107,
+        "n_players_ge_2_attempts": 8
+      },
+      "FORTY_YARD_DASH": {
+        "n_players": 94,
+        "n_players_ge_2_attempts": 82
+      },
+      "GAUNTLET_DRILL": {
+        "n_players": 107,
+        "n_players_ge_2_attempts": 93
+      },
+      "GO_ROUTE_RIGHT": {
+        "n_players": 98,
+        "n_players_ge_2_attempts": 7
+      },
+      "OVER_THE_SHOULDER_ADJUST": {
+        "n_players": 100,
+        "n_players_ge_2_attempts": 1
+      },
+      "POST_CORNER_ROUTE_LEFT": {
+        "n_players": 70,
+        "n_players_ge_2_attempts": 10
+      },
+      "POST_CORNER_ROUTE_RIGHT": {
+        "n_players": 96,
+        "n_players_ge_2_attempts": 14
+      },
+      "RED_ZONE_FADE_RIGHT": {
+        "n_players": 98,
+        "n_players_ge_2_attempts": 13
+      },
+      "SHORT_SHUTTLE": {
+        "n_players": 29,
+        "n_players_ge_2_attempts": 6
+      },
+      "SLANT_ROUTE_LEFT": {
+        "n_players": 107,
+        "n_players_ge_2_attempts": 3
+      },
+      "SLOT_SAIL_ROUTE_RIGHT": {
+        "n_players": 98,
+        "n_players_ge_2_attempts": 8
+      },
+      "SLOT_STRIKE_ROUTE_LEFT": {
+        "n_players": 101,
+        "n_players_ge_2_attempts": 1
+      },
+      "SPEED_OUT_ROUTE_LEFT": {
+        "n_players": 107,
+        "n_players_ge_2_attempts": 17
+      },
+      "THREE_CONE_DRILL": {
+        "n_players": 24,
+        "n_players_ge_2_attempts": 5
+      }
+    }
+  },
   "forty_drill_names": [
     "FORTY_YARD_DASH"
   ],
@@ -476,5 +2253,87 @@
       }
     }
   },
-  "notes": "Files in rawDataDir(): combine_results.csv (draft_year, nfl_id, combine_position, ngs_athleticism_score); players.csv (nfl_id, draft_overall_pick, left-joined on nfl_id); combine_tracking.csv (nfl_id, draft_year, drill_name, attempt; only these four columns read; rows with null nfl_id or drill_name dropped); player_play.csv (game_id, nfl_id, route_ran, player_get_off, coverage_assignment, pressure_allowed, rush_yards), inner-joined to games.csv (game_id, season, season_type) with season_type == REG. NA and empty strings read as null. Population is combine_results players; players missing from it are excluded. Group key is combine_position; a null position is kept as the group 'null'. n_combine = rows in combine_results. n_with_ngs_athleticism = non-null ngs_athleticism_score. n_drafted = non-null draft_overall_pick. by_draft_year = counts of combine_results.draft_year. drills: n_players = distinct nfl_id with a combine_tracking row for that drill_name; n_players_ge_2_attempts = players whose distinct non-null attempt count for that drill is >= 2. Plays = rows of player_play joined to REG games (one row per player-play assumed, not checked). n_any_reg_play = players with >= 1 REG play (players with zero REG plays count as 0 in all threshold counts). median_reg_plays_per_player = median REG play count over players with >= 1 REG play. n_ge_100_reg_plays = players with >= 100 REG plays. n_ge_50_routes = players with >= 50 REG plays where route_ran is non-null; n_ge_50_pass_rushes = player_get_off non-null, >= 50; n_ge_50_coverage = coverage_assignment non-null, >= 50; n_ge_50_pass_block = pressure_allowed non-null, >= 50; n_ge_30_rushes = rush_yards non-null, >= 30. reg_seasons = distinct players with >= 1 REG play per season. forty_drill_names = distinct drill_name values in combine_tracking whose upper-cased text contains '40' or 'FORTY' (literal match). n_tracked_forty_and_ge_100_reg_plays = players with any matched forty drill row AND >= 100 REG plays. drill_names = every distinct non-null drill_name in combine_tracking."
+  "notes": "Files in rawDataDir(): combine_results.csv (draft_year, nfl_id, combine_position, ngs_athleticism_score); players.csv (nfl_id, draft_overall_pick, left-joined on nfl_id); combine_tracking.csv (nfl_id, draft_year, drill_name, attempt; only these four columns read; rows with null nfl_id or drill_name dropped); player_play.csv (game_id, nfl_id, route_ran, player_get_off, coverage_assignment, pressure_allowed, rush_yards), inner-joined to games.csv (game_id, season, season_type) with season_type == REG. NA and empty strings read as null. Population is combine_results players; players missing from it are excluded. Group key is combine_position; a null position is kept as the group 'null'. n_combine = rows in combine_results. n_with_ngs_athleticism = non-null ngs_athleticism_score. n_drafted = non-null draft_overall_pick. by_draft_year = counts of combine_results.draft_year. drills: n_players = distinct nfl_id with a combine_tracking row for that drill_name; n_players_ge_2_attempts = players whose distinct non-null attempt count for that drill is >= 2. Plays = rows of player_play joined to REG games (one row per player-play assumed, not checked). n_any_reg_play = players with >= 1 REG play (players with zero REG plays count as 0 in all threshold counts). median_reg_plays_per_player = median REG play count over players with >= 1 REG play. n_ge_100_reg_plays = players with >= 100 REG plays. n_ge_50_routes = players with >= 50 REG plays where route_ran is non-null; n_ge_50_pass_rushes = player_get_off non-null, >= 50; n_ge_50_coverage = coverage_assignment non-null, >= 50; n_ge_50_pass_block = pressure_allowed non-null, >= 50; n_ge_30_rushes = rush_yards non-null, >= 30. reg_seasons = distinct players with >= 1 REG play per season. forty_drill_names = distinct drill_name values in combine_tracking whose upper-cased text contains '40' or 'FORTY' (literal match). n_tracked_forty_and_ge_100_reg_plays = players with any matched forty drill row AND >= 100 REG plays. drill_names = every distinct non-null drill_name in combine_tracking.",
+  "notes_phase_c": "Added keys (Phase C stage 1). Existing keys above are unchanged. drafted_drill_players = per combine_position and drill_name (merged via drill_merge_map), distinct nfl_id with non-null draft_overall_pick and >= 1 tracked row for that drill. value_tabulations = counts per value (null kept as 'null') of coverage_assignment and pressure_allowed, per combine_position, over REG plays only (same population as the existing counts). player_play_key_check = all player_play rows (not REG-only) grouped on (game_id, play_id, nfl_id). drill_merge_map = the merge used. drill_merge_overlap_players = per merged name, players with more than one original spelling in combine_tracking (their attempt numbers may collide after merging). drills_merged = drill counts as in 'groups.*.drills' but on merged names. draft_year_by_season_players = distinct players with >= 1 REG play, by combine_results.draft_year and season. drill_durations_s = per merged drill and tracking draft_year: each attempt's span = max(time) - min(time) over rows grouped on (event_id, nfl_id, drill_name, attempt), in seconds; median, p25, p75 (linear) and n_attempts and n_zero_span (attempts with a single timestamp, span 0). is_db = any row with drill_type SKILL_DRILLS_DB.",
+  "player_play_key_check": {
+    "n_distinct_keys": 314197,
+    "n_duplicate_keys": 0,
+    "n_excess_rows": 0,
+    "n_null_nfl_id": 0,
+    "n_rows": 314197,
+    "one_row_per_key": true
+  },
+  "value_tabulations": {
+    "coverage_assignment": {
+      "DB": {
+        "CURL_FLAT_LEFT": 2498,
+        "CURL_FLAT_RIGHT": 2231,
+        "DEEP_FREE": 1338,
+        "DEEP_HALF_LEFT": 1531,
+        "DEEP_HALF_RIGHT": 1370,
+        "DEEP_THIRD_LEFT": 1982,
+        "DEEP_THIRD_MIDDLE": 2486,
+        "DEEP_THIRD_RIGHT": 2765,
+        "FLAT_LEFT": 1275,
+        "FLAT_RIGHT": 1614,
+        "HOLE": 735,
+        "HOOK_CURL_LEFT": 1048,
+        "HOOK_CURL_RIGHT": 961,
+        "MAN": 10076,
+        "NO_ASSIGNMENT": 802,
+        "PREVENT": 161,
+        "QUARTERS_INSIDE_LEFT": 1865,
+        "QUARTERS_INSIDE_RIGHT": 1636,
+        "QUARTERS_OUTSIDE_LEFT": 1272,
+        "QUARTERS_OUTSIDE_RIGHT": 1935,
+        "null": 27335
+      },
+      "DL": {
+        "CURL_FLAT_LEFT": 320,
+        "CURL_FLAT_RIGHT": 422,
+        "FLAT_LEFT": 22,
+        "FLAT_RIGHT": 26,
+        "HOLE": 461,
+        "HOOK_CURL_LEFT": 297,
+        "HOOK_CURL_RIGHT": 322,
+        "MAN": 96,
+        "NO_ASSIGNMENT": 27075,
+        "PREVENT": 11,
+        "null": 23557
+      },
+      "OL": {
+        "null": 86582
+      },
+      "TE": {
+        "null": 7735
+      },
+      "WR": {
+        "null": 35427
+      }
+    },
+    "pressure_allowed": {
+      "DB": {
+        "false": 1,
+        "null": 66915
+      },
+      "DL": {
+        "null": 52609
+      },
+      "OL": {
+        "false": 44594,
+        "null": 37884,
+        "true": 4104
+      },
+      "TE": {
+        "false": 380,
+        "null": 7328,
+        "true": 27
+      },
+      "WR": {
+        "false": 86,
+        "null": 35332,
+        "true": 9
+      }
+    }
+  }
 }

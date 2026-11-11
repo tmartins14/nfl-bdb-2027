@@ -1,0 +1,186 @@
+{
+  "floor": 0.3,
+  "ol_pressure_allowed_null_meaning": {
+    "by_pass_result_and_null_[pass_result,pa_null,count]": [
+      [
+        "I",
+        false,
+        17680
+      ],
+      [
+        "C",
+        false,
+        33999
+      ],
+      [
+        "",
+        true,
+        41994
+      ],
+      [
+        "R",
+        true,
+        316
+      ],
+      [
+        "S",
+        false,
+        3974
+      ],
+      [
+        "I",
+        true,
+        2334
+      ],
+      [
+        "R",
+        false,
+        2968
+      ],
+      [
+        "C",
+        true,
+        1338
+      ],
+      [
+        "IN",
+        false,
+        1181
+      ],
+      [
+        "",
+        false,
+        209
+      ],
+      [
+        "IN",
+        true,
+        87
+      ],
+      [
+        "S",
+        true,
+        237
+      ]
+    ],
+    "interpretation_data_only": "Null pressure_allowed rows are mostly run plays (pass_result empty) and a minority of pass-play rows with no pass-block record; non-null rows include a few run-play rows (play-action/other). Null rows are excluded, not treated as 0.",
+    "ol_rows_TGC": 106317,
+    "ol_rows_pressure_allowed_null": 46306,
+    "pass_rushers_encountered_and_dropback_duration_null_whenever_pressure_allowed_null": true
+  },
+  "player_play_structure": {
+    "n_rows": 314197,
+    "n_unique_game_play_player": 314197,
+    "one_row_per_player_per_play": true
+  },
+  "population_counts": {
+    "DB": 97,
+    "OL": 89,
+    "WR": 77
+  },
+  "season_type": "REG",
+  "seed": 20261111,
+  "tests": {
+    "A1_DB": {
+      "all_tracked_ids_in_combine_results": true,
+      "feasible": false,
+      "reason": "game_tracking_<season>.csv contains only Combine players (every tracked nfl_id is in combine_results), about 2-11 tracked players per play, and no ball or non-Combine rows. The nearest defender to the targeted receiver at pass_arrived cannot be identified because most defenders and most targeted receivers are untracked, so the pre-registered outcome cannot be built. pass_forward and pass_arrived frames do exist.",
+      "tracked_players_per_season": {
+        "2023": 156,
+        "2024": 318,
+        "2025": 448
+      },
+      "upper_bound_diagnostic": {
+        "definition": "target tracked and drafted Combine DB tracked at pass_arrived (not verified nearest defender)",
+        "n_db_target_pairs": 4618,
+        "n_dbs_with_ge_15": 60,
+        "n_dbs_with_pairs": 81
+      }
+    },
+    "A2_WR": {
+      "context_model": {
+        "fit_on": "all REG route rows by all players (any position), complete cases",
+        "formula": "separation_at_pass_forward ~ route_ran (categorical) + team_coverage_man_zone (categorical) + cushion",
+        "n_fit_rows": 34774,
+        "n_rows_before_complete_case": 43181,
+        "r2": 0.22082521396452626,
+        "type": "OLS"
+      },
+      "floor": 0.3,
+      "median_plays_per_player": 389.0,
+      "n_boot": 2000,
+      "n_players": 58,
+      "n_plays": 27140,
+      "n_plays_all_drafted_in_group_before_threshold": 27584,
+      "outcome": "separation_at_pass_forward per route",
+      "pass_at_floor": true,
+      "raw_r": 0.36845343898717675,
+      "seed": 20261111,
+      "spearman_brown_ci95": [
+        -0.009944128645228655,
+        0.7904402155153092
+      ],
+      "spearman_brown_r": 0.5384961278037745,
+      "threshold_per_half": 25,
+      "threshold_plays": 50
+    },
+    "B_OL": {
+      "context_model": {
+        "fit_on": "all REG OL (T/G/C lined-up) pass-block snaps, any drafted status",
+        "formula": "pressure_allowed ~ lined_up_position (T/G/C, categorical) + dropback_duration + pass_rushers_encountered",
+        "n_after_dropback_ge_2_5": 29557,
+        "n_after_unblocked_pressure_play_exclusion": 29302,
+        "n_fit_rows": 29302,
+        "n_pass_block_snaps": 48537,
+        "pressure_rate_fit_rows": 0.12494027711419016,
+        "r2": 0.05750169115036563,
+        "type": "linear probability model (OLS on 0/1), no logistic"
+      },
+      "floor": 0.3,
+      "median_plays_per_player": 361.0,
+      "n_boot": 2000,
+      "n_players": 62,
+      "n_plays": 28358,
+      "n_plays_all_drafted_in_group_before_threshold": 28784,
+      "outcome": "pressure_allowed (0/1) on pass-block snaps, dropback_duration >= 2.5 s, plays with unblocked_pressure excluded",
+      "pass_at_floor": false,
+      "raw_r": 0.13814497866137398,
+      "seed": 20261111,
+      "spearman_brown_ci95": [
+        -0.056476969057789775,
+        0.5894729129695309
+      ],
+      "spearman_brown_r": 0.2427546248525435,
+      "threshold_per_half": 25,
+      "threshold_plays": 50,
+      "unblocked_pressure_note": "unblocked_pressure is null on all pressure_allowed-non-null rows (it is a rusher-side field); exclusion applied at play level: any play where any player has unblocked_pressure TRUE (495 plays)."
+    },
+    "C_WR": {
+      "context_model": {
+        "fit_on": "all REG receptions by all players, complete cases",
+        "formula": "YACOE ~ route_ran (categorical) + separation_at_pass_forward",
+        "n_fit_rows": 4720,
+        "n_rows_before_complete_case": 5045,
+        "r2": 0.0015733723846093062,
+        "type": "OLS"
+      },
+      "floor": 0.3,
+      "median_plays_per_player": 60.0,
+      "n_boot": 2000,
+      "n_players": 45,
+      "n_plays": 3493,
+      "n_plays_all_drafted_in_group_before_threshold": 3629,
+      "outcome": "yards_after_catch - expected_yards_after_catch per reception",
+      "pass_at_floor": true,
+      "raw_r": 0.2821797788698336,
+      "seed": 20261111,
+      "spearman_brown_ci95": [
+        0.0870727275186542,
+        0.672743866831068
+      ],
+      "spearman_brown_r": 0.44015633925931746,
+      "threshold_per_half": 5,
+      "threshold_plays": 10
+    }
+  }
+}
