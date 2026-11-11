@@ -29,16 +29,20 @@ Phase A research (PR #10) set out crowded and open ground and a checklist. Phase
 ## Key decisions
 
 - **Shortlist of 5 plus framing.** TE is out as a headline (23 players with ≥ 50 routes).
-- **The FDR family is fixed at 6 primary tests before Phase C.** A dead angle counts as p = 1.
+- **The FDR family is fixed before Phase C:** 6 primary tests as the critic proposed, then 4 after Tyler's cuts. A dead angle counts as p = 1.
 - **The Indy Twin "Combine minus game" gap is dropped as leakage.**
 - **Corrected an orchestrator error:** the 2025 class, not the 2023 class, has only one season of games.
 
 ## Outcome
 
-`docs/angles.md` is ready for Tyler's review. Open items before Phase C:
+Tyler's decisions (Nov 11):
+- drop Flip-and-Go
+- use YAC over expected as Gauntlet Retention's outcome
+- drop Second-Effort
+
+Phase C therefore runs 3 angles and 4 primary tests: Indy Twin on DB and on WR, Mirror Lag and Gauntlet Retention. DL has no angle. Open items before Phase C:
 - outcome split-half reliability first
-- fix the count definitions (drafted/tracked intersection, the coverage and pressure field values, the rush denominator, drill-name merges, the class × season cross-tab, recording durations)
-- three decisions for Tyler, listed in the doc
+- fix the count definitions (drafted/tracked intersection, the coverage and pressure field values, drill-name merges, the class × season cross-tab, recording durations)
 
 The Crew Board shows the `fable-check` task as still open. The ideator ran without a model error, but this session didn't confirm which model served it.
 
