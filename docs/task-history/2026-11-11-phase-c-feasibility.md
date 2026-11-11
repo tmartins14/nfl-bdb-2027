@@ -1,8 +1,8 @@
 ---
 title: Phase C feasibility sprint
-status: in-progress
+status: done
 started: 2026-11-11
-completed: ongoing
+completed: 2026-11-11
 repo: nfl-bdb-2027
 area: notebooks, results
 related_prs: []
@@ -176,7 +176,27 @@ Orchestrator flags:
 - **Time to throw:** 99.9% of drafted-WR rows take it from tracking events. It agrees with `dropback_duration` at r 0.99 where both exist.
 - **Context R²:** vertical 0.11, short 0.17.
 - **Effect test not run yet.** It waits for Tyler's go-ahead.
-- **Open choice before it runs:** whether the effect population needs ≥ 2 forty attempts (n = 46, the population the feature reliability was measured on) or ≥ 1.
+- **Effect population (Tyler, Nov 11):** ≥ 2 tracked forty attempts, the population the feature reliability was measured on. Expected n = 46.
+
+### 2026-11-11 — VSP effect test (`results/angle-vsp.json`): killed
+- **n = 46** (19 / 13 / 14 by class 2023 / 2024 / 2025).
+- **Partial r of top speed:** **−0.31 [−0.54, 0.00]**, t-test p = 0.043, two-sided. **The sign is opposite to the hypothesis**, so the partial r ≥ 0.15 rule fails.
+- **Zero-order:** −0.22 [−0.48, 0.11].
+- **Pooled LOCO RMSE:** 0.4234 → 0.4228. It technically improves, but 2 of 3 folds get worse.
+- **Deep-only main effect** (interval only): 0.02 [−0.21, 0.27]. Top speed doesn't move deep-route separation at all.
+- **Possible explanation, not a claim:** the negative premium comes from short routes, and `cushion` was removed from context because defences give fast WRs room. More cushion would raise short-route separation for fast WRs. This is untested; testing it would add a fork.
+- **BH across the family of 7:** C′ and VSP both adjust to 0.26. **No discoveries.**
+
+### Final Phase C scoreboard
+| Test | Group | Outcome | p for FDR | BH-adjusted |
+|---|---|---|---|---|
+| A1 Indy Twin | DB | Outcome can't be built | 1 | 1 |
+| A2 Indy Twin | WR | Feature doesn't repeat (0.39) | 1 | 1 |
+| B Mirror Lag | OL | Outcome doesn't repeat (0.24) | 1 | 1 |
+| Kick-Slide Start | OL | Feature doesn't repeat net of stopwatch (0.51) | 1 | 1 |
+| Get-Off Twin | DL | Feature doesn't repeat net of stopwatch (0.53) | 1 | 1 |
+| C′ Gauntlet Retention | WR | 0.27 [−0.01, 0.51]; residual feature reliability 0.39; pooled LOCO worse | 0.073 | 0.26 |
+| Vertical Speed Premium | WR | −0.31 [−0.54, 0.00], wrong sign; deep-only 0.02 | 0.043 | 0.26 |
 
 ### 2026-11-11 — Reproducibility fix
 - Polars `group_by` returned groups in random order, so seeded bootstraps resampled different players on each run.
@@ -185,7 +205,12 @@ Orchestrator flags:
 
 ## Outcome
 
-In progress. All four original tests died at pre-outcome gates. C′ survived its gates but is a limits-section estimate only. Next: the critic prunes the three new angles, their settings are locked, and then each outcome-reliability gate runs.
+Phase C is done, with no discovery in the 7-test family (scoreboard above).
+- Two tests reached an effect estimate:
+  - C′ is weak and positive.
+  - Vertical Speed Premium has the wrong sign.
+- The gate results themselves are the strongest output: which Combine tracking numbers repeat, and which game outcomes repeat. This is the Scout's Trust Index material.
+- Next is Phase D (Tyler, Nov 23–24). Choose between building the entry around the gate table with C′ and VSP as estimates, or a different angle under a new pre-registered family.
 
 ## Where to look for more
 - `docs/angles.md` — the angles, confounds and kill rules

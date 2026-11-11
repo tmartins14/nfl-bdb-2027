@@ -1,0 +1,158 @@
+{
+  "bh_family": {
+    "q": 0.05,
+    "table": [
+      {
+        "angle": "A1",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "A2",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "B",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "Kick-Slide",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "Get-Off",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "C-prime",
+        "bh_adjusted_p": 0.256902,
+        "p": 0.0734,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "VSP",
+        "bh_adjusted_p": 0.256902,
+        "p": 0.043305,
+        "reject_at_q05": false
+      }
+    ]
+  },
+  "deep_only_main_effect_interval_only": {
+    "n": 46,
+    "partial_r_ci95": [
+      -0.212709,
+      0.269496
+    ],
+    "partial_r_top_speed": 0.022631
+  },
+  "feature": "mean of per-attempt top_speed (attemptFeatures, usable attempts, >=2)",
+  "kill_rules": {
+    "n_ge_45": {
+      "pass": true,
+      "value": 46
+    },
+    "partial_r_ge_0.15": {
+      "pass": false,
+      "value": -0.309666
+    },
+    "pooled_loco_improved": {
+      "baseline": 0.423382,
+      "pass": true,
+      "plus_top_speed": 0.422789
+    }
+  },
+  "kill_rules_spec": {
+    "loco_pooled_must_improve": true,
+    "n_min": 45,
+    "partial_r_min": 0.15
+  },
+  "loco": {
+    "folds": [
+      {
+        "draft_year": 2023,
+        "n_test": 19,
+        "n_train": 27,
+        "rmse_baseline": 0.45876,
+        "rmse_plus_top_speed": 0.438483
+      },
+      {
+        "draft_year": 2024,
+        "n_test": 13,
+        "n_train": 33,
+        "rmse_baseline": 0.283646,
+        "rmse_plus_top_speed": 0.308977
+      },
+      {
+        "draft_year": 2025,
+        "n_test": 14,
+        "n_train": 32,
+        "rmse_baseline": 0.478161,
+        "rmse_plus_top_speed": 0.487589
+      }
+    ],
+    "n_pooled": 46,
+    "pooled_rmse": {
+      "baseline": 0.423382,
+      "plus_top_speed": 0.422789
+    }
+  },
+  "main_effect": {
+    "df": 41,
+    "p_value": 0.043305,
+    "partial_r_ci95": [
+      -0.540479,
+      0.004316
+    ],
+    "partial_r_top_speed": -0.309666,
+    "standardised_coef": {
+      "draft_overall_pick": -0.221545,
+      "forty": -0.266781,
+      "ngs_athleticism_score": 0.081005,
+      "top_speed": -0.537961
+    },
+    "t": -2.085335,
+    "zero_order_r_forty": 0.058056,
+    "zero_order_r_forty_ci95": [
+      -0.213456,
+      0.310912
+    ],
+    "zero_order_r_top_speed": -0.221308,
+    "zero_order_r_top_speed_ci95": [
+      -0.482123,
+      0.108371
+    ]
+  },
+  "n": 46,
+  "n_boot": 2000,
+  "n_boot_nan": 0,
+  "outcome_summary": {
+    "premium_mean": -0.023334,
+    "premium_sd": 0.412368
+  },
+  "p_value_for_fdr": 0.043305,
+  "population_counts": {
+    "and_draft_overall_pick": 46,
+    "and_ge2_tracked_forty_attempts": 46,
+    "and_ngs_athleticism_score": 46,
+    "and_official_forty": 46,
+    "drafted_combine_wr": 77,
+    "premium_threshold_ge15_each_family": 60
+  },
+  "season_type": "REG",
+  "seed": 20261111,
+  "status": "killed",
+  "test": "Vertical Speed Premium (WR): premium ~ pick + NGS + forty + mean top_speed",
+  "ttt_source_complete_case_drafted_wr_rows": {
+    "dropback_duration": 23,
+    "event": 21256
+  }
+}
