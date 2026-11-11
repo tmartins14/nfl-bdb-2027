@@ -51,6 +51,7 @@ The cloud **Builder** (Sonnet) and **Reviewer** keep their jobs: they turn prove
 2. **Records:** hq PR #31 (scan reports, `stack.md` row, decision record).
 3. **Subagents:** add the five as `.claude/agents/*.md` in nfl-bdb-2027 (model plus scoped skills). It's your PR, labeled `needs-ceo`.
 4. **Fable check:** confirm `/model` lists Fable in Claude Code on your plan before Phase B.
+5. **Crew Board:** the orchestrator posts tasks and log lines to the live board, following `docs/BOARD.md`.
 
 ## Risks
 - **Fable usage burns limits fast.** Brief it tightly and cap the runs.
