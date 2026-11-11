@@ -1,0 +1,170 @@
+{
+  "drafted": "players.draft_overall_pick not null",
+  "feature_source": "attemptFeatures from notebooks/phase_c_audit_repro.py (usable attempts only)",
+  "leakage": "No outcome joined to a Combine feature. Part 2 joins Combine top speed to route_ran counts only; Part 3 uses player_play only.",
+  "n_boot": 2000,
+  "part1_residual_reliability": {
+    "DL": {
+      "angle": "Get-Off",
+      "covariates": [
+        "ngs_athleticism_score",
+        "combine_weight",
+        "ten_yd_split"
+      ],
+      "feature": "peak_acc",
+      "n_players": 60,
+      "pass_ci_lower_ge_0.6": false,
+      "pass_point_estimate_ge_0.6": false,
+      "raw_icc21": 0.573403,
+      "raw_icc21_ci95": [
+        0.350639,
+        0.752726
+      ],
+      "residual_icc21": 0.528919,
+      "residual_icc21_ci95": [
+        0.274651,
+        0.714599
+      ]
+    },
+    "OL": {
+      "angle": "Kick-Slide",
+      "covariates": [
+        "ngs_athleticism_score",
+        "combine_weight",
+        "ten_yd_split"
+      ],
+      "feature": "peak_acc",
+      "n_players": 62,
+      "pass_ci_lower_ge_0.6": false,
+      "pass_point_estimate_ge_0.6": false,
+      "raw_icc21": 0.610362,
+      "raw_icc21_ci95": [
+        0.33277,
+        0.733986
+      ],
+      "residual_icc21": 0.514329,
+      "residual_icc21_ci95": [
+        0.23814,
+        0.648726
+      ]
+    },
+    "WR": {
+      "angle": "VSP",
+      "covariates": [
+        "ngs_athleticism_score",
+        "forty"
+      ],
+      "feature": "top_speed",
+      "n_players": 60,
+      "pass_ci_lower_ge_0.6": false,
+      "pass_point_estimate_ge_0.6": true,
+      "raw_icc21": 0.873684,
+      "raw_icc21_ci95": [
+        0.793713,
+        0.924684
+      ],
+      "residual_icc21": 0.693379,
+      "residual_icc21_ci95": [
+        0.517035,
+        0.806385
+      ]
+    }
+  },
+  "part2_wr_selection": {
+    "ge15_each_family": {
+      "diff": -0.074801,
+      "diff_ci95": [
+        -0.202377,
+        0.055212
+      ],
+      "mean_top_speed_with": 11.107371,
+      "mean_top_speed_without": 11.182173,
+      "n_with": 55,
+      "n_without": 11,
+      "n_without_includes_zero_route_wrs": false
+    },
+    "missing_labels": [],
+    "n_drafted_combine_wr": 77,
+    "n_with_any_route": 66,
+    "n_with_tracked_forty": 70,
+    "n_wr_tracked_zero_routes": 4,
+    "r_ci95": [
+      -0.010343,
+      0.364468
+    ],
+    "r_min50_routes": 0.288671,
+    "r_min50_routes_ci95": [
+      0.102789,
+      0.457393
+    ],
+    "r_min50_routes_n": 56,
+    "r_n": 66,
+    "r_topspeed_vs_vertical_share": 0.16706,
+    "route_ran_table_REG": {
+      "ANGLE": 42,
+      "CORNER": 3568,
+      "CROSS": 5487,
+      "FLAT": 2689,
+      "GO": 7694,
+      "HITCH": 7050,
+      "IN": 4603,
+      "NULL": 206088,
+      "OUT": 4114,
+      "POST": 4038,
+      "SCREEN": 1093,
+      "SLANT": 2730,
+      "WHEEL": 73
+    },
+    "share_definition": "routes in {GO,POST,CORNER,WHEEL} / all non-null route_ran, REG",
+    "vertical_share_mean": 0.397388,
+    "vertical_share_sd": 0.110344
+  },
+  "part3_intersection_counts": {
+    "Get-Off": {
+      "n_complete_case": 44,
+      "share_of_EDGE_INTERIOR_LINE_rows_blitzing_TRUE": 0.945602,
+      "tracked_ge2_attempts_covariates_complete_drafted_DL": 60
+    },
+    "Kick-Slide": {
+      "n_complete_case": 45,
+      "ol_rows_on_plays_with_unblocked_pressure_true": 379,
+      "tracked_ge2_attempts_covariates_complete_drafted_OL": 62,
+      "unblocked_pressure_non_null_OL_rows": 0
+    },
+    "VSP": {
+      "n_complete_case": 46,
+      "tracked_ge2_attempts_covariates_complete_drafted_WR": 60
+    }
+  },
+  "part3_kick_slide_audit": {
+    "b_between_play_sd_of_play_means": 0.187482,
+    "b_median_within_play_sd": 0.060104,
+    "b_n_distinct_values_prob": 1535,
+    "b_overall_row_sd": 0.240002,
+    "b_plays_with_ge2_prob_rows": 8914,
+    "b_share_plays_identical_values": 0.087952,
+    "c_crosstab_OL_rows": {
+      "prob_null=False,pressure_allowed_null=False": 46352,
+      "prob_null=True,pressure_allowed_null=False": 2185,
+      "prob_null=True,pressure_allowed_null=True": 37217
+    },
+    "d_n_players": 67,
+    "d_pearson_ci95": [
+      0.864362,
+      0.940938
+    ],
+    "d_pearson_mean_prob_vs_pressure_rate": 0.908407,
+    "d_spearman": 0.886772,
+    "ol_positions": [
+      "T",
+      "G",
+      "C"
+    ],
+    "ol_rows_REG": 85754,
+    "ol_rows_prob_non_null": 46352
+  },
+  "question": "Outcome-blind feasibility checks for VSP (WR), Kick-Slide (OL), Get-Off (DL).",
+  "residual_icc_bar": 0.6,
+  "season_type": "REG",
+  "seed": 20261111
+}

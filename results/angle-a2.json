@@ -1,0 +1,65 @@
+{
+  "n_boot": 2000,
+  "n_drafted_wr_combine": 77,
+  "pass_all_gates": false,
+  "seed": 20261111,
+  "settings": {
+    "accel": "central ds/dt on 5-frame centred moving average of s, 10 Hz",
+    "bin_min_speed": 3.0,
+    "bin_width_yd_s": 0.25,
+    "min_bins": 8,
+    "min_routes": 50,
+    "partial_r_floor": 0.15,
+    "reliability_floor": 0.6,
+    "top_k_per_bin": 2,
+    "xy_snap_note": "x/y not used: speed taken from s, so no 1/60-yd snapping was needed"
+  },
+  "steps": {
+    "1_envelope": {
+      "A0_mean_sd": [
+        8.786122097266267,
+        0.46184223548673026
+      ],
+      "S0_mean_sd": [
+        11.843240864039178,
+        0.5615214714698417
+      ],
+      "corr_A0_S0": -0.23547616663167303,
+      "n_bins_per_player_median_min_max": [
+        33.0,
+        24,
+        35
+      ],
+      "n_drafted_wr_with_combine_tracking": 77,
+      "n_drills_per_player_median": 14.0,
+      "n_dropped_invalid_fit_(slope>=0_or_A0<=0)": 0,
+      "n_dropped_lt_8_bins": 0,
+      "n_frames_per_player_median_min_max": [
+        802.0,
+        406,
+        953
+      ],
+      "n_players_kept": 77
+    },
+    "2_A0_reliability_gate": {
+      "floor": 0.6,
+      "half_rule": "drills sorted by drill_name, alternately assigned; each half refit with the same envelope rule; half needs >= 8 bins and a valid fit",
+      "n_dropped_for_split_(a_half_lt_8_bins_or_invalid_or_one_drill)": 0,
+      "n_players_in_split": 77,
+      "pass": false,
+      "raw_split_half_r": 0.2456220062078045,
+      "spearman_brown_ci95": [
+        0.059994049202853325,
+        0.6228582679718512
+      ],
+      "spearman_brown_r": 0.39437647212990534
+    }
+  },
+  "test": "A2 Indy Twin WR",
+  "verdict": {
+    "kill": true,
+    "outcomes_joined": false,
+    "p_for_fdr": 1.0,
+    "rule": "A0 reliability below 0.6"
+  }
+}

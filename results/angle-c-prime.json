@@ -1,0 +1,154 @@
+{
+  "amendment": "covariate is gauntlet peak speed (max 5-frame smoothed s across gauntlet attempts) instead of forty top speed; forty not required",
+  "kill_reason": null,
+  "n_boot": 2000,
+  "n_drafted_combine_wr": 77,
+  "p_value_for_fdr": 0.07340049108230741,
+  "rule_checks": {
+    "folds_improved_ge_2": true,
+    "icc_ge_0_6": true,
+    "n_ge_45": true,
+    "partial_r_ge_0_15": true,
+    "population_note": "forty not required (C-prime)"
+  },
+  "rules": {
+    "folds_improved_needed": 2,
+    "icc_floor": 0.6,
+    "min_n": 45,
+    "partial_r_floor": 0.15
+  },
+  "seed": 20261111,
+  "status": "pass",
+  "steps": {
+    "1_effect_population": {
+      "drafted_combine_wr": 77,
+      "k_receptions": 10,
+      "min_n": 45,
+      "n_effect_population": 49,
+      "of_which_tracked_gauntlet": 49,
+      "pass": true,
+      "receptions_all_reg_before_complete_case": 5045,
+      "receptions_complete_case": 4720,
+      "with_ge_10_complete_case_receptions_and_ngs": 49,
+      "with_non_null_ngs": 77
+    },
+    "3_icc_gate": {
+      "attempt_key": "event_id ordered by time (attempt column collides for one player)",
+      "floor": 0.6,
+      "icc_2_1": 0.7634510829671978,
+      "icc_ci95": [
+        0.5817360625149568,
+        0.8692381761253736
+      ],
+      "mean_attempt2_minus_attempt1": 0.032349346895348664,
+      "mean_attempt2_minus_attempt1_ci95": [
+        -0.040930656633430394,
+        0.10887708515901137
+      ],
+      "n_attempts_total": 92,
+      "n_players_effect_population": 49,
+      "n_players_one_attempt": 6,
+      "n_players_two_attempts": 43,
+      "pass": true,
+      "peak_speed_mean": 8.870743972967393,
+      "retention_mean_sd_attempt1": [
+        8.17833026916279,
+        0.3388877477174809
+      ],
+      "retention_mean_sd_attempt2": [
+        8.210679616058142,
+        0.4123732882714022
+      ],
+      "span_frames_median": 67.0
+    },
+    "4_effect": {
+      "context_model": {
+        "formula": "YACOE ~ route_ran (categorical) + separation_at_pass_forward",
+        "n_fit_rows": 4720,
+        "r2": 0.0015733723846093062
+      },
+      "df": 44,
+      "median_receptions_per_player": 58.0,
+      "n_boot": 2000,
+      "n_players": 49,
+      "n_receptions_total": 3535,
+      "p_value": 0.07340049108230741,
+      "partial_r": 0.26650745273016474,
+      "partial_r_ci95": [
+        -0.006983855830060909,
+        0.5081502582424803
+      ],
+      "predictors": [
+        "draft_overall_pick",
+        "ngs_athleticism_score",
+        "gauntlet_peak_speed",
+        "gauntlet_retention"
+      ],
+      "retention_gauntlet_peak_corr": 0.8100535009551668,
+      "seed": 20261111,
+      "standardised_coefficients": {
+        "gauntlet_peak": -0.2043718942369637,
+        "intercept": -2.133151912908486e-18,
+        "ngs": -0.34496912789756373,
+        "pick": -0.25077618605606244,
+        "retention": 0.4233981142341001
+      },
+      "t": 1.8341462784770028,
+      "yacoe_adj_mean_sd": [
+        -0.18668018308065984,
+        0.7327384400858257
+      ]
+    },
+    "5_leave_one_class_out": {
+      "folds": {
+        "2023": {
+          "improved": false,
+          "n_test": 22,
+          "n_train": 27,
+          "rmse_baseline": 0.7560538014638117,
+          "rmse_plus_retention": 0.8619378541360186
+        },
+        "2024": {
+          "improved": true,
+          "n_test": 15,
+          "n_train": 34,
+          "rmse_baseline": 0.5909017626680536,
+          "rmse_plus_retention": 0.548918672778691
+        },
+        "2025": {
+          "improved": true,
+          "n_test": 12,
+          "n_train": 37,
+          "rmse_baseline": 0.8645535084811642,
+          "rmse_plus_retention": 0.8112663840969008
+        }
+      },
+      "n_folds_improved": 2,
+      "rmse_units": "raw adjusted-YACOE yards (predictors standardised on train fold)"
+    },
+    "6_secondary_catch_point_ratio": {
+      "median_catches_per_player": 54.0,
+      "min_speed_at_pass_forward": 0.06,
+      "n_catch_pairs": 3337,
+      "n_dropped_zero_speed_at_pass_forward": 0,
+      "n_players": 49,
+      "note": "per-reception ratio = speed at pass_arrived / speed at pass_forward (REG, receptions, effect-population WRs); player mean; intervals only, no test",
+      "pearson_ci95": [
+        -0.39171794589200853,
+        0.08938091714846248
+      ],
+      "pearson_r": -0.17223119418445468,
+      "ratio_player_mean_median_iqr": [
+        1.0299689117077964,
+        0.9472919589904284,
+        1.12154568753868
+      ],
+      "spearman_ci95": [
+        -0.4286938775510204,
+        0.11583163265306112
+      ],
+      "spearman_r": -0.16163265306122448
+    }
+  },
+  "test": "C_prime_Gauntlet_Retention_WR"
+}
