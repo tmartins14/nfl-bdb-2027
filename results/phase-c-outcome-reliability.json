@@ -3,9 +3,14 @@
   "ol_pressure_allowed_null_meaning": {
     "by_pass_result_and_null_[pass_result,pa_null,count]": [
       [
-        "I",
+        "",
         false,
-        17680
+        209
+      ],
+      [
+        "",
+        true,
+        41994
       ],
       [
         "C",
@@ -13,9 +18,34 @@
         33999
       ],
       [
-        "",
+        "C",
         true,
-        41994
+        1338
+      ],
+      [
+        "I",
+        false,
+        17680
+      ],
+      [
+        "I",
+        true,
+        2334
+      ],
+      [
+        "IN",
+        false,
+        1181
+      ],
+      [
+        "IN",
+        true,
+        87
+      ],
+      [
+        "R",
+        false,
+        2968
       ],
       [
         "R",
@@ -26,36 +56,6 @@
         "S",
         false,
         3974
-      ],
-      [
-        "I",
-        true,
-        2334
-      ],
-      [
-        "R",
-        false,
-        2968
-      ],
-      [
-        "C",
-        true,
-        1338
-      ],
-      [
-        "IN",
-        false,
-        1181
-      ],
-      [
-        "",
-        false,
-        209
-      ],
-      [
-        "IN",
-        true,
-        87
       ],
       [
         "S",
@@ -103,7 +103,7 @@
         "formula": "separation_at_pass_forward ~ route_ran (categorical) + team_coverage_man_zone (categorical) + cushion",
         "n_fit_rows": 34774,
         "n_rows_before_complete_case": 43181,
-        "r2": 0.22082521396452626,
+        "r2": 0.220825,
         "type": "OLS"
       },
       "floor": 0.3,
@@ -114,13 +114,13 @@
       "n_plays_all_drafted_in_group_before_threshold": 27584,
       "outcome": "separation_at_pass_forward per route",
       "pass_at_floor": true,
-      "raw_r": 0.36845343898717675,
+      "raw_r": 0.368453,
       "seed": 20261111,
       "spearman_brown_ci95": [
-        -0.009944128645228655,
-        0.7904402155153092
+        0.016651,
+        0.794199
       ],
-      "spearman_brown_r": 0.5384961278037745,
+      "spearman_brown_r": 0.538496,
       "threshold_per_half": 25,
       "threshold_plays": 50
     },
@@ -132,8 +132,8 @@
         "n_after_unblocked_pressure_play_exclusion": 29302,
         "n_fit_rows": 29302,
         "n_pass_block_snaps": 48537,
-        "pressure_rate_fit_rows": 0.12494027711419016,
-        "r2": 0.05750169115036563,
+        "pressure_rate_fit_rows": 0.12494,
+        "r2": 0.057502,
         "type": "linear probability model (OLS on 0/1), no logistic"
       },
       "floor": 0.3,
@@ -144,13 +144,13 @@
       "n_plays_all_drafted_in_group_before_threshold": 28784,
       "outcome": "pressure_allowed (0/1) on pass-block snaps, dropback_duration >= 2.5 s, plays with unblocked_pressure excluded",
       "pass_at_floor": false,
-      "raw_r": 0.13814497866137398,
+      "raw_r": 0.138145,
       "seed": 20261111,
       "spearman_brown_ci95": [
-        -0.056476969057789775,
-        0.5894729129695309
+        -0.069802,
+        0.561395
       ],
-      "spearman_brown_r": 0.2427546248525435,
+      "spearman_brown_r": 0.242755,
       "threshold_per_half": 25,
       "threshold_plays": 50,
       "unblocked_pressure_note": "unblocked_pressure is null on all pressure_allowed-non-null rows (it is a rusher-side field); exclusion applied at play level: any play where any player has unblocked_pressure TRUE (495 plays)."
@@ -161,7 +161,7 @@
         "formula": "YACOE ~ route_ran (categorical) + separation_at_pass_forward",
         "n_fit_rows": 4720,
         "n_rows_before_complete_case": 5045,
-        "r2": 0.0015733723846093062,
+        "r2": 0.001573,
         "type": "OLS"
       },
       "floor": 0.3,
@@ -172,13 +172,13 @@
       "n_plays_all_drafted_in_group_before_threshold": 3629,
       "outcome": "yards_after_catch - expected_yards_after_catch per reception",
       "pass_at_floor": true,
-      "raw_r": 0.2821797788698336,
+      "raw_r": 0.28218,
       "seed": 20261111,
       "spearman_brown_ci95": [
-        0.0870727275186542,
-        0.672743866831068
+        0.093151,
+        0.676061
       ],
-      "spearman_brown_r": 0.44015633925931746,
+      "spearman_brown_r": 0.440156,
       "threshold_per_half": 5,
       "threshold_plays": 10
     }

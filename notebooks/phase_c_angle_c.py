@@ -163,7 +163,7 @@ rec = (
 rec = rec.sort("game_id", "play_id", "nfl_id")  # fixed row order: polars collect order varies run to run (last-digit float noise)
 n_rec_all = rec.height
 rec = rec.drop_nulls()  # complete-case receptions, as in the outcome code
-n_rec = rec.group_by("nfl_id").len().rename({"len": "n_rec"})
+n_rec = rec.group_by("nfl_id", maintain_order=True).len().rename({"len": "n_rec"})
 elig = wr_with_ngs.join(n_rec, on="nfl_id").filter(pl.col("n_rec") >= K_REC)
 
 # ------------------------------------------------------------------ combine tracking features (no outcomes)
@@ -198,7 +198,7 @@ out["steps"]["1_effect_population"] = {
 }
 if IS_C:
     out["steps"]["1_effect_population"]["of_which_tracked_forty"] = len(forty_ids)
-    no_trk = elig.filter(~pl.col("nfl_id").is_in(list(forty_ids)))
+    no_trk = elig.filter(~pl.col("nfl_id").is_in(sorted(forty_ids)))
     out["steps"]["1_effect_population"]["eligible_without_tracked_forty"] = {
         "n": no_trk.height,
         "n_with_official_forty": int(no_trk["forty"].is_not_null().sum()),
@@ -221,25 +221,25 @@ att = pl.DataFrame(rows, schema=["nfl_id", "event_id", "t0", "ret", "peak", "n_s
     "nfl_id", "t0"
 )
 att = att.with_columns(pl.col("t0").cum_count().over("nfl_id").alias("k"))
-n_att = att.group_by("nfl_id").len()
-ret_player = att.group_by("nfl_id").agg(pl.col("ret").mean().alias("retention"))
+n_att = att.group_by("nfl_id", maintain_order=True).len()
+ret_player = att.group_by("nfl_id", maintain_order=True).agg(pl.col("ret").mean().alias("retention"))
 
 g5 = gaunt.filter(pl.col("nfl_id").is_in(pop_ids)).with_columns(
     pl.col("s").rolling_mean(window_size=5, center=True, min_samples=5).over("nfl_id", "event_id").alias("s5")
 )
-top = g5.group_by("nfl_id").agg(pl.col("s5").max().alias("gauntlet_peak"))
+top = g5.group_by("nfl_id", maintain_order=True).agg(pl.col("s5").max().alias("gauntlet_peak"))
 if IS_C:  # original covariate: forty top speed = max 5-frame smoothed s in the fastest tracked forty attempt
     f5 = forty.filter(pl.col("nfl_id").is_in(pop_ids)).with_columns(
         pl.col("s").rolling_mean(window_size=5, center=True, min_samples=5).over("nfl_id", "event_id").alias("s5")
     )
     top = (
-        f5.group_by("nfl_id", "event_id").agg(pl.col("s5").max().alias("t"))
-        .group_by("nfl_id").agg(pl.col("t").max().alias("gauntlet_peak"))
+        f5.group_by("nfl_id", "event_id", maintain_order=True).agg(pl.col("s5").max().alias("t"))
+        .group_by("nfl_id", maintain_order=True).agg(pl.col("t").max().alias("gauntlet_peak"))
     )
 
 # ------------------------------------------------------------------ step 3: ICC gate (no outcomes joined)
 two = att.filter(pl.col("nfl_id").is_in(n_att.filter(pl.col("len") >= 2)["nfl_id"].to_list())).filter(pl.col("k") <= 2)
-w = two.pivot(on="k", index="nfl_id", values="ret").drop_nulls().rename({"1": "a1", "2": "a2"})
+w = two.pivot(on="k", index="nfl_id", values="ret").drop_nulls().sort("nfl_id").rename({"1": "a1", "2": "a2"})
 M = np.column_stack([w["a1"].to_numpy(), w["a2"].to_numpy()])
 rng = np.random.default_rng(SEED)
 icc = icc21(M)
@@ -273,7 +273,7 @@ rec_ctx = rec.with_columns(pl.col("yards_after_catch").cast(pl.Float64))
 Xc = pl.concat([dummies(rec_ctx, "route_ran", "route_"), rec_ctx.select("separation_at_pass_forward")], how="horizontal").to_numpy().astype(float)
 yacoe = (rec_ctx["yards_after_catch"] - rec_ctx["expected_yards_after_catch"]).to_numpy()
 res, r2 = olsResidual(yacoe, Xc)
-outc = rec_ctx.with_columns(pl.Series("resid", res)).group_by("nfl_id").agg(pl.col("resid").mean().alias("yacoe_adj"), pl.len().alias("n_rec"))
+outc = rec_ctx.with_columns(pl.Series("resid", res)).group_by("nfl_id", maintain_order=True).agg(pl.col("resid").mean().alias("yacoe_adj"), pl.len().alias("n_rec"))
 
 d = (
     wr.select("nfl_id", "draft_year", "draft_overall_pick", "ngs_athleticism_score")
@@ -382,7 +382,7 @@ sf_min = float(pv["pass_forward"].min())
 pv = pv.with_columns((pl.col("pass_arrived") / pl.col("pass_forward")).alias("ratio"))
 n_zero = int((pv["pass_forward"] == 0).sum())
 pv = pv.filter(pl.col("pass_forward") > 0)
-rp = pv.group_by("nfl_id").agg(pl.col("ratio").mean().alias("ratio"), pl.len().alias("n_catches")).join(ret_player, on="nfl_id").sort("nfl_id")
+rp = pv.group_by("nfl_id", maintain_order=True).agg(pl.col("ratio").mean().alias("ratio"), pl.len().alias("n_catches")).join(ret_player, on="nfl_id").sort("nfl_id")
 a, b_ = rp["retention"].to_numpy(), rp["ratio"].to_numpy()
 rk = lambda v: np.argsort(np.argsort(v)).astype(float)
 rr = float(np.corrcoef(a, b_)[0, 1])
@@ -418,7 +418,7 @@ if not IS_C:
         return [float(q) for q in np.nanpercentile(v, [2.5, 97.5])]
 
     # a. residual reliability of retention net of per-attempt peak (no outcome)
-    sp = g5.group_by("nfl_id", "event_id").agg(pl.col("s5").max().alias("peak_s5"))
+    sp = g5.group_by("nfl_id", "event_id", maintain_order=True).agg(pl.col("s5").max().alias("peak_s5"))
     pa = att.join(sp, on=["nfl_id", "event_id"]).filter(pl.col("nfl_id").is_in(w["nfl_id"].to_list()) & (pl.col("k") <= 2)).sort("nfl_id", "k")
     ra = pa["ret"].to_numpy()
     pk = pa["peak_s5"].to_numpy()

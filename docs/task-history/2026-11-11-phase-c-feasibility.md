@@ -55,12 +55,12 @@ Settings above fixed with Tyler before Stage 1.
 
 ### 2026-11-11 — Stage 1 gates
 - **Outcome reliability** (`results/phase-c-outcome-reliability.json`), Spearman-Brown odd/even-week r with 95% interval:
-  - A2 WR separation: 0.54 [−0.01, 0.79], n = 58. **Pass.**
-  - C WR YACOE: 0.44 [0.09, 0.67], n = 45. **Pass.**
-  - B OL pressure allowed: 0.24 [−0.06, 0.59], n = 62. **Fail: Mirror Lag dies, p = 1.**
+  - A2 WR separation: 0.54 [0.02, 0.79], n = 58. **Pass.**
+  - C WR YACOE: 0.44 [0.09, 0.68], n = 45. **Pass.**
+  - B OL pressure allowed: 0.24 [−0.07, 0.56], n = 62. **Fail: Mirror Lag dies, p = 1.**
   - A1 DB: **infeasible as specified.** Game tracking holds only Combine players (156/318/448 per season), so the nearest defender to the target can't be identified. Counts as p = 1 unless Tyler approves a redefinition (no DB outcome value has been computed).
 - `unblocked_pressure` is a rusher-side field, so B excluded whole plays with any rusher flagged (496 rows). OLS was numpy `lstsq` (statsmodels isn't in the venv); B used a linear probability model.
-- **Audit reproduction** (`results/phase-c-audit-repro.json`, drafted players, forty only): tracked 10–40 vs official r 0.88–0.99 by group (lead 0.95); first-10 vs official 10-yd split −0.06 to 0.34 (lead 0.28); top-speed retest 0.88–0.97 (lead 0.89–0.98); peak start-acceleration retest DB 0.43, DL 0.63, OL 0.67, TE 0.16, WR −0.20 [−0.41, 0.24] (leads DB 0.26, DL 0.65, WR 0.02). 677 of 793 forty clips open already moving, so the true start isn't observed; the first-10 numbers depend on the trim point. 319 drafted players have a tracked forty.
+- **Audit reproduction** (`results/phase-c-audit-repro.json`, drafted players, forty only): tracked 10–40 vs official r 0.88–0.99 by group (lead 0.95); first-10 vs official 10-yd split −0.06 to 0.34 (lead 0.28); top-speed retest 0.88–0.97 (lead 0.89–0.98); peak start-acceleration retest DB 0.43, DL 0.63, OL 0.67, TE 0.16, WR −0.20 [−0.41, 0.26] (leads DB 0.26, DL 0.65, WR 0.02). 677 of 793 forty clips open already moving, so the true start isn't observed; the first-10 numbers depend on the trim point. 319 drafted players have a tracked forty.
 - **Counts** (`results/phase-b-counts.json`, new keys): one row per player-play confirmed; drill-name variants merged; the 2024 DB 45° recordings are 5.9 s against 11.5 s (2023) and 10.0 s (2025).
 
 ### 2026-11-11 — Stage 2 feature definitions (fixed before any feature–outcome join)
@@ -76,7 +76,7 @@ Settings above fixed with Tyler before Stage 1.
 |---|---|---|---|---|
 | A1 Indy Twin | DB | Outcome can't be built | game tracking holds Combine players only | 1 |
 | A2 Indy Twin | WR | Feature reliability | 0.39 [0.06, 0.62] < 0.6 | 1 |
-| B Mirror Lag | OL | Outcome reliability | 0.24 [−0.06, 0.59] < 0.3 | 1 |
+| B Mirror Lag | OL | Outcome reliability | 0.24 [−0.07, 0.56] < 0.3 | 1 |
 | C Gauntlet Retention | WR | Sample size | n = 44 < 45 | 1 |
 
 No Combine feature has been joined to a game outcome in this repo yet, so every option for Phase D is still clean of outcome peeking.
@@ -126,6 +126,62 @@ Orchestrator flags:
 - **Angles 3 and 4** use model outputs (`peak_pressure_probability_allowed`, `expected_yards_after_catch`) that may already embed player speed.
 
 **Tyler, Nov 11:** Vertical Speed Premium (WR), Kick-Slide Start (OL) and Get-Off Twin (DL) go to a critic prune and then an outcome-reliability gate. C′ stays a limits-section estimate.
+
+### 2026-11-11 — Critic prune of the three new angles (verdict: weak)
+- **Vertical Speed Premium (WR): keep-modified.**
+  - Primary test is the within-player contrast: mean vertical residual (GO/POST/CORNER/WHEEL) minus mean short residual (HITCH/SLANT/OUT/FLAT), ≥ 15 routes in each.
+  - Context: `route_ran`, man/zone, time to throw. **No `cushion`** (it responds to speed reputation, so it sits between feature and outcome).
+  - Feature: forty top speed. Covariates: pick, NGS, **official forty**.
+  - The deep-only main effect gets an interval only.
+  - Selection check (outcome-blind): top speed vs vertical-route share.
+- **Kick-Slide Start (OL): keep-modified, conditional on an outcome audit.**
+  - `peak_pressure_probability_allowed` is undocumented in the repo. Cut if the host model uses player-level speed or athlete priors, or if the value barely varies across OL on the same play.
+  - Feature: early forty acceleration. Covariates: pick, NGS, weight, **official ten-yard split**.
+  - Dropback-duration bins in context.
+- **Get-Off Twin (DL): cut as a primary test, critic's recommendation.**
+  - It restates a public result.
+  - Like-for-like transfer gets intervals only by the project's rule.
+  - If kept as a gate-table row: the denominator is dropbacks with `blitzing` TRUE, and a rush scores 1 only if `player_get_off` is non-null and ≤ the median. Tyler's choice to keep it stands until he says otherwise.
+- **Kill rules for all three:**
+  - Feature retest ≥ 0.6 **on the residual** after the angle's covariates (the C′ lesson).
+  - Pooled n-weighted LOCO RMSE strictly below baseline.
+  - n ≥ 45; outcome reliability ≥ 0.3; partial r ≥ 0.15.
+- **FDR: extend the family** to 6 or 7, because the angles were chosen after family 1's results. A lone hit then needs p ≤ 0.0083 (m = 6) or 0.0071 (m = 7). The detectable partial r at n = 50 is about 0.48 at that α (critic's arithmetic).
+
+### 2026-11-11 — Outcome-blind checks (`results/phase-c-new-angle-checks.json`)
+| Angle | Residual ICC(2,1) [95% CI] | Raw ICC | Complete-case n | Verdict |
+|---|---|---|---|---|
+| Vertical Speed Premium (WR): top speed net of NGS + forty | 0.69 [0.52, 0.81] | 0.87 | 46 | **Pass**, goes to outcome gate |
+| Kick-Slide Start (OL): early accel net of NGS + weight + 10-yd split | 0.51 [0.24, 0.65] | 0.61 | 45 | **Killed, p = 1** |
+| Get-Off Twin (DL): same feature and covariates | 0.53 [0.28, 0.72] | 0.57 | 44 | **Killed, p = 1** (also below n 45) |
+
+- **WR selection check:** top speed vs vertical-route share r = 0.17 [−0.01, 0.36]; 0.29 [0.10, 0.46] among WRs with ≥ 50 routes. Included and excluded WRs don't differ in top speed (−0.08 [−0.20, 0.06]).
+- **Kick-Slide audit, moot now:** the probability varies within play (median within-play SD 0.06 against 0.19 between plays) but correlates 0.91 with the `pressure_allowed` rate at player level.
+- **Data notes:**
+  - `blitzing` is TRUE on 95% of DL rows, so it means "rushing".
+  - 73 players' forty attempts carry labels other than 1/2. The audit repro paired by label 1 vs 2 and dropped them; these checks pair by time order.
+- **FDR family is now 7:** A1, A2, B, Kick-Slide and Get-Off at p = 1; C′ at 0.073; VSP pending. A lone hit needs p ≤ 0.0071.
+
+### Vertical Speed Premium spec (locked 2026-11-11, before any separation value is joined to a Combine feature)
+- **Rows:** REG season, drafted Combine WRs, non-null `route_ran` and `separation_at_pass_forward`. Vertical = GO/POST/CORNER/WHEEL; short = HITCH/SLANT/OUT/FLAT. All other routes are dropped.
+- **Context model,** per family, on all players' rows: separation ~ `route_ran` + `team_coverage_man_zone` + seconds from snap to `pass_forward`. Time to throw comes from game-tracking events where the WR is tracked, else from the play's `dropback_duration`; the analyst reports how many rows use each.
+- **Outcome:** player mean vertical residual minus mean short residual, with ≥ 15 routes in each family. Reliability is the odd/even-week split of this difference, with ≥ 7 routes per family per half. Floor 0.3.
+- **Feature:** mean `top_speed` over forty attempts (`attemptFeatures`). Covariates: pick, NGS, official `forty`.
+- **Effect:** partial r with 95% bootstrap CI and p. Pooled n-weighted LOCO RMSE must be strictly below baseline. n ≥ 45, partial r ≥ 0.15. The deep-only main effect gets an interval only.
+
+### 2026-11-11 — VSP outcome gate (`results/phase-c-vsp-outcome-reliability.json`)
+- **Premium reliability:** 0.59 [0.21, 0.79], 58 WRs. **Pass** on the point estimate; the lower bound is under 0.3.
+- **Descriptive context:** vertical-only 0.49 [0.18, 0.69]; short-only 0.59 [0.23, 0.78].
+- **Population:** 60 drafted WRs have ≥ 15 routes in each family.
+- **Time to throw:** 99.9% of drafted-WR rows take it from tracking events. It agrees with `dropback_duration` at r 0.99 where both exist.
+- **Context R²:** vertical 0.11, short 0.17.
+- **Effect test not run yet.** It waits for Tyler's go-ahead.
+- **Open choice before it runs:** whether the effect population needs ≥ 2 forty attempts (n = 46, the population the feature reliability was measured on) or ≥ 1.
+
+### 2026-11-11 — Reproducibility fix
+- Polars `group_by` returned groups in random order, so seeded bootstraps resampled different players on each run.
+- Every `notebooks/phase_c_*.py` now pins row order (`maintain_order=True`, sorts on `nfl_id`), and every script's output is byte-identical on rerun.
+- No point estimate or gate verdict changed. Bootstrap interval bounds moved by up to about 0.03, and the intervals above are updated to the stable runs.
 
 ## Outcome
 

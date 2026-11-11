@@ -143,12 +143,12 @@ def main() -> None:
     trk = pl.read_csv(d / "combine_tracking.csv").filter(pl.col("drill_name") == "FORTY_YARD_DASH")
 
     # distinct reps: attempt and event_id must be 1:1 within a player
-    ae = trk.group_by("nfl_id").agg(pl.col("attempt").n_unique().alias("na"), pl.col("event_id").n_unique().alias("ne"))
+    ae = trk.group_by("nfl_id", maintain_order=True).agg(pl.col("attempt").n_unique().alias("na"), pl.col("event_id").n_unique().alias("ne"))
     assert (ae["na"] == ae["ne"]).all()
     attempts_hist = {int(k): int(v) for k, v in ae["na"].value_counts().iter_rows()}
 
     rows = []
-    for (pid, att), g in trk.group_by(["nfl_id", "attempt"]):
+    for (pid, att), g in sorted(trk.group_by(["nfl_id", "attempt"], maintain_order=True), key=lambda kv: kv[0]):
         f = attemptFeatures(g)
         rows.append({"nfl_id": pid, "attempt": att, **f})
     af = pl.DataFrame(rows)
@@ -175,11 +175,11 @@ def main() -> None:
     feats = ["t10", "t10_40", "t40", "top_speed", "peak_acc", "peak_acc_cd"]
     a1 = af_ok.filter(pl.col("attempt") == 1).select("nfl_id", *[pl.col(c).alias(f"{c}_1") for c in feats])
     a2 = af_ok.filter(pl.col("attempt") == 2).select("nfl_id", *[pl.col(c).alias(f"{c}_2") for c in feats])
-    best = af_ok.group_by("nfl_id").agg(
+    best = af_ok.group_by("nfl_id", maintain_order=True).agg(
         pl.col("t10").min().alias("t10_best"), pl.col("t10_40").min().alias("t10_40_best"),
         pl.col("t40").min().alias("t40_best"), pl.len().alias("n_att"),
     )
-    pl_df = meta.join(best, on="nfl_id", how="inner").join(a1, on="nfl_id", how="left").join(a2, on="nfl_id", how="left")
+    pl_df = meta.join(best, on="nfl_id", how="inner").join(a1, on="nfl_id", how="left").join(a2, on="nfl_id", how="left").sort("nfl_id")
 
     rng = np.random.default_rng(SEED)
     out: dict = {}

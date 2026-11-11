@@ -37,15 +37,15 @@ def dummies(df: pl.DataFrame, col: str, prefix: str) -> pl.DataFrame:
 
 def splitHalf(df: pl.DataFrame, pop_ids: set, thr: int, rng: np.random.Generator) -> dict:
     """df: play-level frame with nfl_id, week, resid. Odd/even split-half reliability."""
-    d = df.filter(pl.col("nfl_id").is_in(list(pop_ids)))
+    d = df.filter(pl.col("nfl_id").is_in(sorted(pop_ids)))
     n_plays_pop = d.height
-    g = d.group_by("nfl_id").agg(
+    g = d.group_by("nfl_id", maintain_order=True).agg(
         pl.len().alias("n"),
         pl.col("resid").filter(pl.col("week") % 2 == 1).mean().alias("odd"),
         pl.col("resid").filter(pl.col("week") % 2 == 0).mean().alias("even"),
         (pl.col("week") % 2 == 1).sum().alias("n_odd"),
         (pl.col("week") % 2 == 0).sum().alias("n_even"),
-    )
+    ).sort("nfl_id")
     half = int(np.ceil(thr / 2))
     g = g.filter((pl.col("n") >= thr) & (pl.col("n_odd") >= half) & (pl.col("n_even") >= half))
     a, b = g["odd"].to_numpy(), g["even"].to_numpy()
@@ -169,8 +169,8 @@ ol_all = pp.filter(pl.col("lined_up_position").is_in(["T", "G", "C"]))
 n_ol = ol_all.select(pl.len()).collect().item()
 n_ol_null = ol_all.filter(pl.col("pressure_allowed").is_null()).select(pl.len()).collect().item()
 null_by_pass = (
-    ol_all.group_by(pl.col("pass_result").fill_null("NA").alias("pass_result"), pl.col("pressure_allowed").is_null().alias("pa_null"))
-    .len().collect().rows()
+    ol_all.group_by(pl.col("pass_result").fill_null("NA").alias("pass_result"), pl.col("pressure_allowed").is_null().alias("pa_null"), maintain_order=True)
+    .len().sort(["pass_result", "pa_null"]).collect().rows()
 )
 ub_on_pa_rows = (
     pp.filter(pl.col("pressure_allowed").is_not_null()).select(pl.col("unblocked_pressure").is_not_null().sum()).collect().item()
@@ -243,10 +243,10 @@ for s in (2023, 2024, 2025):
     pa = tr.filter(pl.col("event") == "pass_arrived").select("game_id", "play_id", "nfl_id").unique().collect()
     j = pa.join(tg, on=["game_id", "play_id"])
     tracked_t = j.filter(pl.col("nfl_id") == pl.col("tid")).select("game_id", "play_id", "tid").unique()
-    dbs = pa.filter(pl.col("nfl_id").is_in(list(db_ids))).join(tracked_t, on=["game_id", "play_id"])
+    dbs = pa.filter(pl.col("nfl_id").is_in(sorted(db_ids))).join(tracked_t, on=["game_id", "play_id"])
     pairs.append(dbs.select("game_id", "play_id", "nfl_id"))
 pr = pl.concat(pairs).join(games, on="game_id")
-per_db = pr.group_by("nfl_id").len()
+per_db = pr.group_by("nfl_id", maintain_order=True).len().sort("nfl_id")
 n_trk = {int(s): int(v) for s, v in trk_players.items()}
 cross = pl.read_csv(RAW / "combine_results.csv", columns=["nfl_id"])["nfl_id"]
 a1.update(
@@ -268,7 +268,18 @@ a1.update(
 )
 out["tests"]["A1_DB"] = a1
 
-path = writeResults("phase-c-outcome-reliability", out)
+def r6(x):
+    """Round floats (recursively) to 6 decimals so last-digit float noise cannot change the file."""
+    if isinstance(x, float):
+        return round(x, 6)
+    if isinstance(x, dict):
+        return {k: r6(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [r6(v) for v in x]
+    return x
+
+
+path = writeResults("phase-c-outcome-reliability", r6(out))
 print("wrote", path)
 for k, v in out["tests"].items():
     if v.get("feasible") is False:

@@ -1,0 +1,97 @@
+{
+  "context_model": {
+    "formula": "separation_at_pass_forward ~ route_ran + team_coverage_man_zone + ttt (OLS, per family, all players)",
+    "short": {
+      "n_fit_rows": 14564,
+      "n_players": 121,
+      "r2": 0.165156
+    },
+    "vertical": {
+      "n_fit_rows": 13380,
+      "n_players": 117,
+      "r2": 0.107017
+    }
+  },
+  "descriptive_same_split_players": {
+    "short_only": {
+      "n_boot_nan": 0,
+      "n_players": 58,
+      "raw_r": 0.422545,
+      "spearman_brown_ci95": [
+        0.225072,
+        0.782063
+      ],
+      "spearman_brown_r": 0.594069
+    },
+    "vertical_only": {
+      "n_boot_nan": 0,
+      "n_players": 58,
+      "raw_r": 0.322978,
+      "spearman_brown_ci95": [
+        0.177941,
+        0.689479
+      ],
+      "spearman_brown_r": 0.488259
+    }
+  },
+  "difference_premium": {
+    "full_sample_mean": -0.030559,
+    "full_sample_sd": 0.371116,
+    "split_reliability": {
+      "ci_lower_above_floor": false,
+      "floor": 0.3,
+      "median_short_routes": 141.5,
+      "median_vertical_routes": 139.5,
+      "n_boot_nan": 0,
+      "n_players": 58,
+      "n_players_with_ge15_each_family": 60,
+      "n_routes_total_in_split_players": 20909,
+      "pass_at_floor": true,
+      "raw_r": 0.415768,
+      "spearman_brown_ci95": [
+        0.209819,
+        0.790896
+      ],
+      "spearman_brown_r": 0.58734
+    }
+  },
+  "n_boot": 2000,
+  "players": {
+    "wr_ge15_each_family": 60,
+    "wr_in_split_ge7_per_family_per_half": 58,
+    "wr_with_rows_in_both_families": 72
+  },
+  "population_drafted_combine_wr": 77,
+  "rows": {
+    "complete_case_dropped_null_counts_by_column_not_exclusive": {
+      "separation_at_pass_forward": 3797,
+      "team_coverage_man_zone": 14,
+      "ttt": 3853
+    },
+    "complete_case_dropped_total": 4012,
+    "complete_case_rows": 27944,
+    "drafted_wr_complete_case_rows": 21279,
+    "event_vs_dropback_duration_agreement": {
+      "corr": 0.991518,
+      "median_event_minus_dropback": -0.003,
+      "n_both": 205
+    },
+    "family_route_rows_all_players": 31956,
+    "ttt_source_all_rows_before_complete_case": {
+      "dropback_duration": 172,
+      "event": 27931,
+      "none": 3853
+    },
+    "ttt_source_complete_case_all_players": {
+      "dropback_duration": 117,
+      "event": 27827
+    },
+    "ttt_source_complete_case_drafted_wr_rows": {
+      "dropback_duration": 23,
+      "event": 21256
+    }
+  },
+  "season_type": "REG",
+  "seed": 20261111,
+  "spec": "Vertical Speed Premium (WR) outcome gate; vertical=GO/POST/CORNER/WHEEL, short=HITCH/SLANT/OUT/FLAT"
+}

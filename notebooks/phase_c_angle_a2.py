@@ -288,10 +288,11 @@ _, res = olsFit(w["separation_at_pass_forward"].to_numpy(), Xw)
 w = w.with_columns(pl.Series("resid", res))
 po = (
     w.filter(pl.col("nfl_id").is_in(keep["nfl_id"].to_list()))
-    .group_by("nfl_id").agg(pl.len().alias("n_routes"), pl.col("resid").mean().alias("outcome"))
+    .group_by("nfl_id", maintain_order=True).agg(pl.len().alias("n_routes"), pl.col("resid").mean().alias("outcome"))
+    .sort("nfl_id")
     .filter(pl.col("n_routes") >= THR_ROUTES)
 )
-d = keep.select("nfl_id", "A0", "S0").join(po, on="nfl_id").join(wr, on="nfl_id")
+d = keep.select("nfl_id", "A0", "S0").join(po, on="nfl_id").join(wr, on="nfl_id").sort("nfl_id")
 n_joined = d.height
 d = d.filter(pl.col("ngs_athleticism_score").is_not_null())
 n_ngs_drop = n_joined - d.height
@@ -380,11 +381,11 @@ gp = pl.concat(gp)
 season_stats = {int(s): {"mean_accel": float(gp.filter(pl.col("season") == s)["a_raw"].mean()),
                          "sd_accel": float(gp.filter(pl.col("season") == s)["a_raw"].std())} for s in (2023, 2024, 2025)}
 grow = []
-for pid, gg in gp.group_by("nfl_id"):
+for pid, gg in sorted(gp.group_by("nfl_id", maintain_order=True), key=lambda kv: kv[0]):
     f = fitEnvelope(gg["s"].to_numpy(), gg["a_z"].to_numpy())
     if f["n_bins"] >= MIN_BINS and f["valid"]:
         grow.append({"nfl_id": pid[0], "gA0": f["A0"], "gS0": f["S0"], "g_bins": f["n_bins"], "g_frames": f["n_frames"]})
-gdf = pl.DataFrame(grow).join(keep.select("nfl_id", "A0", "S0"), on="nfl_id")
+gdf = pl.DataFrame(grow).join(keep.select("nfl_id", "A0", "S0"), on="nfl_id").sort("nfl_id")
 rng = np.random.default_rng(SEED)
 c = lambda a, b: corrBoot(gdf[a].to_numpy(), gdf[b].to_numpy())
 out["steps"]["5_like_for_like"] = {
