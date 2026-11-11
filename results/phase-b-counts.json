@@ -1,0 +1,480 @@
+{
+  "drill_names": [
+    "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL",
+    "BACK_PEDAL_AND_REACT",
+    "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION",
+    "BLOCK_EXPLOSION",
+    "BODY_CONTROL_DRILL",
+    "BOX_DRILL",
+    "CIRCUS_ROUTE_LEFT",
+    "COMEBACK_ROUTE_RIGHT",
+    "CORNER_ROUTE",
+    "CURL_ROUTE_RIGHT",
+    "DAGGER_ROUTE_LEFT",
+    "END_ZONE_FADE_RIGHT",
+    "FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE",
+    "FLAT_ROUTE_LEFT",
+    "FORTY_YARD_DASH",
+    "FOUR_BAG_AGILITY_DRILL",
+    "FOUR_BAG_SHUFFLE_DRILL",
+    "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION",
+    "GAUNTLET_DRILL",
+    "GO_ROUTE_RIGHT",
+    "HOOK_ROUTE_RIGHT",
+    "IN_ROUTE_LEFT",
+    "LINE",
+    "LINE_DRILL",
+    "OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT",
+    "OL_PULL_DRILL_FOLD_BLOCK_RIGHT",
+    "OL_PULL_DRILL_LONG_PULL_RIGHT",
+    "OVER_SHOULDER_ADJUST",
+    "OVER_THE_SHOULDER_ADJUST",
+    "PASS_PRO-MIRROR_DRILL",
+    "PASS_PRO_MIRROR_DRILL",
+    "PASS_RUSH_DRILL",
+    "PASS_RUSH_DROP",
+    "POST_CORNER_ROUTE_LEFT",
+    "POST_CORNER_ROUTE_RIGHT",
+    "RED_ZONE_FADE_RIGHT",
+    "RUN_AND_CLUB_DRILL",
+    "RUN_THE_HOOP_DRILL",
+    "SCREEN_DRILL",
+    "SHORT_SHUTTLE",
+    "SHORT_ZONE_BREAKS",
+    "SHORT_ZONE_BREAK_FLAT_WHEEL",
+    "SHORT_ZONE_BREAK_FORWARD",
+    "SHORT_ZONE_BREAK_INSIDE",
+    "SHUFFLE_SPRINT_AND_COD_DRILL",
+    "SLANT_ROUTE_LEFT",
+    "SLOT_SAIL_ROUTE_RIGHT",
+    "SLOT_STRIKE_ROUTE_LEFT",
+    "SPEED_OUT_LEFT",
+    "SPEED_OUT_ROUTE_LEFT",
+    "TERYL_AUSTIN_DRILL_1",
+    "TERYL_AUSTIN_DRILL_2",
+    "THREE_CONE_DRILL",
+    "WAVE_DRILL",
+    "WHEEL_ROUTE_LEFT",
+    "W_DRILL"
+  ],
+  "forty_drill_names": [
+    "FORTY_YARD_DASH"
+  ],
+  "groups": {
+    "DB": {
+      "by_draft_year": {
+        "2023": 35,
+        "2024": 50,
+        "2025": 37
+      },
+      "drills": {
+        "BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL": {
+          "n_players": 122,
+          "n_players_ge_2_attempts": 2
+        },
+        "BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION": {
+          "n_players": 122,
+          "n_players_ge_2_attempts": 119
+        },
+        "BOX_DRILL": {
+          "n_players": 122,
+          "n_players_ge_2_attempts": 3
+        },
+        "FORTY_YARD_DASH": {
+          "n_players": 102,
+          "n_players_ge_2_attempts": 93
+        },
+        "GAUNTLET_DRILL": {
+          "n_players": 119,
+          "n_players_ge_2_attempts": 4
+        },
+        "LINE": {
+          "n_players": 33,
+          "n_players_ge_2_attempts": 11
+        },
+        "LINE_DRILL": {
+          "n_players": 85,
+          "n_players_ge_2_attempts": 82
+        },
+        "SHORT_SHUTTLE": {
+          "n_players": 28,
+          "n_players_ge_2_attempts": 8
+        },
+        "TERYL_AUSTIN_DRILL_1": {
+          "n_players": 101,
+          "n_players_ge_2_attempts": 1
+        },
+        "TERYL_AUSTIN_DRILL_2": {
+          "n_players": 111,
+          "n_players_ge_2_attempts": 2
+        },
+        "THREE_CONE_DRILL": {
+          "n_players": 24,
+          "n_players_ge_2_attempts": 7
+        },
+        "W_DRILL": {
+          "n_players": 121,
+          "n_players_ge_2_attempts": 3
+        }
+      },
+      "median_reg_plays_per_player": 436.5,
+      "n_any_reg_play": 96,
+      "n_combine": 122,
+      "n_drafted": 97,
+      "n_ge_100_reg_plays": 73,
+      "n_ge_30_rushes": 0,
+      "n_ge_50_coverage": 74,
+      "n_ge_50_pass_block": 0,
+      "n_ge_50_pass_rushes": 1,
+      "n_ge_50_routes": 0,
+      "n_tracked_forty_and_ge_100_reg_plays": 62,
+      "n_with_ngs_athleticism": 122,
+      "reg_seasons": {
+        "2023": 27,
+        "2024": 60,
+        "2025": 84
+      }
+    },
+    "DL": {
+      "by_draft_year": {
+        "2023": 37,
+        "2024": 37,
+        "2025": 44
+      },
+      "drills": {
+        "BACK_PEDAL_AND_REACT": {
+          "n_players": 59,
+          "n_players_ge_2_attempts": 3
+        },
+        "BODY_CONTROL_DRILL": {
+          "n_players": 111,
+          "n_players_ge_2_attempts": 2
+        },
+        "FORTY_YARD_DASH": {
+          "n_players": 93,
+          "n_players_ge_2_attempts": 84
+        },
+        "FOUR_BAG_AGILITY_DRILL": {
+          "n_players": 112,
+          "n_players_ge_2_attempts": 0
+        },
+        "FOUR_BAG_SHUFFLE_DRILL": {
+          "n_players": 3,
+          "n_players_ge_2_attempts": 0
+        },
+        "FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION": {
+          "n_players": 112,
+          "n_players_ge_2_attempts": 0
+        },
+        "PASS_RUSH_DRILL": {
+          "n_players": 118,
+          "n_players_ge_2_attempts": 106
+        },
+        "RUN_AND_CLUB_DRILL": {
+          "n_players": 112,
+          "n_players_ge_2_attempts": 1
+        },
+        "RUN_THE_HOOP_DRILL": {
+          "n_players": 109,
+          "n_players_ge_2_attempts": 10
+        },
+        "SHORT_SHUTTLE": {
+          "n_players": 38,
+          "n_players_ge_2_attempts": 4
+        },
+        "SHORT_ZONE_BREAKS": {
+          "n_players": 40,
+          "n_players_ge_2_attempts": 39
+        },
+        "SHORT_ZONE_BREAK_FLAT_WHEEL": {
+          "n_players": 20,
+          "n_players_ge_2_attempts": 0
+        },
+        "SHORT_ZONE_BREAK_FORWARD": {
+          "n_players": 20,
+          "n_players_ge_2_attempts": 0
+        },
+        "SHORT_ZONE_BREAK_INSIDE": {
+          "n_players": 18,
+          "n_players_ge_2_attempts": 0
+        },
+        "SHUFFLE_SPRINT_AND_COD_DRILL": {
+          "n_players": 4,
+          "n_players_ge_2_attempts": 0
+        },
+        "THREE_CONE_DRILL": {
+          "n_players": 45,
+          "n_players_ge_2_attempts": 12
+        },
+        "WAVE_DRILL": {
+          "n_players": 4,
+          "n_players_ge_2_attempts": 0
+        }
+      },
+      "median_reg_plays_per_player": 304.5,
+      "n_any_reg_play": 98,
+      "n_combine": 118,
+      "n_drafted": 89,
+      "n_ge_100_reg_plays": 77,
+      "n_ge_30_rushes": 0,
+      "n_ge_50_coverage": 79,
+      "n_ge_50_pass_block": 0,
+      "n_ge_50_pass_rushes": 82,
+      "n_ge_50_routes": 0,
+      "n_tracked_forty_and_ge_100_reg_plays": 60,
+      "n_with_ngs_athleticism": 118,
+      "reg_seasons": {
+        "2023": 30,
+        "2024": 57,
+        "2025": 90
+      }
+    },
+    "OL": {
+      "by_draft_year": {
+        "2023": 37,
+        "2024": 46,
+        "2025": 38
+      },
+      "drills": {
+        "FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE": {
+          "n_players": 120,
+          "n_players_ge_2_attempts": 0
+        },
+        "FORTY_YARD_DASH": {
+          "n_players": 95,
+          "n_players_ge_2_attempts": 84
+        },
+        "OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT": {
+          "n_players": 98,
+          "n_players_ge_2_attempts": 0
+        },
+        "OL_PULL_DRILL_FOLD_BLOCK_RIGHT": {
+          "n_players": 119,
+          "n_players_ge_2_attempts": 0
+        },
+        "OL_PULL_DRILL_LONG_PULL_RIGHT": {
+          "n_players": 93,
+          "n_players_ge_2_attempts": 0
+        },
+        "PASS_PRO-MIRROR_DRILL": {
+          "n_players": 84,
+          "n_players_ge_2_attempts": 0
+        },
+        "PASS_PRO_MIRROR_DRILL": {
+          "n_players": 37,
+          "n_players_ge_2_attempts": 0
+        },
+        "PASS_RUSH_DROP": {
+          "n_players": 120,
+          "n_players_ge_2_attempts": 118
+        },
+        "SCREEN_DRILL": {
+          "n_players": 119,
+          "n_players_ge_2_attempts": 1
+        },
+        "SHORT_SHUTTLE": {
+          "n_players": 54,
+          "n_players_ge_2_attempts": 13
+        },
+        "THREE_CONE_DRILL": {
+          "n_players": 48,
+          "n_players_ge_2_attempts": 7
+        }
+      },
+      "median_reg_plays_per_player": 774.0,
+      "n_any_reg_play": 91,
+      "n_combine": 121,
+      "n_drafted": 89,
+      "n_ge_100_reg_plays": 69,
+      "n_ge_30_rushes": 0,
+      "n_ge_50_coverage": 0,
+      "n_ge_50_pass_block": 70,
+      "n_ge_50_pass_rushes": 0,
+      "n_ge_50_routes": 0,
+      "n_tracked_forty_and_ge_100_reg_plays": 56,
+      "n_with_ngs_athleticism": 121,
+      "reg_seasons": {
+        "2023": 25,
+        "2024": 54,
+        "2025": 82
+      }
+    },
+    "TE": {
+      "by_draft_year": {
+        "2023": 12,
+        "2024": 13,
+        "2025": 17
+      },
+      "drills": {
+        "BLOCK_EXPLOSION": {
+          "n_players": 39,
+          "n_players_ge_2_attempts": 1
+        },
+        "CORNER_ROUTE": {
+          "n_players": 30,
+          "n_players_ge_2_attempts": 29
+        },
+        "END_ZONE_FADE_RIGHT": {
+          "n_players": 28,
+          "n_players_ge_2_attempts": 7
+        },
+        "FLAT_ROUTE_LEFT": {
+          "n_players": 42,
+          "n_players_ge_2_attempts": 0
+        },
+        "FORTY_YARD_DASH": {
+          "n_players": 34,
+          "n_players_ge_2_attempts": 32
+        },
+        "GAUNTLET_DRILL": {
+          "n_players": 41,
+          "n_players_ge_2_attempts": 39
+        },
+        "HOOK_ROUTE_RIGHT": {
+          "n_players": 41,
+          "n_players_ge_2_attempts": 4
+        },
+        "IN_ROUTE_LEFT": {
+          "n_players": 40,
+          "n_players_ge_2_attempts": 3
+        },
+        "OVER_SHOULDER_ADJUST": {
+          "n_players": 30,
+          "n_players_ge_2_attempts": 4
+        },
+        "OVER_THE_SHOULDER_ADJUST": {
+          "n_players": 12,
+          "n_players_ge_2_attempts": 0
+        },
+        "SHORT_SHUTTLE": {
+          "n_players": 21,
+          "n_players_ge_2_attempts": 11
+        },
+        "THREE_CONE_DRILL": {
+          "n_players": 19,
+          "n_players_ge_2_attempts": 7
+        },
+        "WHEEL_ROUTE_LEFT": {
+          "n_players": 40,
+          "n_players_ge_2_attempts": 5
+        }
+      },
+      "median_reg_plays_per_player": 183.0,
+      "n_any_reg_play": 33,
+      "n_combine": 42,
+      "n_drafted": 31,
+      "n_ge_100_reg_plays": 21,
+      "n_ge_30_rushes": 0,
+      "n_ge_50_coverage": 0,
+      "n_ge_50_pass_block": 1,
+      "n_ge_50_pass_rushes": 0,
+      "n_ge_50_routes": 23,
+      "n_tracked_forty_and_ge_100_reg_plays": 18,
+      "n_with_ngs_athleticism": 42,
+      "reg_seasons": {
+        "2023": 10,
+        "2024": 21,
+        "2025": 30
+      }
+    },
+    "WR": {
+      "by_draft_year": {
+        "2023": 39,
+        "2024": 31,
+        "2025": 37
+      },
+      "drills": {
+        "CIRCUS_ROUTE_LEFT": {
+          "n_players": 37,
+          "n_players_ge_2_attempts": 6
+        },
+        "COMEBACK_ROUTE_RIGHT": {
+          "n_players": 98,
+          "n_players_ge_2_attempts": 12
+        },
+        "CURL_ROUTE_RIGHT": {
+          "n_players": 103,
+          "n_players_ge_2_attempts": 7
+        },
+        "DAGGER_ROUTE_LEFT": {
+          "n_players": 107,
+          "n_players_ge_2_attempts": 8
+        },
+        "FORTY_YARD_DASH": {
+          "n_players": 94,
+          "n_players_ge_2_attempts": 82
+        },
+        "GAUNTLET_DRILL": {
+          "n_players": 107,
+          "n_players_ge_2_attempts": 93
+        },
+        "GO_ROUTE_RIGHT": {
+          "n_players": 98,
+          "n_players_ge_2_attempts": 7
+        },
+        "OVER_SHOULDER_ADJUST": {
+          "n_players": 100,
+          "n_players_ge_2_attempts": 1
+        },
+        "POST_CORNER_ROUTE_LEFT": {
+          "n_players": 70,
+          "n_players_ge_2_attempts": 10
+        },
+        "POST_CORNER_ROUTE_RIGHT": {
+          "n_players": 96,
+          "n_players_ge_2_attempts": 14
+        },
+        "RED_ZONE_FADE_RIGHT": {
+          "n_players": 98,
+          "n_players_ge_2_attempts": 13
+        },
+        "SHORT_SHUTTLE": {
+          "n_players": 29,
+          "n_players_ge_2_attempts": 6
+        },
+        "SLANT_ROUTE_LEFT": {
+          "n_players": 107,
+          "n_players_ge_2_attempts": 3
+        },
+        "SLOT_SAIL_ROUTE_RIGHT": {
+          "n_players": 98,
+          "n_players_ge_2_attempts": 8
+        },
+        "SLOT_STRIKE_ROUTE_LEFT": {
+          "n_players": 101,
+          "n_players_ge_2_attempts": 1
+        },
+        "SPEED_OUT_LEFT": {
+          "n_players": 31,
+          "n_players_ge_2_attempts": 6
+        },
+        "SPEED_OUT_ROUTE_LEFT": {
+          "n_players": 76,
+          "n_players_ge_2_attempts": 11
+        },
+        "THREE_CONE_DRILL": {
+          "n_players": 24,
+          "n_players_ge_2_attempts": 5
+        }
+      },
+      "median_reg_plays_per_player": 277.0,
+      "n_any_reg_play": 83,
+      "n_combine": 107,
+      "n_drafted": 77,
+      "n_ge_100_reg_plays": 63,
+      "n_ge_30_rushes": 0,
+      "n_ge_50_coverage": 0,
+      "n_ge_50_pass_block": 0,
+      "n_ge_50_pass_rushes": 0,
+      "n_ge_50_routes": 69,
+      "n_tracked_forty_and_ge_100_reg_plays": 57,
+      "n_with_ngs_athleticism": 107,
+      "reg_seasons": {
+        "2023": 30,
+        "2024": 55,
+        "2025": 67
+      }
+    }
+  },
+  "notes": "Files in rawDataDir(): combine_results.csv (draft_year, nfl_id, combine_position, ngs_athleticism_score); players.csv (nfl_id, draft_overall_pick, left-joined on nfl_id); combine_tracking.csv (nfl_id, draft_year, drill_name, attempt; only these four columns read; rows with null nfl_id or drill_name dropped); player_play.csv (game_id, nfl_id, route_ran, player_get_off, coverage_assignment, pressure_allowed, rush_yards), inner-joined to games.csv (game_id, season, season_type) with season_type == REG. NA and empty strings read as null. Population is combine_results players; players missing from it are excluded. Group key is combine_position; a null position is kept as the group 'null'. n_combine = rows in combine_results. n_with_ngs_athleticism = non-null ngs_athleticism_score. n_drafted = non-null draft_overall_pick. by_draft_year = counts of combine_results.draft_year. drills: n_players = distinct nfl_id with a combine_tracking row for that drill_name; n_players_ge_2_attempts = players whose distinct non-null attempt count for that drill is >= 2. Plays = rows of player_play joined to REG games (one row per player-play assumed, not checked). n_any_reg_play = players with >= 1 REG play (players with zero REG plays count as 0 in all threshold counts). median_reg_plays_per_player = median REG play count over players with >= 1 REG play. n_ge_100_reg_plays = players with >= 100 REG plays. n_ge_50_routes = players with >= 50 REG plays where route_ran is non-null; n_ge_50_pass_rushes = player_get_off non-null, >= 50; n_ge_50_coverage = coverage_assignment non-null, >= 50; n_ge_50_pass_block = pressure_allowed non-null, >= 50; n_ge_30_rushes = rush_yards non-null, >= 30. reg_seasons = distinct players with >= 1 REG play per season. forty_drill_names = distinct drill_name values in combine_tracking whose upper-cased text contains '40' or 'FORTY' (literal match). n_tracked_forty_and_ge_100_reg_plays = players with any matched forty drill row AND >= 100 REG plays. drill_names = every distinct non-null drill_name in combine_tracking."
+}
