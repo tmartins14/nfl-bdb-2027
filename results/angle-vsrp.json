@@ -1,0 +1,228 @@
+{
+  "bh_family": {
+    "m": 9,
+    "q": 0.05,
+    "table": [
+      {
+        "angle": "A1",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "A2",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "B",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "Kick-Slide",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "Get-Off",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "C-prime",
+        "bh_adjusted_p": 0.330302,
+        "p": 0.0734,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "VSP",
+        "bh_adjusted_p": 0.330302,
+        "p": 0.043305,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "Z1",
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "reject_at_q05": false
+      },
+      {
+        "angle": "R1",
+        "bh_adjusted_p": 1.0,
+        "p": 0.520714,
+        "reject_at_q05": false
+      }
+    ]
+  },
+  "choices_not_fixed_by_prereg": [
+    "null share uses all non-nullified REG route snaps at WR/SLOT_WR (before dropping null cushion)",
+    "partial correlation of null share and top speed: both residualised on pick, NGS, forty, correlation of residuals; CI by player bootstrap",
+    "sensitivity refits use the same player set, 2,000 bootstrap draws and seed; plus_coverage and no_alignment recompute the outcome under the Stage 1 contexts",
+    "zero-order r CI uses player bootstrap, seed 20261111",
+    "BH p-values for C-prime and VSP read from results/angle-c-prime.json and results/angle-vsp.json"
+  ],
+  "context_r2_primary": 0.12167,
+  "kill_rules": {
+    "n_ge_45": {
+      "pass": true,
+      "value": 47
+    },
+    "partial_r_ge_0.15": {
+      "pass": false,
+      "value": 0.099445
+    },
+    "pooled_loco_improved": {
+      "baseline": 0.392732,
+      "pass": false,
+      "plus_feature": 0.40587
+    }
+  },
+  "loco": {
+    "folds": [
+      {
+        "draft_year": 2023,
+        "n_test": 18,
+        "n_train": 29,
+        "rmse_baseline": 0.40376,
+        "rmse_plus_feature": 0.428947
+      },
+      {
+        "draft_year": 2024,
+        "n_test": 15,
+        "n_train": 32,
+        "rmse_baseline": 0.313869,
+        "rmse_plus_feature": 0.327147
+      },
+      {
+        "draft_year": 2025,
+        "n_test": 14,
+        "n_train": 33,
+        "rmse_baseline": 0.450166,
+        "rmse_plus_feature": 0.449207
+      }
+    ],
+    "n_pooled": 47,
+    "pass": false,
+    "pooled_rmse": {
+      "baseline": 0.392732,
+      "plus_feature": 0.40587
+    }
+  },
+  "main_effect": {
+    "df": 42,
+    "n": 47,
+    "n_boot_nan": 0,
+    "p_value": 0.520714,
+    "partial_r": 0.099445,
+    "partial_r_ci95": [
+      -0.147873,
+      0.395614
+    ],
+    "standardised_coef": [
+      -0.012169,
+      0.034078,
+      0.259124,
+      0.175903
+    ],
+    "t": 0.647685,
+    "zero_order_r_top_speed": -0.018188,
+    "zero_order_r_top_speed_ci95": [
+      -0.277019,
+      0.265287
+    ]
+  },
+  "missingness": {
+    "caveat_flag": false,
+    "n_boot_nan": 0,
+    "null_share_max": 0.165354,
+    "null_share_mean": 0.046455,
+    "null_share_median": 0.040201,
+    "partial_r_ci95": [
+      -0.275438,
+      0.365443
+    ],
+    "partial_r_null_share_vs_top_speed": 0.045506,
+    "threshold": 0.3
+  },
+  "n": 47,
+  "n_boot": 2000,
+  "n_by_class": {
+    "2023": 18,
+    "2024": 15,
+    "2025": 14
+  },
+  "n_population_r1": 47,
+  "r1_bh_adjusted_p": 1.0,
+  "r1_discovery_at_q05": false,
+  "season_type": "REG",
+  "seed": 20261111,
+  "sensitivity_refits": {
+    "no_alignment_context": {
+      "descriptive_only": true,
+      "df": 42,
+      "n": 47,
+      "n_boot_nan": 0,
+      "p_value": 0.433869,
+      "partial_r": 0.121029,
+      "partial_r_ci95": [
+        -0.135394,
+        0.407526
+      ],
+      "standardised_coef": [
+        -0.020471,
+        0.034605,
+        0.319864,
+        0.213439
+      ],
+      "t": 0.790168
+    },
+    "null_share_covariate": {
+      "descriptive_only": true,
+      "df": 41,
+      "n": 47,
+      "n_boot_nan": 0,
+      "p_value": 0.568027,
+      "partial_r": 0.089534,
+      "partial_r_ci95": [
+        -0.132864,
+        0.357509
+      ],
+      "standardised_coef": [
+        -0.102035,
+        0.034668,
+        0.252287,
+        0.569479,
+        0.130376
+      ],
+      "t": 0.575607
+    },
+    "plus_coverage_context": {
+      "descriptive_only": true,
+      "df": 42,
+      "n": 47,
+      "n_boot_nan": 0,
+      "p_value": 0.452148,
+      "partial_r": 0.116307,
+      "partial_r_ci95": [
+        -0.122573,
+        0.401554
+      ],
+      "standardised_coef": [
+        -0.025096,
+        0.119635,
+        0.339406,
+        0.204913
+      ],
+      "t": 0.758905
+    }
+  },
+  "stage": 2,
+  "stop_rule": "R1 failed a kill rule: verdict dead; S1, S3, S4 and all other variants not run",
+  "test": "R1 VSRP: mean residual cushion ~ pick + NGS + forty + mean tracked forty top_speed",
+  "verdict": "dead"
+}

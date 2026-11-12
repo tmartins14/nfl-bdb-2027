@@ -1,0 +1,235 @@
+{
+  "cushion_gate": {
+    "n_defense_team_seasons": 96,
+    "n_players_context_fit": 115,
+    "n_rows_context_fit": 35863,
+    "no_alignment": {
+      "context_r2": 0.116733,
+      "drafted_wr": {
+        "median_rows": 381.5,
+        "n_boot_nan": 0,
+        "n_players": 60,
+        "raw_r": 0.314676,
+        "spearman_brown_ci95": [
+          0.051206,
+          0.727633
+        ],
+        "spearman_brown_r": 0.478712
+      },
+      "n_wr_with_ge50_rows": 61,
+      "r1_47": {
+        "median_rows": 314.5,
+        "n_boot_nan": 0,
+        "n_players": 46,
+        "raw_r": 0.234611,
+        "spearman_brown_ci95": [
+          -0.296519,
+          0.711512
+        ],
+        "spearman_brown_r": 0.380056
+      }
+    },
+    "plus_coverage": {
+      "context_r2": 0.185444,
+      "drafted_wr": {
+        "median_rows": 381.5,
+        "n_boot_nan": 0,
+        "n_players": 60,
+        "raw_r": 0.330569,
+        "spearman_brown_ci95": [
+          0.11133,
+          0.737779
+        ],
+        "spearman_brown_r": 0.496884
+      },
+      "n_wr_with_ge50_rows": 61,
+      "r1_47": {
+        "median_rows": 314.5,
+        "n_boot_nan": 0,
+        "n_players": 46,
+        "raw_r": 0.253424,
+        "spearman_brown_ci95": [
+          -0.197622,
+          0.707921
+        ],
+        "spearman_brown_r": 0.404371
+      }
+    },
+    "primary": {
+      "context_r2": 0.12167,
+      "drafted_wr": {
+        "ci_lower_above_floor": false,
+        "floor": 0.3,
+        "median_rows": 381.5,
+        "n_boot_nan": 0,
+        "n_players": 60,
+        "pass_at_floor": true,
+        "raw_r": 0.386153,
+        "spearman_brown_ci95": [
+          0.209407,
+          0.765072
+        ],
+        "spearman_brown_r": 0.557158
+      },
+      "n_wr_with_ge50_rows": 61,
+      "r1_47": {
+        "ci_lower_above_floor": false,
+        "floor": 0.3,
+        "median_rows": 314.5,
+        "n_boot_nan": 0,
+        "n_players": 46,
+        "pass_at_floor": true,
+        "raw_r": 0.315063,
+        "spearman_brown_ci95": [
+          -0.041097,
+          0.746676
+        ],
+        "spearman_brown_r": 0.47916
+      }
+    },
+    "share_rows_with_line_unknown": 0.002398,
+    "share_rows_with_yte_unknown": 0.0
+  },
+  "hard_rule": "no cushion or Z-Range value is joined to any Combine feature in this stage",
+  "n_boot": 2000,
+  "population_drafted_combine_wr": 77,
+  "r1_complete_cases": {
+    "complete_all_three": 47,
+    "has_draft_overall_pick": 47,
+    "has_ngs_athleticism_score": 47,
+    "has_official_forty": 47,
+    "kill_n": 45,
+    "r1_dead": false,
+    "r1_players": 47
+  },
+  "season_type": "REG",
+  "seed": 20261111,
+  "sensitivity_choices_not_fixed_by_prereg": [
+    "no_alignment context drops lined_up_position and receiver_alignment; on/off line is kept",
+    "down is categorical",
+    "yards-to-end-zone null (side and number unknown) gets an 'unknown' bin",
+    "missing coverage fields in the plus_coverage context get an 'unknown' level",
+    "r1_47 reliability also requires >= 20 rows in each half, like the full drafted-WR population"
+  ],
+  "stage": 1,
+  "z1_gate": {
+    "attempts_per_side_in_complete_set_hist": {
+      "LEFT": {
+        "1": 40,
+        "2": 9
+      },
+      "RIGHT": {
+        "1": 45,
+        "2": 4
+      }
+    },
+    "choices_not_fixed_by_prereg": [
+      "clip peak = max of the smoothed series",
+      "local max = strictly above previous frame, >= next frame",
+      "edge frames of the smoothing window use the available frames",
+      "braking window truncated at clip end is kept (counted)",
+      "residualisation fit pooled over classes on the complete-case drafted WR set; the bootstrap refits it in each draw",
+      "classes with n <= 3 would be excluded from pooling (none expected)"
+    ],
+    "clips_dropped": {},
+    "clips_ok": 137,
+    "clips_ok_with_truncated_post_window": 3,
+    "clips_per_side": {
+      "LEFT": {
+        "clips": 63
+      },
+      "RIGHT": {
+        "clips": 74
+      }
+    },
+    "clips_total": 137,
+    "n_by_class": {
+      "2023": 24,
+      "2024": 25
+    },
+    "players_complete_covariates": 49,
+    "players_dropped_missing_covariates": 0,
+    "players_with_both_sides": 49,
+    "raw_context_not_gated": {
+      "pearson_ignoring_class": 0.127554,
+      "per_class_n": [
+        24,
+        25
+      ],
+      "per_class_r": {
+        "2023": 0.125431,
+        "2024": 0.032095
+      },
+      "pooled_fisher_r": 0.07785,
+      "spearman_brown_ci95": [
+        -0.496479,
+        0.561032
+      ],
+      "spearman_brown_r": 0.144454
+    },
+    "residualised": {
+      "ci_lower_above_floor": false,
+      "floor": 0.6,
+      "n_boot_nan": 0,
+      "n_players": 49,
+      "pass_at_floor": false,
+      "per_class_n": [
+        24,
+        25
+      ],
+      "per_class_r": {
+        "2023": -0.026185,
+        "2024": 0.293899
+      },
+      "pooled_fisher_r": 0.141195,
+      "spearman_brown_ci95": [
+        -0.31933,
+        0.620213
+      ],
+      "spearman_brown_r": 0.247451
+    },
+    "rule": "centred 5-frame moving mean of s (shrunken windows at clip edges); ds/dt = np.gradient(smoothed, 0.1); break = first interior local max (>prev, >=next) of smoothed s with s >= 0.8 * max smoothed s of the clip; entry = smoothed s at break; braking = min ds/dt over the 10 frames after break (fewer if clip ends); mean over attempts within side"
+  },
+  "z_range_gate": {
+    "bucket_share_all_snaps": {
+      "Outside": 0.620194,
+      "Slot": 0.351896,
+      "Tight": 0.027909
+    },
+    "dropped_motion_true_or_null": 2423,
+    "dropped_other_label": 1,
+    "other_labels": {
+      "T": 1
+    },
+    "per_half_minimum_note": "per-half minimum of 40 snaps was fixed before any Z-Range value was computed; the pre-registration did not lock it",
+    "players_ge100_and_ge40_each_half": 54,
+    "players_ge100_snaps": 55,
+    "primary": {
+      "ci_lower_above_floor": true,
+      "floor": 0.3,
+      "median_snaps": 492.0,
+      "n_boot_nan": 0,
+      "n_players": 54,
+      "pass_at_floor": true,
+      "raw_r": 0.847221,
+      "spearman_brown_ci95": [
+        0.856307,
+        0.961432
+      ],
+      "spearman_brown_r": 0.917292
+    },
+    "room_adjusted_descriptive": {
+      "n_boot_nan": 0,
+      "n_dropped_no_room_mates": 10,
+      "n_players": 44,
+      "raw_r": 0.924452,
+      "room_rule": "mean Z-Range of other drafted Combine WRs with >= 20 non-motion snaps in the same team-season, snap-weighted over the player's team-seasons in that half; room Z uses the whole season; player dropped if he has no room-mate",
+      "spearman_brown_ci95": [
+        0.922758,
+        0.982399
+      ],
+      "spearman_brown_r": 0.960743
+    },
+    "route_snaps": 33274
+  }
+}
