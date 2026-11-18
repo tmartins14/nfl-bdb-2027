@@ -18,6 +18,8 @@ There is one Opus orchestrator: your laptop session, steered from your phone. It
 | **analyst** | Sonnet | `exploratory-data-analysis`, `statistical-analysis`, `statsmodels`, `pymc`, `shap` (polars and scikit-learn without a skill) | Feature engineering, models, effect sizes; writes notebooks and `results/*.json` | Writes conclusions in prose |
 | **viz** | Sonnet | `scientific-visualization`, `matplotlib`, `seaborn` (+ built-in `dataviz`) | Every figure, from numbers already in `results/` | Computes new numbers |
 | **clerk** | Haiku | none | Profiles files, compiles `results/` into tables, regenerates fixtures, formatting and lint fixes | Statistics, modelling, interpretation |
+| **scout** | Opus | `scientific-critical-thinking` | Frames each question as a club decision, checks outcomes measure performance not usage, writes film selection rules, gives the football read | Runs code, claims numbers, chooses methods |
+| **design-statistician** | Opus | `statistical-power`, `statistical-analysis`, `statsmodels`, `pymc` | Redesigns studies to fit the sample: estimand, unit of analysis, model; outcome-blind power simulations before any lock | Joins a Combine feature to a game outcome |
 
 The cloud **Builder** (Sonnet) and **Reviewer** keep their jobs: they turn proven notebook code into tested `src/bowl/` functions through `agent-ok` issues.
 
@@ -27,6 +29,13 @@ The cloud **Builder** (Sonnet) and **Reviewer** keep their jobs: they turn prove
 - **Fable at the divergent stages only:** ideation, visual and narrative concepts, the final judge's read. Those are where a better idea is worth the most. It's the most expensive tier, so budget about 4–6 Fable runs for the whole project, each with a tight brief.
 - **Haiku stays mechanical.** Statistical choices on 510 players are easy to get subtly wrong, so any interpretation goes to Sonnet or above.
 - **The critic is separate from the analyst,** so the work isn't grading itself. With only 3 seasons of data, false positives are the biggest risk.
+
+### Hiring a new role
+When the orchestrator hits a blocker that no role above covers, it proposes a new role to Tyler instead of working around the blocker. It does this after a blocker repeats, or when one would cost a phase milestone.
+- **The proposal** is a `needs-ceo` PR that adds `.claude/agents/<role>.md` and a row in the crew table above. Its description gives the blocker, what each existing role was tried and why it didn't cover the gap, then the role's model, effort, tools, skills and turn cap, and the first brief it would get.
+- **Prefer changing an existing role.** If raising a role's effort or turn cap, or giving it a one-off brief, would clear the blocker, propose that instead.
+- **Nothing is created or used until Tyler approves.** If he says nothing, the orchestrator carries on with the current crew and notes the blocker in its next PR under "Friction".
+- **Keep the crew small.** Each new role adds hand-offs. A role that hasn't been used for a phase gets proposed for removal the same way.
 
 ## Standing rules for every role
 1. **The baseline is draft pick plus the NGS athleticism score.** A finding counts only if it adds value beyond that baseline, out of sample.
