@@ -210,11 +210,35 @@ Reported only. None can headline or rescue a null.
 - **The simulation is simplified.** It has no pair, play or game random effects. Its variance components come from all 4,395 reps that have separation.
 - **2023 is thin:** 196 primary reps (20 WR, 16 DB), per `results/h2h-stage0.json` `by_season`.
 
-## Decision needed from Tyler
-- **Rule 1 for #12.** The exception in `docs/WORKFLOW.md` covers Speed Carry only. #12 neither controls for draft pick and NGS nor reports them.
-  - **Recommended:** extend the exception to #12. The draft-pick/NGS sensitivity above is reported next to the primary.
-  - **Alternative:** make that sensitivity the #12 primary. It's unsimulated, and pick and speed gaps are correlated, so the bound would widen.
-  - **If you stay silent:** nothing locks.
+## Tyler's decisions on the draft (2026-11-18)
+- **Rule 1 for #12:** the transfer exception is extended to #12 (`docs/WORKFLOW.md`). The primary has no draft-pick/NGS covariates; the draft-pick/NGS-gap sensitivity is reported next to it.
+- **Stage 1:** run before the lock, on this branch. The result is below.
+
+## Stage 1 result (2026-11-18, game-only)
+
+Files: `notebooks/speed_carry_stage1.py` → `results/speed-carry-stage1.json`. Seed 20261118, 1,000 player-bootstrap draws, odd/even NFL week, seasons pooled. Both population hashes matched before anything was computed. Combine values never shared a table with an outcome.
+
+**#11 outcome reliability (Spearman-Brown):**
+- WR 0.830 [0.722, 0.898], n 57. One WR has routes in only one half.
+- TE 0.687 [0.242, 0.908], n 21.
+
+The STOP rule (WR < 0.3) didn't fire, and neither did the re-simulation rule (WR outside 0.72–0.92 or TE outside 0.55–0.85). The simulated precision table stands. The WR lower bound sits at the edge of the band.
+
+**#12 outcome reliability** (route-FE residual of separation, primary rep set):
+- WR-level 0.05 [−0.48, 0.38], n 52.
+- DB-level 0.17 [−0.67, 0.58], n 45.
+
+Separation at pass_forward carries almost no player-level signal at these rep counts.
+- **This fails WORKFLOW rule 6's outcome gate (≥ 0.3).** The draft's "report only, no stop rule" for #12 contradicted rule 6. That was an orchestrator error, and it goes back to Tyler (see PR 17).
+
+**Usage look** (Combine side only; included = ≥ 10 vertical routes):
+
+| Position | Included vs excluded | Speed difference | SMD |
+|---|---|---|---|
+| WR | 58 vs 24 | +0.05 yd/s | 0.17 [−0.28, 0.66] |
+| TE | 21 vs 11 | +0.02 yd/s | 0.08 [−0.65, 0.75] |
+
+There's no clear sign that eligibility selects on Combine speed. The intervals are wide.
 
 ## Multiple testing
 - **The BH family is fixed now:** m = 12 (10 prior + #11 + #12). The adjusted p is reported, not required (rule 6).
@@ -227,7 +251,7 @@ Reported only. None can headline or rescue a null.
    - **#11:** compute the pinned outcome's odd/even-week split-half reliability (Spearman-Brown) in the 79-player set, per position.
      - **Stop** if WR is below 0.3.
      - **Re-run the simulation** if WR moves outside 0.72–0.92 or TE outside 0.55–0.85 (±0.10 / ±0.15 around the simulated 0.82 / 0.70). The re-run rewrites the precision table above before the lock.
-   - **#12:** compute the WR-level and DB-level split-half reliability of route-adjusted separation on the primary rep set. It's reported only, with no stop rule: H2H is a bound, and a less reliable outcome only widens it.
+   - **#12:** compute the WR-level and DB-level split-half reliability of route-adjusted separation on the primary rep set. The draft said "report only, no stop rule". That contradicts WORKFLOW rule 6's outcome gate (≥ 0.3), and the result failed it (see Stage 1 result).
 3. **Lock:** Tyler writes and commits `docs/prereg/speed-carry.lock`. Both scripts check it through `notebooks/prereg_lock.py`. It holds:
    - `code_commit`: the commit whose `notebooks/` and `src/` are locked. Stage 2 refuses if either changes afterwards, including imported modules.
    - `carry_idset_sha256`, `h2h_rep_set_sha256` and `h2h_ge1_rep_set_sha256`, all from the Stage-0 results files. Stage 2 refuses if a rebuilt population differs.
