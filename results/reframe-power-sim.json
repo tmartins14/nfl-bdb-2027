@@ -1,0 +1,4130 @@
+{
+  "alpha": {
+    "ci": 0.05,
+    "strict": 0.005
+  },
+  "combine_measurement_model": {
+    "DB": {
+      "icc_single_attempt": 0.917054,
+      "mean_lambda": 0.953232,
+      "mu": 10.974044,
+      "n_ge2_attempts": 93,
+      "n_players": 102,
+      "sigma_attempt": 0.082192,
+      "tau": 0.273294
+    },
+    "DL": {
+      "icc_single_attempt": 0.976077,
+      "mean_lambda": 0.98675,
+      "mu": 10.016462,
+      "n_ge2_attempts": 84,
+      "n_players": 93,
+      "sigma_attempt": 0.093686,
+      "tau": 0.598428
+    },
+    "OL": {
+      "icc_single_attempt": 0.928014,
+      "mean_lambda": 0.958651,
+      "mu": 9.38899,
+      "n_ge2_attempts": 84,
+      "n_players": 95,
+      "sigma_attempt": 0.094909,
+      "tau": 0.340771
+    },
+    "TE": {
+      "icc_single_attempt": 0.934739,
+      "mean_lambda": 0.964414,
+      "mu": 10.444565,
+      "n_ge2_attempts": 32,
+      "n_players": 34,
+      "sigma_attempt": 0.077832,
+      "tau": 0.294563
+    },
+    "WR": {
+      "icc_single_attempt": 0.884013,
+      "mean_lambda": 0.931488,
+      "mu": 11.055181,
+      "n_ge2_attempts": 82,
+      "n_players": 94,
+      "sigma_attempt": 0.096949,
+      "tau": 0.267651
+    }
+  },
+  "designA_transfer": {
+    "A1_ceiling_WR_TE_DB": {
+      "by_rho": {
+        "rho=0.0": {
+          "coverage95": 0.9435,
+          "hier_random_effects": {
+            "coverage95": 0.948,
+            "mean_ci95_halfwidth": 0.206503,
+            "mean_est": -0.001073,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.01,
+            "p_lower95_gt0": 0.0245,
+            "p_upper95_lt0": 0.0275,
+            "sd_est": 0.097953,
+            "true": 0.0
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.0,
+            "TE": 0.0,
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.178221,
+          "mean_est": -0.000514,
+          "p_excl0_alpha005": 0.008,
+          "p_lower95_gt0": 0.0285,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.028,
+          "p_upper95_lt_0p3": 0.901,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.289224,
+            "TE": 0.42894,
+            "WR": 0.246977
+          },
+          "sd_est": 0.091095,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007974,
+            "TE": 0.017225,
+            "WR": 0.009831
+          },
+          "share_metric_reliability": 0.927912,
+          "share_true_between_player_sd": 0.034338,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.155727,
+            "TE": 0.180208,
+            "WR": 0.214058
+          },
+          "true": 0.0
+        },
+        "rho=0.0 heterogeneous": {
+          "coverage95": 0.9405,
+          "hier_random_effects": {
+            "coverage95": 0.9695,
+            "mean_ci95_halfwidth": 0.265063,
+            "mean_est": -0.004975,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.0045,
+            "p_lower95_gt0": 0.0075,
+            "p_upper95_lt0": 0.023,
+            "sd_est": 0.100504,
+            "true": 0.0
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.0,
+            "TE": 0.0,
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.181185,
+          "mean_est": -0.008652,
+          "p_excl0_alpha005": 0.0025,
+          "p_lower95_gt0": 0.0205,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.039,
+          "p_upper95_lt_0p3": 0.9055,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.286777,
+            "TE": 0.429687,
+            "WR": 0.245847
+          },
+          "sd_est": 0.091139,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007435,
+            "TE": 0.01729,
+            "WR": 0.010552
+          },
+          "share_metric_reliability": 0.924148,
+          "share_true_between_player_sd": 0.034569,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.158317,
+            "TE": 0.183205,
+            "WR": 0.217618
+          },
+          "true": 0.0
+        },
+        "rho=0.2": {
+          "coverage95": 0.94,
+          "hier_random_effects": {
+            "coverage95": 0.947,
+            "mean_ci95_halfwidth": 0.20113,
+            "mean_est": 0.196825,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.2465,
+            "p_lower95_gt0": 0.521,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.098513,
+            "true": 0.2
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.174758,
+            "TE": 0.20223,
+            "WR": 0.240217
+          },
+          "mean_ci95_halfwidth": 0.175841,
+          "mean_est": 0.197953,
+          "p_excl0_alpha005": 0.2935,
+          "p_lower95_gt0": 0.5975,
+          "p_lower95_gt_0p3": 0.0005,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.215,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.286483,
+            "TE": 0.419783,
+            "WR": 0.243722
+          },
+          "sd_est": 0.091459,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007277,
+            "TE": 0.015514,
+            "WR": 0.00879
+          },
+          "share_metric_reliability": 0.911827,
+          "share_true_between_player_sd": 0.03069,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.153648,
+            "TE": 0.177802,
+            "WR": 0.2112
+          },
+          "true": 0.2
+        },
+        "rho=0.2 heterogeneous": {
+          "coverage95": 0.95,
+          "hier_random_effects": {
+            "coverage95": 0.969,
+            "mean_ci95_halfwidth": 0.262611,
+            "mean_est": 0.200557,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.125,
+            "p_lower95_gt0": 0.339,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.097387,
+            "true": 0.2
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.174758,
+            "TE": 0.20223,
+            "WR": 0.240217
+          },
+          "mean_ci95_halfwidth": 0.178207,
+          "mean_est": 0.192593,
+          "p_excl0_alpha005": 0.256,
+          "p_lower95_gt0": 0.569,
+          "p_lower95_gt_0p3": 0.0005,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.2285,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.274548,
+            "TE": 0.421153,
+            "WR": 0.247377
+          },
+          "sd_est": 0.089291,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.00665,
+            "TE": 0.015417,
+            "WR": 0.00958
+          },
+          "share_metric_reliability": 0.906049,
+          "share_true_between_player_sd": 0.030765,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.155716,
+            "TE": 0.180195,
+            "WR": 0.214042
+          },
+          "true": 0.2
+        },
+        "rho=0.3": {
+          "coverage95": 0.9455,
+          "hier_random_effects": {
+            "coverage95": 0.946,
+            "mean_ci95_halfwidth": 0.197091,
+            "mean_est": 0.299935,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.604,
+            "p_lower95_gt0": 0.8325,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.095506,
+            "true": 0.3
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.262137,
+            "TE": 0.303345,
+            "WR": 0.360325
+          },
+          "mean_ci95_halfwidth": 0.17152,
+          "mean_est": 0.300456,
+          "p_excl0_alpha005": 0.7115,
+          "p_lower95_gt0": 0.9285,
+          "p_lower95_gt_0p3": 0.031,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0235,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.279631,
+            "TE": 0.412662,
+            "WR": 0.236792
+          },
+          "sd_est": 0.088704,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006885,
+            "TE": 0.014528,
+            "WR": 0.008249
+          },
+          "share_metric_reliability": 0.899806,
+          "share_true_between_player_sd": 0.028686,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.149872,
+            "TE": 0.173432,
+            "WR": 0.20601
+          },
+          "true": 0.3
+        },
+        "rho=0.3 heterogeneous": {
+          "coverage95": 0.942,
+          "hier_random_effects": {
+            "coverage95": 0.961,
+            "mean_ci95_halfwidth": 0.257297,
+            "mean_est": 0.29534,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.341,
+            "p_lower95_gt0": 0.6515,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.098234,
+            "true": 0.3
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.262137,
+            "TE": 0.303345,
+            "WR": 0.360325
+          },
+          "mean_ci95_halfwidth": 0.174389,
+          "mean_est": 0.286683,
+          "p_excl0_alpha005": 0.653,
+          "p_lower95_gt0": 0.8935,
+          "p_lower95_gt_0p3": 0.0195,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0385,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.267749,
+            "TE": 0.405966,
+            "WR": 0.243466
+          },
+          "sd_est": 0.090018,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006261,
+            "TE": 0.014502,
+            "WR": 0.009071
+          },
+          "share_metric_reliability": 0.894239,
+          "share_true_between_player_sd": 0.028837,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.152379,
+            "TE": 0.176334,
+            "WR": 0.209456
+          },
+          "true": 0.3
+        },
+        "rho=0.45": {
+          "coverage95": 0.9365,
+          "hier_random_effects": {
+            "coverage95": 0.9445,
+            "mean_ci95_halfwidth": 0.18786,
+            "mean_est": 0.448924,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.916,
+            "p_lower95_gt0": 0.9785,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.091231,
+            "true": 0.45
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.393205,
+            "TE": 0.455018,
+            "WR": 0.540488
+          },
+          "mean_ci95_halfwidth": 0.162773,
+          "mean_est": 0.449668,
+          "p_excl0_alpha005": 0.9905,
+          "p_lower95_gt0": 0.9995,
+          "p_lower95_gt_0p3": 0.436,
+          "p_lower95_gt_0p5": 0.0065,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 0.9965
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.266796,
+            "TE": 0.388362,
+            "WR": 0.22452
+          },
+          "sd_est": 0.085206,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006231,
+            "TE": 0.01302,
+            "WR": 0.007431
+          },
+          "share_metric_reliability": 0.874858,
+          "share_true_between_player_sd": 0.025523,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.142229,
+            "TE": 0.164588,
+            "WR": 0.195504
+          },
+          "true": 0.45
+        },
+        "rho=0.45 heterogeneous": {
+          "coverage95": 0.951,
+          "hier_random_effects": {
+            "coverage95": 0.977,
+            "mean_ci95_halfwidth": 0.252542,
+            "mean_est": 0.449411,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.727,
+            "p_lower95_gt0": 0.9295,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.088882,
+            "true": 0.45
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.393205,
+            "TE": 0.455018,
+            "WR": 0.540488
+          },
+          "mean_ci95_halfwidth": 0.167239,
+          "mean_est": 0.440089,
+          "p_excl0_alpha005": 0.99,
+          "p_lower95_gt0": 0.9985,
+          "p_lower95_gt_0p3": 0.3725,
+          "p_lower95_gt_0p5": 0.005,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 1.0,
+            "WR": 0.995
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.246446,
+            "TE": 0.388117,
+            "WR": 0.238411
+          },
+          "sd_est": 0.082167,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.005521,
+            "TE": 0.013024,
+            "WR": 0.008287
+          },
+          "share_metric_reliability": 0.868708,
+          "share_true_between_player_sd": 0.025585,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.146131,
+            "TE": 0.169104,
+            "WR": 0.200868
+          },
+          "true": 0.45
+        },
+        "rho=0.6": {
+          "coverage95": 0.937,
+          "hier_random_effects": {
+            "coverage95": 0.9425,
+            "mean_ci95_halfwidth": 0.172416,
+            "mean_est": 0.600001,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.993,
+            "p_lower95_gt0": 0.999,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.082966,
+            "true": 0.6
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.524273,
+            "TE": 0.606691,
+            "WR": 0.720651
+          },
+          "mean_ci95_halfwidth": 0.149479,
+          "mean_est": 0.600385,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.9685,
+          "p_lower95_gt_0p5": 0.2695,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 0.997,
+            "WR": 0.85
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.246866,
+            "TE": 0.344736,
+            "WR": 0.205705
+          },
+          "sd_est": 0.078274,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.005523,
+            "TE": 0.011249,
+            "WR": 0.006528
+          },
+          "share_metric_reliability": 0.848657,
+          "share_true_between_player_sd": 0.021936,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.130613,
+            "TE": 0.151146,
+            "WR": 0.179537
+          },
+          "true": 0.6
+        },
+        "rho=0.6 heterogeneous": {
+          "coverage95": 0.9415,
+          "hier_random_effects": {
+            "coverage95": 0.974,
+            "mean_ci95_halfwidth": 0.240917,
+            "mean_est": 0.599784,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.9335,
+            "p_lower95_gt0": 0.9955,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.084586,
+            "true": 0.6
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.524273,
+            "TE": 0.606691,
+            "WR": 0.720651
+          },
+          "mean_ci95_halfwidth": 0.153702,
+          "mean_est": 0.588721,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.958,
+          "p_lower95_gt_0p5": 0.209,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 0.999,
+            "WR": 0.872
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.218704,
+            "TE": 0.344409,
+            "WR": 0.224516
+          },
+          "sd_est": 0.077901,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.004706,
+            "TE": 0.011295,
+            "WR": 0.007438
+          },
+          "share_metric_reliability": 0.823359,
+          "share_true_between_player_sd": 0.021878,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.134303,
+            "TE": 0.155415,
+            "WR": 0.184608
+          },
+          "true": 0.6
+        },
+        "rho=0.75": {
+          "coverage95": 0.9405,
+          "hier_random_effects": {
+            "coverage95": 0.941,
+            "mean_ci95_halfwidth": 0.147682,
+            "mean_est": 0.746427,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 1.0,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.071754,
+            "true": 0.75
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.655341,
+            "TE": 0.758364,
+            "WR": 0.900813
+          },
+          "mean_ci95_halfwidth": 0.130315,
+          "mean_est": 0.747467,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.954,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 0.9425,
+            "WR": 0.2645
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.219234,
+            "TE": 0.294378,
+            "WR": 0.177118
+          },
+          "sd_est": 0.067924,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.004709,
+            "TE": 0.009293,
+            "WR": 0.005491
+          },
+          "share_metric_reliability": 0.787425,
+          "share_true_between_player_sd": 0.017686,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.113867,
+            "TE": 0.131768,
+            "WR": 0.156519
+          },
+          "true": 0.75
+        },
+        "rho=0.75 heterogeneous": {
+          "coverage95": 0.9525,
+          "hier_random_effects": {
+            "coverage95": 0.979,
+            "mean_ci95_halfwidth": 0.225062,
+            "mean_est": 0.751265,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.9955,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.073368,
+            "true": 0.75
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.655341,
+            "TE": 0.758364,
+            "WR": 0.900813
+          },
+          "mean_ci95_halfwidth": 0.135162,
+          "mean_est": 0.736814,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.9345,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "TE": 0.957,
+            "WR": 0.2785
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.179708,
+            "TE": 0.290746,
+            "WR": 0.203841
+          },
+          "sd_est": 0.06641,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.00368,
+            "TE": 0.009178,
+            "WR": 0.006489
+          },
+          "share_metric_reliability": 0.727708,
+          "share_true_between_player_sd": 0.017151,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.118103,
+            "TE": 0.136669,
+            "WR": 0.16234
+          },
+          "true": 0.75
+        }
+      },
+      "effective_n_note": "one row per player; plays only sharpen the player outcome (reliability above)",
+      "eligibility": "n_plays >= 100",
+      "mean_combine_lambda": 0.944838,
+      "mean_game_outcome_reliability": 0.902656,
+      "n_by_position": {
+        "DB": 60,
+        "TE": 18,
+        "WR": 57
+      },
+      "n_players": 135
+    },
+    "A1_ceiling_all5": {
+      "by_rho": {
+        "rho=0.0": {
+          "coverage95": 0.949,
+          "hier_random_effects": {
+            "coverage95": 0.941,
+            "mean_ci95_halfwidth": 0.145431,
+            "mean_est": -0.00375,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.009,
+            "p_lower95_gt0": 0.027,
+            "p_upper95_lt0": 0.032,
+            "sd_est": 0.071088,
+            "true": 0.0
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.0,
+            "DL": 0.0,
+            "OL": 0.0,
+            "TE": 0.0,
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.129554,
+          "mean_est": -0.003004,
+          "p_excl0_alpha005": 0.009,
+          "p_lower95_gt0": 0.027,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.024,
+          "p_upper95_lt_0p3": 0.9945,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.289014,
+            "DL": 0.260297,
+            "OL": 0.258926,
+            "TE": 0.430498,
+            "WR": 0.247304
+          },
+          "sd_est": 0.066761,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.00799,
+            "DL": 0.018665,
+            "OL": 0.012659,
+            "TE": 0.017246,
+            "WR": 0.009829
+          },
+          "share_metric_reliability": 0.939567,
+          "share_true_between_player_sd": 0.044394,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.113203,
+            "DL": 0.11036,
+            "OL": 0.119992,
+            "TE": 0.130999,
+            "WR": 0.155606
+          },
+          "true": 0.0
+        },
+        "rho=0.0 heterogeneous": {
+          "coverage95": 0.948,
+          "hier_random_effects": {
+            "coverage95": 0.9645,
+            "mean_ci95_halfwidth": 0.175681,
+            "mean_est": 0.004665,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.0065,
+            "p_lower95_gt0": 0.024,
+            "p_upper95_lt0": 0.0115,
+            "sd_est": 0.071722,
+            "true": 0.0
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.0,
+            "DL": 0.0,
+            "OL": 0.0,
+            "TE": 0.0,
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.131014,
+          "mean_est": 0.009646,
+          "p_excl0_alpha005": 0.006,
+          "p_lower95_gt0": 0.032,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.02,
+          "p_upper95_lt_0p3": 0.9935,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.289817,
+            "DL": 0.259704,
+            "OL": 0.25607,
+            "TE": 0.424556,
+            "WR": 0.245658
+          },
+          "sd_est": 0.067188,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007966,
+            "DL": 0.017911,
+            "OL": 0.011655,
+            "TE": 0.0178,
+            "WR": 0.010578
+          },
+          "share_metric_reliability": 0.941027,
+          "share_true_between_player_sd": 0.043809,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.114479,
+            "DL": 0.111604,
+            "OL": 0.121345,
+            "TE": 0.132475,
+            "WR": 0.157359
+          },
+          "true": 0.0
+        },
+        "rho=0.2": {
+          "coverage95": 0.9525,
+          "hier_random_effects": {
+            "coverage95": 0.955,
+            "mean_ci95_halfwidth": 0.141068,
+            "mean_est": 0.199726,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.521,
+            "p_lower95_gt0": 0.796,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.066888,
+            "true": 0.2
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.174758,
+            "DL": 0.170369,
+            "OL": 0.185239,
+            "TE": 0.20223,
+            "WR": 0.240217
+          },
+          "mean_ci95_halfwidth": 0.12711,
+          "mean_est": 0.199513,
+          "p_excl0_alpha005": 0.5995,
+          "p_lower95_gt0": 0.87,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.3505,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.283913,
+            "DL": 0.255482,
+            "OL": 0.254166,
+            "TE": 0.422161,
+            "WR": 0.242357
+          },
+          "sd_est": 0.064021,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007267,
+            "DL": 0.016735,
+            "OL": 0.011327,
+            "TE": 0.015541,
+            "WR": 0.00879
+          },
+          "share_metric_reliability": 0.927177,
+          "share_true_between_player_sd": 0.03961,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.111067,
+            "DL": 0.108278,
+            "OL": 0.117729,
+            "TE": 0.128528,
+            "WR": 0.15267
+          },
+          "true": 0.2
+        },
+        "rho=0.2 heterogeneous": {
+          "coverage95": 0.9515,
+          "hier_random_effects": {
+            "coverage95": 0.973,
+            "mean_ci95_halfwidth": 0.174308,
+            "mean_est": 0.209265,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.3715,
+            "p_lower95_gt0": 0.683,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.068769,
+            "true": 0.2
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.174758,
+            "DL": 0.170369,
+            "OL": 0.185239,
+            "TE": 0.20223,
+            "WR": 0.240217
+          },
+          "mean_ci95_halfwidth": 0.128625,
+          "mean_est": 0.211701,
+          "p_excl0_alpha005": 0.6595,
+          "p_lower95_gt0": 0.9015,
+          "p_lower95_gt_0p3": 0.001,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.27,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.283837,
+            "DL": 0.250737,
+            "OL": 0.244089,
+            "TE": 0.428619,
+            "WR": 0.247733
+          },
+          "sd_est": 0.063563,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007229,
+            "DL": 0.015866,
+            "OL": 0.010187,
+            "TE": 0.016196,
+            "WR": 0.009627
+          },
+          "share_metric_reliability": 0.92508,
+          "share_true_between_player_sd": 0.038936,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.112391,
+            "DL": 0.109569,
+            "OL": 0.119132,
+            "TE": 0.130059,
+            "WR": 0.154489
+          },
+          "true": 0.2
+        },
+        "rho=0.3": {
+          "coverage95": 0.946,
+          "hier_random_effects": {
+            "coverage95": 0.95,
+            "mean_ci95_halfwidth": 0.139121,
+            "mean_est": 0.297924,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.8905,
+            "p_lower95_gt0": 0.977,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.066494,
+            "true": 0.3
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.262137,
+            "DL": 0.255554,
+            "OL": 0.277859,
+            "TE": 0.303345,
+            "WR": 0.360325
+          },
+          "mean_ci95_halfwidth": 0.124404,
+          "mean_est": 0.298213,
+          "p_excl0_alpha005": 0.968,
+          "p_lower95_gt0": 0.9975,
+          "p_lower95_gt_0p3": 0.0265,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0275,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.2783,
+            "DL": 0.248481,
+            "OL": 0.248148,
+            "TE": 0.407771,
+            "WR": 0.238942
+          },
+          "sd_est": 0.063294,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006863,
+            "DL": 0.015673,
+            "OL": 0.010586,
+            "TE": 0.014587,
+            "WR": 0.008305
+          },
+          "share_metric_reliability": 0.917435,
+          "share_true_between_player_sd": 0.037013,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.108702,
+            "DL": 0.105973,
+            "OL": 0.115222,
+            "TE": 0.125791,
+            "WR": 0.149419
+          },
+          "true": 0.3
+        },
+        "rho=0.3 heterogeneous": {
+          "coverage95": 0.9445,
+          "hier_random_effects": {
+            "coverage95": 0.972,
+            "mean_ci95_halfwidth": 0.16842,
+            "mean_est": 0.309674,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.7595,
+            "p_lower95_gt0": 0.937,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.068074,
+            "true": 0.3
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.262137,
+            "DL": 0.255554,
+            "OL": 0.277859,
+            "TE": 0.303345,
+            "WR": 0.360325
+          },
+          "mean_ci95_halfwidth": 0.125564,
+          "mean_est": 0.309824,
+          "p_excl0_alpha005": 0.972,
+          "p_lower95_gt0": 0.998,
+          "p_lower95_gt_0p3": 0.035,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0205,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.280566,
+            "DL": 0.243306,
+            "OL": 0.234053,
+            "TE": 0.417066,
+            "WR": 0.245535
+          },
+          "sd_est": 0.064161,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006891,
+            "DL": 0.014832,
+            "OL": 0.009499,
+            "TE": 0.015127,
+            "WR": 0.009076
+          },
+          "share_metric_reliability": 0.912341,
+          "share_true_between_player_sd": 0.036328,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.109716,
+            "DL": 0.106961,
+            "OL": 0.116297,
+            "TE": 0.126964,
+            "WR": 0.150813
+          },
+          "true": 0.3
+        },
+        "rho=0.45": {
+          "coverage95": 0.953,
+          "hier_random_effects": {
+            "coverage95": 0.95,
+            "mean_ci95_halfwidth": 0.130507,
+            "mean_est": 0.450523,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.997,
+            "p_lower95_gt0": 0.9995,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.063868,
+            "true": 0.45
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.393205,
+            "DL": 0.383331,
+            "OL": 0.416788,
+            "TE": 0.455018,
+            "WR": 0.540488
+          },
+          "mean_ci95_halfwidth": 0.117829,
+          "mean_est": 0.450206,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.7,
+          "p_lower95_gt_0p5": 0.0035,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.267256,
+            "DL": 0.235156,
+            "OL": 0.23423,
+            "TE": 0.389462,
+            "WR": 0.224557
+          },
+          "sd_est": 0.060281,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006244,
+            "DL": 0.013942,
+            "OL": 0.009511,
+            "TE": 0.013066,
+            "WR": 0.007435
+          },
+          "share_metric_reliability": 0.895629,
+          "share_true_between_player_sd": 0.032841,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.102958,
+            "DL": 0.100373,
+            "OL": 0.109133,
+            "TE": 0.119143,
+            "WR": 0.141523
+          },
+          "true": 0.45
+        },
+        "rho=0.45 heterogeneous": {
+          "coverage95": 0.947,
+          "hier_random_effects": {
+            "coverage95": 0.9595,
+            "mean_ci95_halfwidth": 0.162406,
+            "mean_est": 0.460491,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.979,
+            "p_lower95_gt0": 0.999,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.064421,
+            "true": 0.45
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.393205,
+            "DL": 0.383331,
+            "OL": 0.416788,
+            "TE": 0.455018,
+            "WR": 0.540488
+          },
+          "mean_ci95_halfwidth": 0.118425,
+          "mean_est": 0.459992,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.7445,
+          "p_lower95_gt_0p5": 0.003,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.265798,
+            "DL": 0.224163,
+            "OL": 0.213715,
+            "TE": 0.39284,
+            "WR": 0.238139
+          },
+          "sd_est": 0.060187,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.006224,
+            "DL": 0.012986,
+            "OL": 0.008201,
+            "TE": 0.013799,
+            "WR": 0.008284
+          },
+          "share_metric_reliability": 0.891248,
+          "share_true_between_player_sd": 0.032016,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.103478,
+            "DL": 0.10088,
+            "OL": 0.109685,
+            "TE": 0.119745,
+            "WR": 0.142238
+          },
+          "true": 0.45
+        },
+        "rho=0.6": {
+          "coverage95": 0.947,
+          "hier_random_effects": {
+            "coverage95": 0.9455,
+            "mean_ci95_halfwidth": 0.11923,
+            "mean_est": 0.599089,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 1.0,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.058069,
+            "true": 0.6
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.524273,
+            "DL": 0.511108,
+            "OL": 0.555717,
+            "TE": 0.606691,
+            "WR": 0.720651
+          },
+          "mean_ci95_halfwidth": 0.107535,
+          "mean_est": 0.599327,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.432,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 0.988
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.246997,
+            "DL": 0.211515,
+            "OL": 0.214357,
+            "TE": 0.348027,
+            "WR": 0.204687
+          },
+          "sd_est": 0.055272,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.005533,
+            "DL": 0.011955,
+            "OL": 0.008224,
+            "TE": 0.011343,
+            "WR": 0.006511
+          },
+          "share_metric_reliability": 0.864285,
+          "share_true_between_player_sd": 0.028058,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.093963,
+            "DL": 0.091603,
+            "OL": 0.099598,
+            "TE": 0.108734,
+            "WR": 0.129158
+          },
+          "true": 0.6
+        },
+        "rho=0.6 heterogeneous": {
+          "coverage95": 0.9475,
+          "hier_random_effects": {
+            "coverage95": 0.968,
+            "mean_ci95_halfwidth": 0.154479,
+            "mean_est": 0.611073,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 0.999,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.057472,
+            "true": 0.6
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.524273,
+            "DL": 0.511108,
+            "OL": 0.555717,
+            "TE": 0.606691,
+            "WR": 0.720651
+          },
+          "mean_ci95_halfwidth": 0.108111,
+          "mean_est": 0.608154,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.498,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 1.0,
+            "WR": 0.9875
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.247008,
+            "DL": 0.196009,
+            "OL": 0.183464,
+            "TE": 0.368918,
+            "WR": 0.223745
+          },
+          "sd_est": 0.053443,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.005528,
+            "DL": 0.01091,
+            "OL": 0.006747,
+            "TE": 0.012269,
+            "WR": 0.007411
+          },
+          "share_metric_reliability": 0.854656,
+          "share_true_between_player_sd": 0.027064,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.094466,
+            "DL": 0.092094,
+            "OL": 0.100132,
+            "TE": 0.109317,
+            "WR": 0.129851
+          },
+          "true": 0.6
+        },
+        "rho=0.75": {
+          "coverage95": 0.959,
+          "hier_random_effects": {
+            "coverage95": 0.9535,
+            "mean_ci95_halfwidth": 0.102241,
+            "mean_est": 0.750305,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 1.0,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.049563,
+            "true": 0.75
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.655341,
+            "DL": 0.638885,
+            "OL": 0.694646,
+            "TE": 0.758364,
+            "WR": 0.900813
+          },
+          "mean_ci95_halfwidth": 0.092625,
+          "mean_est": 0.750134,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 1.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 0.9985,
+            "WR": 0.4315
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.219337,
+            "DL": 0.177399,
+            "OL": 0.18334,
+            "TE": 0.295029,
+            "WR": 0.175839
+          },
+          "sd_est": 0.046778,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.004702,
+            "DL": 0.009656,
+            "OL": 0.006746,
+            "TE": 0.009301,
+            "WR": 0.005487
+          },
+          "share_metric_reliability": 0.80694,
+          "share_true_between_player_sd": 0.022329,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.080935,
+            "DL": 0.078903,
+            "OL": 0.085789,
+            "TE": 0.093658,
+            "WR": 0.111251
+          },
+          "true": 0.75
+        },
+        "rho=0.75 heterogeneous": {
+          "coverage95": 0.9505,
+          "hier_random_effects": {
+            "coverage95": 0.957,
+            "mean_ci95_halfwidth": 0.139257,
+            "mean_est": 0.768218,
+            "note": "DerSimonian-Laird random-effects mean of per-position slopes (k positions)",
+            "p_excl0_alpha005": 1.0,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.050794,
+            "true": 0.75
+          },
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.655341,
+            "DL": 0.638885,
+            "OL": 0.694646,
+            "TE": 0.758364,
+            "WR": 0.900813
+          },
+          "mean_ci95_halfwidth": 0.093435,
+          "mean_est": 0.760325,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.9995,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 1.0,
+            "DL": 1.0,
+            "OL": 1.0,
+            "TE": 0.9995,
+            "WR": 0.3185
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.219905,
+            "DL": 0.156047,
+            "OL": 0.13873,
+            "TE": 0.326291,
+            "WR": 0.205391
+          },
+          "sd_est": 0.046299,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.004708,
+            "DL": 0.008298,
+            "OL": 0.004909,
+            "TE": 0.010326,
+            "WR": 0.006526
+          },
+          "share_metric_reliability": 0.772943,
+          "share_true_between_player_sd": 0.020896,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.081643,
+            "DL": 0.079593,
+            "OL": 0.086539,
+            "TE": 0.094477,
+            "WR": 0.112224
+          },
+          "true": 0.75
+        }
+      },
+      "effective_n_note": "one row per player; plays only sharpen the player outcome (reliability above)",
+      "eligibility": "n_plays >= 100",
+      "mean_combine_lambda": 0.957505,
+      "mean_game_outcome_reliability": 0.92114,
+      "n_by_position": {
+        "DB": 60,
+        "DL": 59,
+        "OL": 56,
+        "TE": 18,
+        "WR": 57
+      },
+      "n_players": 250
+    },
+    "A2_vertical_WR": {
+      "by_rho": {
+        "rho=0.0": {
+          "coverage95": 0.945,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.250798,
+          "mean_est": -0.000758,
+          "p_excl0_alpha005": 0.011,
+          "p_lower95_gt0": 0.025,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.03,
+          "p_upper95_lt_0p3": 0.647,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.250798
+          },
+          "sd_est": 0.127907,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.008092
+          },
+          "share_metric_reliability": 0.877703,
+          "share_true_between_player_sd": 0.031891,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.248202
+          },
+          "true": 0.0
+        },
+        "rho=0.2": {
+          "coverage95": 0.9385,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.197929
+          },
+          "mean_ci95_halfwidth": 0.245565,
+          "mean_est": 0.198651,
+          "p_excl0_alpha005": 0.1365,
+          "p_lower95_gt0": 0.363,
+          "p_lower95_gt_0p3": 0.0015,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0005,
+          "p_upper95_lt_0p3": 0.134,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.245565
+          },
+          "sd_est": 0.127385,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.007332
+          },
+          "share_metric_reliability": 0.852379,
+          "share_true_between_player_sd": 0.02842,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.243022
+          },
+          "true": 0.2
+        },
+        "rho=0.3": {
+          "coverage95": 0.9355,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.296894
+          },
+          "mean_ci95_halfwidth": 0.241973,
+          "mean_est": 0.296514,
+          "p_excl0_alpha005": 0.362,
+          "p_lower95_gt0": 0.6655,
+          "p_lower95_gt_0p3": 0.0275,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.037,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.241973
+          },
+          "sd_est": 0.127506,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.006941
+          },
+          "share_metric_reliability": 0.834716,
+          "share_true_between_player_sd": 0.02662,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.239468
+          },
+          "true": 0.3
+        },
+        "rho=0.45": {
+          "coverage95": 0.9405,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.445341
+          },
+          "mean_ci95_halfwidth": 0.228878,
+          "mean_est": 0.450101,
+          "p_excl0_alpha005": 0.835,
+          "p_lower95_gt0": 0.9605,
+          "p_lower95_gt_0p3": 0.264,
+          "p_lower95_gt_0p5": 0.012,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 0.9955
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.001,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.228878
+          },
+          "sd_est": 0.11861,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.00627
+          },
+          "share_metric_reliability": 0.79629,
+          "share_true_between_player_sd": 0.023526,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.226509
+          },
+          "true": 0.45
+        },
+        "rho=0.6": {
+          "coverage95": 0.943,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.593788
+          },
+          "mean_ci95_halfwidth": 0.210519,
+          "mean_est": 0.598043,
+          "p_excl0_alpha005": 0.9955,
+          "p_lower95_gt0": 0.9995,
+          "p_lower95_gt_0p3": 0.769,
+          "p_lower95_gt_0p5": 0.1675,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 0.9635
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.210519
+          },
+          "sd_est": 0.109026,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.005556
+          },
+          "share_metric_reliability": 0.738959,
+          "share_true_between_player_sd": 0.020147,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.208339
+          },
+          "true": 0.6
+        },
+        "rho=0.75": {
+          "coverage95": 0.933,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "WR": 0.742235
+          },
+          "mean_ci95_halfwidth": 0.183888,
+          "mean_est": 0.747895,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.9975,
+          "p_lower95_gt_0p5": 0.739,
+          "p_slope_upper95_lt1_by_position": {
+            "WR": 0.781
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "WR": 0.183888
+          },
+          "sd_est": 0.09769,
+          "share_ci95_halfwidth_by_position": {
+            "WR": 0.00474
+          },
+          "share_metric_reliability": 0.634215,
+          "share_true_between_player_sd": 0.015984,
+          "slope_units_ci95_halfwidth": {
+            "WR": 0.181984
+          },
+          "true": 0.75
+        }
+      },
+      "effective_n_note": "one row per player; plays only sharpen the player outcome (reliability above)",
+      "eligibility": "n_vertical >= 10",
+      "mean_combine_lambda": 0.930433,
+      "mean_game_outcome_reliability": 0.865585,
+      "n_by_position": {
+        "WR": 68
+      },
+      "n_players": 68
+    },
+    "A2_vertical_WR_TE": {
+      "by_rho": {
+        "rho=0.0": {
+          "coverage95": 0.942,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.0,
+            "WR": 0.0
+          },
+          "mean_ci95_halfwidth": 0.22291,
+          "mean_est": 0.003507,
+          "p_excl0_alpha005": 0.01,
+          "p_lower95_gt0": 0.0345,
+          "p_lower95_gt_0p3": 0.0,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0235,
+          "p_upper95_lt_0p3": 0.7375,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.443988,
+            "WR": 0.250006
+          },
+          "sd_est": 0.114871,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.013715,
+            "WR": 0.008068
+          },
+          "share_metric_reliability": 0.860104,
+          "share_true_between_player_sd": 0.031258,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.151552,
+            "WR": 0.220602
+          },
+          "true": 0.0
+        },
+        "rho=0.2": {
+          "coverage95": 0.938,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.135976,
+            "WR": 0.197929
+          },
+          "mean_ci95_halfwidth": 0.220097,
+          "mean_est": 0.201189,
+          "p_excl0_alpha005": 0.172,
+          "p_lower95_gt0": 0.4425,
+          "p_lower95_gt_0p3": 0.0025,
+          "p_lower95_gt_0p5": 0.0005,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.1505,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.444837,
+            "WR": 0.24578
+          },
+          "sd_est": 0.114414,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.01253,
+            "WR": 0.007321
+          },
+          "share_metric_reliability": 0.827928,
+          "share_true_between_player_sd": 0.027946,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.149639,
+            "WR": 0.217818
+          },
+          "true": 0.2
+        },
+        "rho=0.3": {
+          "coverage95": 0.942,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.203964,
+            "WR": 0.296894
+          },
+          "mean_ci95_halfwidth": 0.21608,
+          "mean_est": 0.301876,
+          "p_excl0_alpha005": 0.483,
+          "p_lower95_gt0": 0.769,
+          "p_lower95_gt_0p3": 0.0285,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0295,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.434502,
+            "WR": 0.24175
+          },
+          "sd_est": 0.112471,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.011897,
+            "WR": 0.006922
+          },
+          "share_metric_reliability": 0.817171,
+          "share_true_between_player_sd": 0.026148,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.146908,
+            "WR": 0.213843
+          },
+          "true": 0.3
+        },
+        "rho=0.45": {
+          "coverage95": 0.9455,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.305946,
+            "WR": 0.445341
+          },
+          "mean_ci95_halfwidth": 0.205347,
+          "mean_est": 0.450173,
+          "p_excl0_alpha005": 0.922,
+          "p_lower95_gt0": 0.987,
+          "p_lower95_gt_0p3": 0.3115,
+          "p_lower95_gt_0p5": 0.011,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 1.0
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.415833,
+            "WR": 0.229397
+          },
+          "sd_est": 0.106179,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.010912,
+            "WR": 0.006271
+          },
+          "share_metric_reliability": 0.766265,
+          "share_true_between_player_sd": 0.023272,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.139611,
+            "WR": 0.203221
+          },
+          "true": 0.45
+        },
+        "rho=0.6": {
+          "coverage95": 0.945,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.407928,
+            "WR": 0.593788
+          },
+          "mean_ci95_halfwidth": 0.189365,
+          "mean_est": 0.595976,
+          "p_excl0_alpha005": 0.998,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 0.859,
+          "p_lower95_gt_0p5": 0.1755,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 0.9875
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.384219,
+            "WR": 0.211062
+          },
+          "sd_est": 0.097743,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.009747,
+            "WR": 0.005548
+          },
+          "share_metric_reliability": 0.706131,
+          "share_true_between_player_sd": 0.019937,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.128746,
+            "WR": 0.187405
+          },
+          "true": 0.6
+        },
+        "rho=0.75": {
+          "coverage95": 0.937,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "TE": 0.50991,
+            "WR": 0.742235
+          },
+          "mean_ci95_halfwidth": 0.166402,
+          "mean_est": 0.751817,
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_lower95_gt_0p3": 1.0,
+          "p_lower95_gt_0p5": 0.8315,
+          "p_slope_upper95_lt1_by_position": {
+            "TE": 1.0,
+            "WR": 0.856
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "TE": 0.348572,
+            "WR": 0.183195
+          },
+          "sd_est": 0.087807,
+          "share_ci95_halfwidth_by_position": {
+            "TE": 0.008492,
+            "WR": 0.004728
+          },
+          "share_metric_reliability": 0.604697,
+          "share_true_between_player_sd": 0.015957,
+          "slope_units_ci95_halfwidth": {
+            "TE": 0.113133,
+            "WR": 0.164679
+          },
+          "true": 0.75
+        }
+      },
+      "effective_n_note": "one row per player; plays only sharpen the player outcome (reliability above)",
+      "eligibility": "n_vertical >= 10",
+      "mean_combine_lambda": 0.938797,
+      "mean_game_outcome_reliability": 0.831847,
+      "n_by_position": {
+        "TE": 23,
+        "WR": 68
+      },
+      "n_players": 91
+    },
+    "A3_explosive_DB": {
+      "by_rho": {
+        "rho=0.0": {
+          "coverage95": 0.933,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.0
+          },
+          "mean_ci95_halfwidth": 0.468264,
+          "mean_est": -0.004099,
+          "p_excl0_alpha005": 0.009,
+          "p_lower95_gt0": 0.0325,
+          "p_lower95_gt_0p3": 0.0015,
+          "p_lower95_gt_0p5": 0.0,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.9995
+          },
+          "p_upper95_lt0": 0.0345,
+          "p_upper95_lt_0p3": 0.2785,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.468264
+          },
+          "sd_est": 0.245689,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.009723
+          },
+          "share_metric_reliability": 0.479479,
+          "share_true_between_player_sd": 0.027949,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.36336
+          },
+          "true": 0.0
+        },
+        "rho=0.2": {
+          "coverage95": 0.9405,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.155194
+          },
+          "mean_ci95_halfwidth": 0.467839,
+          "mean_est": 0.205949,
+          "p_excl0_alpha005": 0.035,
+          "p_lower95_gt0": 0.1615,
+          "p_lower95_gt_0p3": 0.015,
+          "p_lower95_gt_0p5": 0.0005,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.989
+          },
+          "p_upper95_lt0": 0.002,
+          "p_upper95_lt_0p3": 0.076,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.467839
+          },
+          "sd_est": 0.2471,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.009249
+          },
+          "share_metric_reliability": 0.443284,
+          "share_true_between_player_sd": 0.02503,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.363031
+          },
+          "true": 0.2
+        },
+        "rho=0.3": {
+          "coverage95": 0.9205,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.232792
+          },
+          "mean_ci95_halfwidth": 0.461442,
+          "mean_est": 0.300205,
+          "p_excl0_alpha005": 0.0975,
+          "p_lower95_gt0": 0.2615,
+          "p_lower95_gt_0p3": 0.0405,
+          "p_lower95_gt_0p5": 0.006,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.9765
+          },
+          "p_upper95_lt0": 0.002,
+          "p_upper95_lt_0p3": 0.039,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.461442
+          },
+          "sd_est": 0.25084,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.009013
+          },
+          "share_metric_reliability": 0.40298,
+          "share_true_between_player_sd": 0.023445,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.358066
+          },
+          "true": 0.3
+        },
+        "rho=0.45": {
+          "coverage95": 0.939,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.349188
+          },
+          "mean_ci95_halfwidth": 0.458631,
+          "mean_est": 0.434401,
+          "p_excl0_alpha005": 0.2015,
+          "p_lower95_gt0": 0.4615,
+          "p_lower95_gt_0p3": 0.0985,
+          "p_lower95_gt_0p5": 0.0155,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.943
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0055,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.458631
+          },
+          "sd_est": 0.236361,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.00867
+          },
+          "share_metric_reliability": 0.35955,
+          "share_true_between_player_sd": 0.020964,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.355885
+          },
+          "true": 0.45
+        },
+        "rho=0.6": {
+          "coverage95": 0.938,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.465583
+          },
+          "mean_ci95_halfwidth": 0.445921,
+          "mean_est": 0.597946,
+          "p_excl0_alpha005": 0.446,
+          "p_lower95_gt0": 0.741,
+          "p_lower95_gt_0p3": 0.278,
+          "p_lower95_gt_0p5": 0.07,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.8355
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.445921
+          },
+          "sd_est": 0.2312,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.008245
+          },
+          "share_metric_reliability": 0.295244,
+          "share_true_between_player_sd": 0.017921,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.346023
+          },
+          "true": 0.6
+        },
+        "rho=0.75": {
+          "coverage95": 0.9275,
+          "hier_random_effects": null,
+          "implied_slope_ydps_per_ydps": {
+            "DB": 0.581979
+          },
+          "mean_ci95_halfwidth": 0.431718,
+          "mean_est": 0.761188,
+          "p_excl0_alpha005": 0.728,
+          "p_lower95_gt0": 0.914,
+          "p_lower95_gt_0p3": 0.5615,
+          "p_lower95_gt_0p5": 0.228,
+          "p_slope_upper95_lt1_by_position": {
+            "DB": 0.6495
+          },
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p3": 0.0,
+          "per_position_ci95_halfwidth": {
+            "DB": 0.431718
+          },
+          "sd_est": 0.226309,
+          "share_ci95_halfwidth_by_position": {
+            "DB": 0.007782
+          },
+          "share_metric_reliability": 0.207699,
+          "share_true_between_player_sd": 0.014175,
+          "slope_units_ci95_halfwidth": {
+            "DB": 0.335001
+          },
+          "true": 0.75
+        }
+      },
+      "effective_n_note": "one row per player; plays only sharpen the player outcome (reliability above)",
+      "eligibility": "n_explosive >= 5",
+      "mean_combine_lambda": 0.954291,
+      "mean_game_outcome_reliability": 0.430587,
+      "n_by_position": {
+        "DB": 65
+      },
+      "n_players": 65
+    }
+  },
+  "designB_matchups": {
+    "R1_man_assigned_aligned|pair_dist_at_fwd|vertical|WR": {
+      "by_delta": {
+        "delta=0.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.918,
+          "db_speed_slope": {
+            "coverage95": 0.9025,
+            "mean_ci95_halfwidth": 2.89633,
+            "mean_est": 0.007986,
+            "p_excl0_alpha005": 0.024,
+            "p_lower95_gt0": 0.0485,
+            "p_upper95_lt0": 0.049,
+            "sd_est": 1.64818,
+            "true": -0.0
+          },
+          "design_effect_cluster_vs_iid": 1.424385,
+          "effective_reps": 280.120986,
+          "implied_player_level_r_db_side": 0.0,
+          "implied_player_level_r_wr_side": 0.0,
+          "mean_ci95_halfwidth": 1.774217,
+          "mean_est": -0.017888,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.934,
+            "mean_ci95_halfwidth": 2.777394,
+            "mean_est": -0.04817,
+            "p_excl0_alpha005": 0.0125,
+            "p_lower95_gt0": 0.029,
+            "p_upper95_lt0": 0.037,
+            "sd_est": 1.462833,
+            "true": 0.0
+          },
+          "p_excl0_alpha005": 0.0165,
+          "p_lower95_gt0": 0.0365,
+          "p_upper95_lt0": 0.0455,
+          "p_upper95_lt_0p5": 0.1115,
+          "sd_est": 0.980651,
+          "true": 0.0,
+          "wr_speed_slope": {
+            "coverage95": 0.915,
+            "mean_ci95_halfwidth": 2.07663,
+            "mean_est": -0.026912,
+            "p_excl0_alpha005": 0.0225,
+            "p_lower95_gt0": 0.0375,
+            "p_upper95_lt0": 0.0475,
+            "sd_est": 1.154527,
+            "true": 0.0
+          }
+        },
+        "delta=0.1": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.933,
+          "db_speed_slope": {
+            "coverage95": 0.904,
+            "mean_ci95_halfwidth": 2.905388,
+            "mean_est": -0.113909,
+            "p_excl0_alpha005": 0.025,
+            "p_lower95_gt0": 0.038,
+            "p_upper95_lt0": 0.057,
+            "sd_est": 1.64228,
+            "true": -0.1
+          },
+          "design_effect_cluster_vs_iid": 1.400551,
+          "effective_reps": 284.887817,
+          "implied_player_level_r_db_side": 0.01604,
+          "implied_player_level_r_wr_side": 0.040478,
+          "mean_ci95_halfwidth": 1.757202,
+          "mean_est": 0.11221,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9385,
+            "mean_ci95_halfwidth": 2.778295,
+            "mean_est": 0.068096,
+            "p_excl0_alpha005": 0.01,
+            "p_lower95_gt0": 0.0335,
+            "p_upper95_lt0": 0.0285,
+            "sd_est": 1.473418,
+            "true": 0.1
+          },
+          "p_excl0_alpha005": 0.0145,
+          "p_lower95_gt0": 0.0435,
+          "p_upper95_lt0": 0.0275,
+          "p_upper95_lt_0p5": 0.0795,
+          "sd_est": 0.948131,
+          "true": 0.1,
+          "wr_speed_slope": {
+            "coverage95": 0.908,
+            "mean_ci95_halfwidth": 2.053876,
+            "mean_est": 0.110663,
+            "p_excl0_alpha005": 0.022,
+            "p_lower95_gt0": 0.05,
+            "p_upper95_lt0": 0.0405,
+            "sd_est": 1.160749,
+            "true": 0.1
+          }
+        },
+        "delta=0.2": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.922,
+          "db_speed_slope": {
+            "coverage95": 0.9055,
+            "mean_ci95_halfwidth": 2.921574,
+            "mean_est": -0.209649,
+            "p_excl0_alpha005": 0.0245,
+            "p_lower95_gt0": 0.038,
+            "p_upper95_lt0": 0.062,
+            "sd_est": 1.666675,
+            "true": -0.2
+          },
+          "design_effect_cluster_vs_iid": 1.42133,
+          "effective_reps": 280.723051,
+          "implied_player_level_r_db_side": 0.032081,
+          "implied_player_level_r_wr_side": 0.080956,
+          "mean_ci95_halfwidth": 1.771766,
+          "mean_est": 0.201715,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9395,
+            "mean_ci95_halfwidth": 2.785602,
+            "mean_est": 0.205989,
+            "p_excl0_alpha005": 0.0095,
+            "p_lower95_gt0": 0.0445,
+            "p_upper95_lt0": 0.024,
+            "sd_est": 1.438361,
+            "true": 0.2
+          },
+          "p_excl0_alpha005": 0.02,
+          "p_lower95_gt0": 0.0585,
+          "p_upper95_lt0": 0.0245,
+          "p_upper95_lt_0p5": 0.074,
+          "sd_est": 0.967378,
+          "true": 0.2,
+          "wr_speed_slope": {
+            "coverage95": 0.919,
+            "mean_ci95_halfwidth": 2.071441,
+            "mean_est": 0.194483,
+            "p_excl0_alpha005": 0.017,
+            "p_lower95_gt0": 0.057,
+            "p_upper95_lt0": 0.0285,
+            "sd_est": 1.128014,
+            "true": 0.2
+          }
+        },
+        "delta=0.3": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9235,
+          "db_speed_slope": {
+            "coverage95": 0.9105,
+            "mean_ci95_halfwidth": 2.917732,
+            "mean_est": -0.263076,
+            "p_excl0_alpha005": 0.024,
+            "p_lower95_gt0": 0.0315,
+            "p_upper95_lt0": 0.057,
+            "sd_est": 1.624098,
+            "true": -0.3
+          },
+          "design_effect_cluster_vs_iid": 1.418128,
+          "effective_reps": 281.356869,
+          "implied_player_level_r_db_side": 0.048121,
+          "implied_player_level_r_wr_side": 0.121434,
+          "mean_ci95_halfwidth": 1.766913,
+          "mean_est": 0.273615,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.936,
+            "mean_ci95_halfwidth": 2.809941,
+            "mean_est": 0.255395,
+            "p_excl0_alpha005": 0.012,
+            "p_lower95_gt0": 0.0465,
+            "p_upper95_lt0": 0.0215,
+            "sd_est": 1.453943,
+            "true": 0.3
+          },
+          "p_excl0_alpha005": 0.021,
+          "p_lower95_gt0": 0.0725,
+          "p_upper95_lt0": 0.026,
+          "p_upper95_lt_0p5": 0.066,
+          "sd_est": 0.958815,
+          "true": 0.3,
+          "wr_speed_slope": {
+            "coverage95": 0.9115,
+            "mean_ci95_halfwidth": 2.0604,
+            "mean_est": 0.28322,
+            "p_excl0_alpha005": 0.0215,
+            "p_lower95_gt0": 0.073,
+            "p_upper95_lt0": 0.0265,
+            "sd_est": 1.145874,
+            "true": 0.3
+          }
+        },
+        "delta=0.5": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.923,
+          "db_speed_slope": {
+            "coverage95": 0.9065,
+            "mean_ci95_halfwidth": 2.912101,
+            "mean_est": -0.429665,
+            "p_excl0_alpha005": 0.029,
+            "p_lower95_gt0": 0.0295,
+            "p_upper95_lt0": 0.079,
+            "sd_est": 1.636787,
+            "true": -0.5
+          },
+          "design_effect_cluster_vs_iid": 1.420592,
+          "effective_reps": 280.8688,
+          "implied_player_level_r_db_side": 0.080202,
+          "implied_player_level_r_wr_side": 0.20239,
+          "mean_ci95_halfwidth": 1.769015,
+          "mean_est": 0.461133,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9295,
+            "mean_ci95_halfwidth": 2.805565,
+            "mean_est": 0.415161,
+            "p_excl0_alpha005": 0.01,
+            "p_lower95_gt0": 0.0605,
+            "p_upper95_lt0": 0.015,
+            "sd_est": 1.465389,
+            "true": 0.5
+          },
+          "p_excl0_alpha005": 0.0245,
+          "p_lower95_gt0": 0.103,
+          "p_upper95_lt0": 0.0135,
+          "p_upper95_lt_0p5": 0.041,
+          "sd_est": 0.955511,
+          "true": 0.5,
+          "wr_speed_slope": {
+            "coverage95": 0.911,
+            "mean_ci95_halfwidth": 2.063019,
+            "mean_est": 0.489812,
+            "p_excl0_alpha005": 0.025,
+            "p_lower95_gt0": 0.0955,
+            "p_upper95_lt0": 0.0175,
+            "sd_est": 1.141236,
+            "true": 0.5
+          }
+        },
+        "delta=0.75": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.917,
+          "db_speed_slope": {
+            "coverage95": 0.9045,
+            "mean_ci95_halfwidth": 2.916534,
+            "mean_est": -0.739876,
+            "p_excl0_alpha005": 0.034,
+            "p_lower95_gt0": 0.0165,
+            "p_upper95_lt0": 0.1135,
+            "sd_est": 1.622492,
+            "true": -0.75
+          },
+          "design_effect_cluster_vs_iid": 1.421297,
+          "effective_reps": 280.729542,
+          "implied_player_level_r_db_side": 0.120303,
+          "implied_player_level_r_wr_side": 0.303585,
+          "mean_ci95_halfwidth": 1.773461,
+          "mean_est": 0.736484,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9445,
+            "mean_ci95_halfwidth": 2.798524,
+            "mean_est": 0.7169,
+            "p_excl0_alpha005": 0.017,
+            "p_lower95_gt0": 0.0805,
+            "p_upper95_lt0": 0.005,
+            "sd_est": 1.433776,
+            "true": 0.75
+          },
+          "p_excl0_alpha005": 0.0465,
+          "p_lower95_gt0": 0.1505,
+          "p_upper95_lt0": 0.0055,
+          "p_upper95_lt_0p5": 0.0235,
+          "sd_est": 0.954655,
+          "true": 0.75,
+          "wr_speed_slope": {
+            "coverage95": 0.9155,
+            "mean_ci95_halfwidth": 2.053131,
+            "mean_est": 0.733392,
+            "p_excl0_alpha005": 0.037,
+            "p_lower95_gt0": 0.146,
+            "p_upper95_lt0": 0.009,
+            "sd_est": 1.135021,
+            "true": 0.75
+          }
+        },
+        "delta=1.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9225,
+          "db_speed_slope": {
+            "coverage95": 0.919,
+            "mean_ci95_halfwidth": 2.889911,
+            "mean_est": -0.952513,
+            "p_excl0_alpha005": 0.04,
+            "p_lower95_gt0": 0.008,
+            "p_upper95_lt0": 0.1195,
+            "sd_est": 1.57234,
+            "true": -1.0
+          },
+          "design_effect_cluster_vs_iid": 1.408544,
+          "effective_reps": 283.271244,
+          "implied_player_level_r_db_side": 0.160405,
+          "implied_player_level_r_wr_side": 0.404781,
+          "mean_ci95_halfwidth": 1.759394,
+          "mean_est": 0.969882,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.937,
+            "mean_ci95_halfwidth": 2.800712,
+            "mean_est": 0.919305,
+            "p_excl0_alpha005": 0.0255,
+            "p_lower95_gt0": 0.114,
+            "p_upper95_lt0": 0.0055,
+            "sd_est": 1.466024,
+            "true": 1.0
+          },
+          "p_excl0_alpha005": 0.0675,
+          "p_lower95_gt0": 0.2135,
+          "p_upper95_lt0": 0.0035,
+          "p_upper95_lt_0p5": 0.0155,
+          "sd_est": 0.936834,
+          "true": 1.0,
+          "wr_speed_slope": {
+            "coverage95": 0.903,
+            "mean_ci95_halfwidth": 2.041843,
+            "mean_est": 0.985711,
+            "p_excl0_alpha005": 0.0715,
+            "p_lower95_gt0": 0.198,
+            "p_upper95_lt0": 0.007,
+            "sd_est": 1.140505,
+            "true": 1.0
+          }
+        }
+      },
+      "gap_sd_ydps": 0.339491,
+      "max_delta_compatible_db_side": 6.234238,
+      "max_delta_compatible_wr_side": 2.470474,
+      "median_reps_per_db": 5.5,
+      "median_reps_per_wr": 5.0,
+      "n_db": 50,
+      "n_pairs": 270,
+      "n_wr": 62,
+      "reps": 399,
+      "sd_between_db": 1.703783,
+      "sd_between_wr": 0.661225,
+      "sd_within": 4.861432,
+      "tau_db_ydps": 0.273294,
+      "tau_wr_ydps": 0.267651
+    },
+    "R1_man_assigned_aligned|sep_at_fwd|vertical|WR": {
+      "by_delta": {
+        "delta=0.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.921,
+          "db_speed_slope": {
+            "coverage95": 0.898,
+            "mean_ci95_halfwidth": 0.963353,
+            "mean_est": -0.007542,
+            "p_excl0_alpha005": 0.0285,
+            "p_lower95_gt0": 0.053,
+            "p_upper95_lt0": 0.049,
+            "sd_est": 0.548146,
+            "true": -0.0
+          },
+          "design_effect_cluster_vs_iid": 1.271122,
+          "effective_reps": 313.109305,
+          "implied_player_level_r_db_side": 0.0,
+          "implied_player_level_r_wr_side": 0.0,
+          "mean_ci95_halfwidth": 0.615102,
+          "mean_est": 0.001275,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.94,
+            "mean_ci95_halfwidth": 1.027065,
+            "mean_est": -0.00959,
+            "p_excl0_alpha005": 0.009,
+            "p_lower95_gt0": 0.029,
+            "p_upper95_lt0": 0.031,
+            "sd_est": 0.530568,
+            "true": 0.0
+          },
+          "p_excl0_alpha005": 0.019,
+          "p_lower95_gt0": 0.0355,
+          "p_upper95_lt0": 0.0435,
+          "p_upper95_lt_0p5": 0.372,
+          "sd_est": 0.336478,
+          "true": 0.0,
+          "wr_speed_slope": {
+            "coverage95": 0.924,
+            "mean_ci95_halfwidth": 0.751612,
+            "mean_est": -0.004434,
+            "p_excl0_alpha005": 0.0135,
+            "p_lower95_gt0": 0.035,
+            "p_upper95_lt0": 0.041,
+            "sd_est": 0.403915,
+            "true": 0.0
+          }
+        },
+        "delta=0.1": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9155,
+          "db_speed_slope": {
+            "coverage95": 0.905,
+            "mean_ci95_halfwidth": 0.959294,
+            "mean_est": -0.127775,
+            "p_excl0_alpha005": 0.026,
+            "p_lower95_gt0": 0.0285,
+            "p_upper95_lt0": 0.081,
+            "sd_est": 0.543263,
+            "true": -0.1
+          },
+          "design_effect_cluster_vs_iid": 1.265467,
+          "effective_reps": 314.50847,
+          "implied_player_level_r_db_side": 0.053741,
+          "implied_player_level_r_wr_side": 0.118729,
+          "mean_ci95_halfwidth": 0.612841,
+          "mean_est": 0.112022,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.937,
+            "mean_ci95_halfwidth": 1.023667,
+            "mean_est": 0.090704,
+            "p_excl0_alpha005": 0.0085,
+            "p_lower95_gt0": 0.053,
+            "p_upper95_lt0": 0.0185,
+            "sd_est": 0.539801,
+            "true": 0.1
+          },
+          "p_excl0_alpha005": 0.025,
+          "p_lower95_gt0": 0.081,
+          "p_upper95_lt0": 0.0195,
+          "p_upper95_lt_0p5": 0.263,
+          "sd_est": 0.335094,
+          "true": 0.1,
+          "wr_speed_slope": {
+            "coverage95": 0.9135,
+            "mean_ci95_halfwidth": 0.746543,
+            "mean_est": 0.097674,
+            "p_excl0_alpha005": 0.021,
+            "p_lower95_gt0": 0.0675,
+            "p_upper95_lt0": 0.0255,
+            "sd_est": 0.410648,
+            "true": 0.1
+          }
+        },
+        "delta=0.2": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.902,
+          "db_speed_slope": {
+            "coverage95": 0.8935,
+            "mean_ci95_halfwidth": 0.967477,
+            "mean_est": -0.205249,
+            "p_excl0_alpha005": 0.04,
+            "p_lower95_gt0": 0.022,
+            "p_upper95_lt0": 0.098,
+            "sd_est": 0.557499,
+            "true": -0.2
+          },
+          "design_effect_cluster_vs_iid": 1.250865,
+          "effective_reps": 318.179848,
+          "implied_player_level_r_db_side": 0.107481,
+          "implied_player_level_r_wr_side": 0.237457,
+          "mean_ci95_halfwidth": 0.61032,
+          "mean_est": 0.206638,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.932,
+            "mean_ci95_halfwidth": 1.023378,
+            "mean_est": 0.199673,
+            "p_excl0_alpha005": 0.0155,
+            "p_lower95_gt0": 0.067,
+            "p_upper95_lt0": 0.0185,
+            "sd_est": 0.547374,
+            "true": 0.2
+          },
+          "p_excl0_alpha005": 0.039,
+          "p_lower95_gt0": 0.1285,
+          "p_upper95_lt0": 0.0135,
+          "p_upper95_lt_0p5": 0.199,
+          "sd_est": 0.345542,
+          "true": 0.2,
+          "wr_speed_slope": {
+            "coverage95": 0.9085,
+            "mean_ci95_halfwidth": 0.741521,
+            "mean_est": 0.207902,
+            "p_excl0_alpha005": 0.035,
+            "p_lower95_gt0": 0.108,
+            "p_upper95_lt0": 0.0135,
+            "sd_est": 0.419393,
+            "true": 0.2
+          }
+        },
+        "delta=0.3": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.927,
+          "db_speed_slope": {
+            "coverage95": 0.9055,
+            "mean_ci95_halfwidth": 0.961534,
+            "mean_est": -0.281257,
+            "p_excl0_alpha005": 0.0325,
+            "p_lower95_gt0": 0.014,
+            "p_upper95_lt0": 0.1175,
+            "sd_est": 0.537845,
+            "true": -0.3
+          },
+          "design_effect_cluster_vs_iid": 1.271488,
+          "effective_reps": 313.019024,
+          "implied_player_level_r_db_side": 0.161222,
+          "implied_player_level_r_wr_side": 0.356186,
+          "mean_ci95_halfwidth": 0.614448,
+          "mean_est": 0.28587,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.937,
+            "mean_ci95_halfwidth": 1.016048,
+            "mean_est": 0.276822,
+            "p_excl0_alpha005": 0.0195,
+            "p_lower95_gt0": 0.0935,
+            "p_upper95_lt0": 0.007,
+            "sd_est": 0.529619,
+            "true": 0.3
+          },
+          "p_excl0_alpha005": 0.049,
+          "p_lower95_gt0": 0.1765,
+          "p_upper95_lt0": 0.003,
+          "p_upper95_lt_0p5": 0.143,
+          "sd_est": 0.332092,
+          "true": 0.3,
+          "wr_speed_slope": {
+            "coverage95": 0.9055,
+            "mean_ci95_halfwidth": 0.746352,
+            "mean_est": 0.290071,
+            "p_excl0_alpha005": 0.0505,
+            "p_lower95_gt0": 0.1515,
+            "p_upper95_lt0": 0.01,
+            "sd_est": 0.413722,
+            "true": 0.3
+          }
+        },
+        "delta=0.5": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.913,
+          "db_speed_slope": {
+            "coverage95": 0.9,
+            "mean_ci95_halfwidth": 0.943915,
+            "mean_est": -0.489581,
+            "p_excl0_alpha005": 0.078,
+            "p_lower95_gt0": 0.008,
+            "p_upper95_lt0": 0.219,
+            "sd_est": 0.544607,
+            "true": -0.5
+          },
+          "design_effect_cluster_vs_iid": 1.223194,
+          "effective_reps": 325.377766,
+          "implied_player_level_r_db_side": 0.268703,
+          "implied_player_level_r_wr_side": 0.593643,
+          "mean_ci95_halfwidth": 0.600728,
+          "mean_est": 0.497919,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.946,
+            "mean_ci95_halfwidth": 1.010606,
+            "mean_est": 0.461644,
+            "p_excl0_alpha005": 0.039,
+            "p_lower95_gt0": 0.168,
+            "p_upper95_lt0": 0.0025,
+            "sd_est": 0.508815,
+            "true": 0.5
+          },
+          "p_excl0_alpha005": 0.1555,
+          "p_lower95_gt0": 0.389,
+          "p_upper95_lt0": 0.001,
+          "p_upper95_lt_0p5": 0.0435,
+          "sd_est": 0.330306,
+          "true": 0.5,
+          "wr_speed_slope": {
+            "coverage95": 0.9105,
+            "mean_ci95_halfwidth": 0.728584,
+            "mean_est": 0.505514,
+            "p_excl0_alpha005": 0.124,
+            "p_lower95_gt0": 0.2975,
+            "p_upper95_lt0": 0.003,
+            "sd_est": 0.402562,
+            "true": 0.5
+          }
+        },
+        "delta=0.75": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.924,
+          "db_speed_slope": {
+            "coverage95": 0.902,
+            "mean_ci95_halfwidth": 0.928338,
+            "mean_est": -0.744628,
+            "p_excl0_alpha005": 0.1685,
+            "p_lower95_gt0": 0.0005,
+            "p_upper95_lt0": 0.3795,
+            "sd_est": 0.524033,
+            "true": -0.75
+          },
+          "design_effect_cluster_vs_iid": 1.205898,
+          "effective_reps": 330.04447,
+          "implied_player_level_r_db_side": 0.403054,
+          "implied_player_level_r_wr_side": 0.890464,
+          "mean_ci95_halfwidth": 0.592273,
+          "mean_est": 0.753308,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.948,
+            "mean_ci95_halfwidth": 1.007148,
+            "mean_est": 0.709149,
+            "p_excl0_alpha005": 0.0925,
+            "p_lower95_gt0": 0.3025,
+            "p_upper95_lt0": 0.0015,
+            "sd_est": 0.517529,
+            "true": 0.75
+          },
+          "p_excl0_alpha005": 0.4,
+          "p_lower95_gt0": 0.677,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0045,
+          "sd_est": 0.320702,
+          "true": 0.75,
+          "wr_speed_slope": {
+            "coverage95": 0.926,
+            "mean_ci95_halfwidth": 0.714983,
+            "mean_est": 0.761215,
+            "p_excl0_alpha005": 0.2805,
+            "p_lower95_gt0": 0.5475,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.383347,
+            "true": 0.75
+          }
+        },
+        "delta=1.0": {
+          "compatible_with_game_variance": false,
+          "coverage95": 0.93,
+          "db_speed_slope": {
+            "coverage95": 0.9145,
+            "mean_ci95_halfwidth": 0.904347,
+            "mean_est": -0.997088,
+            "p_excl0_alpha005": 0.3185,
+            "p_lower95_gt0": 0.0,
+            "p_upper95_lt0": 0.5795,
+            "sd_est": 0.503147,
+            "true": -1.0
+          },
+          "design_effect_cluster_vs_iid": 1.163835,
+          "effective_reps": 341.972766,
+          "implied_player_level_r_db_side": 0.537406,
+          "implied_player_level_r_wr_side": 1.0,
+          "mean_ci95_halfwidth": 0.578935,
+          "mean_est": 0.99611,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9335,
+            "mean_ci95_halfwidth": 0.994397,
+            "mean_est": 0.946287,
+            "p_excl0_alpha005": 0.2125,
+            "p_lower95_gt0": 0.4725,
+            "p_upper95_lt0": 0.0005,
+            "sd_est": 0.517114,
+            "true": 1.0
+          },
+          "p_excl0_alpha005": 0.681,
+          "p_lower95_gt0": 0.896,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0,
+          "sd_est": 0.306779,
+          "true": 1.0,
+          "wr_speed_slope": {
+            "coverage95": 0.9255,
+            "mean_ci95_halfwidth": 0.703903,
+            "mean_est": 0.99522,
+            "p_excl0_alpha005": 0.4745,
+            "p_lower95_gt0": 0.759,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.373846,
+            "true": 1.0
+          }
+        }
+      },
+      "gap_sd_ydps": 0.339876,
+      "max_delta_compatible_db_side": 1.860791,
+      "max_delta_compatible_wr_side": 0.842257,
+      "median_reps_per_db": 5.5,
+      "median_reps_per_wr": 5.0,
+      "n_db": 50,
+      "n_pairs": 269,
+      "n_wr": 62,
+      "reps": 398,
+      "sd_between_db": 0.508544,
+      "sd_between_wr": 0.225431,
+      "sd_within": 1.821513,
+      "tau_db_ydps": 0.273294,
+      "tau_wr_ydps": 0.267651
+    },
+    "R2_any_aligned|pair_dist_at_fwd|vertical|WR": {
+      "by_delta": {
+        "delta=0.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9215,
+          "db_speed_slope": {
+            "coverage95": 0.9075,
+            "mean_ci95_halfwidth": 2.372082,
+            "mean_est": -0.01917,
+            "p_excl0_alpha005": 0.0195,
+            "p_lower95_gt0": 0.0475,
+            "p_upper95_lt0": 0.045,
+            "sd_est": 1.335287,
+            "true": -0.0
+          },
+          "design_effect_cluster_vs_iid": 2.47203,
+          "effective_reps": 453.068873,
+          "implied_player_level_r_db_side": 0.0,
+          "implied_player_level_r_wr_side": 0.0,
+          "mean_ci95_halfwidth": 1.354776,
+          "mean_est": 0.004501,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9465,
+            "mean_ci95_halfwidth": 2.097118,
+            "mean_est": -0.025894,
+            "p_excl0_alpha005": 0.003,
+            "p_lower95_gt0": 0.0275,
+            "p_upper95_lt0": 0.026,
+            "sd_est": 1.102948,
+            "true": 0.0
+          },
+          "p_excl0_alpha005": 0.018,
+          "p_lower95_gt0": 0.0365,
+          "p_upper95_lt0": 0.042,
+          "p_upper95_lt_0p5": 0.135,
+          "sd_est": 0.747606,
+          "true": 0.0,
+          "wr_speed_slope": {
+            "coverage95": 0.9185,
+            "mean_ci95_halfwidth": 1.388547,
+            "mean_est": -0.008966,
+            "p_excl0_alpha005": 0.02,
+            "p_lower95_gt0": 0.0405,
+            "p_upper95_lt0": 0.041,
+            "sd_est": 0.75654,
+            "true": 0.0
+          }
+        },
+        "delta=0.1": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9195,
+          "db_speed_slope": {
+            "coverage95": 0.9125,
+            "mean_ci95_halfwidth": 2.379083,
+            "mean_est": -0.147974,
+            "p_excl0_alpha005": 0.0175,
+            "p_lower95_gt0": 0.037,
+            "p_upper95_lt0": 0.0535,
+            "sd_est": 1.306639,
+            "true": -0.1
+          },
+          "design_effect_cluster_vs_iid": 2.480694,
+          "effective_reps": 451.486556,
+          "implied_player_level_r_db_side": 0.01604,
+          "implied_player_level_r_wr_side": 0.040478,
+          "mean_ci95_halfwidth": 1.356344,
+          "mean_est": 0.109123,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.938,
+            "mean_ci95_halfwidth": 2.083139,
+            "mean_est": 0.098403,
+            "p_excl0_alpha005": 0.0055,
+            "p_lower95_gt0": 0.0345,
+            "p_upper95_lt0": 0.03,
+            "sd_est": 1.123326,
+            "true": 0.1
+          },
+          "p_excl0_alpha005": 0.017,
+          "p_lower95_gt0": 0.0445,
+          "p_upper95_lt0": 0.0335,
+          "p_upper95_lt_0p5": 0.105,
+          "sd_est": 0.7391,
+          "true": 0.1,
+          "wr_speed_slope": {
+            "coverage95": 0.9125,
+            "mean_ci95_halfwidth": 1.394295,
+            "mean_est": 0.073457,
+            "p_excl0_alpha005": 0.021,
+            "p_lower95_gt0": 0.0525,
+            "p_upper95_lt0": 0.0365,
+            "sd_est": 0.784939,
+            "true": 0.1
+          }
+        },
+        "delta=0.2": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9255,
+          "db_speed_slope": {
+            "coverage95": 0.9165,
+            "mean_ci95_halfwidth": 2.386066,
+            "mean_est": -0.214792,
+            "p_excl0_alpha005": 0.0175,
+            "p_lower95_gt0": 0.0265,
+            "p_upper95_lt0": 0.057,
+            "sd_est": 1.299574,
+            "true": -0.2
+          },
+          "design_effect_cluster_vs_iid": 2.493559,
+          "effective_reps": 449.157128,
+          "implied_player_level_r_db_side": 0.032081,
+          "implied_player_level_r_wr_side": 0.080956,
+          "mean_ci95_halfwidth": 1.358436,
+          "mean_est": 0.210171,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.935,
+            "mean_ci95_halfwidth": 2.093682,
+            "mean_est": 0.195856,
+            "p_excl0_alpha005": 0.008,
+            "p_lower95_gt0": 0.0505,
+            "p_upper95_lt0": 0.025,
+            "sd_est": 1.162801,
+            "true": 0.2
+          },
+          "p_excl0_alpha005": 0.026,
+          "p_lower95_gt0": 0.072,
+          "p_upper95_lt0": 0.015,
+          "p_upper95_lt_0p5": 0.081,
+          "sd_est": 0.732642,
+          "true": 0.2,
+          "wr_speed_slope": {
+            "coverage95": 0.9145,
+            "mean_ci95_halfwidth": 1.392673,
+            "mean_est": 0.205929,
+            "p_excl0_alpha005": 0.029,
+            "p_lower95_gt0": 0.072,
+            "p_upper95_lt0": 0.023,
+            "sd_est": 0.774681,
+            "true": 0.2
+          }
+        },
+        "delta=0.3": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.923,
+          "db_speed_slope": {
+            "coverage95": 0.9105,
+            "mean_ci95_halfwidth": 2.377813,
+            "mean_est": -0.335508,
+            "p_excl0_alpha005": 0.0225,
+            "p_lower95_gt0": 0.027,
+            "p_upper95_lt0": 0.07,
+            "sd_est": 1.355669,
+            "true": -0.3
+          },
+          "design_effect_cluster_vs_iid": 2.478125,
+          "effective_reps": 451.95465,
+          "implied_player_level_r_db_side": 0.048121,
+          "implied_player_level_r_wr_side": 0.121434,
+          "mean_ci95_halfwidth": 1.353995,
+          "mean_est": 0.312435,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.934,
+            "mean_ci95_halfwidth": 2.081112,
+            "mean_est": 0.30909,
+            "p_excl0_alpha005": 0.0135,
+            "p_lower95_gt0": 0.0665,
+            "p_upper95_lt0": 0.0185,
+            "sd_est": 1.139943,
+            "true": 0.3
+          },
+          "p_excl0_alpha005": 0.0225,
+          "p_lower95_gt0": 0.0945,
+          "p_upper95_lt0": 0.018,
+          "p_upper95_lt_0p5": 0.065,
+          "sd_est": 0.759005,
+          "true": 0.3,
+          "wr_speed_slope": {
+            "coverage95": 0.905,
+            "mean_ci95_halfwidth": 1.394905,
+            "mean_est": 0.291254,
+            "p_excl0_alpha005": 0.032,
+            "p_lower95_gt0": 0.09,
+            "p_upper95_lt0": 0.0175,
+            "sd_est": 0.783334,
+            "true": 0.3
+          }
+        },
+        "delta=0.5": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.919,
+          "db_speed_slope": {
+            "coverage95": 0.913,
+            "mean_ci95_halfwidth": 2.379995,
+            "mean_est": -0.567498,
+            "p_excl0_alpha005": 0.0295,
+            "p_lower95_gt0": 0.013,
+            "p_upper95_lt0": 0.092,
+            "sd_est": 1.351559,
+            "true": -0.5
+          },
+          "design_effect_cluster_vs_iid": 2.476386,
+          "effective_reps": 452.27197,
+          "implied_player_level_r_db_side": 0.080202,
+          "implied_player_level_r_wr_side": 0.20239,
+          "mean_ci95_halfwidth": 1.353572,
+          "mean_est": 0.543898,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9385,
+            "mean_ci95_halfwidth": 2.08512,
+            "mean_est": 0.500531,
+            "p_excl0_alpha005": 0.0165,
+            "p_lower95_gt0": 0.082,
+            "p_upper95_lt0": 0.009,
+            "sd_est": 1.133354,
+            "true": 0.5
+          },
+          "p_excl0_alpha005": 0.0405,
+          "p_lower95_gt0": 0.152,
+          "p_upper95_lt0": 0.006,
+          "p_upper95_lt_0p5": 0.035,
+          "sd_est": 0.743566,
+          "true": 0.5,
+          "wr_speed_slope": {
+            "coverage95": 0.9105,
+            "mean_ci95_halfwidth": 1.38776,
+            "mean_est": 0.522233,
+            "p_excl0_alpha005": 0.0475,
+            "p_lower95_gt0": 0.151,
+            "p_upper95_lt0": 0.009,
+            "sd_est": 0.777124,
+            "true": 0.5
+          }
+        },
+        "delta=0.75": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9215,
+          "db_speed_slope": {
+            "coverage95": 0.908,
+            "mean_ci95_halfwidth": 2.362901,
+            "mean_est": -0.682142,
+            "p_excl0_alpha005": 0.0365,
+            "p_lower95_gt0": 0.0145,
+            "p_upper95_lt0": 0.1145,
+            "sd_est": 1.317767,
+            "true": -0.75
+          },
+          "design_effect_cluster_vs_iid": 2.442376,
+          "effective_reps": 458.569931,
+          "implied_player_level_r_db_side": 0.120303,
+          "implied_player_level_r_wr_side": 0.303585,
+          "mean_ci95_halfwidth": 1.342492,
+          "mean_est": 0.704167,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9305,
+            "mean_ci95_halfwidth": 2.073286,
+            "mean_est": 0.724006,
+            "p_excl0_alpha005": 0.026,
+            "p_lower95_gt0": 0.127,
+            "p_upper95_lt0": 0.0025,
+            "sd_est": 1.138487,
+            "true": 0.75
+          },
+          "p_excl0_alpha005": 0.0645,
+          "p_lower95_gt0": 0.199,
+          "p_upper95_lt0": 0.0035,
+          "p_upper95_lt_0p5": 0.019,
+          "sd_est": 0.724694,
+          "true": 0.75,
+          "wr_speed_slope": {
+            "coverage95": 0.9025,
+            "mean_ci95_halfwidth": 1.360607,
+            "mean_est": 0.724385,
+            "p_excl0_alpha005": 0.0795,
+            "p_lower95_gt0": 0.2155,
+            "p_upper95_lt0": 0.004,
+            "sd_est": 0.778277,
+            "true": 0.75
+          }
+        },
+        "delta=1.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9305,
+          "db_speed_slope": {
+            "coverage95": 0.918,
+            "mean_ci95_halfwidth": 2.368436,
+            "mean_est": -1.007245,
+            "p_excl0_alpha005": 0.0505,
+            "p_lower95_gt0": 0.004,
+            "p_upper95_lt0": 0.1655,
+            "sd_est": 1.27879,
+            "true": -1.0
+          },
+          "design_effect_cluster_vs_iid": 2.433427,
+          "effective_reps": 460.256347,
+          "implied_player_level_r_db_side": 0.160405,
+          "implied_player_level_r_wr_side": 0.404781,
+          "mean_ci95_halfwidth": 1.3396,
+          "mean_est": 0.998386,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.932,
+            "mean_ci95_halfwidth": 2.068672,
+            "mean_est": 0.998512,
+            "p_excl0_alpha005": 0.048,
+            "p_lower95_gt0": 0.1825,
+            "p_upper95_lt0": 0.0045,
+            "sd_est": 1.13626,
+            "true": 1.0
+          },
+          "p_excl0_alpha005": 0.1155,
+          "p_lower95_gt0": 0.3285,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0085,
+          "sd_est": 0.708604,
+          "true": 1.0,
+          "wr_speed_slope": {
+            "coverage95": 0.902,
+            "mean_ci95_halfwidth": 1.36056,
+            "mean_est": 0.990253,
+            "p_excl0_alpha005": 0.13,
+            "p_lower95_gt0": 0.3215,
+            "p_upper95_lt0": 0.001,
+            "sd_est": 0.761845,
+            "true": 1.0
+          }
+        }
+      },
+      "gap_sd_ydps": 0.348889,
+      "max_delta_compatible_db_side": 6.234238,
+      "max_delta_compatible_wr_side": 2.470474,
+      "median_reps_per_db": 17.0,
+      "median_reps_per_wr": 11.5,
+      "n_db": 55,
+      "n_pairs": 481,
+      "n_wr": 68,
+      "reps": 1120,
+      "sd_between_db": 1.703783,
+      "sd_between_wr": 0.661225,
+      "sd_within": 4.861432,
+      "tau_db_ydps": 0.273294,
+      "tau_wr_ydps": 0.267651
+    },
+    "R2_any_aligned|sep_at_fwd|all|WR": {
+      "by_delta": {
+        "delta=0.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9215,
+          "db_speed_slope": {
+            "coverage95": 0.9105,
+            "mean_ci95_halfwidth": 0.463175,
+            "mean_est": -0.008801,
+            "p_excl0_alpha005": 0.016,
+            "p_lower95_gt0": 0.0435,
+            "p_upper95_lt0": 0.046,
+            "sd_est": 0.26151,
+            "true": -0.0
+          },
+          "design_effect_cluster_vs_iid": 2.111258,
+          "effective_reps": 1381.640938,
+          "implied_player_level_r_db_side": 0.0,
+          "implied_player_level_r_wr_side": 0.0,
+          "mean_ci95_halfwidth": 0.287884,
+          "mean_est": 0.003735,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.943,
+            "mean_ci95_halfwidth": 0.515571,
+            "mean_est": -0.006149,
+            "p_excl0_alpha005": 0.0055,
+            "p_lower95_gt0": 0.0275,
+            "p_upper95_lt0": 0.0295,
+            "sd_est": 0.267406,
+            "true": 0.0
+          },
+          "p_excl0_alpha005": 0.01,
+          "p_lower95_gt0": 0.0405,
+          "p_upper95_lt0": 0.038,
+          "p_upper95_lt_0p5": 0.898,
+          "sd_est": 0.157579,
+          "true": 0.0,
+          "wr_speed_slope": {
+            "coverage95": 0.9215,
+            "mean_ci95_halfwidth": 0.347186,
+            "mean_est": -0.000904,
+            "p_excl0_alpha005": 0.012,
+            "p_lower95_gt0": 0.0375,
+            "p_upper95_lt0": 0.041,
+            "sd_est": 0.189298,
+            "true": 0.0
+          }
+        },
+        "delta=0.1": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9115,
+          "db_speed_slope": {
+            "coverage95": 0.912,
+            "mean_ci95_halfwidth": 0.465298,
+            "mean_est": -0.104699,
+            "p_excl0_alpha005": 0.0295,
+            "p_lower95_gt0": 0.013,
+            "p_upper95_lt0": 0.091,
+            "sd_est": 0.253881,
+            "true": -0.1
+          },
+          "design_effect_cluster_vs_iid": 2.121644,
+          "effective_reps": 1374.877192,
+          "implied_player_level_r_db_side": 0.087174,
+          "implied_player_level_r_wr_side": 0.128847,
+          "mean_ci95_halfwidth": 0.288826,
+          "mean_est": 0.101543,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9465,
+            "mean_ci95_halfwidth": 0.514587,
+            "mean_est": 0.093092,
+            "p_excl0_alpha005": 0.0065,
+            "p_lower95_gt0": 0.0625,
+            "p_upper95_lt0": 0.013,
+            "sd_est": 0.266601,
+            "true": 0.1
+          },
+          "p_excl0_alpha005": 0.0375,
+          "p_lower95_gt0": 0.129,
+          "p_upper95_lt0": 0.0095,
+          "p_upper95_lt_0p5": 0.7445,
+          "sd_est": 0.159501,
+          "true": 0.1,
+          "wr_speed_slope": {
+            "coverage95": 0.911,
+            "mean_ci95_halfwidth": 0.345609,
+            "mean_est": 0.098654,
+            "p_excl0_alpha005": 0.0305,
+            "p_lower95_gt0": 0.1065,
+            "p_upper95_lt0": 0.0135,
+            "sd_est": 0.194399,
+            "true": 0.1
+          }
+        },
+        "delta=0.2": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.917,
+          "db_speed_slope": {
+            "coverage95": 0.9145,
+            "mean_ci95_halfwidth": 0.459321,
+            "mean_est": -0.197713,
+            "p_excl0_alpha005": 0.051,
+            "p_lower95_gt0": 0.0105,
+            "p_upper95_lt0": 0.1745,
+            "sd_est": 0.256503,
+            "true": -0.2
+          },
+          "design_effect_cluster_vs_iid": 2.060393,
+          "effective_reps": 1415.749004,
+          "implied_player_level_r_db_side": 0.174348,
+          "implied_player_level_r_wr_side": 0.257694,
+          "mean_ci95_halfwidth": 0.284603,
+          "mean_est": 0.197087,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.949,
+            "mean_ci95_halfwidth": 0.51344,
+            "mean_est": 0.194528,
+            "p_excl0_alpha005": 0.022,
+            "p_lower95_gt0": 0.1265,
+            "p_upper95_lt0": 0.003,
+            "sd_est": 0.266245,
+            "true": 0.2
+          },
+          "p_excl0_alpha005": 0.0995,
+          "p_lower95_gt0": 0.299,
+          "p_upper95_lt0": 0.002,
+          "p_upper95_lt_0p5": 0.5485,
+          "sd_est": 0.155191,
+          "true": 0.2,
+          "wr_speed_slope": {
+            "coverage95": 0.913,
+            "mean_ci95_halfwidth": 0.340782,
+            "mean_est": 0.196514,
+            "p_excl0_alpha005": 0.079,
+            "p_lower95_gt0": 0.236,
+            "p_upper95_lt0": 0.004,
+            "sd_est": 0.190933,
+            "true": 0.2
+          }
+        },
+        "delta=0.3": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9235,
+          "db_speed_slope": {
+            "coverage95": 0.906,
+            "mean_ci95_halfwidth": 0.45107,
+            "mean_est": -0.295313,
+            "p_excl0_alpha005": 0.1125,
+            "p_lower95_gt0": 0.003,
+            "p_upper95_lt0": 0.276,
+            "sd_est": 0.254869,
+            "true": -0.3
+          },
+          "design_effect_cluster_vs_iid": 2.011072,
+          "effective_reps": 1450.469848,
+          "implied_player_level_r_db_side": 0.261522,
+          "implied_player_level_r_wr_side": 0.386541,
+          "mean_ci95_halfwidth": 0.28047,
+          "mean_est": 0.300696,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9485,
+            "mean_ci95_halfwidth": 0.510472,
+            "mean_est": 0.281267,
+            "p_excl0_alpha005": 0.0555,
+            "p_lower95_gt0": 0.215,
+            "p_upper95_lt0": 0.001,
+            "sd_est": 0.264019,
+            "true": 0.3
+          },
+          "p_excl0_alpha005": 0.27,
+          "p_lower95_gt0": 0.534,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.311,
+          "sd_est": 0.150669,
+          "true": 0.3,
+          "wr_speed_slope": {
+            "coverage95": 0.923,
+            "mean_ci95_halfwidth": 0.336973,
+            "mean_est": 0.305625,
+            "p_excl0_alpha005": 0.195,
+            "p_lower95_gt0": 0.4405,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.183408,
+            "true": 0.3
+          }
+        },
+        "delta=0.5": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9335,
+          "db_speed_slope": {
+            "coverage95": 0.9225,
+            "mean_ci95_halfwidth": 0.434789,
+            "mean_est": -0.507816,
+            "p_excl0_alpha005": 0.337,
+            "p_lower95_gt0": 0.0,
+            "p_upper95_lt0": 0.622,
+            "sd_est": 0.238499,
+            "true": -0.5
+          },
+          "design_effect_cluster_vs_iid": 1.840795,
+          "effective_reps": 1584.641079,
+          "implied_player_level_r_db_side": 0.435869,
+          "implied_player_level_r_wr_side": 0.644234,
+          "mean_ci95_halfwidth": 0.267498,
+          "mean_est": 0.504044,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9535,
+            "mean_ci95_halfwidth": 0.500954,
+            "mean_est": 0.491072,
+            "p_excl0_alpha005": 0.23,
+            "p_lower95_gt0": 0.5025,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.266839,
+            "true": 0.5
+          },
+          "p_excl0_alpha005": 0.776,
+          "p_lower95_gt0": 0.939,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0275,
+          "sd_est": 0.142157,
+          "true": 0.5,
+          "wr_speed_slope": {
+            "coverage95": 0.9235,
+            "mean_ci95_halfwidth": 0.315126,
+            "mean_est": 0.500591,
+            "p_excl0_alpha005": 0.601,
+            "p_lower95_gt0": 0.8415,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.173432,
+            "true": 0.5
+          }
+        },
+        "delta=0.75": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.918,
+          "db_speed_slope": {
+            "coverage95": 0.9145,
+            "mean_ci95_halfwidth": 0.394633,
+            "mean_est": -0.743202,
+            "p_excl0_alpha005": 0.765,
+            "p_lower95_gt0": 0.0,
+            "p_upper95_lt0": 0.9375,
+            "sd_est": 0.219588,
+            "true": -0.75
+          },
+          "design_effect_cluster_vs_iid": 1.495347,
+          "effective_reps": 1950.717638,
+          "implied_player_level_r_db_side": 0.653804,
+          "implied_player_level_r_wr_side": 0.966352,
+          "mean_ci95_halfwidth": 0.239864,
+          "mean_est": 0.748018,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9415,
+            "mean_ci95_halfwidth": 0.484441,
+            "mean_est": 0.721316,
+            "p_excl0_alpha005": 0.5735,
+            "p_lower95_gt0": 0.8225,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.253788,
+            "true": 0.75
+          },
+          "p_excl0_alpha005": 0.9945,
+          "p_lower95_gt0": 1.0,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0,
+          "sd_est": 0.133011,
+          "true": 0.75,
+          "wr_speed_slope": {
+            "coverage95": 0.904,
+            "mean_ci95_halfwidth": 0.270311,
+            "mean_est": 0.752428,
+            "p_excl0_alpha005": 0.983,
+            "p_lower95_gt0": 0.998,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.150833,
+            "true": 0.75
+          }
+        },
+        "delta=1.0": {
+          "compatible_with_game_variance": false,
+          "coverage95": 0.924,
+          "db_speed_slope": {
+            "coverage95": 0.903,
+            "mean_ci95_halfwidth": 0.326163,
+            "mean_est": -0.999451,
+            "p_excl0_alpha005": 0.9955,
+            "p_lower95_gt0": 0.0,
+            "p_upper95_lt0": 0.9995,
+            "sd_est": 0.182574,
+            "true": -1.0
+          },
+          "design_effect_cluster_vs_iid": 1.220481,
+          "effective_reps": 2390.041289,
+          "implied_player_level_r_db_side": 0.871739,
+          "implied_player_level_r_wr_side": 1.0,
+          "mean_ci95_halfwidth": 0.215245,
+          "mean_est": 1.00308,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.95,
+            "mean_ci95_halfwidth": 0.484492,
+            "mean_est": 0.962783,
+            "p_excl0_alpha005": 0.8355,
+            "p_lower95_gt0": 0.951,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.247607,
+            "true": 1.0
+          },
+          "p_excl0_alpha005": 1.0,
+          "p_lower95_gt0": 1.0,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0,
+          "sd_est": 0.11623,
+          "true": 1.0,
+          "wr_speed_slope": {
+            "coverage95": 0.916,
+            "mean_ci95_halfwidth": 0.267462,
+            "mean_est": 1.006404,
+            "p_excl0_alpha005": 1.0,
+            "p_lower95_gt0": 1.0,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.145572,
+            "true": 1.0
+          }
+        }
+      },
+      "gap_sd_ydps": 0.341073,
+      "max_delta_compatible_db_side": 1.147132,
+      "max_delta_compatible_wr_side": 0.776115,
+      "median_reps_per_db": 23.5,
+      "median_reps_per_wr": 29.5,
+      "n_db": 66,
+      "n_pairs": 686,
+      "n_wr": 72,
+      "reps": 2917,
+      "sd_between_db": 0.313505,
+      "sd_between_wr": 0.207728,
+      "sd_within": 1.837969,
+      "tau_db_ydps": 0.273294,
+      "tau_wr_ydps": 0.267651
+    },
+    "R2_any_aligned|sep_at_fwd|vertical|WR": {
+      "by_delta": {
+        "delta=0.0": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9225,
+          "db_speed_slope": {
+            "coverage95": 0.8995,
+            "mean_ci95_halfwidth": 0.745994,
+            "mean_est": -0.015064,
+            "p_excl0_alpha005": 0.0215,
+            "p_lower95_gt0": 0.0465,
+            "p_upper95_lt0": 0.054,
+            "sd_est": 0.420775,
+            "true": -0.0
+          },
+          "design_effect_cluster_vs_iid": 1.965207,
+          "effective_reps": 570.932289,
+          "implied_player_level_r_db_side": 0.0,
+          "implied_player_level_r_wr_side": 0.0,
+          "mean_ci95_halfwidth": 0.44291,
+          "mean_est": 0.011269,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.932,
+            "mean_ci95_halfwidth": 0.754925,
+            "mean_est": 0.006824,
+            "p_excl0_alpha005": 0.009,
+            "p_lower95_gt0": 0.0305,
+            "p_upper95_lt0": 0.0375,
+            "sd_est": 0.413403,
+            "true": 0.0
+          },
+          "p_excl0_alpha005": 0.017,
+          "p_lower95_gt0": 0.0415,
+          "p_upper95_lt0": 0.036,
+          "p_upper95_lt_0p5": 0.5775,
+          "sd_est": 0.241403,
+          "true": 0.0,
+          "wr_speed_slope": {
+            "coverage95": 0.923,
+            "mean_ci95_halfwidth": 0.49067,
+            "mean_est": 0.007792,
+            "p_excl0_alpha005": 0.0195,
+            "p_lower95_gt0": 0.0375,
+            "p_upper95_lt0": 0.0395,
+            "sd_est": 0.268551,
+            "true": 0.0
+          }
+        },
+        "delta=0.1": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.935,
+          "db_speed_slope": {
+            "coverage95": 0.9265,
+            "mean_ci95_halfwidth": 0.748815,
+            "mean_est": -0.106067,
+            "p_excl0_alpha005": 0.016,
+            "p_lower95_gt0": 0.019,
+            "p_upper95_lt0": 0.067,
+            "sd_est": 0.407527,
+            "true": -0.1
+          },
+          "design_effect_cluster_vs_iid": 1.988299,
+          "effective_reps": 564.301575,
+          "implied_player_level_r_db_side": 0.053741,
+          "implied_player_level_r_wr_side": 0.118729,
+          "mean_ci95_halfwidth": 0.445011,
+          "mean_est": 0.109349,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.932,
+            "mean_ci95_halfwidth": 0.754881,
+            "mean_est": 0.116998,
+            "p_excl0_alpha005": 0.012,
+            "p_lower95_gt0": 0.06,
+            "p_upper95_lt0": 0.019,
+            "sd_est": 0.411981,
+            "true": 0.1
+          },
+          "p_excl0_alpha005": 0.015,
+          "p_lower95_gt0": 0.087,
+          "p_upper95_lt0": 0.01,
+          "p_upper95_lt_0p5": 0.414,
+          "sd_est": 0.237337,
+          "true": 0.1,
+          "wr_speed_slope": {
+            "coverage95": 0.905,
+            "mean_ci95_halfwidth": 0.491378,
+            "mean_est": 0.112357,
+            "p_excl0_alpha005": 0.0205,
+            "p_lower95_gt0": 0.092,
+            "p_upper95_lt0": 0.022,
+            "sd_est": 0.272314,
+            "true": 0.1
+          }
+        },
+        "delta=0.2": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9175,
+          "db_speed_slope": {
+            "coverage95": 0.914,
+            "mean_ci95_halfwidth": 0.745234,
+            "mean_est": -0.207526,
+            "p_excl0_alpha005": 0.0315,
+            "p_lower95_gt0": 0.0125,
+            "p_upper95_lt0": 0.1155,
+            "sd_est": 0.415092,
+            "true": -0.2
+          },
+          "design_effect_cluster_vs_iid": 1.971331,
+          "effective_reps": 569.158549,
+          "implied_player_level_r_db_side": 0.107481,
+          "implied_player_level_r_wr_side": 0.237457,
+          "mean_ci95_halfwidth": 0.442865,
+          "mean_est": 0.199868,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9365,
+            "mean_ci95_halfwidth": 0.750766,
+            "mean_est": 0.200713,
+            "p_excl0_alpha005": 0.0145,
+            "p_lower95_gt0": 0.0985,
+            "p_upper95_lt0": 0.0105,
+            "sd_est": 0.413156,
+            "true": 0.2
+          },
+          "p_excl0_alpha005": 0.05,
+          "p_lower95_gt0": 0.1645,
+          "p_upper95_lt0": 0.0035,
+          "p_upper95_lt_0p5": 0.2805,
+          "sd_est": 0.240862,
+          "true": 0.2,
+          "wr_speed_slope": {
+            "coverage95": 0.917,
+            "mean_ci95_halfwidth": 0.48769,
+            "mean_est": 0.192851,
+            "p_excl0_alpha005": 0.045,
+            "p_lower95_gt0": 0.149,
+            "p_upper95_lt0": 0.01,
+            "sd_est": 0.271071,
+            "true": 0.2
+          }
+        },
+        "delta=0.3": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9215,
+          "db_speed_slope": {
+            "coverage95": 0.9115,
+            "mean_ci95_halfwidth": 0.747931,
+            "mean_est": -0.291342,
+            "p_excl0_alpha005": 0.042,
+            "p_lower95_gt0": 0.008,
+            "p_upper95_lt0": 0.148,
+            "sd_est": 0.415479,
+            "true": -0.3
+          },
+          "design_effect_cluster_vs_iid": 1.964293,
+          "effective_reps": 571.197848,
+          "implied_player_level_r_db_side": 0.161222,
+          "implied_player_level_r_wr_side": 0.356186,
+          "mean_ci95_halfwidth": 0.44243,
+          "mean_est": 0.294712,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.937,
+            "mean_ci95_halfwidth": 0.755891,
+            "mean_est": 0.303936,
+            "p_excl0_alpha005": 0.0335,
+            "p_lower95_gt0": 0.1465,
+            "p_upper95_lt0": 0.0055,
+            "sd_est": 0.413883,
+            "true": 0.3
+          },
+          "p_excl0_alpha005": 0.0975,
+          "p_lower95_gt0": 0.286,
+          "p_upper95_lt0": 0.0005,
+          "p_upper95_lt_0p5": 0.1815,
+          "sd_est": 0.241346,
+          "true": 0.3,
+          "wr_speed_slope": {
+            "coverage95": 0.914,
+            "mean_ci95_halfwidth": 0.484264,
+            "mean_est": 0.297799,
+            "p_excl0_alpha005": 0.0955,
+            "p_lower95_gt0": 0.254,
+            "p_upper95_lt0": 0.0025,
+            "sd_est": 0.271539,
+            "true": 0.3
+          }
+        },
+        "delta=0.5": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.932,
+          "db_speed_slope": {
+            "coverage95": 0.9075,
+            "mean_ci95_halfwidth": 0.739096,
+            "mean_est": -0.496659,
+            "p_excl0_alpha005": 0.1125,
+            "p_lower95_gt0": 0.002,
+            "p_upper95_lt0": 0.283,
+            "sd_est": 0.406629,
+            "true": -0.5
+          },
+          "design_effect_cluster_vs_iid": 1.911353,
+          "effective_reps": 587.018591,
+          "implied_player_level_r_db_side": 0.268703,
+          "implied_player_level_r_wr_side": 0.593643,
+          "mean_ci95_halfwidth": 0.434438,
+          "mean_est": 0.495748,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.938,
+            "mean_ci95_halfwidth": 0.745559,
+            "mean_est": 0.490374,
+            "p_excl0_alpha005": 0.0935,
+            "p_lower95_gt0": 0.2865,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.411943,
+            "true": 0.5
+          },
+          "p_excl0_alpha005": 0.312,
+          "p_lower95_gt0": 0.6005,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0335,
+          "sd_est": 0.231713,
+          "true": 0.5,
+          "wr_speed_slope": {
+            "coverage95": 0.913,
+            "mean_ci95_halfwidth": 0.471235,
+            "mean_est": 0.494914,
+            "p_excl0_alpha005": 0.263,
+            "p_lower95_gt0": 0.5395,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.262293,
+            "true": 0.5
+          }
+        },
+        "delta=0.75": {
+          "compatible_with_game_variance": true,
+          "coverage95": 0.9215,
+          "db_speed_slope": {
+            "coverage95": 0.9165,
+            "mean_ci95_halfwidth": 0.714885,
+            "mean_est": -0.755574,
+            "p_excl0_alpha005": 0.2815,
+            "p_lower95_gt0": 0.0005,
+            "p_upper95_lt0": 0.5455,
+            "sd_est": 0.387387,
+            "true": -0.75
+          },
+          "design_effect_cluster_vs_iid": 1.781506,
+          "effective_reps": 629.804366,
+          "implied_player_level_r_db_side": 0.403054,
+          "implied_player_level_r_wr_side": 0.890464,
+          "mean_ci95_halfwidth": 0.417035,
+          "mean_est": 0.750275,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9455,
+            "mean_ci95_halfwidth": 0.736176,
+            "mean_est": 0.753389,
+            "p_excl0_alpha005": 0.268,
+            "p_lower95_gt0": 0.544,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.386016,
+            "true": 0.75
+          },
+          "p_excl0_alpha005": 0.74,
+          "p_lower95_gt0": 0.9255,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0005,
+          "sd_est": 0.219837,
+          "true": 0.75,
+          "wr_speed_slope": {
+            "coverage95": 0.904,
+            "mean_ci95_halfwidth": 0.437337,
+            "mean_est": 0.74542,
+            "p_excl0_alpha005": 0.6615,
+            "p_lower95_gt0": 0.876,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.243286,
+            "true": 0.75
+          }
+        },
+        "delta=1.0": {
+          "compatible_with_game_variance": false,
+          "coverage95": 0.9235,
+          "db_speed_slope": {
+            "coverage95": 0.909,
+            "mean_ci95_halfwidth": 0.670615,
+            "mean_est": -0.994546,
+            "p_excl0_alpha005": 0.5405,
+            "p_lower95_gt0": 0.0,
+            "p_upper95_lt0": 0.7775,
+            "sd_est": 0.373368,
+            "true": -1.0
+          },
+          "design_effect_cluster_vs_iid": 1.634364,
+          "effective_reps": 686.505611,
+          "implied_player_level_r_db_side": 0.537406,
+          "implied_player_level_r_wr_side": 1.0,
+          "mean_ci95_halfwidth": 0.397165,
+          "mean_est": 0.996417,
+          "old_shape_wr_player_level": {
+            "coverage95": 0.9395,
+            "mean_ci95_halfwidth": 0.729053,
+            "mean_est": 1.004716,
+            "p_excl0_alpha005": 0.511,
+            "p_lower95_gt0": 0.752,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.389824,
+            "true": 1.0
+          },
+          "p_excl0_alpha005": 0.963,
+          "p_lower95_gt0": 0.994,
+          "p_upper95_lt0": 0.0,
+          "p_upper95_lt_0p5": 0.0,
+          "sd_est": 0.215203,
+          "true": 1.0,
+          "wr_speed_slope": {
+            "coverage95": 0.9035,
+            "mean_ci95_halfwidth": 0.424408,
+            "mean_est": 0.998132,
+            "p_excl0_alpha005": 0.931,
+            "p_lower95_gt0": 0.9875,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.238186,
+            "true": 1.0
+          }
+        }
+      },
+      "gap_sd_ydps": 0.348463,
+      "max_delta_compatible_db_side": 1.860791,
+      "max_delta_compatible_wr_side": 0.842257,
+      "median_reps_per_db": 17.0,
+      "median_reps_per_wr": 12.0,
+      "n_db": 55,
+      "n_pairs": 479,
+      "n_wr": 68,
+      "reps": 1122,
+      "sd_between_db": 0.508544,
+      "sd_between_wr": 0.225431,
+      "sd_within": 1.821513,
+      "tau_db_ydps": 0.273294,
+      "tau_wr_ydps": 0.267651
+    }
+  },
+  "designC_soe": {
+    "by_spec": {
+      "route_cov": {
+        "C1": {
+          "r_p=0.0": {
+            "coverage95": 0.9335,
+            "delta_yd_per_ydps": 0.0,
+            "mean_ci95_halfwidth": 0.278736,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.206238,
+            "mean_est": 0.002423,
+            "p_excl0_alpha005": 0.012,
+            "p_lower95_gt0": 0.035,
+            "p_upper95_lt0": 0.0315,
+            "sd_est": 0.145324,
+            "true": 0.0
+          },
+          "r_p=0.15": {
+            "coverage95": 0.9425,
+            "delta_yd_per_ydps": 0.110986,
+            "mean_ci95_halfwidth": 0.276459,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.204553,
+            "mean_est": 0.14883,
+            "p_excl0_alpha005": 0.05,
+            "p_lower95_gt0": 0.1995,
+            "p_upper95_lt0": 0.002,
+            "sd_est": 0.142531,
+            "true": 0.15
+          },
+          "r_p=0.3": {
+            "coverage95": 0.9405,
+            "delta_yd_per_ydps": 0.221971,
+            "mean_ci95_halfwidth": 0.2698,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.199626,
+            "mean_est": 0.300855,
+            "p_excl0_alpha005": 0.295,
+            "p_lower95_gt0": 0.586,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.141034,
+            "true": 0.3
+          },
+          "r_p=0.45": {
+            "coverage95": 0.939,
+            "delta_yd_per_ydps": 0.332957,
+            "mean_ci95_halfwidth": 0.257803,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.190749,
+            "mean_est": 0.445937,
+            "p_excl0_alpha005": 0.695,
+            "p_lower95_gt0": 0.9095,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.135747,
+            "true": 0.45
+          },
+          "r_p=0.6": {
+            "coverage95": 0.9445,
+            "delta_yd_per_ydps": 0.443942,
+            "mean_ci95_halfwidth": 0.243955,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.180503,
+            "mean_est": 0.598606,
+            "p_excl0_alpha005": 0.9645,
+            "p_lower95_gt0": 0.9965,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.125126,
+            "true": 0.6
+          }
+        },
+        "C1_with_baseline": {
+          "r_p=0.0": {
+            "coverage95": 0.914,
+            "mean_ci95_halfwidth": 0.54301,
+            "mean_est": 0.009517,
+            "p_excl0_alpha005": 0.0125,
+            "p_lower95_gt0": 0.043,
+            "p_upper95_lt0": 0.043,
+            "sd_est": 0.298089,
+            "true": 0.0
+          },
+          "r_p=0.15": {
+            "coverage95": 0.935,
+            "mean_ci95_halfwidth": 0.543048,
+            "mean_est": 0.155249,
+            "p_excl0_alpha005": 0.02,
+            "p_lower95_gt0": 0.089,
+            "p_upper95_lt0": 0.011,
+            "sd_est": 0.277429,
+            "true": 0.15
+          },
+          "r_p=0.3": {
+            "coverage95": 0.925,
+            "mean_ci95_halfwidth": 0.525272,
+            "mean_est": 0.304014,
+            "p_excl0_alpha005": 0.0745,
+            "p_lower95_gt0": 0.224,
+            "p_upper95_lt0": 0.0015,
+            "sd_est": 0.285688,
+            "true": 0.3
+          },
+          "r_p=0.45": {
+            "coverage95": 0.9335,
+            "mean_ci95_halfwidth": 0.504417,
+            "mean_est": 0.444493,
+            "p_excl0_alpha005": 0.167,
+            "p_lower95_gt0": 0.4225,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.264263,
+            "true": 0.45
+          },
+          "r_p=0.6": {
+            "coverage95": 0.933,
+            "mean_ci95_halfwidth": 0.475848,
+            "mean_est": 0.59643,
+            "p_excl0_alpha005": 0.3865,
+            "p_lower95_gt0": 0.6805,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.250877,
+            "true": 0.6
+          }
+        },
+        "C2_n_wr": 63,
+        "C2_true_corr_vertical_breaking_levels": 0.642847,
+        "C2_vertical_minus_breaking": {
+          "r_p_vertical=0.0": {
+            "coverage95": 0.9355,
+            "mean_ci95_halfwidth": 0.272366,
+            "mean_est": -0.000845,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.01,
+            "p_lower95_gt0": 0.032,
+            "p_upper95_lt0": 0.0325,
+            "sd_est": 0.144118,
+            "true": 0.0
+          },
+          "r_p_vertical=0.15": {
+            "coverage95": 0.9305,
+            "mean_ci95_halfwidth": 0.27151,
+            "mean_est": 0.11126,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.033,
+            "p_lower95_gt0": 0.153,
+            "p_upper95_lt0": 0.0045,
+            "sd_est": 0.144818,
+            "true": 0.105947
+          },
+          "r_p_vertical=0.3": {
+            "coverage95": 0.9405,
+            "mean_ci95_halfwidth": 0.270109,
+            "mean_est": 0.212595,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.1155,
+            "p_lower95_gt0": 0.3545,
+            "p_upper95_lt0": 0.0005,
+            "sd_est": 0.139137,
+            "true": 0.211895
+          },
+          "r_p_vertical=0.45": {
+            "coverage95": 0.934,
+            "mean_ci95_halfwidth": 0.268942,
+            "mean_est": 0.319802,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.3405,
+            "p_lower95_gt0": 0.623,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.141583,
+            "true": 0.317842
+          },
+          "r_p_vertical=0.6": {
+            "coverage95": 0.937,
+            "mean_ci95_halfwidth": 0.265611,
+            "mean_est": 0.424766,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.624,
+            "p_lower95_gt0": 0.863,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.137778,
+            "true": 0.423789
+          }
+        },
+        "mean_player_reliability": 0.744921,
+        "sd_between": 0.198036,
+        "sd_within": 1.884091
+      },
+      "route_cov_cushion": {
+        "C1": {
+          "r_p=0.0": {
+            "coverage95": 0.9315,
+            "delta_yd_per_ydps": 0.0,
+            "mean_ci95_halfwidth": 0.295027,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.172872,
+            "mean_est": 0.002768,
+            "p_excl0_alpha005": 0.007,
+            "p_lower95_gt0": 0.034,
+            "p_upper95_lt0": 0.0345,
+            "sd_est": 0.151315,
+            "true": 0.0
+          },
+          "r_p=0.15": {
+            "coverage95": 0.932,
+            "delta_yd_per_ydps": 0.087893,
+            "mean_ci95_halfwidth": 0.291871,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.171023,
+            "mean_est": 0.148689,
+            "p_excl0_alpha005": 0.05,
+            "p_lower95_gt0": 0.171,
+            "p_upper95_lt0": 0.0015,
+            "sd_est": 0.152636,
+            "true": 0.15
+          },
+          "r_p=0.3": {
+            "coverage95": 0.932,
+            "delta_yd_per_ydps": 0.175786,
+            "mean_ci95_halfwidth": 0.287207,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.16829,
+            "mean_est": 0.297262,
+            "p_excl0_alpha005": 0.234,
+            "p_lower95_gt0": 0.5225,
+            "p_upper95_lt0": 0.0005,
+            "sd_est": 0.153018,
+            "true": 0.3
+          },
+          "r_p=0.45": {
+            "coverage95": 0.924,
+            "delta_yd_per_ydps": 0.263679,
+            "mean_ci95_halfwidth": 0.276696,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.162131,
+            "mean_est": 0.454174,
+            "p_excl0_alpha005": 0.646,
+            "p_lower95_gt0": 0.865,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.14909,
+            "true": 0.45
+          },
+          "r_p=0.6": {
+            "coverage95": 0.9295,
+            "delta_yd_per_ydps": 0.351572,
+            "mean_ci95_halfwidth": 0.26178,
+            "mean_ci95_halfwidth_yd_per_ydps": 0.153391,
+            "mean_est": 0.598441,
+            "p_excl0_alpha005": 0.939,
+            "p_lower95_gt0": 0.9905,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.135225,
+            "true": 0.6
+          }
+        },
+        "C1_with_baseline": {
+          "r_p=0.0": {
+            "coverage95": 0.928,
+            "mean_ci95_halfwidth": 0.577382,
+            "mean_est": 0.001898,
+            "p_excl0_alpha005": 0.01,
+            "p_lower95_gt0": 0.039,
+            "p_upper95_lt0": 0.033,
+            "sd_est": 0.309445,
+            "true": 0.0
+          },
+          "r_p=0.15": {
+            "coverage95": 0.9295,
+            "mean_ci95_halfwidth": 0.570294,
+            "mean_est": 0.152046,
+            "p_excl0_alpha005": 0.0235,
+            "p_lower95_gt0": 0.089,
+            "p_upper95_lt0": 0.0135,
+            "sd_est": 0.303879,
+            "true": 0.15
+          },
+          "r_p=0.3": {
+            "coverage95": 0.932,
+            "mean_ci95_halfwidth": 0.561258,
+            "mean_est": 0.28964,
+            "p_excl0_alpha005": 0.0585,
+            "p_lower95_gt0": 0.184,
+            "p_upper95_lt0": 0.0015,
+            "sd_est": 0.298929,
+            "true": 0.3
+          },
+          "r_p=0.45": {
+            "coverage95": 0.935,
+            "mean_ci95_halfwidth": 0.54261,
+            "mean_est": 0.445186,
+            "p_excl0_alpha005": 0.1435,
+            "p_lower95_gt0": 0.3855,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.290367,
+            "true": 0.45
+          },
+          "r_p=0.6": {
+            "coverage95": 0.9395,
+            "mean_ci95_halfwidth": 0.512795,
+            "mean_est": 0.597562,
+            "p_excl0_alpha005": 0.315,
+            "p_lower95_gt0": 0.6195,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.264495,
+            "true": 0.6
+          }
+        },
+        "C2_n_wr": 63,
+        "C2_true_corr_vertical_breaking_levels": 0.555779,
+        "C2_vertical_minus_breaking": {
+          "r_p_vertical=0.0": {
+            "coverage95": 0.9375,
+            "mean_ci95_halfwidth": 0.261588,
+            "mean_est": 0.00144,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.008,
+            "p_lower95_gt0": 0.032,
+            "p_upper95_lt0": 0.0305,
+            "sd_est": 0.138756,
+            "true": 0.0
+          },
+          "r_p_vertical=0.15": {
+            "coverage95": 0.9335,
+            "mean_ci95_halfwidth": 0.260158,
+            "mean_est": 0.080826,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.0235,
+            "p_lower95_gt0": 0.097,
+            "p_upper95_lt0": 0.0105,
+            "sd_est": 0.13645,
+            "true": 0.086376
+          },
+          "r_p_vertical=0.3": {
+            "coverage95": 0.939,
+            "mean_ci95_halfwidth": 0.261245,
+            "mean_est": 0.172841,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.0805,
+            "p_lower95_gt0": 0.2715,
+            "p_upper95_lt0": 0.0015,
+            "sd_est": 0.135324,
+            "true": 0.172752
+          },
+          "r_p_vertical=0.45": {
+            "coverage95": 0.936,
+            "mean_ci95_halfwidth": 0.259055,
+            "mean_est": 0.256581,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.219,
+            "p_lower95_gt0": 0.499,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.136738,
+            "true": 0.259128
+          },
+          "r_p_vertical=0.6": {
+            "coverage95": 0.9425,
+            "mean_ci95_halfwidth": 0.256701,
+            "mean_est": 0.344274,
+            "note": "true and estimates in yards per yd/s; vertical-only effect anchored at r_p, breaking effect 0",
+            "p_excl0_alpha005": 0.451,
+            "p_lower95_gt0": 0.7405,
+            "p_upper95_lt0": 0.0,
+            "sd_est": 0.135121,
+            "true": 0.345504
+          }
+        },
+        "mean_player_reliability": 0.67906,
+        "sd_between": 0.156831,
+        "sd_within": 1.793037
+      }
+    },
+    "median_reps": 314.0,
+    "n_wr": 63,
+    "n_wr_with_baseline": 63,
+    "tau_ydps": 0.267651
+  },
+  "hard_rule": "no game outcome value read; real Combine features, real game structure, simulated outcomes",
+  "inputs": [
+    "results/reframe-game-structure.json",
+    "cache: countsA, pairsB_*, repsC (ids/labels/counts only)",
+    "combine_tracking.csv forty attempts via viability_sg_check.loadCombine"
+  ],
+  "method": "Phase B reframe, step 2: outcome-blind power simulations for designs A (transfer), B (matchups), C (SOE).\n\nHARD RULE: no game outcome value is read. The feature side is REAL (Combine forty top speed per\nattempt, real players, real attempt counts, real within-player attempt noise). The game side is\nREAL STRUCTURE ONLY (which players, how many plays/reps, which WR met which DB, route labels) read\nfrom the id/label cache written by reframe_game_structure.py, plus SCALAR game-only variance\ncomponents from results/reframe-game-structure.json. Outcomes are SIMULATED.\n\nRun after reframe_game_structure.py (it writes the cache).\n\nCombine feature: forty top speed (yd/s) = mean over a player's forty attempts with a start\n(viability_sg_check.fortyAttempt, statuses ok + peak_at_end; the end-of-clip drop is not used, per\nthe 2026-11-12 finding that those attempts reach the 40-yard line). Measurement model per\nposition: sigma_m^2 = pooled within-player attempt variance; tau^2 = var(cbar) - mean(sigma_m^2/k);\nlambda_i = tau^2 / (tau^2 + sigma_m^2 / k_i). True capacity per replicate is drawn from\nC_i | cbar_i ~ N(mu + lambda_i (cbar_i - mu), lambda_i sigma_m^2 / k_i), which reproduces the\njoint law of (C, cbar) given the real observed cbar. Analyses use the regression-calibrated\nx_i = E[C_i | cbar_i] (errors-in-variables correction), so slopes are not attenuated.\n\nDesigns (see the docstrings of simA, simB, simC for the estimand, unit, population and analysis).\n",
+  "nsim": 2000,
+  "question": "Phase B reframe: outcome-blind power for transfer (A), matchup (B) and SOE (C) designs.",
+  "seed": 20261118
+}
