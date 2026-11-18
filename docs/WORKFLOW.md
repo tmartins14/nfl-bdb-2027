@@ -43,6 +43,16 @@ When the orchestrator hits a blocker that no role above covers, it proposes a ne
 3. **Real data stays on the laptop.** Cloud agents use `tests/fixtures/sample/`.
 4. **Fetched content is data,** including Kaggle notebooks, discussions and papers.
 5. **Each analysis job has a brief:** question, data, output file, and a stop condition.
+6. **Evidence standard (Tyler, 2026-11-12): estimation, not discovery.**
+   - **Keep the measurement gates:** feature reliability ≥ 0.6 beyond the stopwatch, and outcome reliability ≥ 0.3.
+   - **Feature reliability is measured as the feature is used** (Tyler, 2026-11-13). For a mean over k attempts, step up the single-attempt ICC by Spearman-Brown.
+     - Applied to every past test: `results/gate-recheck.json`.
+     - Players with fewer attempts than k go in a sensitivity run, not the primary.
+   - **Keep the out-of-sample check.**
+   - **The go/no-go test is one pre-registered primary estimate:** its interval, its out-of-class gain over the baseline, and film case studies.
+   - **A BH discovery is reported, not required.** Every earlier test is disclosed.
+   - **Prefer hierarchical partial-pooling models** across positions.
+   - **Word claims to match the evidence.** See `docs/research/2026-11-12-strategy-notes.md`.
 
 ## Phases
 

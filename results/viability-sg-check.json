@@ -1,0 +1,428 @@
+{
+  "cells": [
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.552239,
+      "combine_resid_icc_ci95": [
+        0.113808,
+        0.723095
+      ],
+      "game_sb": 0.913313,
+      "game_sb_ci95": [
+        0.859623,
+        0.94962
+      ],
+      "group": "WR",
+      "k": 6,
+      "mde_observed_partial_r": 0.750996,
+      "n_combine_group_players": 77,
+      "n_combine_qualified": 34,
+      "n_combine_two_attempts": 34,
+      "n_game_qualified": 54,
+      "n_overlap": 23,
+      "n_overlap_by_draft_year": {
+        "2023": 6,
+        "2024": 9,
+        "2025": 8
+      },
+      "population": "drafted",
+      "true_r_needed": 1.057461,
+      "viable": false
+    },
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.613276,
+      "combine_resid_icc_ci95": [
+        0.15764,
+        0.71729
+      ],
+      "game_sb": 0.692596,
+      "game_sb_ci95": [
+        0.50003,
+        0.834912
+      ],
+      "group": "DB",
+      "k": 6,
+      "mde_observed_partial_r": 0.766609,
+      "n_combine_group_players": 97,
+      "n_combine_qualified": 33,
+      "n_combine_two_attempts": 33,
+      "n_game_qualified": 63,
+      "n_overlap": 22,
+      "n_overlap_by_draft_year": {
+        "2023": 8,
+        "2024": 11,
+        "2025": 3
+      },
+      "population": "drafted",
+      "true_r_needed": 1.176267,
+      "viable": false
+    },
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "pos_WR",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.601173,
+      "combine_resid_icc_ci95": [
+        0.370441,
+        0.703997
+      ],
+      "game_sb": 0.813261,
+      "game_sb_ci95": [
+        0.716408,
+        0.880933
+      ],
+      "group": "WR+DB",
+      "k": 7,
+      "mde_observed_partial_r": 0.548892,
+      "n_combine_group_players": 174,
+      "n_combine_qualified": 67,
+      "n_combine_two_attempts": 67,
+      "n_game_qualified": 117,
+      "n_overlap": 45,
+      "n_overlap_by_draft_year": {
+        "2023": 14,
+        "2024": 20,
+        "2025": 11
+      },
+      "population": "drafted",
+      "true_r_needed": 0.785004,
+      "viable": false
+    },
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.656433,
+      "combine_resid_icc_ci95": [
+        0.309376,
+        0.791822
+      ],
+      "game_sb": 0.924245,
+      "game_sb_ci95": [
+        0.880738,
+        0.953525
+      ],
+      "group": "WR",
+      "k": 7,
+      "mde_observed_partial_r": 0.72221,
+      "n_combine_group_players": 107,
+      "n_combine_qualified": 46,
+      "n_combine_two_attempts": 46,
+      "n_game_qualified": 62,
+      "n_overlap": 26,
+      "n_overlap_by_draft_year": {
+        "2023": 8,
+        "2024": 10,
+        "2025": 8
+      },
+      "population": "all",
+      "true_r_needed": 0.927203,
+      "viable": false
+    },
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.604487,
+      "combine_resid_icc_ci95": [
+        0.215985,
+        0.714122
+      ],
+      "game_sb": 0.685533,
+      "game_sb_ci95": [
+        0.496911,
+        0.822468
+      ],
+      "group": "DB",
+      "k": 7,
+      "mde_observed_partial_r": 0.750996,
+      "n_combine_group_players": 122,
+      "n_combine_qualified": 42,
+      "n_combine_two_attempts": 42,
+      "n_game_qualified": 68,
+      "n_overlap": 24,
+      "n_overlap_by_draft_year": {
+        "2023": 9,
+        "2024": 12,
+        "2025": 3
+      },
+      "population": "all",
+      "true_r_needed": 1.166622,
+      "viable": false
+    },
+    {
+      "combine_covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "pos_WR",
+        "year_2024",
+        "year_2025"
+      ],
+      "combine_resid_icc": 0.645268,
+      "combine_resid_icc_ci95": [
+        0.443523,
+        0.73135
+      ],
+      "game_sb": 0.829425,
+      "game_sb_ci95": [
+        0.74719,
+        0.890706
+      ],
+      "group": "WR+DB",
+      "k": 8,
+      "mde_observed_partial_r": 0.525789,
+      "n_combine_group_players": 229,
+      "n_combine_qualified": 88,
+      "n_combine_two_attempts": 88,
+      "n_game_qualified": 130,
+      "n_overlap": 50,
+      "n_overlap_by_draft_year": {
+        "2023": 17,
+        "2024": 22,
+        "2025": 11
+      },
+      "population": "all",
+      "true_r_needed": 0.718709,
+      "viable": false
+    }
+  ],
+  "combine_attempt_counts": {
+    "attempts_kept": 615,
+    "attempts_total": 793,
+    "dropped_no_start": 0,
+    "dropped_peak_within_2_frames_of_end": 178,
+    "players_lost_to_drops_vs_no_end_rule_approx": 129,
+    "players_with_any_attempt": 418,
+    "players_with_ge2_kept": 246
+  },
+  "end_of_clip_drops": {
+    "n_clip_ends_before_x50": 0,
+    "n_clip_reaches_x50": 178,
+    "n_dropped": 178,
+    "note": "forty clips start near x=10.7 (min 9.1) so x=50 is the 40-yard line",
+    "x_end_min_max_all_attempts": [
+      50.118535,
+      52.8
+    ],
+    "x_end_min_max_dropped": [
+      50.294011,
+      52.7
+    ]
+  },
+  "game_max_speed_definition": "max of raw s from ball_snap (viability_game.playTracking), not smoothed",
+  "hard_rule": "no game metric joined to a Combine feature; only id sets intersected, counts kept",
+  "method": "Stopwatch Gap settling check: can a Combine forty top-speed residual link to a game speed ceiling?\n\nOutcome-blind. HARD RULE: no game metric is ever joined to a Combine feature. The game side and the\nCombine side are computed separately; only sets of player ids are intersected, and only their counts\nare kept.\n\nRun: uv run python notebooks/viability_sg_check.py\n\nGame side (reuses the play-level tracking table of viability_game.py, so the per-play max speed is\nthat file's definition, which is the max of raw s from ball_snap on):\n- Season ceiling = 95th percentile of per-play max speed within player x season x odd/even week half\n  (at least MIN_SEASON_HALF plays). Second metric: mean peak_accel_1p5s, same layout.\n- z-scored within season x combine_position (odd and even half rows pooled, so both halves share a\n  scale), then averaged over seasons within the half. Pooled WR+DB is therefore within-position.\n- A player qualifies with >= 100 plays and >= 50 in each half (the viability_game.py rule).\n- Reliability = odd/even split-half Pearson, Spearman-Brown, 2,000 player bootstrap (reliability()).\n\nCombine side:\n- Forty attempts: smoothed speed (centred 5-frame mean) from the start frame (viability_combine rule).\n  Attempts with no start are dropped; attempts whose max-speed frame is within 2 frames of the last\n  frame (n - 1 - argmax <= 2) are dropped and counted. First two surviving attempts by time order.\n- Each attempt's top speed is residualised (pooled OLS over both attempts, refit per bootstrap draw)\n  on forty, ten_yd_split, ngs_athleticism_score, draft pick (undrafted = 260) plus an undrafted flag\n  (only when the population has undrafted players), combine_position FE and draft_year FE.\n  Constant columns are dropped, so k is the number of columns actually fitted.\n- Residual ICC(2,1), 2,000 player bootstrap.\n\nCross: n_overlap = size of the id intersection. True r needed = MDE(n_overlap, k) / sqrt(combine_rel\nx game_rel), alpha 0.005 two-sided, 80% power (viability_map.py formula). Viable if <= 0.5.\n",
+  "n_boot": 2000,
+  "n_tracked_game_plays": 237213,
+  "overlap_variants": [
+    {
+      "a_game_sb": 0.913313,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 49,
+        "n_overlap_ids": 49
+      },
+      "a_icc_ci95": [
+        0.420395,
+        0.749245
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.648111,
+      "a_k": 6,
+      "a_true_r_needed": 0.676464,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 36,
+        "n_overlap_ids": 36
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 40,
+        "n_overlap_ids": 40
+      },
+      "group": "WR",
+      "population": "drafted"
+    },
+    {
+      "a_game_sb": 0.692596,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 55,
+        "n_overlap_ids": 55
+      },
+      "a_icc_ci95": [
+        0.595988,
+        0.793964
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.731478,
+      "a_k": 6,
+      "a_true_r_needed": 0.690509,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 43,
+        "n_overlap_ids": 43
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 51,
+        "n_overlap_ids": 51
+      },
+      "group": "DB",
+      "population": "drafted"
+    },
+    {
+      "a_game_sb": 0.813261,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 104,
+        "n_overlap_ids": 104
+      },
+      "a_icc_ci95": [
+        0.595119,
+        0.762102
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.702838,
+      "a_k": 7,
+      "a_true_r_needed": 0.475568,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 79,
+        "n_overlap_ids": 79
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 91,
+        "n_overlap_ids": 91
+      },
+      "group": "WR+DB",
+      "population": "drafted"
+    },
+    {
+      "a_game_sb": 0.924245,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 56,
+        "n_overlap_ids": 56
+      },
+      "a_icc_ci95": [
+        0.438684,
+        0.770204
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.662352,
+      "a_k": 7,
+      "a_true_r_needed": 0.628162,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 42,
+        "n_overlap_ids": 42
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 46,
+        "n_overlap_ids": 46
+      },
+      "group": "WR",
+      "population": "all"
+    },
+    {
+      "a_game_sb": 0.685533,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 58,
+        "n_overlap_ids": 58
+      },
+      "a_icc_ci95": [
+        0.624073,
+        0.801506
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.747573,
+      "a_k": 7,
+      "a_true_r_needed": 0.674477,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 46,
+        "n_overlap_ids": 46
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 54,
+        "n_overlap_ids": 54
+      },
+      "group": "DB",
+      "population": "all"
+    },
+    {
+      "a_game_sb": 0.829425,
+      "a_ge1_attempt_any": {
+        "n_overlap_complete_covariates": 114,
+        "n_overlap_ids": 114
+      },
+      "a_icc_ci95": [
+        0.5997,
+        0.774454
+      ],
+      "a_icc_note": "residual ICC of first two attempts with no end-of-clip drop (variant c set); no ICC exists for players with one attempt",
+      "a_icc_used": 0.709985,
+      "a_k": 8,
+      "a_true_r_needed": 0.449338,
+      "b_ge1_attempt_after_drop": {
+        "n_overlap_complete_covariates": 88,
+        "n_overlap_ids": 88
+      },
+      "c_ge2_attempts_no_end_drop": {
+        "n_overlap_complete_covariates": 100,
+        "n_overlap_ids": 100
+      },
+      "group": "WR+DB",
+      "population": "all"
+    }
+  ],
+  "question": "Stopwatch Gap settling check: reliability and power for forty top-speed residual vs game speed ceiling.",
+  "seed": 20261111,
+  "two_gears_readiness_peak_accel_1p5s_WR_DB": [
+    {
+      "n_game": 117,
+      "population": "drafted",
+      "sb": 0.906075,
+      "sb_ci95": [
+        0.868991,
+        0.93355
+      ]
+    },
+    {
+      "n_game": 130,
+      "population": "all",
+      "sb": 0.905099,
+      "sb_ci95": [
+        0.873352,
+        0.931419
+      ]
+    }
+  ],
+  "viable_threshold_true_r": 0.5
+}

@@ -1,0 +1,344 @@
+{
+  "bh": {
+    "m": 10,
+    "note": "primary p is the two-sided t p; adjusted p is reported, not required",
+    "primary_bh_adjusted_p": 1.0,
+    "prior_source": "results/angle-vsrp.json bh_family.table",
+    "tests": [
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A2"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "B"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Kick-Slide"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Get-Off"
+      },
+      {
+        "bh_adjusted_p": 0.367,
+        "p": 0.0734,
+        "test": "C-prime"
+      },
+      {
+        "bh_adjusted_p": 0.367,
+        "p": 0.043305,
+        "test": "VSP"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Z1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.520714,
+        "test": "R1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.455232,
+        "test": "Pull Burst"
+      }
+    ]
+  },
+  "companion_plain_pressure_rate": {
+    "ci95": [
+      -0.42645,
+      0.292189
+    ],
+    "df": 36,
+    "hypothesis": "negative",
+    "k_realised": 13,
+    "n": 50,
+    "n_boot_finite": 2000,
+    "p_two_sided": 0.658263,
+    "partial_r": -0.07413,
+    "t": -0.446007
+  },
+  "meta": {
+    "baseline_covariates": [
+      "forty",
+      "ten_yd_split",
+      "short_shuttle",
+      "three_cone",
+      "combine_weight",
+      "ngs_athleticism_score",
+      "log_pick"
+    ],
+    "choices_not_fixed_by_prereg": [
+      "pick tiers for the Stage-1 exclusion report: 1-32, 33-96, 97+",
+      "all-OL sensitivity: undrafted OL get a missing-pick indicator (oi mean-fill rule), composite z-scored over all OL",
+      "team fixed effect: dummies for every main team-season level (drop first), pinv fit",
+      "'drops the wording one row' = next row on the ladder 1,2,3,4,6; row 5 stays",
+      "outcome gate is the point split-half Spearman-Brown >= 0.3 in the analysis set",
+      "primary p for BH is the two-sided t p; prior 9 p read from results/angle-vsrp.json",
+      "path and duration extras: mean over the three first clips, z-scored on drafted players with 3 pulls",
+      "pooled n-weighted RMSE = sqrt of the pooled mean squared error across held-out classes"
+    ],
+    "dry_run_true_r_magnitude": 0.2,
+    "hypothesis_primary": "negative partial r (lower adjusted peak pressure probability)",
+    "mode": "dry_run_simulated",
+    "n_boot": 2000,
+    "ngs_tracked_flag": false,
+    "outcome_source": "SIMULATED (dry run), no game outcome read",
+    "seed": 20261111
+  },
+  "primary": {
+    "ci95": [
+      -0.458328,
+      0.254225
+    ],
+    "design_columns": [
+      "forty",
+      "forty_missing",
+      "ten_yd_split",
+      "ten_yd_split_missing",
+      "short_shuttle",
+      "short_shuttle_missing",
+      "three_cone",
+      "three_cone_missing",
+      "combine_weight",
+      "ngs_athleticism_score",
+      "log_pick",
+      "fe_2024",
+      "fe_2025"
+    ],
+    "df": 36,
+    "k_realised": 13,
+    "loco": {
+      "delta_rmse": 0.013733,
+      "delta_rmse_ci95": [
+        -0.160316,
+        0.739327
+      ],
+      "improves": false,
+      "k_train_columns_pull_burst_model": 12,
+      "per_class": {
+        "2023": {
+          "n": 18,
+          "rmse_baseline": 1.180872,
+          "rmse_with_pull_burst": 1.182488
+        },
+        "2024": {
+          "n": 13,
+          "rmse_baseline": 0.970962,
+          "rmse_with_pull_burst": 1.042563
+        },
+        "2025": {
+          "n": 19,
+          "rmse_baseline": 1.079223,
+          "rmse_with_pull_burst": 1.068548
+        }
+      },
+      "rmse_baseline": 1.090742,
+      "rmse_with_pull_burst": 1.104475
+    },
+    "n": 50,
+    "n_boot_finite": 2000,
+    "p_two_sided": 0.455232,
+    "partial_r": -0.124829,
+    "t": -0.754879
+  },
+  "secondary_pass_block_snaps_per_game": {
+    "ci95": [
+      -0.215085,
+      0.34442
+    ],
+    "df": 43,
+    "hypothesis": "positive",
+    "k_realised": 13,
+    "label": "playing time",
+    "n": 57,
+    "n_boot_finite": 2000,
+    "p_two_sided": 0.748624,
+    "partial_r": 0.049124,
+    "t": 0.322517
+  },
+  "sensitivities": [
+    {
+      "ci95": [
+        -0.44787,
+        0.152482
+      ],
+      "df": 41,
+      "k_realised": 8,
+      "n": 50,
+      "n_boot_finite": 2000,
+      "name": "lean_baseline",
+      "p_two_sided": 0.293061,
+      "partial_r": -0.164087,
+      "sign_flipped_vs_primary": false,
+      "t": -1.065105
+    },
+    {
+      "ci95": [
+        -0.463155,
+        0.300219
+      ],
+      "df": 34,
+      "k_realised": 15,
+      "n": 50,
+      "n_boot_finite": 2000,
+      "name": "plus_height_arm_length",
+      "p_two_sided": 0.510458,
+      "partial_r": -0.113333,
+      "sign_flipped_vs_primary": false,
+      "t": -0.665125
+    },
+    {
+      "ci95": [
+        -0.488209,
+        0.252328
+      ],
+      "df": 34,
+      "k_realised": 15,
+      "n": 50,
+      "n_boot_finite": 2000,
+      "name": "plus_clip_path_and_duration",
+      "p_two_sided": 0.45039,
+      "partial_r": -0.129843,
+      "sign_flipped_vs_primary": false,
+      "t": -0.76357
+    },
+    {
+      "ci95": [
+        -0.678049,
+        0.342327
+      ],
+      "df": 27,
+      "k_realised": 22,
+      "n": 50,
+      "n_boot_finite": 2000,
+      "n_players_in_singleton_team_seasons_reference": 32,
+      "n_team_season_levels_with_dummy": 9,
+      "name": "main_team_season_fixed_effect",
+      "note": "team-seasons with 2+ analysis players get a dummy; singletons share the reference",
+      "p_two_sided": 0.188095,
+      "partial_r": -0.251532,
+      "sign_flipped_vs_primary": false,
+      "t": -1.350414
+    },
+    {
+      "ci95": [
+        -0.464611,
+        0.25073
+      ],
+      "df": 36,
+      "k_realised": 14,
+      "n": 51,
+      "n_boot_finite": 2000,
+      "name": "all_ol_FAILS_FEATURE_GATE_0p558",
+      "note": "undrafted OL carry a missing-pick indicator; feature gate on all OL is 0.558",
+      "p_two_sided": 0.472996,
+      "partial_r": -0.119999,
+      "sign_flipped_vs_primary": false,
+      "t": -0.725236
+    },
+    {
+      "ci95": [
+        -0.475445,
+        0.364344
+      ],
+      "df": 28,
+      "k_realised": 13,
+      "n": 42,
+      "n_boot_finite": 2000,
+      "n_risers_in_drafted_ol": 12,
+      "n_risers_in_primary_set": 8,
+      "name": "excluding_exploratory_ol_risers",
+      "p_two_sided": 0.670408,
+      "partial_r": -0.081016,
+      "sign_flipped_vs_primary": false,
+      "t": -0.43011
+    }
+  ],
+  "stage1": {
+    "feature_gate": {
+      "alpha_net_of_baseline": 0.653602,
+      "ci95": [
+        0.447901,
+        0.803492
+      ],
+      "k_realised": 13,
+      "n": 71,
+      "pass": true,
+      "threshold": 0.6
+    },
+    "n_primary": 50,
+    "n_primary_by_class": {
+      "2023": 18,
+      "2024": 13,
+      "2025": 19
+    },
+    "outcome_gate": {
+      "n": 50,
+      "pass": true,
+      "spearman_brown": 0.694625,
+      "split_half_r": 0.532127,
+      "threshold": 0.3
+    },
+    "reports": {
+      "mean_difference_included_minus_excluded": 0.226189,
+      "pool": "drafted OL with all 3 pulls and a usable design row",
+      "pull_burst_excluded": {
+        "mean": -0.159288,
+        "n": 21,
+        "q25_med_q75": [
+          -0.365066,
+          -0.011084,
+          0.452271
+        ],
+        "sd": 0.752814
+      },
+      "pull_burst_included": {
+        "mean": 0.066901,
+        "n": 50,
+        "q25_med_q75": [
+          -0.582905,
+          0.19572,
+          0.646354
+        ],
+        "sd": 0.795654
+      },
+      "tiers_by_pick": {
+        "1-32": {
+          "excluded": 0,
+          "included": 12
+        },
+        "33-96": {
+          "excluded": 3,
+          "included": 18
+        },
+        "97+": {
+          "excluded": 18,
+          "included": 20
+        }
+      }
+    },
+    "stop": false
+  },
+  "wording": {
+    "row": 4,
+    "row_from_primary": 4,
+    "rule": "primary decides; a sensitivity sign flip drops the row one step (1,2,3,4,6 ladder)",
+    "sensitivities_flipping_sign": [],
+    "text": "consistent with, not established; no out-of-class gain",
+    "under_valued_sentence": null
+  }
+}

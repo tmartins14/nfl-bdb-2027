@@ -1,0 +1,858 @@
+{
+  "caveats": [
+    "career data may include playoffs",
+    "starts follow draft capital (handled by the ln(pick) + draft_year expectation)",
+    "97 competition players are missing from the GTM file (413 of 510 matched)",
+    "2025 class has one season; per-season rates are noisy for recent classes",
+    "510 competition players have a group position among DB/DL/OL/WR/TE",
+    "file text treated as data; names appear in movers only"
+  ],
+  "drift_mean": -0.004202,
+  "drift_sd": 0.171007,
+  "groups": {
+    "DB": {
+      "class_counts": {
+        "faller": 19,
+        "late": 16,
+        "none": 10,
+        "riser": 9,
+        "steady": 43
+      },
+      "movers": {
+        "biggest_fallers": [
+          {
+            "name": "Dante Trader",
+            "pick": 155,
+            "post_edp": 256.751137,
+            "pre_edp": 121.11036,
+            "primary_residual": 0.115254,
+            "stock_change": -0.751405
+          },
+          {
+            "name": "Josh Newton",
+            "pick": 149,
+            "post_edp": 152.364706,
+            "pre_edp": 71.99044,
+            "primary_residual": 0.665868,
+            "stock_change": -0.749744
+          },
+          {
+            "name": "Kalen King",
+            "pick": 255,
+            "post_edp": 177.626537,
+            "pre_edp": 87.195049,
+            "primary_residual": -0.390102,
+            "stock_change": -0.711536
+          },
+          {
+            "name": "Jaylin Smith",
+            "pick": 97,
+            "post_edp": 257.0,
+            "pre_edp": 129.76711,
+            "primary_residual": -5.452891,
+            "stock_change": -0.683335
+          },
+          {
+            "name": "Jarvis Brownlee",
+            "pick": 146,
+            "post_edp": 152.456214,
+            "pre_edp": 95.18477,
+            "primary_residual": 5.554424,
+            "stock_change": -0.471057
+          }
+        ],
+        "biggest_risers": [
+          {
+            "name": "Zah Frazier",
+            "pick": 169,
+            "post_edp": 42.874723,
+            "pre_edp": 199.278277,
+            "primary_residual": -2.410946,
+            "stock_change": 1.53642
+          },
+          {
+            "name": "Maxwell Hairston",
+            "pick": 30,
+            "post_edp": 24.43603,
+            "pre_edp": 53.397216,
+            "primary_residual": -8.882723,
+            "stock_change": 0.7817
+          },
+          {
+            "name": "Billy Bowman",
+            "pick": 118,
+            "post_edp": 75.431853,
+            "pre_edp": 136.749637,
+            "primary_residual": -3.379126,
+            "stock_change": 0.594922
+          },
+          {
+            "name": "Deonte Banks",
+            "pick": 24,
+            "post_edp": 24.909715,
+            "pre_edp": 40.579923,
+            "primary_residual": -1.389492,
+            "stock_change": 0.488016
+          },
+          {
+            "name": "Max Melton",
+            "pick": 43,
+            "post_edp": 64.024164,
+            "pre_edp": 102.483246,
+            "primary_residual": -4.643299,
+            "stock_change": 0.470439
+          }
+        ]
+      },
+      "n_drafted": 97,
+      "n_late_entrants": 16,
+      "n_no_pre_no_post": 10,
+      "n_stock_change": 71,
+      "n_with_snapshot_in_file": 87,
+      "pick_vs_market": {
+        "median_abs_ln_pick_minus_post_edp": 0.36158,
+        "median_abs_ln_pick_minus_pre_edp": 0.435548,
+        "n": 71
+      },
+      "primary": {
+        "mean_resid_faller": 0.56987,
+        "mean_resid_faller_ci95": [
+          -0.795478,
+          1.899636
+        ],
+        "mean_resid_late": -1.322815,
+        "mean_resid_late_ci95": [
+          -2.653631,
+          -0.047059
+        ],
+        "mean_resid_riser": 0.060319,
+        "mean_resid_riser_ci95": [
+          -3.098579,
+          3.750735
+        ],
+        "mean_resid_steady": 0.158865,
+        "mean_resid_steady_ci95": [
+          -0.636806,
+          0.945438
+        ],
+        "n_faller": 19,
+        "n_late": 16,
+        "n_riser": 9,
+        "n_steady": 43,
+        "partial_r": -0.111885,
+        "partial_r_ci95": [
+          -0.328405,
+          0.15185
+        ]
+      },
+      "secondary": {
+        "mean_resid_faller": 51.929986,
+        "mean_resid_faller_ci95": [
+          -49.837403,
+          142.77293
+        ],
+        "mean_resid_late": -122.082207,
+        "mean_resid_late_ci95": [
+          -214.445271,
+          -32.115372
+        ],
+        "mean_resid_riser": 27.879485,
+        "mean_resid_riser_ci95": [
+          -153.17796,
+          230.398085
+        ],
+        "mean_resid_steady": 24.372058,
+        "mean_resid_steady_ci95": [
+          -29.451962,
+          79.000814
+        ],
+        "n_faller": 19,
+        "n_late": 16,
+        "n_riser": 9,
+        "n_steady": 43,
+        "partial_r": -0.134361,
+        "partial_r_ci95": [
+          -0.350048,
+          0.141784
+        ]
+      }
+    },
+    "DL": {
+      "class_counts": {
+        "faller": 19,
+        "late": 9,
+        "none": 8,
+        "riser": 6,
+        "steady": 47
+      },
+      "movers": {
+        "biggest_fallers": [
+          {
+            "name": "Jack Sawyer",
+            "pick": 123,
+            "post_edp": 62.180056,
+            "pre_edp": 34.823045,
+            "primary_residual": -1.256816,
+            "stock_change": -0.579755
+          },
+          {
+            "name": "Bralen Trice",
+            "pick": 74,
+            "post_edp": 58.751489,
+            "pre_edp": 35.16429,
+            "primary_residual": -4.0119,
+            "stock_change": -0.513285
+          },
+          {
+            "name": "Keeanu Benton",
+            "pick": 49,
+            "post_edp": 86.674021,
+            "pre_edp": 54.417748,
+            "primary_residual": 6.989288,
+            "stock_change": -0.465464
+          },
+          {
+            "name": "Austin Booker",
+            "pick": 144,
+            "post_edp": 112.705338,
+            "pre_edp": 73.319714,
+            "primary_residual": 2.611073,
+            "stock_change": -0.429947
+          },
+          {
+            "name": "Dylan Horton",
+            "pick": 109,
+            "post_edp": 182.491018,
+            "pre_edp": 123.104882,
+            "primary_residual": -3.794469,
+            "stock_change": -0.393664
+          }
+        ],
+        "biggest_risers": [
+          {
+            "name": "Braden Fiske",
+            "pick": 39,
+            "post_edp": 32.329845,
+            "pre_edp": 68.030662,
+            "primary_residual": 5.945628,
+            "stock_change": 0.743968
+          },
+          {
+            "name": "Donovan Ezeiruaku",
+            "pick": 44,
+            "post_edp": 25.675286,
+            "pre_edp": 44.437734,
+            "primary_residual": 3.465059,
+            "stock_change": 0.54856
+          },
+          {
+            "name": "Myles Cole",
+            "pick": 236,
+            "post_edp": 122.727331,
+            "pre_edp": 210.215538,
+            "primary_residual": -0.313574,
+            "stock_change": 0.538168
+          },
+          {
+            "name": "Cam'Ron Jackson",
+            "pick": 140,
+            "post_edp": 123.142232,
+            "pre_edp": 202.071224,
+            "primary_residual": -1.843993,
+            "stock_change": 0.49528
+          },
+          {
+            "name": "Landon Jackson",
+            "pick": 72,
+            "post_edp": 36.402409,
+            "pre_edp": 56.0194,
+            "primary_residual": -3.964505,
+            "stock_change": 0.431063
+          }
+        ]
+      },
+      "n_drafted": 89,
+      "n_late_entrants": 9,
+      "n_no_pre_no_post": 8,
+      "n_stock_change": 72,
+      "n_with_snapshot_in_file": 81,
+      "pick_vs_market": {
+        "median_abs_ln_pick_minus_post_edp": 0.270434,
+        "median_abs_ln_pick_minus_pre_edp": 0.306737,
+        "n": 72
+      },
+      "primary": {
+        "mean_resid_faller": 2.058832,
+        "mean_resid_faller_ci95": [
+          0.173709,
+          4.097868
+        ],
+        "mean_resid_late": 0.129345,
+        "mean_resid_late_ci95": [
+          -1.804533,
+          2.539843
+        ],
+        "mean_resid_riser": 0.148194,
+        "mean_resid_riser_ci95": [
+          -2.634126,
+          3.411922
+        ],
+        "mean_resid_steady": -0.933585,
+        "mean_resid_steady_ci95": [
+          -1.696916,
+          -0.195451
+        ],
+        "n_faller": 19,
+        "n_late": 9,
+        "n_riser": 6,
+        "n_steady": 47,
+        "partial_r": -0.185221,
+        "partial_r_ci95": [
+          -0.412245,
+          0.033888
+        ]
+      },
+      "secondary": {
+        "mean_resid_faller": 71.674682,
+        "mean_resid_faller_ci95": [
+          -12.997271,
+          159.768178
+        ],
+        "mean_resid_late": 10.737405,
+        "mean_resid_late_ci95": [
+          -105.808242,
+          132.586605
+        ],
+        "mean_resid_riser": -22.535491,
+        "mean_resid_riser_ci95": [
+          -169.375818,
+          120.350568
+        ],
+        "mean_resid_steady": -33.031868,
+        "mean_resid_steady_ci95": [
+          -67.73156,
+          0.526479
+        ],
+        "n_faller": 19,
+        "n_late": 9,
+        "n_riser": 6,
+        "n_steady": 47,
+        "partial_r": -0.135565,
+        "partial_r_ci95": [
+          -0.377323,
+          0.09723
+        ]
+      }
+    },
+    "OL": {
+      "class_counts": {
+        "faller": 11,
+        "late": 9,
+        "none": 11,
+        "riser": 12,
+        "steady": 46
+      },
+      "movers": {
+        "biggest_fallers": [
+          {
+            "name": "Tyler Steen",
+            "pick": 65,
+            "post_edp": 89.344835,
+            "pre_edp": 57.47304,
+            "primary_residual": -1.163815,
+            "stock_change": -0.441187
+          },
+          {
+            "name": "Jack Nelson",
+            "pick": 218,
+            "post_edp": 192.644103,
+            "pre_edp": 127.545341,
+            "primary_residual": -2.684223,
+            "stock_change": -0.412373
+          },
+          {
+            "name": "Ryan Hayes",
+            "pick": 238,
+            "post_edp": 116.096637,
+            "pre_edp": 77.071028,
+            "primary_residual": -2.049523,
+            "stock_change": -0.409695
+          },
+          {
+            "name": "Jalen Rivers",
+            "pick": 153,
+            "post_edp": 152.545656,
+            "pre_edp": 102.101281,
+            "primary_residual": 2.738756,
+            "stock_change": -0.401499
+          },
+          {
+            "name": "Dylan Fairchild",
+            "pick": 81,
+            "post_edp": 148.720346,
+            "pre_edp": 105.036591,
+            "primary_residual": 7.905971,
+            "stock_change": -0.347759
+          }
+        ],
+        "biggest_risers": [
+          {
+            "name": "Armand Membou",
+            "pick": 7,
+            "post_edp": 6.604106,
+            "pre_edp": 22.51281,
+            "primary_residual": -1.000172,
+            "stock_change": 1.226393
+          },
+          {
+            "name": "Tanor Bortolini",
+            "pick": 117,
+            "post_edp": 59.392029,
+            "pre_edp": 151.352399,
+            "primary_residual": 4.959478,
+            "stock_change": 0.935451
+          },
+          {
+            "name": "Caleb Rogers",
+            "pick": 98,
+            "post_edp": 132.816889,
+            "pre_edp": 238.625218,
+            "primary_residual": -0.245433,
+            "stock_change": 0.585923
+          },
+          {
+            "name": "Walter Rouse",
+            "pick": 177,
+            "post_edp": 145.666978,
+            "pre_edp": 210.291608,
+            "primary_residual": -3.696615,
+            "stock_change": 0.367172
+          },
+          {
+            "name": "Darnell Wright",
+            "pick": 10,
+            "post_edp": 24.984324,
+            "pre_edp": 35.783172,
+            "primary_residual": 0.165577,
+            "stock_change": 0.359229
+          }
+        ]
+      },
+      "n_drafted": 89,
+      "n_late_entrants": 9,
+      "n_no_pre_no_post": 11,
+      "n_stock_change": 69,
+      "n_with_snapshot_in_file": 78,
+      "pick_vs_market": {
+        "median_abs_ln_pick_minus_post_edp": 0.304004,
+        "median_abs_ln_pick_minus_pre_edp": 0.348529,
+        "n": 69
+      },
+      "primary": {
+        "mean_resid_faller": 0.65617,
+        "mean_resid_faller_ci95": [
+          -1.722462,
+          2.863296
+        ],
+        "mean_resid_late": -2.901717,
+        "mean_resid_late_ci95": [
+          -4.596982,
+          -1.160312
+        ],
+        "mean_resid_riser": 2.436119,
+        "mean_resid_riser_ci95": [
+          0.141544,
+          4.829324
+        ],
+        "mean_resid_steady": 0.061347,
+        "mean_resid_steady_ci95": [
+          -0.801255,
+          0.860991
+        ],
+        "n_faller": 11,
+        "n_late": 9,
+        "n_riser": 12,
+        "n_steady": 46,
+        "partial_r": 0.096792,
+        "partial_r_ci95": [
+          -0.09708,
+          0.280558
+        ]
+      },
+      "secondary": {
+        "mean_resid_faller": 43.740062,
+        "mean_resid_faller_ci95": [
+          -107.883347,
+          182.011223
+        ],
+        "mean_resid_late": -177.142223,
+        "mean_resid_late_ci95": [
+          -292.769988,
+          -52.630949
+        ],
+        "mean_resid_riser": 128.667169,
+        "mean_resid_riser_ci95": [
+          -17.913193,
+          289.011827
+        ],
+        "mean_resid_steady": 9.954277,
+        "mean_resid_steady_ci95": [
+          -44.524586,
+          60.000106
+        ],
+        "n_faller": 11,
+        "n_late": 9,
+        "n_riser": 12,
+        "n_steady": 46,
+        "partial_r": 0.072087,
+        "partial_r_ci95": [
+          -0.121889,
+          0.261287
+        ]
+      }
+    },
+    "TE": {
+      "class_counts": {
+        "faller": 1,
+        "late": 7,
+        "none": 4,
+        "riser": 4,
+        "steady": 15
+      },
+      "movers": {
+        "biggest_fallers": [
+          {
+            "name": "Oronde Gadsden",
+            "pick": 165,
+            "post_edp": 150.790167,
+            "pre_edp": 113.306064,
+            "primary_residual": 2.522675,
+            "stock_change": -0.285797
+          },
+          {
+            "name": "Tucker Kraft",
+            "pick": 78,
+            "post_edp": 91.749742,
+            "pre_edp": 72.378237,
+            "primary_residual": 3.550283,
+            "stock_change": -0.237159
+          },
+          {
+            "name": "Mitchell Evans",
+            "pick": 163,
+            "post_edp": 184.790081,
+            "pre_edp": 151.454658,
+            "primary_residual": 5.461415,
+            "stock_change": -0.198934
+          },
+          {
+            "name": "Michael Mayer",
+            "pick": 35,
+            "post_edp": 21.836625,
+            "pre_edp": 18.799261,
+            "primary_residual": -0.80851,
+            "stock_change": -0.149771
+          },
+          {
+            "name": "Cade Stover",
+            "pick": 123,
+            "post_edp": 96.009126,
+            "pre_edp": 88.61725,
+            "primary_residual": 3.028489,
+            "stock_change": -0.080117
+          }
+        ],
+        "biggest_risers": [
+          {
+            "name": "Jared Wiley",
+            "pick": 131,
+            "post_edp": 83.087838,
+            "pre_edp": 138.966687,
+            "primary_residual": -3.65498,
+            "stock_change": 0.514336
+          },
+          {
+            "name": "Mason Taylor",
+            "pick": 42,
+            "post_edp": 43.381453,
+            "pre_edp": 64.813757,
+            "primary_residual": -0.350558,
+            "stock_change": 0.401486
+          },
+          {
+            "name": "Terrance Ferguson",
+            "pick": 46,
+            "post_edp": 77.688461,
+            "pre_edp": 115.23891,
+            "primary_residual": -7.893581,
+            "stock_change": 0.394301
+          },
+          {
+            "name": "Zack Kuntz",
+            "pick": 220,
+            "post_edp": 130.145705,
+            "pre_edp": 185.349537,
+            "primary_residual": -2.240984,
+            "stock_change": 0.353589
+          },
+          {
+            "name": "Gunnar Helm",
+            "pick": 120,
+            "post_edp": 83.029617,
+            "pre_edp": 104.405823,
+            "primary_residual": 3.922993,
+            "stock_change": 0.229088
+          }
+        ]
+      },
+      "n_drafted": 31,
+      "n_late_entrants": 7,
+      "n_no_pre_no_post": 4,
+      "n_stock_change": 20,
+      "n_with_snapshot_in_file": 27,
+      "pick_vs_market": {
+        "median_abs_ln_pick_minus_post_edp": 0.341628,
+        "median_abs_ln_pick_minus_pre_edp": 0.293892,
+        "n": 20
+      },
+      "primary": {
+        "mean_resid_faller": 2.522675,
+        "mean_resid_faller_ci95": [
+          0.217919,
+          4.427812
+        ],
+        "mean_resid_late": 0.283255,
+        "mean_resid_late_ci95": [
+          -1.727796,
+          2.463701
+        ],
+        "mean_resid_riser": -3.535026,
+        "mean_resid_riser_ci95": [
+          -6.323712,
+          -0.745274
+        ],
+        "mean_resid_steady": 1.201375,
+        "mean_resid_steady_ci95": [
+          -0.123207,
+          2.479698
+        ],
+        "n_faller": 1,
+        "n_late": 7,
+        "n_riser": 4,
+        "n_steady": 15,
+        "partial_r": -0.423663,
+        "partial_r_ci95": [
+          -0.689633,
+          0.031452
+        ]
+      },
+      "secondary": {
+        "mean_resid_faller": 343.691755,
+        "mean_resid_faller_ci95": [
+          210.592314,
+          423.419814
+        ],
+        "mean_resid_late": 6.506474,
+        "mean_resid_late_ci95": [
+          -107.27513,
+          139.18968
+        ],
+        "mean_resid_riser": -179.787943,
+        "mean_resid_riser_ci95": [
+          -297.474348,
+          -45.26863
+        ],
+        "mean_resid_steady": 47.053559,
+        "mean_resid_steady_ci95": [
+          -24.95212,
+          109.612765
+        ],
+        "n_faller": 1,
+        "n_late": 7,
+        "n_riser": 4,
+        "n_steady": 15,
+        "partial_r": -0.425568,
+        "partial_r_ci95": [
+          -0.729976,
+          0.028467
+        ]
+      }
+    },
+    "WR": {
+      "class_counts": {
+        "faller": 11,
+        "late": 8,
+        "none": 10,
+        "riser": 9,
+        "steady": 39
+      },
+      "movers": {
+        "biggest_fallers": [
+          {
+            "name": "Kayshon Boutte",
+            "pick": 187,
+            "post_edp": 103.326632,
+            "pre_edp": 42.051144,
+            "primary_residual": 4.168888,
+            "stock_change": -0.899009
+          },
+          {
+            "name": "Michael Wilson",
+            "pick": 94,
+            "post_edp": 145.803077,
+            "pre_edp": 77.987307,
+            "primary_residual": 6.66627,
+            "stock_change": -0.625711
+          },
+          {
+            "name": "KeAndre Lambert-Smith",
+            "pick": 158,
+            "post_edp": 204.728878,
+            "pre_edp": 121.583273,
+            "primary_residual": -0.679744,
+            "stock_change": -0.521087
+          },
+          {
+            "name": "Andrei Iosivas",
+            "pick": 206,
+            "post_edp": 143.232953,
+            "pre_edp": 86.246259,
+            "primary_residual": 2.854312,
+            "stock_change": -0.507266
+          },
+          {
+            "name": "Ricky White",
+            "pick": 238,
+            "post_edp": 169.673191,
+            "pre_edp": 106.928421,
+            "primary_residual": -1.189134,
+            "stock_change": -0.461715
+          }
+        ],
+        "biggest_risers": [
+          {
+            "name": "Jimmy Horn",
+            "pick": 208,
+            "post_edp": 149.446892,
+            "pre_edp": 248.552512,
+            "primary_residual": -1.67936,
+            "stock_change": 0.508713
+          },
+          {
+            "name": "Jaylin Lane",
+            "pick": 128,
+            "post_edp": 80.847405,
+            "pre_edp": 134.010784,
+            "primary_residual": 0.554114,
+            "stock_change": 0.505357
+          },
+          {
+            "name": "Dont'e Thornton",
+            "pick": 108,
+            "post_edp": 147.886446,
+            "pre_edp": 245.048994,
+            "primary_residual": 3.935934,
+            "stock_change": 0.505013
+          },
+          {
+            "name": "Xavier Legette",
+            "pick": 32,
+            "post_edp": 40.831969,
+            "pre_edp": 62.663083,
+            "primary_residual": 4.423286,
+            "stock_change": 0.428307
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pick": 20,
+            "post_edp": 13.913179,
+            "pre_edp": 21.329088,
+            "primary_residual": 0.368779,
+            "stock_change": 0.427235
+          }
+        ]
+      },
+      "n_drafted": 77,
+      "n_late_entrants": 8,
+      "n_no_pre_no_post": 10,
+      "n_stock_change": 59,
+      "n_with_snapshot_in_file": 67,
+      "pick_vs_market": {
+        "median_abs_ln_pick_minus_post_edp": 0.362896,
+        "median_abs_ln_pick_minus_pre_edp": 0.445352,
+        "n": 59
+      },
+      "primary": {
+        "mean_resid_faller": 1.285235,
+        "mean_resid_faller_ci95": [
+          -0.611063,
+          3.132699
+        ],
+        "mean_resid_late": 2.527848,
+        "mean_resid_late_ci95": [
+          -0.295477,
+          5.540088
+        ],
+        "mean_resid_riser": -0.189106,
+        "mean_resid_riser_ci95": [
+          -2.153723,
+          1.559225
+        ],
+        "mean_resid_steady": -0.487237,
+        "mean_resid_steady_ci95": [
+          -1.141266,
+          0.193822
+        ],
+        "n_faller": 11,
+        "n_late": 8,
+        "n_riser": 9,
+        "n_steady": 39,
+        "partial_r": -0.189342,
+        "partial_r_ci95": [
+          -0.426143,
+          0.077762
+        ]
+      },
+      "secondary": {
+        "mean_resid_faller": 65.072783,
+        "mean_resid_faller_ci95": [
+          -57.86919,
+          190.631223
+        ],
+        "mean_resid_late": 138.616402,
+        "mean_resid_late_ci95": [
+          -6.685715,
+          286.941605
+        ],
+        "mean_resid_riser": 4.665843,
+        "mean_resid_riser_ci95": [
+          -71.150331,
+          73.454424
+        ],
+        "mean_resid_steady": -30.693357,
+        "mean_resid_steady_ci95": [
+          -66.77498,
+          8.397395
+        ],
+        "n_faller": 11,
+        "n_late": 8,
+        "n_riser": 9,
+        "n_steady": 39,
+        "partial_r": -0.148094,
+        "partial_r_ci95": [
+          -0.363153,
+          0.100466
+        ]
+      }
+    }
+  },
+  "interpretation_rule": "negative partial r = risers underperform their new slot = market OVER-weights the Combine; positive = UNDER-weights; interval covering 0 = no evidence either way",
+  "n_boot": 2000,
+  "n_drift_players": 619,
+  "n_snapshot_players_matched": 413,
+  "question": "Does the draft market over- or under-weight Combine performance, by group?",
+  "seed": 20261111,
+  "threshold_ln": 0.25651,
+  "threshold_multiplier": 1.5,
+  "uses_combine_tracking": false
+}
