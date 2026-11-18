@@ -1,0 +1,253 @@
+{
+  "carry_idset_definition": "SHA-256 of the sorted primary nfl_ids joined by ','",
+  "carry_idset_sha256": "a7fd0b9f05cbdf9930b216ab9daff771c82c1979ba25c0c05d008b2ecddee718",
+  "class_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "feature_reliability_all_combine_ge2": {
+    "TE": {
+      "attempt_sd_ydps": 0.077832,
+      "between_sd_ydps": 0.284378,
+      "icc_ci95": [
+        0.843029,
+        0.966967
+      ],
+      "icc_single_attempt": 0.930312,
+      "k_harmonic_mean": 2.0,
+      "n_players": 32,
+      "passes_gate_0p6": true,
+      "reliability_as_used_SB": 0.963898,
+      "reliability_ci95": [
+        0.91483,
+        0.983206
+      ]
+    },
+    "WR": {
+      "attempt_sd_ydps": 0.096949,
+      "between_sd_ydps": 0.271828,
+      "icc_ci95": [
+        0.816968,
+        0.933125
+      ],
+      "icc_single_attempt": 0.887151,
+      "k_harmonic_mean": 2.0,
+      "n_players": 82,
+      "passes_gate_0p6": true,
+      "reliability_as_used_SB": 0.940201,
+      "reliability_ci95": [
+        0.899265,
+        0.965406
+      ]
+    }
+  },
+  "feature_reliability_primary": {
+    "TE": {
+      "attempt_sd_ydps": 0.086403,
+      "between_sd_ydps": 0.289456,
+      "icc_ci95": [
+        0.765194,
+        0.967849
+      ],
+      "icc_single_attempt": 0.918186,
+      "k_harmonic_mean": 2.0,
+      "n_players": 21,
+      "passes_gate_0p6": true,
+      "reliability_as_used_SB": 0.957348,
+      "reliability_ci95": [
+        0.86698,
+        0.983662
+      ]
+    },
+    "WR": {
+      "attempt_sd_ydps": 0.101597,
+      "between_sd_ydps": 0.280041,
+      "icc_ci95": [
+        0.797171,
+        0.934142
+      ],
+      "icc_single_attempt": 0.883689,
+      "k_harmonic_mean": 2.0,
+      "n_players": 58,
+      "passes_gate_0p6": true,
+      "reliability_as_used_SB": 0.938254,
+      "reliability_ci95": [
+        0.88714,
+        0.96595
+      ]
+    }
+  },
+  "hard_rule": "no game speed value read; game side contributes route counts and id sets only",
+  "lock": "notebooks/prereg_lock.py: requireLocked() then requireHash(lock, 'carry_idset_sha256', ...)",
+  "method": "Speed Carry (test #11, T-Vert): population, feature, outcome and estimation for the pre-registration.\n\nQuestion (pre-written, docs/angles-reframe.md, Tyler 2026-11-18): how much of a receiver's Combine forty\ntop speed shows up as his peak speed on vertical routes in regular-season games, within position?\nTransfer estimand (WORKFLOW rule 1 exception): draft pick and NGS are reported alongside, not partialled\nout in the primary.\n\nSTAGES\n- Stage 0 (default, `main()`): counts, eligibility reconciliation and feature reliability. Combine side and\n  game side are computed separately; only id sets and route COUNTS meet. No game speed value is read\n  (route eligibility uses vmax_route.is_not_null() only). Writes results/speed-carry-stage0.json.\n- `--check-game-side`: builds the game-only outcome tables (no Combine feature loaded) and prints shapes\n  only, to prove the Stage-2 code paths run. Writes nothing.\n- Stage 2 (the join): runs only if prereg_lock.requireLocked() passes (SPEED_CARRY_STAGE2=1, the lock\n  marker docs/prereg/speed-carry.lock exists, notebooks/ and src/ unchanged since its code_commit) AND the\n  rebuilt primary id set hashes to the marker's carry_idset_sha256 (idsetSha: SHA-256 of the sorted primary\n  nfl_ids joined by \",\"; Stage 0 writes it to results/speed-carry-stage0.json). Otherwise it refuses.\n- Game tracking is always rebuilt from raw data (rawDataDir) with reframe_deployment_check.seasonDeploy,\n  pointed at a process-lifetime temporary directory: no cache path outside the repo is read.\n\nDEFINITIONS (pinned)\n- Population: combine_results position WR or TE; all players, drafted or not.\n  Feature eligibility (rule 6, reliability as used): >= 2 usable forty attempts.\n  Game eligibility: >= MIN_VERT REG vertical routes (route_ran in GO/POST/CORNER/WHEEL), 2023-25, play not\n  nullified by penalty, player tracked >= 2 s after the snap, peak speed in the route window defined\n  (vmax_route not null). No line-of-scrimmage requirement (that filter belongs to the deployment\n  sensitivity only, because game tracking holds only Combine players and the LOS proxy needs a tracked\n  Combine interior lineman on the play).\n- Feature: mean forty top speed (yd/s) over usable attempts (viability_sg_check.fortyAttempt statuses ok and\n  peak_at_end; no end-of-clip drop).\n- Outcome: per vertical route, peak raw speed from ball_snap to pass_arrived (snap + 6 s if none); z-scored\n  within season x position over all game-eligible Combine WR/TE routes (fixed scale for every sensitivity);\n  player outcome = mean z over his routes, all seasons pooled.\n- Primary: partial r of feature with outcome given position FE + Combine-class (draft_year) FE; 95% and\n  99.5% percentile player bootstrap (NBOOT, SEED).\n  The 99.5% interval is DESCRIPTIVE (reported for the BH disclosure only; no wording uses it).\n  BH p (family m = 12): two-sided bootstrap p = min(1, 2 min((#{r* <= 0} + 1)/(B + 1), (#{r* >= 0} + 1)/(B + 1))).\n- Secondary: rho = r / sqrt(rel_x * rel_y), both reliabilities method-of-moments on the same FE residual\n  scale, re-estimated inside every bootstrap draw. No OLS slope claim.\n- Descriptive only: SD ratio (true between-player game SD in yd/s / true Combine SD, Combine variance taken\n  after class FE within position) per position.\n- Rule-1 quantities (reported, not partialled): partial r of log pick (undrafted = 260, undrafted flag in\n  the design) and of NGS athleticism score with the outcome, same FE, 95% bootstrap intervals.\n- Named metric (Stage 2 only), speedCarry(): Speed Carry_i = ybar_i - fitted ybar_i from the primary OLS of\n  the player outcome on position FE + class FE + the position-standardised Combine feature\n  zc_i = (cbar_i - position mean) / position SD. Positive = reaches more game speed than his Combine speed\n  and class predict (over-carry); in outcome z units. zc_i is reported next to it.\n- Wording rows: see WORDING (claims of carrying use the lower bound of r; claims bounding carry use the\n  upper bound of rho, the less flattering scale for each claim). Sign-flip rule (finalRow): if the point r\n  of any of the sensitivities one_attempt_added, drafted_only, rookie_season_only, deployment_adjusted has\n  the opposite sign to the primary point r, the row drops one step: R1->R2, R2->R4, R3->R5, R4->R5,\n  R5 and R6 stay. The Stopwatch Gap version never triggers it. Both raw and final rows are reported.\n",
+  "pooled_attempt_sd_ydps": {
+    "TE": 0.077832,
+    "WR": 0.096949
+  },
+  "populations": {
+    "primary": {
+      "by_position": {
+        "TE": 21,
+        "WR": 58
+      },
+      "by_position_class": {
+        "TE|2023": 8,
+        "TE|2024": 8,
+        "TE|2025": 5,
+        "WR|2023": 24,
+        "WR|2024": 17,
+        "WR|2025": 17
+      },
+      "drafted": 70,
+      "median_routes_by_position": {
+        "TE": 53.0,
+        "WR": 115.5
+      },
+      "total": 79
+    },
+    "sens_deployment_adjusted (G2 routes >= 10)": {
+      "by_position": {
+        "TE": 17,
+        "WR": 47
+      },
+      "by_position_class": {
+        "TE|2023": 7,
+        "TE|2024": 6,
+        "TE|2025": 4,
+        "WR|2023": 19,
+        "WR|2024": 15,
+        "WR|2025": 13
+      },
+      "drafted": 57,
+      "median_routes_by_position": {
+        "TE": 53.0,
+        "WR": 131.0
+      },
+      "total": 64
+    },
+    "sens_drafted_only": {
+      "by_position": {
+        "TE": 18,
+        "WR": 52
+      },
+      "by_position_class": {
+        "TE|2023": 7,
+        "TE|2024": 6,
+        "TE|2025": 5,
+        "WR|2023": 20,
+        "WR|2024": 16,
+        "WR|2025": 16
+      },
+      "drafted": 70,
+      "median_routes_by_position": {
+        "TE": 59.0,
+        "WR": 119.5
+      },
+      "total": 70
+    },
+    "sens_one_attempt_added": {
+      "by_position": {
+        "TE": 23,
+        "WR": 68
+      },
+      "by_position_class": {
+        "TE|2023": 8,
+        "TE|2024": 10,
+        "TE|2025": 5,
+        "WR|2023": 26,
+        "WR|2024": 24,
+        "WR|2025": 18
+      },
+      "drafted": 81,
+      "median_routes_by_position": {
+        "TE": 47.0,
+        "WR": 126.0
+      },
+      "total": 91
+    },
+    "sens_rookie_season_only": {
+      "by_position": {
+        "TE": 19,
+        "WR": 54
+      },
+      "by_position_class": {
+        "TE|2023": 7,
+        "TE|2024": 7,
+        "TE|2025": 5,
+        "WR|2023": 22,
+        "WR|2024": 15,
+        "WR|2025": 17
+      },
+      "drafted": 67,
+      "median_routes_by_position": {
+        "TE": 55.0,
+        "WR": 119.5
+      },
+      "total": 73
+    },
+    "sens_stopwatch_gap_covariates_complete": {
+      "by_position": {
+        "TE": 21,
+        "WR": 58
+      },
+      "by_position_class": {
+        "TE|2023": 8,
+        "TE|2024": 8,
+        "TE|2025": 5,
+        "WR|2023": 24,
+        "WR|2024": 17,
+        "WR|2025": 17
+      },
+      "drafted": 70,
+      "median_routes_by_position": {
+        "TE": 53.0,
+        "WR": 115.5
+      },
+      "total": 79
+    }
+  },
+  "question": "Speed Carry (test #11) Stage 0: eligibility, counts and feature reliability. No outcome read.",
+  "reconciliation_counts_players_ge10_vertical": {
+    "G0_structure_def (long_enough; any vmax_route) | any_combine": {
+      "TE": 26,
+      "WR": 76
+    },
+    "G0_structure_def (long_enough; any vmax_route) | forty_ge1": {
+      "TE": 23,
+      "WR": 68
+    },
+    "G0_structure_def (long_enough; any vmax_route) | forty_ge2": {
+      "TE": 21,
+      "WR": 58
+    },
+    "G0_structure_def (long_enough; any vmax_route) | routes_WR_TE": 15360,
+    "G1_pinned (+ vmax_route not null) | any_combine": {
+      "TE": 26,
+      "WR": 76
+    },
+    "G1_pinned (+ vmax_route not null) | forty_ge1": {
+      "TE": 23,
+      "WR": 68
+    },
+    "G1_pinned (+ vmax_route not null) | forty_ge2": {
+      "TE": 21,
+      "WR": 58
+    },
+    "G1_pinned (+ vmax_route not null) | routes_WR_TE": 15360,
+    "G2_deployment_def (+ LOS/sideline/lat/yards_to_go non-null) | any_combine": {
+      "TE": 21,
+      "WR": 61
+    },
+    "G2_deployment_def (+ LOS/sideline/lat/yards_to_go non-null) | forty_ge1": {
+      "TE": 18,
+      "WR": 54
+    },
+    "G2_deployment_def (+ LOS/sideline/lat/yards_to_go non-null) | forty_ge2": {
+      "TE": 17,
+      "WR": 47
+    },
+    "G2_deployment_def (+ LOS/sideline/lat/yards_to_go non-null) | routes_WR_TE": 9939
+  },
+  "seed": 20261118
+}

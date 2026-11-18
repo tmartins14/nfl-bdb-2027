@@ -1,0 +1,161 @@
+{
+  "attempts_per_player": {
+    "db_median_k": 2.0,
+    "wr_median_k": 2.0
+  },
+  "bootstrap_reps": 999,
+  "by_route": {
+    "CORNER": 200,
+    "CROSS": 277,
+    "FLAT": 40,
+    "GO": 435,
+    "HITCH": 340,
+    "IN": 243,
+    "OUT": 225,
+    "POST": 182,
+    "SCREEN": 35,
+    "SLANT": 159
+  },
+  "by_route_group": {
+    "breaking": {
+      "max_reps_per_db": 97,
+      "max_reps_per_pair": 18,
+      "max_reps_per_wr": 66,
+      "median_reps_per_db": 13.0,
+      "median_reps_per_pair": 2.0,
+      "median_reps_per_wr": 13.0,
+      "n_db": 54,
+      "n_pairs": 354,
+      "n_wr": 55,
+      "reps": 967
+    },
+    "other": {
+      "max_reps_per_db": 34,
+      "max_reps_per_pair": 7,
+      "max_reps_per_wr": 22,
+      "median_reps_per_db": 4.0,
+      "median_reps_per_pair": 1.0,
+      "median_reps_per_wr": 5.0,
+      "n_db": 49,
+      "n_pairs": 210,
+      "n_wr": 51,
+      "reps": 352
+    },
+    "vertical": {
+      "max_reps_per_db": 73,
+      "max_reps_per_pair": 17,
+      "max_reps_per_wr": 62,
+      "median_reps_per_db": 15.0,
+      "median_reps_per_pair": 2.0,
+      "median_reps_per_wr": 10.0,
+      "n_db": 47,
+      "n_pairs": 343,
+      "n_wr": 58,
+      "reps": 817
+    }
+  },
+  "by_season": {
+    "2023": {
+      "max_reps_per_db": 49,
+      "max_reps_per_pair": 26,
+      "max_reps_per_wr": 31,
+      "median_reps_per_db": 6.0,
+      "median_reps_per_pair": 2.0,
+      "median_reps_per_wr": 9.5,
+      "n_db": 16,
+      "n_pairs": 50,
+      "n_wr": 20,
+      "reps": 196
+    },
+    "2024": {
+      "max_reps_per_db": 93,
+      "max_reps_per_pair": 25,
+      "max_reps_per_wr": 57,
+      "median_reps_per_db": 21.0,
+      "median_reps_per_pair": 3.0,
+      "median_reps_per_wr": 16.0,
+      "n_db": 32,
+      "n_pairs": 177,
+      "n_wr": 37,
+      "reps": 753
+    },
+    "2025": {
+      "max_reps_per_db": 110,
+      "max_reps_per_pair": 19,
+      "max_reps_per_wr": 74,
+      "median_reps_per_db": 16.0,
+      "median_reps_per_pair": 2.0,
+      "median_reps_per_wr": 20.0,
+      "n_db": 51,
+      "n_pairs": 316,
+      "n_wr": 48,
+      "reps": 1187
+    }
+  },
+  "db_with_lt2_attempts": 6,
+  "feature": {
+    "gap_mean_ydps": 0.048475,
+    "gap_sd_after_route_fe": 0.354216,
+    "gap_sd_ydps": 0.355903,
+    "mean_lambda_db": 0.953232,
+    "mean_lambda_wr": 0.931488,
+    "tau_db": 0.273294,
+    "tau_wr": 0.267651
+  },
+  "h2h_ge1_rep_set_sha256": "2d944701964d2d7d1445fda6f3b921995f648ad97b5ce23ae0d7b067a04c72bc",
+  "h2h_rep_set_sha256": "bdceed9dac12230a560ecf5a3693ea1d6d58d598c253911a760a963ad8775b5d",
+  "hard_rule": "outcome-blind: ids, labels and the Combine feature only; no separation value read",
+  "inference_method": "jack_cgm_t",
+  "method": "Test #12, Speed Exchange Rate (rookie WR vs DB head-to-head): rep builder, feature, estimator.\n\nOUTCOME-BLIND. The default main() writes results/h2h-stage0.json: exact counts only, built from ids,\nlabels and the Combine feature. It never reads a separation value. The outcome join lives in\njoinOutcome(), which refuses unless prereg_lock.requireLocked() passes (SPEED_CARRY_STAGE2=1, lock marker\ndocs/prereg/speed-carry.lock, code unchanged since its code_commit) and runStage2 has matched the rebuilt\nprimary and >=1-attempt rep sets to h2h_rep_set_sha256 / h2h_ge1_rep_set_sha256 in the marker.\nh2h_sim.py imports this module for the SAME estimator and never calls joinOutcome().\n\nPre-registered specification\n- Reps: REG 2023-25 pass plays where a Combine WR and a Combine DB are mutual nearest tracked players at\n  ball_snap, lateral gap <= 2 yd, depth <= 10 yd (rule R2, reframe_game_structure.bPairs), all routes.\n  Reps need separation_at_pass_forward to be non-missing (availability flag only) and both players a\n  Combine forty feature. Unit: rep.\n- Outcome (Stage 2 only): player_play.separation_at_pass_forward of the receiver, in yd (the same column\n  reframe_game_structure uses). Caveat: it is the receiver's separation from the nearest defender of any\n  kind, which may not be the matched DB.\n- Feature: forty top-speed gap = WR cbar - DB cbar, each cbar the mean over the player's usable forty\n  attempts (statuses ok + peak_at_end; reframe_power_sim.loadCombineSpeed). PRIMARY needs both players\n  to have >= 2 usable attempts (WORKFLOW rule 6); the set with >= 1 attempt is a sensitivity.\n- Estimand delta: yd of separation per 1 yd/s of gap, with route fixed effects (OLS, weights 1).\n  Sensitivity: route x season cells.\n- Inference: INFERENCE (chosen in h2h_sim.py by null coverage >= 0.94 in simulation).\n- Pre-written conclusion (conclusionFor), checked in this order: upper95 < 0 -> \"unexpected sign: the slower\n  player's side gains separation\"; lower95 (raw gap) > 0 -> \"speed edge buys separation: delta [CI]\";\n  U < 0.5 where U = max(upper95 on the raw gap, upper95 on the calibrated gap gap_cal) -> \"a 1 yd/s\n  Combine speed edge buys less than U yd of separation\"; otherwise \"no informative bound\".\n- p-value for the BH family: two-sided t p from the jackknife SE with the CI's df (min(WR, DB clusters) - 1).\n- Stage 2 only, report-only sensitivity: add WR-DB gaps in log pick, undrafted flag and NGS score.\n",
+  "primary": {
+    "max_reps_per_db": 204,
+    "max_reps_per_pair": 39,
+    "max_reps_per_wr": 135,
+    "median_reps_per_db": 19.0,
+    "median_reps_per_pair": 3.0,
+    "median_reps_per_wr": 23.0,
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_wr": 61,
+    "reps": 2136
+  },
+  "primary_definition": "both players >= 2 usable forty attempts",
+  "primary_reps_dropped_vs_ge1": 781,
+  "primary_share_dropped_vs_ge1": 0.267741,
+  "question": "Test #12 Speed Exchange Rate: exact Stage 0 counts for the rookie WR vs DB head-to-head.",
+  "rep_set_sha256_note": "sha256 of the sorted int64 (game_id, play_id, nfl_id, db_id) rows of the primary rep set; Stage 2 refuses if its raw rebuild differs",
+  "reps_dropped_no_combine_feature": 1031,
+  "reps_matched_before_feature_filter": {
+    "max_reps_per_db": 231,
+    "max_reps_per_pair": 39,
+    "max_reps_per_wr": 182,
+    "median_reps_per_db": 28.0,
+    "median_reps_per_pair": 3.0,
+    "median_reps_per_wr": 35.5,
+    "n_db": 78,
+    "n_pairs": 907,
+    "n_wr": 82,
+    "reps": 3948
+  },
+  "reps_with_feature_ge1_attempt": {
+    "max_reps_per_db": 214,
+    "max_reps_per_pair": 39,
+    "max_reps_per_wr": 161,
+    "median_reps_per_db": 23.5,
+    "median_reps_per_pair": 3.0,
+    "median_reps_per_wr": 29.5,
+    "n_db": 66,
+    "n_pairs": 686,
+    "n_wr": 72,
+    "reps": 2917
+  },
+  "route_fe_cells": {
+    "min_reps_per_route_x_season": 2,
+    "route_x_season_cells": 30,
+    "route_x_season_cells_lt_5_reps": 1,
+    "routes": 10
+  },
+  "rule": "R2_any_aligned: REG 2023-25, mutual nearest tracked WR/DB at ball_snap, lateral <= 2 yd, depth <= 10 yd, all routes",
+  "seed": 20261118,
+  "wr_with_lt2_attempts": 10
+}
