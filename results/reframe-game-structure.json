@@ -1,0 +1,622 @@
+{
+  "definitions": {
+    "breaking_routes": [
+      "IN",
+      "OUT",
+      "SLANT",
+      "HITCH"
+    ],
+    "explosive_yards": 20,
+    "min_post_snap_s": 2.0,
+    "vertical_routes": [
+      "GO",
+      "POST",
+      "CORNER",
+      "WHEEL"
+    ],
+    "vmax": "max raw s from ball_snap on (viability_game rule)",
+    "vmax_route": "max raw s from ball_snap to pass_arrived (or snap + 6 s if none)"
+  },
+  "designA_counts": {
+    "DB": {
+      "median_explosive": 27.0,
+      "median_plays": 411.0,
+      "median_vertical": 0.0,
+      "players": 95,
+      "players_ge100_plays": 71,
+      "players_ge10_explosive": 69,
+      "players_ge10_vertical": 0,
+      "players_ge20_vertical": 0,
+      "players_ge5_explosive": 76
+    },
+    "DL": {
+      "median_explosive": 0.0,
+      "median_plays": 285.0,
+      "median_vertical": 0.0,
+      "players": 98,
+      "players_ge100_plays": 76,
+      "players_ge10_explosive": 0,
+      "players_ge10_vertical": 0,
+      "players_ge20_vertical": 0,
+      "players_ge5_explosive": 0
+    },
+    "OL": {
+      "median_explosive": 0.0,
+      "median_plays": 742.0,
+      "median_vertical": 0.0,
+      "players": 91,
+      "players_ge100_plays": 69,
+      "players_ge10_explosive": 0,
+      "players_ge10_vertical": 0,
+      "players_ge20_vertical": 0,
+      "players_ge5_explosive": 0
+    },
+    "TE": {
+      "median_explosive": 0.0,
+      "median_plays": 170.0,
+      "median_vertical": 46.0,
+      "players": 33,
+      "players_ge100_plays": 21,
+      "players_ge10_explosive": 0,
+      "players_ge10_vertical": 26,
+      "players_ge20_vertical": 21,
+      "players_ge5_explosive": 0
+    },
+    "WR": {
+      "median_explosive": 0.0,
+      "median_plays": 277.0,
+      "median_vertical": 114.0,
+      "players": 83,
+      "players_ge100_plays": 63,
+      "players_ge10_explosive": 0,
+      "players_ge10_vertical": 76,
+      "players_ge20_vertical": 70,
+      "players_ge5_explosive": 0
+    }
+  },
+  "designA_game_variance_components": {
+    "DB": {
+      "ceiling_p95_between_player_sd": 0.267539,
+      "ceiling_split_half": {
+        "min_per_half": 50,
+        "n_players": 68,
+        "r_half": 0.66211,
+        "sb": 0.79671
+      },
+      "n_ceiling_players": 71,
+      "per_play_vmax": {
+        "icc_single": 0.015929,
+        "median_rows_per_group": 657.0,
+        "n_groups": 71,
+        "n_rows": 62219,
+        "sd_between": 0.203978,
+        "sd_total": 1.61593,
+        "sd_within": 1.603275
+      }
+    },
+    "DB_explosive_split_half": {
+      "min_per_half": 4,
+      "n_players": 67,
+      "r_half": 0.196623,
+      "sb": 0.32863
+    },
+    "DB_explosive_vmax": {
+      "icc_single": 0.019579,
+      "median_rows_per_group": 31.0,
+      "n_groups": 85,
+      "n_rows": 3920,
+      "sd_between": 0.212069,
+      "sd_total": 1.515276,
+      "sd_within": 1.500669
+    },
+    "DL": {
+      "ceiling_p95_between_player_sd": 0.522406,
+      "ceiling_split_half": {
+        "min_per_half": 50,
+        "n_players": 74,
+        "r_half": 0.908768,
+        "sb": 0.952204
+      },
+      "n_ceiling_players": 76,
+      "per_play_vmax": {
+        "icc_single": 0.115355,
+        "median_rows_per_group": 428.5,
+        "n_groups": 76,
+        "n_rows": 48383,
+        "sd_between": 0.487328,
+        "sd_total": 1.43294,
+        "sd_within": 1.34955
+      }
+    },
+    "OL": {
+      "ceiling_p95_between_player_sd": 0.326352,
+      "ceiling_split_half": {
+        "min_per_half": 50,
+        "n_players": 67,
+        "r_half": 0.878489,
+        "sb": 0.935314
+      },
+      "n_ceiling_players": 69,
+      "per_play_vmax": {
+        "icc_single": 0.033596,
+        "median_rows_per_group": 982.0,
+        "n_groups": 69,
+        "n_rows": 80743,
+        "sd_between": 0.191918,
+        "sd_total": 1.046684,
+        "sd_within": 1.029322
+      }
+    },
+    "TE": {
+      "ceiling_p95_between_player_sd": 0.304911,
+      "ceiling_split_half": {
+        "min_per_half": 50,
+        "n_players": 20,
+        "r_half": 0.912419,
+        "sb": 0.954204
+      },
+      "n_ceiling_players": 21,
+      "per_play_vmax": {
+        "icc_single": 0.052149,
+        "median_rows_per_group": 274.0,
+        "n_groups": 21,
+        "n_rows": 7192,
+        "sd_between": 0.263705,
+        "sd_total": 1.152844,
+        "sd_within": 1.124258
+      }
+    },
+    "WR": {
+      "ceiling_p95_between_player_sd": 0.331971,
+      "ceiling_split_half": {
+        "min_per_half": 50,
+        "n_players": 62,
+        "r_half": 0.882787,
+        "sb": 0.937745
+      },
+      "n_ceiling_players": 63,
+      "per_play_vmax": {
+        "icc_single": 0.045007,
+        "median_rows_per_group": 438.0,
+        "n_groups": 63,
+        "n_rows": 34536,
+        "sd_between": 0.28861,
+        "sd_total": 1.359682,
+        "sd_within": 1.329445
+      }
+    },
+    "WR_TE_vertical_vmax_route": {
+      "TE": {
+        "icc_single": 0.06269,
+        "median_rows_per_group": 46.0,
+        "n_groups": 31,
+        "n_rows": 1873,
+        "sd_between": 0.200267,
+        "sd_total": 0.798366,
+        "sd_within": 0.774374
+      },
+      "WR": {
+        "icc_single": 0.069169,
+        "median_rows_per_group": 117.0,
+        "n_groups": 81,
+        "n_rows": 13484,
+        "sd_between": 0.26488,
+        "sd_total": 1.006362,
+        "sd_within": 0.971695
+      }
+    },
+    "WR_vertical_split_half": {
+      "min_per_half": 8,
+      "n_players": 71,
+      "r_half": 0.766881,
+      "sb": 0.868062
+    }
+  },
+  "designB_game_variance_components": {
+    "pair_dist_at_fwd_all": {
+      "by_db": {
+        "icc_single": 0.062695,
+        "median_rows_per_group": 37.0,
+        "n_groups": 76,
+        "n_rows": 4396,
+        "sd_between": 1.31983,
+        "sd_total": 5.266896,
+        "sd_within": 5.103197
+      },
+      "by_off": {
+        "icc_single": 0.016646,
+        "median_rows_per_group": 28.0,
+        "n_groups": 100,
+        "n_rows": 4396,
+        "sd_between": 0.67963,
+        "sd_total": 5.266786,
+        "sd_within": 5.223575
+      }
+    },
+    "pair_dist_at_fwd_vertical": {
+      "by_db": {
+        "icc_single": 0.114197,
+        "median_rows_per_group": 17.0,
+        "n_groups": 65,
+        "n_rows": 1619,
+        "sd_between": 1.703783,
+        "sd_total": 5.034297,
+        "sd_within": 4.745205
+      },
+      "by_off": {
+        "icc_single": 0.01734,
+        "median_rows_per_group": 11.0,
+        "n_groups": 90,
+        "n_rows": 1618,
+        "sd_between": 0.661225,
+        "sd_total": 5.020511,
+        "sd_within": 4.977658
+      }
+    },
+    "sep_at_fwd_all": {
+      "by_db": {
+        "icc_single": 0.028491,
+        "median_rows_per_group": 37.0,
+        "n_groups": 76,
+        "n_rows": 4395,
+        "sd_between": 0.313505,
+        "sd_total": 1.856665,
+        "sd_within": 1.830689
+      },
+      "by_off": {
+        "icc_single": 0.012514,
+        "median_rows_per_group": 28.0,
+        "n_groups": 100,
+        "n_rows": 4395,
+        "sd_between": 0.207728,
+        "sd_total": 1.856689,
+        "sd_within": 1.845249
+      }
+    },
+    "sep_at_fwd_vertical": {
+      "by_db": {
+        "icc_single": 0.074301,
+        "median_rows_per_group": 17.0,
+        "n_groups": 65,
+        "n_rows": 1617,
+        "sd_between": 0.508544,
+        "sd_total": 1.863845,
+        "sd_within": 1.795006
+      },
+      "by_off": {
+        "icc_single": 0.014662,
+        "median_rows_per_group": 11.0,
+        "n_groups": 90,
+        "n_rows": 1616,
+        "sd_between": 0.225431,
+        "sd_total": 1.861446,
+        "sd_within": 1.84802
+      }
+    }
+  },
+  "designB_pairs": {
+    "R1_man_assigned_aligned": {
+      "all_pair_dist": {
+        "db_with_ge10_reps": 47,
+        "max_reps_per_pair": 21,
+        "median_distinct_db_per_off": 6.0,
+        "median_distinct_off_per_db": 8.5,
+        "median_reps_per_db": 16.0,
+        "median_reps_per_off": 11.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 72,
+        "n_off_players": 102,
+        "n_pairs": 757,
+        "off_with_ge10_reps": 60,
+        "reps": 1738,
+        "sep_avail_share": 0.998274
+      },
+      "all_routes": {
+        "db_with_ge10_reps": 48,
+        "max_reps_per_pair": 25,
+        "median_distinct_db_per_off": 6.0,
+        "median_distinct_off_per_db": 9.0,
+        "median_reps_per_db": 17.5,
+        "median_reps_per_off": 12.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 72,
+        "n_off_players": 103,
+        "n_pairs": 812,
+        "off_with_ge10_reps": 63,
+        "reps": 1985,
+        "sep_avail_share": 0.876071
+      },
+      "targeted": {
+        "db_with_ge10_reps": 12,
+        "max_reps_per_pair": 8,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 4.0,
+        "median_reps_per_db": 4.0,
+        "median_reps_per_off": 3.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 59,
+        "n_off_players": 77,
+        "n_pairs": 287,
+        "off_with_ge10_reps": 13,
+        "reps": 401,
+        "sep_avail_share": 1.0
+      },
+      "vertical": {
+        "db_with_ge10_reps": 26,
+        "max_reps_per_pair": 10,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 5.0,
+        "median_reps_per_db": 6.0,
+        "median_reps_per_off": 5.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 66,
+        "n_off_players": 91,
+        "n_pairs": 436,
+        "off_with_ge10_reps": 24,
+        "reps": 674,
+        "sep_avail_share": 0.872404
+      },
+      "vertical_pair_dist": {
+        "db_with_ge10_reps": 25,
+        "max_reps_per_pair": 8,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 5.0,
+        "median_reps_per_db": 5.5,
+        "median_reps_per_off": 4.5,
+        "median_reps_per_pair": 1.0,
+        "n_db": 66,
+        "n_off_players": 90,
+        "n_pairs": 401,
+        "off_with_ge10_reps": 20,
+        "reps": 590,
+        "sep_avail_share": 0.99661
+      }
+    },
+    "R2_any_aligned": {
+      "all_pair_dist": {
+        "db_with_ge10_reps": 57,
+        "max_reps_per_pair": 38,
+        "median_distinct_db_per_off": 9.5,
+        "median_distinct_off_per_db": 11.5,
+        "median_reps_per_db": 26.5,
+        "median_reps_per_off": 26.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 84,
+        "n_off_players": 108,
+        "n_pairs": 1121,
+        "off_with_ge10_reps": 78,
+        "reps": 4404,
+        "sep_avail_share": 0.997275
+      },
+      "all_routes": {
+        "db_with_ge10_reps": 59,
+        "max_reps_per_pair": 42,
+        "median_distinct_db_per_off": 10.0,
+        "median_distinct_off_per_db": 12.0,
+        "median_reps_per_db": 30.0,
+        "median_reps_per_off": 29.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 84,
+        "n_off_players": 108,
+        "n_pairs": 1180,
+        "off_with_ge10_reps": 81,
+        "reps": 5045,
+        "sep_avail_share": 0.872745
+      },
+      "targeted": {
+        "db_with_ge10_reps": 34,
+        "max_reps_per_pair": 9,
+        "median_distinct_db_per_off": 5.0,
+        "median_distinct_off_per_db": 6.0,
+        "median_reps_per_db": 10.0,
+        "median_reps_per_off": 7.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 66,
+        "n_off_players": 90,
+        "n_pairs": 507,
+        "off_with_ge10_reps": 33,
+        "reps": 923,
+        "sep_avail_share": 1.0
+      },
+      "vertical": {
+        "db_with_ge10_reps": 42,
+        "max_reps_per_pair": 19,
+        "median_distinct_db_per_off": 7.0,
+        "median_distinct_off_per_db": 7.0,
+        "median_reps_per_db": 15.0,
+        "median_reps_per_off": 10.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 75,
+        "n_off_players": 101,
+        "n_pairs": 775,
+        "off_with_ge10_reps": 56,
+        "reps": 1878,
+        "sep_avail_share": 0.865815
+      },
+      "vertical_pair_dist": {
+        "db_with_ge10_reps": 41,
+        "max_reps_per_pair": 16,
+        "median_distinct_db_per_off": 6.0,
+        "median_distinct_off_per_db": 7.5,
+        "median_reps_per_db": 14.0,
+        "median_reps_per_off": 9.5,
+        "median_reps_per_pair": 2.0,
+        "n_db": 74,
+        "n_off_players": 100,
+        "n_pairs": 724,
+        "off_with_ge10_reps": 50,
+        "reps": 1628,
+        "sep_avail_share": 0.996314
+      }
+    },
+    "R3_man_team_aligned": {
+      "all_pair_dist": {
+        "db_with_ge10_reps": 49,
+        "max_reps_per_pair": 21,
+        "median_distinct_db_per_off": 6.5,
+        "median_distinct_off_per_db": 10.0,
+        "median_reps_per_db": 17.0,
+        "median_reps_per_off": 11.5,
+        "median_reps_per_pair": 2.0,
+        "n_db": 73,
+        "n_off_players": 102,
+        "n_pairs": 805,
+        "off_with_ge10_reps": 62,
+        "reps": 1861,
+        "sep_avail_share": 0.997313
+      },
+      "all_routes": {
+        "db_with_ge10_reps": 51,
+        "max_reps_per_pair": 25,
+        "median_distinct_db_per_off": 7.0,
+        "median_distinct_off_per_db": 10.0,
+        "median_reps_per_db": 20.0,
+        "median_reps_per_off": 13.0,
+        "median_reps_per_pair": 2.0,
+        "n_db": 73,
+        "n_off_players": 103,
+        "n_pairs": 864,
+        "off_with_ge10_reps": 66,
+        "reps": 2127,
+        "sep_avail_share": 0.874941
+      },
+      "targeted": {
+        "db_with_ge10_reps": 13,
+        "max_reps_per_pair": 8,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 4.0,
+        "median_reps_per_db": 5.0,
+        "median_reps_per_off": 3.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 61,
+        "n_off_players": 78,
+        "n_pairs": 311,
+        "off_with_ge10_reps": 14,
+        "reps": 433,
+        "sep_avail_share": 1.0
+      },
+      "vertical": {
+        "db_with_ge10_reps": 26,
+        "max_reps_per_pair": 10,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 5.0,
+        "median_reps_per_db": 6.0,
+        "median_reps_per_off": 5.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 67,
+        "n_off_players": 91,
+        "n_pairs": 454,
+        "off_with_ge10_reps": 26,
+        "reps": 701,
+        "sep_avail_share": 0.870185
+      },
+      "vertical_pair_dist": {
+        "db_with_ge10_reps": 25,
+        "max_reps_per_pair": 8,
+        "median_distinct_db_per_off": 3.0,
+        "median_distinct_off_per_db": 5.0,
+        "median_reps_per_db": 6.0,
+        "median_reps_per_off": 5.0,
+        "median_reps_per_pair": 1.0,
+        "n_db": 67,
+        "n_off_players": 90,
+        "n_pairs": 417,
+        "off_with_ge10_reps": 23,
+        "reps": 613,
+        "sep_avail_share": 0.995106
+      }
+    }
+  },
+  "designB_rules": {
+    "R1_man_assigned_aligned": "team MAN_COVERAGE, DB coverage_assignment == MAN, lateral <= 3 yd, depth <= 12 yd",
+    "R2_any_aligned": "any coverage, lateral <= 2 yd, depth <= 10 yd",
+    "R3_man_team_aligned": "team MAN_COVERAGE, lateral <= 3 yd, depth <= 12 yd",
+    "common": "WR/TE route runner on offense and opposing Combine DB both tracked at ball_snap; mutual nearest (DB is the nearest tracked DB to the receiver and the receiver the nearest tracked WR/TE to the DB)"
+  },
+  "designC_counts": {
+    "te_players": 33,
+    "wr_players": 83,
+    "wr_route_reps": 35427,
+    "wr_route_reps_sep": 31035
+  },
+  "designC_game_variance_components": {
+    "route_cov": {
+      "all": {
+        "icc_single": 0.010927,
+        "median_rows_per_group": 250.0,
+        "n_groups": 83,
+        "n_rows": 31022,
+        "sd_between": 0.198036,
+        "sd_total": 1.894233,
+        "sd_within": 1.884091
+      },
+      "breaking": {
+        "icc_single": 0.00787,
+        "median_rows_per_group": 98.5,
+        "n_groups": 82,
+        "n_rows": 13526,
+        "sd_between": 0.162311,
+        "sd_total": 1.829394,
+        "sd_within": 1.822356
+      },
+      "split_half_all": {
+        "min_per_half": 50,
+        "n_players": 62,
+        "r_half": 0.549719,
+        "sb": 0.709443
+      },
+      "vert_break_n_players_ge20_each": 66,
+      "vert_break_player_means_r": 0.351537,
+      "vertical": {
+        "icc_single": 0.011394,
+        "median_rows_per_group": 100.0,
+        "n_groups": 80,
+        "n_rows": 11768,
+        "sd_between": 0.189046,
+        "sd_total": 1.770833,
+        "sd_within": 1.760944
+      }
+    },
+    "route_cov_cushion": {
+      "all": {
+        "icc_single": 0.007592,
+        "median_rows_per_group": 233.0,
+        "n_groups": 83,
+        "n_rows": 29375,
+        "sd_between": 0.156831,
+        "sd_total": 1.799725,
+        "sd_within": 1.793037
+      },
+      "breaking": {
+        "icc_single": 0.0076,
+        "median_rows_per_group": 94.5,
+        "n_groups": 82,
+        "n_rows": 13084,
+        "sd_between": 0.152523,
+        "sd_total": 1.749444,
+        "sd_within": 1.742947
+      },
+      "split_half_all": {
+        "min_per_half": 50,
+        "n_players": 60,
+        "r_half": 0.323137,
+        "sb": 0.488441
+      },
+      "vert_break_n_players_ge20_each": 65,
+      "vert_break_player_means_r": 0.278058,
+      "vertical": {
+        "icc_single": 0.008077,
+        "median_rows_per_group": 97.0,
+        "n_groups": 80,
+        "n_rows": 11269,
+        "sd_between": 0.154124,
+        "sd_total": 1.714747,
+        "sd_within": 1.707965
+      }
+    }
+  },
+  "hard_rule": "game-only; no Combine feature loaded; cache holds ids, labels and counts only (no outcome values)",
+  "method": "Phase B reframe, step 1: game-side structure for the redesign power simulations. GAME-ONLY.\n\nHARD RULE: no Combine feature is loaded here. combine_results supplies only nfl_id and\ncombine_position; players supplies only a drafted flag. No game value computed here is ever joined\nto a Combine feature (the simulation notebook reads only ids, counts, labels and scalar variance\ncomponents from this file's outputs).\n\nWhat it builds (one streaming pass per season over game_tracking_<season>.csv):\n1. Per tracked player-play: post-snap max speed (raw s, frames from ball_snap on; viability_game rule),\n   max speed from ball_snap to pass_arrived (pass plays only), and tracked duration after the snap.\n2. Positions at ball_snap and at pass_forward for every tracked player.\n3. Design A counts: per player, tracked plays (>= 2 s after snap), WR/TE vertical-route plays\n   (GO/POST/CORNER/WHEEL), DB plays with yards_gained >= 20 (explosive).\n4. Design B pairs (rookie-vs-rookie): fixed, outcome-blind defender-identification rules using only\n   alignment at ball_snap and pre-play labels (team_coverage_man_zone, coverage_assignment). No\n   separation, speed or result value is used to pick the defender.\n5. Game-only variance components (scalars) used to scale simulated outcomes: per-play SD and\n   between-player variance of the speed outcomes and of separation, by cell.\n\nGame speed LEVELS (means) are deliberately not written: with the Combine mean they would pre-reveal the\nmean share of Combine capacity reached, which is a pre-written conclusion of design A. Only SDs,\nICCs and reliabilities are kept.\n\nWrites results/reframe-game-structure.json (counts and scalars only) and a cache of id/label-only\ntables (no outcome columns) to REFRAME_CACHE (default: <repo>/../reframe-cache) for the simulator.\n",
+  "n_player_plays_tracked_long_enough": 237213,
+  "question": "Game-side structure and scalar variance components for the Phase B reframe power simulations."
+}

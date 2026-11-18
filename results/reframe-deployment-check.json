@@ -1,0 +1,1594 @@
+{
+  "cells": {
+    "T-Ceiling-playlevel-vmax-sensitivity/DB": {
+      "eligibility": {},
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.586048,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.829788,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.296967,
+            "share_ci95": [
+              0.069042,
+              0.505312
+            ],
+            "var_player_with": 0.009883,
+            "var_player_without": 0.014058,
+            "var_resid_with": 0.68484,
+            "var_resid_without": 0.986395
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 50,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 43140,
+          "reliability_adjusted_ci95": [
+            -26.580388,
+            -2.863771
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -3.563207,
+          "reliability_outcome_ci95": [
+            0.522609,
+            0.833528
+          ],
+          "reliability_outcome_split_half_SB": 0.706263
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.045246,
+              0.399283
+            ],
+            "adjusted_R2_of_player_means": 0.134512,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.190456,
+            "share_ci95": [
+              -0.073303,
+              0.547945
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.115422,
+            "share_ci95": [
+              -0.256482,
+              0.360332
+            ],
+            "var_player_with": 0.012436,
+            "var_player_without": 0.014058,
+            "var_resid_with": 0.866035,
+            "var_resid_without": 0.986395
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 6,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 43140,
+          "reliability_adjusted_ci95": [
+            0.401973,
+            0.806751
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.712979,
+          "reliability_outcome_ci95": [
+            0.516505,
+            0.833977
+          ],
+          "reliability_outcome_split_half_SB": 0.706263
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.045366,
+              0.419725
+            ],
+            "adjusted_R2_of_player_means": 0.154881,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.219296,
+            "share_ci95": [
+              -0.074069,
+              0.569723
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.138908,
+            "share_ci95": [
+              -0.206022,
+              0.354207
+            ],
+            "var_player_with": 0.012106,
+            "var_player_without": 0.014058,
+            "var_resid_with": 0.764643,
+            "var_resid_without": 0.986395
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 7,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 43140,
+          "reliability_adjusted_ci95": [
+            0.150915,
+            0.776436
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.652552,
+          "reliability_outcome_ci95": [
+            0.512396,
+            0.83584
+          ],
+          "reliability_outcome_split_half_SB": 0.706263
+        }
+      }
+    },
+    "T-Ceiling-playlevel-vmax-sensitivity/TE": {
+      "eligibility": {},
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": null,
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.38024,
+            "share_ci95": [
+              -0.030042,
+              0.58338
+            ],
+            "var_player_with": 0.053374,
+            "var_player_without": 0.086121,
+            "var_resid_with": 0.550018,
+            "var_resid_without": 0.932309
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 36,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 4214,
+          "reliability_adjusted_ci95": [
+            -171.774449,
+            -30.998896
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -54.592818,
+          "reliability_outcome_ci95": [
+            0.743517,
+            0.987752
+          ],
+          "reliability_outcome_split_half_SB": 0.954834
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.444429,
+              0.978592
+            ],
+            "adjusted_R2_of_player_means": 0.700582,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.733722,
+            "share_ci95": [
+              0.480251,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.196632,
+            "share_ci95": [
+              -0.074904,
+              0.356928
+            ],
+            "var_player_with": 0.069187,
+            "var_player_without": 0.086121,
+            "var_resid_with": 0.767174,
+            "var_resid_without": 0.932309
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 6,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 4214,
+          "reliability_adjusted_ci95": [
+            -137.958151,
+            0.507434
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.498012,
+          "reliability_outcome_ci95": [
+            0.772754,
+            0.987719
+          ],
+          "reliability_outcome_split_half_SB": 0.954834
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.264802,
+              0.967224
+            ],
+            "adjusted_R2_of_player_means": 0.650687,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.681466,
+            "share_ci95": [
+              0.285812,
+              0.99286
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.179893,
+            "share_ci95": [
+              -0.089238,
+              0.360772
+            ],
+            "var_player_with": 0.070628,
+            "var_player_without": 0.086121,
+            "var_resid_with": 0.716146,
+            "var_resid_without": 0.932309
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 7,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 4214,
+          "reliability_adjusted_ci95": [
+            -165.704189,
+            0.242286
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.49404,
+          "reliability_outcome_ci95": [
+            0.780507,
+            0.986549
+          ],
+          "reliability_outcome_split_half_SB": 0.954834
+        }
+      }
+    },
+    "T-Ceiling-playlevel-vmax-sensitivity/WR": {
+      "eligibility": {},
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.835404,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.888732,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.509708,
+            "share_ci95": [
+              0.385255,
+              0.605631
+            ],
+            "var_player_with": 0.024926,
+            "var_player_without": 0.050838,
+            "var_resid_with": 0.54774,
+            "var_resid_without": 0.955582
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 35,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 21949,
+          "reliability_adjusted_ci95": [
+            -169.768232,
+            -35.797903
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -9.586376,
+          "reliability_outcome_ci95": [
+            0.896683,
+            0.96581
+          ],
+          "reliability_outcome_split_half_SB": 0.939995
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.532499,
+              0.817479
+            ],
+            "adjusted_R2_of_player_means": 0.672731,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.715675,
+            "share_ci95": [
+              0.579269,
+              0.862871
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.281016,
+            "share_ci95": [
+              0.135242,
+              0.40247
+            ],
+            "var_player_with": 0.036552,
+            "var_player_without": 0.050838,
+            "var_resid_with": 0.769077,
+            "var_resid_without": 0.955582
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 6,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 21949,
+          "reliability_adjusted_ci95": [
+            -0.380638,
+            0.787
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.558638,
+          "reliability_outcome_ci95": [
+            0.897088,
+            0.965812
+          ],
+          "reliability_outcome_split_half_SB": 0.939995
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.553323,
+              0.826397
+            ],
+            "adjusted_R2_of_player_means": 0.694565,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.738902,
+            "share_ci95": [
+              0.600033,
+              0.875869
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.323573,
+            "share_ci95": [
+              0.171818,
+              0.443406
+            ],
+            "var_player_with": 0.034388,
+            "var_player_without": 0.050838,
+            "var_resid_with": 0.716213,
+            "var_resid_without": 0.955582
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 7,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 21949,
+          "reliability_adjusted_ci95": [
+            -0.534353,
+            0.766299
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.573788,
+          "reliability_outcome_ci95": [
+            0.898935,
+            0.967923
+          ],
+          "reliability_outcome_split_half_SB": 0.939995
+        }
+      }
+    },
+    "T-Ceiling/DB": {
+      "eligibility": {
+        "eligible_players_ge100_plays": 68,
+        "player_seasons_ge20_plays": 129,
+        "plays": 43140
+      },
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.563256,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 1.0,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.264591,
+            "share_ci95": [
+              -3.738607,
+              1.0
+            ],
+            "var_player_with": 0.306383,
+            "var_player_without": 0.416616,
+            "var_resid_with": 0.341429,
+            "var_resid_without": 0.584731
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 50,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 129,
+          "reliability_adjusted_ci95": [
+            -7.935624,
+            -1.045733
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -1.189637,
+          "reliability_outcome_ci95": [
+            0.040612,
+            0.739368
+          ],
+          "reliability_outcome_split_half_SB": 0.440061
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.194663,
+              0.566524
+            ],
+            "adjusted_R2_of_player_means": 0.360033,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.818143,
+            "share_ci95": [
+              0.428617,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.559237,
+            "share_ci95": [
+              0.182615,
+              1.0
+            ],
+            "var_player_with": 0.183629,
+            "var_player_without": 0.416616,
+            "var_resid_with": 0.593684,
+            "var_resid_without": 0.584731
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 7,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 129,
+          "reliability_adjusted_ci95": [
+            -0.429268,
+            0.40391
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.109896,
+          "reliability_outcome_ci95": [
+            -0.013369,
+            0.738845
+          ],
+          "reliability_outcome_split_half_SB": 0.440061
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.187397,
+              0.57212
+            ],
+            "adjusted_R2_of_player_means": 0.355428,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.807678,
+            "share_ci95": [
+              0.405423,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.489067,
+            "share_ci95": [
+              -0.039523,
+              1.0
+            ],
+            "var_player_with": 0.212863,
+            "var_player_without": 0.416616,
+            "var_resid_with": 0.54972,
+            "var_resid_without": 0.584731
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 8,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 129,
+          "reliability_adjusted_ci95": [
+            -0.643654,
+            0.368636
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.094304,
+          "reliability_outcome_ci95": [
+            0.023217,
+            0.729374
+          ],
+          "reliability_outcome_split_half_SB": 0.440061
+        },
+        "season": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.15921,
+              0.596454
+            ],
+            "adjusted_R2_of_player_means": 0.353303,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.802849,
+            "share_ci95": [
+              0.371817,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.501064,
+            "share_ci95": [
+              -0.062394,
+              1.0
+            ],
+            "var_player_with": 0.207865,
+            "var_player_without": 0.416616,
+            "var_resid_with": 0.564946,
+            "var_resid_without": 0.584731
+          },
+          "covariate_set": "season",
+          "n_covariate_columns": 10,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 129,
+          "reliability_adjusted_ci95": [
+            -0.720664,
+            0.326779
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.035226,
+          "reliability_outcome_ci95": [
+            0.025776,
+            0.737031
+          ],
+          "reliability_outcome_split_half_SB": 0.440061
+        },
+        "team": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -1.03809,
+              0.705757
+            ],
+            "adjusted_R2_of_player_means": 0.460719,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 1.0,
+            "share_ci95": [
+              -3.213221,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.840094,
+            "share_ci95": [
+              0.857573,
+              1.0
+            ],
+            "var_player_with": 0.06662,
+            "var_player_without": 0.416616,
+            "var_resid_with": 0.553962,
+            "var_resid_without": 0.584731
+          },
+          "covariate_set": "team",
+          "n_covariate_columns": 38,
+          "n_players": 68,
+          "n_players_in_reliability_halves": 68,
+          "n_rows": 129,
+          "reliability_adjusted_ci95": [
+            -3.518291,
+            -0.060336
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -0.145823,
+          "reliability_outcome_ci95": [
+            0.051763,
+            0.720183
+          ],
+          "reliability_outcome_split_half_SB": 0.440061
+        }
+      }
+    },
+    "T-Ceiling/TE": {
+      "eligibility": {
+        "eligible_players_ge100_plays": 14,
+        "player_seasons_ge20_plays": 27,
+        "plays": 4214
+      },
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": null,
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              1.0,
+              1.0
+            ],
+            "var_player_with": null,
+            "var_player_without": 0.35974,
+            "var_resid_with": null,
+            "var_resid_without": 0.577643
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 26,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 27,
+          "reliability_adjusted_ci95": [
+            -19.982765,
+            0.392366
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -4.258807,
+          "reliability_outcome_ci95": [
+            0.738306,
+            0.97938
+          ],
+          "reliability_outcome_split_half_SB": 0.925658
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.198928,
+              0.915108
+            ],
+            "adjusted_R2_of_player_means": 0.604934,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.653518,
+            "share_ci95": [
+              0.226756,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.681884,
+            "share_ci95": [
+              -4.03696,
+              1.0
+            ],
+            "var_player_with": 0.114439,
+            "var_player_without": 0.35974,
+            "var_resid_with": 0.323835,
+            "var_resid_without": 0.577643
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 7,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 27,
+          "reliability_adjusted_ci95": [
+            -101.653339,
+            0.749061
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.579039,
+          "reliability_outcome_ci95": [
+            0.749602,
+            0.977153
+          ],
+          "reliability_outcome_split_half_SB": 0.925658
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.527699,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.57008,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.759087,
+            "share_ci95": [
+              -5.940822,
+              1.0
+            ],
+            "var_player_with": 0.086666,
+            "var_player_without": 0.35974,
+            "var_resid_with": 0.337178,
+            "var_resid_without": 0.577643
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 8,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 27,
+          "reliability_adjusted_ci95": [
+            -124.435863,
+            0.425582
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.526433,
+          "reliability_outcome_ci95": [
+            0.754156,
+            0.978989
+          ],
+          "reliability_outcome_split_half_SB": 0.925658
+        },
+        "season": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.783993,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.846958,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.82601,
+            "share_ci95": [
+              -7.579835,
+              1.0
+            ],
+            "var_player_with": 0.062591,
+            "var_player_without": 0.35974,
+            "var_resid_with": 0.388246,
+            "var_resid_without": 0.577643
+          },
+          "covariate_set": "season",
+          "n_covariate_columns": 10,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 27,
+          "reliability_adjusted_ci95": [
+            -102.599385,
+            0.179337
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -16.061587,
+          "reliability_outcome_ci95": [
+            0.738995,
+            0.977721
+          ],
+          "reliability_outcome_split_half_SB": 0.925658
+        },
+        "team": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": null,
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 1.0,
+            "share_ci95": [
+              1.0,
+              1.0
+            ],
+            "var_player_with": 0.0,
+            "var_player_without": 0.35974,
+            "var_resid_with": 0.17253,
+            "var_resid_without": 0.577643
+          },
+          "covariate_set": "team",
+          "n_covariate_columns": 21,
+          "n_players": 14,
+          "n_players_in_reliability_halves": 14,
+          "n_rows": 27,
+          "reliability_adjusted_ci95": [
+            -3.252865,
+            0.745966
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -0.087012,
+          "reliability_outcome_ci95": [
+            0.745356,
+            0.977465
+          ],
+          "reliability_outcome_split_half_SB": 0.925658
+        }
+      }
+    },
+    "T-Ceiling/WR": {
+      "eligibility": {
+        "eligible_players_ge100_plays": 49,
+        "player_seasons_ge20_plays": 86,
+        "plays": 21949
+      },
+      "sets": {
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.705377,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.785469,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 1.0,
+            "share_ci95": [
+              -0.983044,
+              1.0
+            ],
+            "var_player_with": 0.0,
+            "var_player_without": 0.477913,
+            "var_resid_with": 0.536158,
+            "var_resid_without": 0.482958
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 35,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 86,
+          "reliability_adjusted_ci95": [
+            -55.439006,
+            -5.577892
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -10.333837,
+          "reliability_outcome_ci95": [
+            0.808517,
+            0.943653
+          ],
+          "reliability_outcome_split_half_SB": 0.898032
+        },
+        "nodur": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.184414,
+              0.6863
+            ],
+            "adjusted_R2_of_player_means": 0.390916,
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.435303,
+            "share_ci95": [
+              0.206966,
+              0.75605
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.695809,
+            "share_ci95": [
+              0.413514,
+              1.0
+            ],
+            "var_player_with": 0.145377,
+            "var_player_without": 0.477913,
+            "var_resid_with": 0.512012,
+            "var_resid_without": 0.482958
+          },
+          "covariate_set": "nodur",
+          "n_covariate_columns": 7,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 86,
+          "reliability_adjusted_ci95": [
+            -0.742564,
+            0.807389
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.591374,
+          "reliability_outcome_ci95": [
+            0.826179,
+            0.947276
+          ],
+          "reliability_outcome_split_half_SB": 0.898032
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.271239,
+              0.680026
+            ],
+            "adjusted_R2_of_player_means": 0.436825,
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.486424,
+            "share_ci95": [
+              0.306702,
+              0.758197
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.659033,
+            "share_ci95": [
+              0.388206,
+              1.0
+            ],
+            "var_player_with": 0.162953,
+            "var_player_without": 0.477913,
+            "var_resid_with": 0.48513,
+            "var_resid_without": 0.482958
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 8,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 86,
+          "reliability_adjusted_ci95": [
+            -0.749356,
+            0.728751
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.560853,
+          "reliability_outcome_ci95": [
+            0.818075,
+            0.9469
+          ],
+          "reliability_outcome_split_half_SB": 0.898032
+        },
+        "season": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.259977,
+              0.699802
+            ],
+            "adjusted_R2_of_player_means": 0.440175,
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.490155,
+            "share_ci95": [
+              0.293731,
+              0.779588
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.68228,
+            "share_ci95": [
+              0.382795,
+              1.0
+            ],
+            "var_player_with": 0.151842,
+            "var_player_without": 0.477913,
+            "var_resid_with": 0.500318,
+            "var_resid_without": 0.482958
+          },
+          "covariate_set": "season",
+          "n_covariate_columns": 10,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 86,
+          "reliability_adjusted_ci95": [
+            -1.431154,
+            0.675892
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.444512,
+          "reliability_outcome_ci95": [
+            0.819254,
+            0.946352
+          ],
+          "reliability_outcome_split_half_SB": 0.898032
+        },
+        "team": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": 0.408909,
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.455339,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.596878,
+            "share_ci95": [
+              0.743856,
+              1.0
+            ],
+            "var_player_with": 0.192657,
+            "var_player_without": 0.477913,
+            "var_resid_with": 0.495617,
+            "var_resid_without": 0.482958
+          },
+          "covariate_set": "team",
+          "n_covariate_columns": 35,
+          "n_players": 49,
+          "n_players_in_reliability_halves": 49,
+          "n_rows": 86,
+          "reliability_adjusted_ci95": [
+            -50.21835,
+            -1.397978
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -1.04072,
+          "reliability_outcome_ci95": [
+            0.827383,
+            0.948063
+          ],
+          "reliability_outcome_split_half_SB": 0.898032
+        }
+      }
+    },
+    "T-Vert/TE": {
+      "eligibility": {
+        "eligible_players": 21,
+        "min_routes_per_half_for_reliability": 3,
+        "routes": 1214
+      },
+      "sets": {
+        "depth": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.448284,
+              0.967595
+            ],
+            "adjusted_R2_of_player_means": 0.757049,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 1.0,
+            "share_ci95": [
+              0.700982,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.58153,
+            "share_ci95": [
+              -0.573216,
+              0.830176
+            ],
+            "var_player_with": 0.030224,
+            "var_player_without": 0.072226,
+            "var_resid_with": 0.520016,
+            "var_resid_without": 0.928
+          },
+          "covariate_set": "depth",
+          "n_covariate_columns": 9,
+          "n_players": 21,
+          "n_players_in_reliability_halves": 20,
+          "n_rows": 1214,
+          "reliability_adjusted_ci95": [
+            -68.415124,
+            -2.961011
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -5.340458,
+          "reliability_outcome_ci95": [
+            0.284656,
+            0.894525
+          ],
+          "reliability_outcome_split_half_SB": 0.700618
+        },
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": null,
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.128811,
+            "share_ci95": [
+              -1.386101,
+              0.335562
+            ],
+            "var_player_with": 0.062922,
+            "var_player_without": 0.072226,
+            "var_resid_with": 0.78672,
+            "var_resid_without": 0.928
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 28,
+          "n_players": 21,
+          "n_players_in_reliability_halves": 20,
+          "n_rows": 1214,
+          "reliability_adjusted_ci95": [
+            -128.128165,
+            -5.313993
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -9.405089,
+          "reliability_outcome_ci95": [
+            0.239523,
+            0.895435
+          ],
+          "reliability_outcome_split_half_SB": 0.700618
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.748387,
+              0.794773
+            ],
+            "adjusted_R2_of_player_means": 0.136599,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.194969,
+            "share_ci95": [
+              -1.366028,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.09334,
+            "share_ci95": [
+              -0.405714,
+              0.292422
+            ],
+            "var_player_with": 0.065484,
+            "var_player_without": 0.072226,
+            "var_resid_with": 0.825154,
+            "var_resid_without": 0.928
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 8,
+          "n_players": 21,
+          "n_players_in_reliability_halves": 20,
+          "n_rows": 1214,
+          "reliability_adjusted_ci95": [
+            -27.997089,
+            0.510355
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.500805,
+          "reliability_outcome_ci95": [
+            0.285507,
+            0.883192
+          ],
+          "reliability_outcome_split_half_SB": 0.700618
+        },
+        "season": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -1.129554,
+              0.848921
+            ],
+            "adjusted_R2_of_player_means": 0.004806,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.00686,
+            "share_ci95": [
+              -1.839881,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.083622,
+            "share_ci95": [
+              -0.494276,
+              0.437616
+            ],
+            "var_player_with": 0.066186,
+            "var_player_without": 0.072226,
+            "var_resid_with": 0.825327,
+            "var_resid_without": 0.928
+          },
+          "covariate_set": "season",
+          "n_covariate_columns": 10,
+          "n_players": 21,
+          "n_players_in_reliability_halves": 20,
+          "n_rows": 1214,
+          "reliability_adjusted_ci95": [
+            -65.255015,
+            0.230772
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.32844,
+          "reliability_outcome_ci95": [
+            0.188819,
+            0.886478
+          ],
+          "reliability_outcome_split_half_SB": 0.700618
+        },
+        "team": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              null,
+              null
+            ],
+            "adjusted_R2_of_player_means": null,
+            "rule": "undetermined",
+            "share": null,
+            "share_ci95": [
+              null,
+              null
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": -0.18022,
+            "share_ci95": [
+              0.2678,
+              1.0
+            ],
+            "var_player_with": 0.085242,
+            "var_player_without": 0.072226,
+            "var_resid_with": 0.824875,
+            "var_resid_without": 0.928
+          },
+          "covariate_set": "team",
+          "n_covariate_columns": 27,
+          "n_players": 21,
+          "n_players_in_reliability_halves": 20,
+          "n_rows": 1214,
+          "reliability_adjusted_ci95": [
+            -115.374588,
+            -10.16354
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -20.034695,
+          "reliability_outcome_ci95": [
+            0.250222,
+            0.895993
+          ],
+          "reliability_outcome_split_half_SB": 0.700618
+        }
+      }
+    },
+    "T-Vert/WR": {
+      "eligibility": {
+        "eligible_players": 61,
+        "min_routes_per_half_for_reliability": 3,
+        "routes": 8610
+      },
+      "sets": {
+        "depth": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              0.687967,
+              0.891837
+            ],
+            "adjusted_R2_of_player_means": 0.804946,
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.980532,
+            "share_ci95": [
+              0.864593,
+              1.0
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "Speed Carry needs role adjustment and re-simulation",
+            "share": 0.730625,
+            "share_ci95": [
+              0.650279,
+              0.803042
+            ],
+            "var_player_with": 0.021091,
+            "var_player_without": 0.078297,
+            "var_resid_with": 0.387923,
+            "var_resid_without": 0.942322
+          },
+          "covariate_set": "depth",
+          "n_covariate_columns": 8,
+          "n_players": 61,
+          "n_players_in_reliability_halves": 59,
+          "n_rows": 8610,
+          "reliability_adjusted_ci95": [
+            -0.028655,
+            0.737152
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.626719,
+          "reliability_outcome_ci95": [
+            0.695419,
+            0.905304
+          ],
+          "reliability_outcome_split_half_SB": 0.820927
+        },
+        "full": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.060072,
+              0.80834
+            ],
+            "adjusted_R2_of_player_means": 0.351807,
+            "rule": "adjust for deployment in the primary, report unadjusted as sensitivity",
+            "share": 0.428548,
+            "share_ci95": [
+              -0.075139,
+              0.993449
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.009967,
+            "share_ci95": [
+              -0.139791,
+              0.125293
+            ],
+            "var_player_with": 0.077517,
+            "var_player_without": 0.078297,
+            "var_resid_with": 0.791411,
+            "var_resid_without": 0.942322
+          },
+          "covariate_set": "full",
+          "n_covariate_columns": 28,
+          "n_players": 61,
+          "n_players_in_reliability_halves": 59,
+          "n_rows": 8610,
+          "reliability_adjusted_ci95": [
+            -31.905165,
+            -1.694789
+          ],
+          "reliability_deployment_adjusted_outcome_SB": -1.439287,
+          "reliability_outcome_ci95": [
+            0.689402,
+            0.901187
+          ],
+          "reliability_outcome_split_half_SB": 0.820927
+        },
+        "primary": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.091629,
+              0.333958
+            ],
+            "adjusted_R2_of_player_means": 0.039638,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.048284,
+            "share_ci95": [
+              -0.11445,
+              0.408095
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.021449,
+            "share_ci95": [
+              -0.093889,
+              0.125495
+            ],
+            "var_player_with": 0.076618,
+            "var_player_without": 0.078297,
+            "var_resid_with": 0.837536,
+            "var_resid_without": 0.942322
+          },
+          "covariate_set": "core",
+          "n_covariate_columns": 7,
+          "n_players": 61,
+          "n_players_in_reliability_halves": 59,
+          "n_rows": 8610,
+          "reliability_adjusted_ci95": [
+            0.316582,
+            0.870678
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.824149,
+          "reliability_outcome_ci95": [
+            0.692452,
+            0.905024
+          ],
+          "reliability_outcome_split_half_SB": 0.820927
+        },
+        "season": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -0.133283,
+              0.348854
+            ],
+            "adjusted_R2_of_player_means": 0.007015,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.008545,
+            "share_ci95": [
+              -0.170479,
+              0.418439
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.019761,
+            "share_ci95": [
+              -0.110871,
+              0.11505
+            ],
+            "var_player_with": 0.07675,
+            "var_player_without": 0.078297,
+            "var_resid_with": 0.837709,
+            "var_resid_without": 0.942322
+          },
+          "covariate_set": "season",
+          "n_covariate_columns": 9,
+          "n_players": 61,
+          "n_players_in_reliability_halves": 59,
+          "n_rows": 8610,
+          "reliability_adjusted_ci95": [
+            0.228894,
+            0.860065
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.824253,
+          "reliability_outcome_ci95": [
+            0.68679,
+            0.902285
+          ],
+          "reliability_outcome_split_half_SB": 0.820927
+        },
+        "team": {
+          "a_player_level": {
+            "adjusted_R2_ci95": [
+              -2.406719,
+              0.456511
+            ],
+            "adjusted_R2_of_player_means": 0.100721,
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": 0.122692,
+            "share_ci95": [
+              -2.867196,
+              0.547216
+            ]
+          },
+          "b_random_intercept": {
+            "rule": "pre-register as designed, deployment as a sensitivity",
+            "share": -0.083379,
+            "share_ci95": [
+              0.065799,
+              0.769121
+            ],
+            "var_player_with": 0.084825,
+            "var_player_without": 0.078297,
+            "var_resid_with": 0.837338,
+            "var_resid_without": 0.942322
+          },
+          "covariate_set": "team",
+          "n_covariate_columns": 37,
+          "n_players": 61,
+          "n_players_in_reliability_halves": 59,
+          "n_rows": 8610,
+          "reliability_adjusted_ci95": [
+            -31.62898,
+            -0.027282
+          ],
+          "reliability_deployment_adjusted_outcome_SB": 0.083947,
+          "reliability_outcome_ci95": [
+            0.706184,
+            0.905582
+          ],
+          "reliability_outcome_split_half_SB": 0.820927
+        }
+      }
+    }
+  },
+  "covariates": {
+    "T-Ceiling_play_level": {
+      "categorical": [
+        "route_ran",
+        "lined_up_position",
+        "team_coverage_type",
+        "offense_formation",
+        "down",
+        "coverage_assignment"
+      ],
+      "numeric": [
+        "is_pass_f",
+        "pass_length",
+        "pl_null",
+        "yards_to_go",
+        "depth_los",
+        "sideline",
+        "lat_ball",
+        "dur_post"
+      ]
+    },
+    "T-Vert_play_level": {
+      "categorical": [
+        "route_ran",
+        "lined_up_position",
+        "team_coverage_type",
+        "offense_formation",
+        "down"
+      ],
+      "depth_sensitivity": [
+        "dx_end (route depth reached; a mediator)"
+      ],
+      "numeric": [
+        "pass_length",
+        "pl_null",
+        "yards_to_go",
+        "win_s",
+        "arrived_f",
+        "depth_los",
+        "sideline",
+        "lat_ball"
+      ]
+    },
+    "notes": "pass_length = play-level air yards (null filled with median, plus null flag); win_s = snap to pass_arrived (or +6 s); depth_los / lat_ball from the interior-line snap mean (ball untracked); dur_post = tracked seconds after the snap",
+    "primary_compact_set": {
+      "T-Ceiling": [
+        "f_vert",
+        "f_route",
+        "f_slot",
+        "f_wide",
+        "f_man",
+        "num:is_pass_f",
+        "num:dur_post",
+        "num:depth_los",
+        "num:sideline",
+        "num:lat_ball"
+      ],
+      "T-Vert": [
+        "f_go",
+        "f_pc",
+        "f_slot",
+        "f_man",
+        "num:pass_length",
+        "num:win_s",
+        "num:depth_los",
+        "num:sideline"
+      ],
+      "flags": "f_go/f_pc route GO or POST/CORNER (WHEEL baseline); f_vert/f_route vertical or any route; f_slot/f_wide slot or wide alignment; f_man man coverage; binary flags are shares at player level",
+      "why": "about 50 players per cell cannot support a 30-column design; compact set fixed after a first full-set pass showed the full design saturated the player-level regression (disclosed). The full set is reported as the 'full' covariate set."
+    },
+    "sensitivities": [
+      "season dummies/shares",
+      "team dummies/shares (scheme)"
+    ]
+  },
+  "decision_rule": {
+    "0.3-0.5": "adjust for deployment in the primary, report unadjusted as sensitivity",
+    "<0.3": "pre-register as designed, deployment as a sensitivity",
+    ">0.5": "Speed Carry needs role adjustment and re-simulation"
+  },
+  "definitions": {
+    "bootstrap_reps": 1000,
+    "breaking_routes": [
+      "IN",
+      "OUT",
+      "SLANT",
+      "HITCH"
+    ],
+    "min_plays_ceiling": 100,
+    "min_season_plays_ceiling": 20,
+    "min_vertical_routes": 10,
+    "seed": 20261118,
+    "vertical_routes": [
+      "GO",
+      "POST",
+      "CORNER",
+      "WHEEL"
+    ]
+  },
+  "hard_rule": "game-only; no Combine measurement column loaded; combine_results read for nfl_id and combine_position only; no player-level rows or speed levels written",
+  "method": "Phase B reframe, deployment check for Speed Carry. GAME-ONLY.\n\nHARD RULE: no Combine measurement column is loaded. combine_results supplies only nfl_id and\ncombine_position (to define the population), exactly as reframe_game_structure.py does. No Combine\nfeature is joined to any outcome here, and no player-level rows or speed levels are written.\n\nQuestion (pre-written): how much of the between-player variance in the two Speed Carry outcomes is\nexplained by deployment rather than the player?\n\nOutcomes (standardised within season x position, so no speed levels exist downstream):\n  T-Vert    WR/TE with >= 10 vertical-route plays (GO/POST/CORNER/WHEEL); play outcome = peak speed from\n            snap to pass_arrived (or snap + 6 s), reframe's vmax_route; player summary = mean of per-route\n            peaks (z within season x position).\n  T-Ceiling WR/TE/DB with >= 100 tracked plays; player-season p95 of per-play post-snap peak speed\n            (>= 20 plays in the season, as in the reframe), z within season x position, mean over seasons.\n\nEstimand: deployment share = fraction of the TRUE between-player variance (net of sampling noise)\nexplained by deployment covariates, two ways:\n  (a) player level: adjusted R2 of reliable player means regressed on player-mean deployment covariates,\n      divided by the odd/even-week split-half Spearman-Brown reliability of the player means (capped at 1).\n  (b) mixed model: player random-intercept variance with vs without deployment fixed effects,\n      1 - var_with / var_without. Random-intercept REML is fitted exactly from per-player sufficient\n      statistics (profile likelihood over the variance ratio), which makes the player bootstrap affordable.\n      T-Vert: rows are routes. T-Ceiling: rows are player-seasons (z of the season p95); a play-level\n      vmax proxy (mean peak speed, not the p95) is reported as a sensitivity.\nIntervals: player bootstrap, 1,000 replicates, seed 20261118, percentile.\nCovariate sets: primary (exogenous deployment); + route depth reached (a mediator, T-Vert only);\n+ season; + team (scheme). Season and team are separate sensitivities.\n",
+  "question": "How much of the between-player variance in the two Speed Carry outcomes is explained by deployment rather than the player?"
+}
