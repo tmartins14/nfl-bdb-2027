@@ -1,0 +1,369 @@
+{
+  "cells": {
+    "net": {
+      "rho_0.0": {
+        "median_ci_half_width": 0.340471,
+        "median_delta_rmse_ci_half_width": 0.434463,
+        "median_observed_partial_r": -0.014157,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 8,
+          "1": 0,
+          "2": 24,
+          "3": 0,
+          "4": 503,
+          "5": 27,
+          "6": 438
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.008,
+          "1": 0.0,
+          "2": 0.024,
+          "3": 0.0,
+          "4": 0.503,
+          "5": 0.027,
+          "6": 0.438
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.002817,
+          "1": 0.0,
+          "2": 0.00484,
+          "3": 0.0,
+          "4": 0.015811,
+          "5": 0.005126,
+          "6": 0.015689
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.024,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.1": {
+        "median_ci_half_width": 0.339186,
+        "median_delta_rmse_ci_half_width": 0.431474,
+        "median_observed_partial_r": -0.070789,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 10,
+          "1": 0,
+          "2": 58,
+          "3": 0,
+          "4": 591,
+          "5": 3,
+          "6": 338
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.01,
+          "1": 0.0,
+          "2": 0.058,
+          "3": 0.0,
+          "4": 0.591,
+          "5": 0.003,
+          "6": 0.338
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.003146,
+          "1": 0.0,
+          "2": 0.007392,
+          "3": 0.0,
+          "4": 0.015547,
+          "5": 0.001729,
+          "6": 0.014958
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.058,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.2": {
+        "median_ci_half_width": 0.334031,
+        "median_delta_rmse_ci_half_width": 0.445272,
+        "median_observed_partial_r": -0.151131,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 7,
+          "1": 0,
+          "2": 131,
+          "3": 0,
+          "4": 680,
+          "5": 2,
+          "6": 180
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.007,
+          "1": 0.0,
+          "2": 0.131,
+          "3": 0.0,
+          "4": 0.68,
+          "5": 0.002,
+          "6": 0.18
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.002636,
+          "1": 0.0,
+          "2": 0.01067,
+          "3": 0.0,
+          "4": 0.014751,
+          "5": 0.001413,
+          "6": 0.012149
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.131,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.3": {
+        "median_ci_half_width": 0.325804,
+        "median_delta_rmse_ci_half_width": 0.456267,
+        "median_observed_partial_r": -0.22448,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 7,
+          "1": 0,
+          "2": 220,
+          "3": 0,
+          "4": 697,
+          "5": 0,
+          "6": 76
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.007,
+          "1": 0.0,
+          "2": 0.22,
+          "3": 0.0,
+          "4": 0.697,
+          "5": 0.0,
+          "6": 0.076
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.002636,
+          "1": 0.0,
+          "2": 0.0131,
+          "3": 0.0,
+          "4": 0.014532,
+          "5": 0.0,
+          "6": 0.00838
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.22,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      }
+    },
+    "raw": {
+      "rho_0.0": {
+        "median_ci_half_width": 0.343176,
+        "median_delta_rmse_ci_half_width": 0.433491,
+        "median_observed_partial_r": -0.008326,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 22,
+          "1": 0,
+          "2": 17,
+          "3": 0,
+          "4": 482,
+          "5": 27,
+          "6": 452
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.022,
+          "1": 0.0,
+          "2": 0.017,
+          "3": 0.0,
+          "4": 0.482,
+          "5": 0.027,
+          "6": 0.452
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.004639,
+          "1": 0.0,
+          "2": 0.004088,
+          "3": 0.0,
+          "4": 0.015801,
+          "5": 0.005126,
+          "6": 0.015738
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.017,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.1": {
+        "median_ci_half_width": 0.341975,
+        "median_delta_rmse_ci_half_width": 0.431917,
+        "median_observed_partial_r": -0.069607,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 12,
+          "1": 0,
+          "2": 45,
+          "3": 0,
+          "4": 612,
+          "5": 3,
+          "6": 328
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.012,
+          "1": 0.0,
+          "2": 0.045,
+          "3": 0.0,
+          "4": 0.612,
+          "5": 0.003,
+          "6": 0.328
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.003443,
+          "1": 0.0,
+          "2": 0.006556,
+          "3": 0.0,
+          "4": 0.01541,
+          "5": 0.001729,
+          "6": 0.014846
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.045,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.2": {
+        "median_ci_half_width": 0.334812,
+        "median_delta_rmse_ci_half_width": 0.441151,
+        "median_observed_partial_r": -0.132521,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 24,
+          "1": 0,
+          "2": 131,
+          "3": 0,
+          "4": 640,
+          "5": 1,
+          "6": 204
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.024,
+          "1": 0.0,
+          "2": 0.131,
+          "3": 0.0,
+          "4": 0.64,
+          "5": 0.001,
+          "6": 0.204
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.00484,
+          "1": 0.0,
+          "2": 0.01067,
+          "3": 0.0,
+          "4": 0.015179,
+          "5": 0.000999,
+          "6": 0.012743
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.131,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      },
+      "rho_0.3": {
+        "median_ci_half_width": 0.329089,
+        "median_delta_rmse_ci_half_width": 0.460324,
+        "median_observed_partial_r": -0.216709,
+        "n_sims": 1000,
+        "row_counts": {
+          "-1": 0,
+          "0": 22,
+          "1": 0,
+          "2": 218,
+          "3": 0,
+          "4": 663,
+          "5": 1,
+          "6": 96
+        },
+        "row_share": {
+          "-1": 0.0,
+          "0": 0.022,
+          "1": 0.0,
+          "2": 0.218,
+          "3": 0.0,
+          "4": 0.663,
+          "5": 0.001,
+          "6": 0.096
+        },
+        "row_share_mc_se": {
+          "-1": 0.0,
+          "0": 0.004639,
+          "1": 0.0,
+          "2": 0.013057,
+          "3": 0.0,
+          "4": 0.014948,
+          "5": 0.000999,
+          "6": 0.009316
+        },
+        "share_delta_rmse_interval_below_0": 0.0,
+        "share_primary_interval_excludes_0_negative_rows_1_or_2": 0.218,
+        "share_under_valued_sentence_rows_1_or_3": 0.0
+      }
+    }
+  },
+  "meta": {
+    "baseline_share_of_outcome_variance": 0.1,
+    "expected_observed_r_over_rho": {
+      "net": 0.632134,
+      "raw": 0.609366
+    },
+    "feature_gate_real": {
+      "alpha_net_of_baseline": 0.653602,
+      "ci95": [
+        0.447901,
+        0.803492
+      ],
+      "k_realised": 13,
+      "n": 71,
+      "pass": true,
+      "threshold": 0.6
+    },
+    "k_realised": 13,
+    "n_boot_inside_each_sim": 200,
+    "n_boot_real_run": 2000,
+    "n_by_class": {
+      "2023": 18,
+      "2024": 13,
+      "2025": 19
+    },
+    "n_players": 50,
+    "n_sims_per_cell": 1000,
+    "not_simulated": "sensitivities and BH: the row is decided by the primary alone",
+    "outcome_blind": true,
+    "rel_feature_net_of_baseline": 0.654,
+    "rel_outcome_split_half_raw": 0.611,
+    "rho_definition": "true partial r between true trait and true outcome is -rho (negative = hypothesised)",
+    "row_minus_1": "interval could not be formed (under 90% finite bootstrap draws)",
+    "seed": 20261111,
+    "simulated_outcomes_only": true,
+    "variants": {
+      "net": "outcome reliability net of baseline 0.611 (the ol-pull-check true-r convention)",
+      "raw": "raw outcome reliability 0.611; reliability net of baseline (0.611-0.10)/0.90 = 0.568"
+    },
+    "wording_rows": {
+      "0": "not testable at this sample",
+      "1": "evidence that, in drafted OL",
+      "2": "in-sample association that doesn't predict new classes",
+      "3": "consistent with, not established",
+      "4": "consistent with, not established; no out-of-class gain",
+      "5": "pull burst goes with *more* pressure allowed",
+      "6": "no evidence"
+    }
+  }
+}

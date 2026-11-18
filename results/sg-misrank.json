@@ -1,0 +1,1855 @@
+{
+  "cells": {
+    "DB|all": {
+      "attempt_noise_sd_yd_s": 0.082192,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.071043,
+        0.093081
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.080266,
+            "equivalent_forty": 4.680266,
+            "gap_yd_s": -0.374621,
+            "n_attempts": 2,
+            "nfl_id": 57377,
+            "official_forty": 4.6,
+            "position": "DB",
+            "tracked_top_mph": 21.153192
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.070501,
+            "equivalent_forty": 4.610501,
+            "gap_yd_s": -0.329047,
+            "n_attempts": 2,
+            "nfl_id": 57278,
+            "official_forty": 4.54,
+            "position": "DB",
+            "tracked_top_mph": 21.529043
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.069928,
+            "equivalent_forty": 4.509928,
+            "gap_yd_s": -0.326374,
+            "n_attempts": 2,
+            "nfl_id": 57266,
+            "official_forty": 4.44,
+            "position": "DB",
+            "tracked_top_mph": 22.052678
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.068659,
+            "equivalent_forty": 4.518659,
+            "gap_yd_s": -0.320452,
+            "n_attempts": 1,
+            "nfl_id": 57181,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 22.00086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.061359,
+            "equivalent_forty": 4.391359,
+            "gap_yd_s": -0.286378,
+            "n_attempts": 2,
+            "nfl_id": 58293,
+            "official_forty": 4.33,
+            "position": "DB",
+            "tracked_top_mph": 22.716587
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.059466,
+            "equivalent_forty": 4.529466,
+            "gap_yd_s": -0.277543,
+            "n_attempts": 1,
+            "nfl_id": 57171,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 21.97086
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.055707,
+            "equivalent_forty": 4.675707,
+            "gap_yd_s": -0.259997,
+            "n_attempts": 2,
+            "nfl_id": 57253,
+            "official_forty": 4.62,
+            "position": "DB",
+            "tracked_top_mph": 21.229498
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.053891,
+            "equivalent_forty": 4.553891,
+            "gap_yd_s": -0.251523,
+            "n_attempts": 2,
+            "nfl_id": 58490,
+            "official_forty": 4.5,
+            "position": "DB",
+            "tracked_top_mph": 21.882766
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.052805,
+            "equivalent_forty": 4.412805,
+            "gap_yd_s": -0.246457,
+            "n_attempts": 2,
+            "nfl_id": 58374,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 22.626641
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.048393,
+            "equivalent_forty": 4.548393,
+            "gap_yd_s": -0.225865,
+            "n_attempts": 2,
+            "nfl_id": 57261,
+            "official_forty": 4.5,
+            "position": "DB",
+            "tracked_top_mph": 21.975633
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.087558,
+            "equivalent_forty": 4.662442,
+            "gap_yd_s": 0.408658,
+            "n_attempts": 2,
+            "nfl_id": 56250,
+            "official_forty": 4.75,
+            "position": "DB",
+            "tracked_top_mph": 21.957906
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.082889,
+            "equivalent_forty": 4.367111,
+            "gap_yd_s": 0.386864,
+            "n_attempts": 2,
+            "nfl_id": 58302,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 23.528406
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.076064,
+            "equivalent_forty": 4.393936,
+            "gap_yd_s": 0.355013,
+            "n_attempts": 2,
+            "nfl_id": 55931,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 23.264721
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.062868,
+            "equivalent_forty": 4.567132,
+            "gap_yd_s": 0.293422,
+            "n_attempts": 2,
+            "nfl_id": 56629,
+            "official_forty": 4.63,
+            "position": "DB",
+            "tracked_top_mph": 22.358132
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.062573,
+            "equivalent_forty": 4.507427,
+            "gap_yd_s": 0.292046,
+            "n_attempts": 2,
+            "nfl_id": 58405,
+            "official_forty": 4.57,
+            "position": "DB",
+            "tracked_top_mph": 22.648046
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.062181,
+            "equivalent_forty": 4.297819,
+            "gap_yd_s": 0.290215,
+            "n_attempts": 2,
+            "nfl_id": 55970,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 23.754663
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.057872,
+            "equivalent_forty": 4.432128,
+            "gap_yd_s": 0.270105,
+            "n_attempts": 2,
+            "nfl_id": 58419,
+            "official_forty": 4.49,
+            "position": "DB",
+            "tracked_top_mph": 23.023759
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.053681,
+            "equivalent_forty": 4.226319,
+            "gap_yd_s": 0.250544,
+            "n_attempts": 2,
+            "nfl_id": 58232,
+            "official_forty": 4.28,
+            "position": "DB",
+            "tracked_top_mph": 24.063822
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.048026,
+            "equivalent_forty": 4.451974,
+            "gap_yd_s": 0.22415,
+            "n_attempts": 2,
+            "nfl_id": 58229,
+            "official_forty": 4.5,
+            "position": "DB",
+            "tracked_top_mph": 22.835541
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.045376,
+            "equivalent_forty": 4.504624,
+            "gap_yd_s": 0.211781,
+            "n_attempts": 2,
+            "nfl_id": 55960,
+            "official_forty": 4.55,
+            "position": "DB",
+            "tracked_top_mph": 22.591541
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.245026,
+        -0.18252
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.214258,
+      "gap_sd_mph": 0.341391,
+      "gap_sd_mph_ci95": [
+        0.292967,
+        0.376768
+      ],
+      "gap_sd_yd_s": 0.166902,
+      "gap_sd_yd_s_ci95": [
+        0.143229,
+        0.184198
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.044079,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.035384,
+        0.052078
+      ],
+      "n_attempts": 195,
+      "n_players": 102,
+      "n_players_ge2_attempts": 93,
+      "n_real_gaps": 47,
+      "noise_sd_of_mean_median_yd_s": 0.058119,
+      "p80_abs_eq_gap_s_real": 0.062017,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.049735,
+        0.072582
+      ],
+      "p90_abs_eq_gap_s_real": 0.070157,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.056479,
+        0.080847
+      ],
+      "real_gap_share": 0.460784,
+      "real_gap_share_ci95": [
+        0.343137,
+        0.568627
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.166667,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.098039,
+        0.235294
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.0,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.009804
+      ],
+      "share_of_real_eq_ge_0p05": 0.361702,
+      "share_of_real_eq_ge_0p10": 0.0,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.098039,
+            0.215686
+          ],
+          "mean": 0.151603
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.27451,
+            0.392157
+          ],
+          "mean": 0.332265
+        }
+      },
+      "tier_disagreement_share": 0.294118,
+      "tier_disagreement_share_ci95": [
+        0.22549,
+        0.431373
+      ]
+    },
+    "DB|drafted": {
+      "attempt_noise_sd_yd_s": 0.085304,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.072805,
+        0.09728
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.067304,
+            "equivalent_forty": 4.667304,
+            "gap_yd_s": -0.338201,
+            "n_attempts": 2,
+            "nfl_id": 57377,
+            "official_forty": 4.6,
+            "position": "DB",
+            "tracked_top_mph": 21.153192
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.066669,
+            "equivalent_forty": 4.506669,
+            "gap_yd_s": -0.335009,
+            "n_attempts": 2,
+            "nfl_id": 57266,
+            "official_forty": 4.44,
+            "position": "DB",
+            "tracked_top_mph": 22.052678
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.065281,
+            "equivalent_forty": 4.515281,
+            "gap_yd_s": -0.328038,
+            "n_attempts": 1,
+            "nfl_id": 57181,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 22.00086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.064075,
+            "equivalent_forty": 4.394075,
+            "gap_yd_s": -0.321974,
+            "n_attempts": 2,
+            "nfl_id": 58293,
+            "official_forty": 4.33,
+            "position": "DB",
+            "tracked_top_mph": 22.716587
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.062044,
+            "equivalent_forty": 4.602044,
+            "gap_yd_s": -0.311771,
+            "n_attempts": 2,
+            "nfl_id": 57278,
+            "official_forty": 4.54,
+            "position": "DB",
+            "tracked_top_mph": 21.529043
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.056069,
+            "equivalent_forty": 4.526069,
+            "gap_yd_s": -0.281745,
+            "n_attempts": 1,
+            "nfl_id": 57171,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 21.97086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.054992,
+            "equivalent_forty": 4.414992,
+            "gap_yd_s": -0.276335,
+            "n_attempts": 2,
+            "nfl_id": 58374,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 22.626641
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.046114,
+            "equivalent_forty": 4.496114,
+            "gap_yd_s": -0.23172,
+            "n_attempts": 2,
+            "nfl_id": 57285,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 22.190405
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.044842,
+            "equivalent_forty": 4.664842,
+            "gap_yd_s": -0.225332,
+            "n_attempts": 2,
+            "nfl_id": 57253,
+            "official_forty": 4.62,
+            "position": "DB",
+            "tracked_top_mph": 21.229498
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.043331,
+            "equivalent_forty": 4.543331,
+            "gap_yd_s": -0.217736,
+            "n_attempts": 2,
+            "nfl_id": 57145,
+            "official_forty": 4.5,
+            "position": "DB",
+            "tracked_top_mph": 21.94836
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.077524,
+            "equivalent_forty": 4.372476,
+            "gap_yd_s": 0.389556,
+            "n_attempts": 2,
+            "nfl_id": 58302,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 23.528406
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.069813,
+            "equivalent_forty": 4.400187,
+            "gap_yd_s": 0.350811,
+            "n_attempts": 2,
+            "nfl_id": 55931,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 23.264721
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.063206,
+            "equivalent_forty": 4.506794,
+            "gap_yd_s": 0.317609,
+            "n_attempts": 2,
+            "nfl_id": 58405,
+            "official_forty": 4.57,
+            "position": "DB",
+            "tracked_top_mph": 22.648046
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.054868,
+            "equivalent_forty": 4.435132,
+            "gap_yd_s": 0.27571,
+            "n_attempts": 2,
+            "nfl_id": 58419,
+            "official_forty": 4.49,
+            "position": "DB",
+            "tracked_top_mph": 23.023759
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.052575,
+            "equivalent_forty": 4.307425,
+            "gap_yd_s": 0.264191,
+            "n_attempts": 2,
+            "nfl_id": 55970,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 23.754663
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.046304,
+            "equivalent_forty": 4.503696,
+            "gap_yd_s": 0.232676,
+            "n_attempts": 2,
+            "nfl_id": 55960,
+            "official_forty": 4.55,
+            "position": "DB",
+            "tracked_top_mph": 22.591541
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.045165,
+            "equivalent_forty": 4.454835,
+            "gap_yd_s": 0.226951,
+            "n_attempts": 2,
+            "nfl_id": 58229,
+            "official_forty": 4.5,
+            "position": "DB",
+            "tracked_top_mph": 22.835541
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.040774,
+            "equivalent_forty": 4.529226,
+            "gap_yd_s": 0.204889,
+            "n_attempts": 2,
+            "nfl_id": 56089,
+            "official_forty": 4.57,
+            "position": "DB",
+            "tracked_top_mph": 22.42495
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.039942,
+            "equivalent_forty": 4.240058,
+            "gap_yd_s": 0.200707,
+            "n_attempts": 2,
+            "nfl_id": 58232,
+            "official_forty": 4.28,
+            "position": "DB",
+            "tracked_top_mph": 24.063822
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.038613,
+            "equivalent_forty": 4.541387,
+            "gap_yd_s": 0.194027,
+            "n_attempts": 2,
+            "nfl_id": 55910,
+            "official_forty": 4.58,
+            "position": "DB",
+            "tracked_top_mph": 22.336655
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.232623,
+        -0.161695
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.199006,
+      "gap_sd_mph": 0.343048,
+      "gap_sd_mph_ci95": [
+        0.287512,
+        0.382551
+      ],
+      "gap_sd_yd_s": 0.167713,
+      "gap_sd_yd_s_ci95": [
+        0.140562,
+        0.187026
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.039942,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.031779,
+        0.050048
+      ],
+      "n_attempts": 161,
+      "n_players": 84,
+      "n_players_ge2_attempts": 77,
+      "n_real_gaps": 39,
+      "noise_sd_of_mean_median_yd_s": 0.060319,
+      "p80_abs_eq_gap_s_real": 0.058459,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.045381,
+        0.067305
+      ],
+      "p90_abs_eq_gap_s_real": 0.065559,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.050932,
+        0.074427
+      ],
+      "real_gap_share": 0.464286,
+      "real_gap_share_ci95": [
+        0.333333,
+        0.571429
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.142857,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.059524,
+        0.202381
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.0,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.0
+      ],
+      "share_of_real_eq_ge_0p05": 0.307692,
+      "share_of_real_eq_ge_0p10": 0.0,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.119048,
+            0.261905
+          ],
+          "mean": 0.185685
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.357143,
+            0.488095
+          ],
+          "mean": 0.427958
+        }
+      },
+      "tier_disagreement_share": 0.47619,
+      "tier_disagreement_share_ci95": [
+        0.27381,
+        0.511905
+      ]
+    },
+    "WR+DB|all": {
+      "attempt_noise_sd_yd_s": 0.089411,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.078515,
+        0.100398
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.084967,
+            "equivalent_forty": 4.684967,
+            "gap_yd_s": -0.361764,
+            "n_attempts": 2,
+            "nfl_id": 57377,
+            "official_forty": 4.6,
+            "position": "DB",
+            "tracked_top_mph": 21.153192
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.076843,
+            "equivalent_forty": 4.616843,
+            "gap_yd_s": -0.327175,
+            "n_attempts": 2,
+            "nfl_id": 57278,
+            "official_forty": 4.54,
+            "position": "DB",
+            "tracked_top_mph": 21.529043
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.076369,
+            "equivalent_forty": 4.516369,
+            "gap_yd_s": -0.325156,
+            "n_attempts": 2,
+            "nfl_id": 57266,
+            "official_forty": 4.44,
+            "position": "DB",
+            "tracked_top_mph": 22.052678
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.076029,
+            "equivalent_forty": 4.526029,
+            "gap_yd_s": -0.323708,
+            "n_attempts": 1,
+            "nfl_id": 57181,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 22.00086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.075129,
+            "equivalent_forty": 4.665129,
+            "gap_yd_s": -0.319878,
+            "n_attempts": 2,
+            "nfl_id": 58447,
+            "official_forty": 4.59,
+            "position": "WR",
+            "tracked_top_mph": 21.346356
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.072848,
+            "equivalent_forty": 4.462848,
+            "gap_yd_s": -0.310164,
+            "n_attempts": 2,
+            "nfl_id": 57155,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 22.40995
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.067164,
+            "equivalent_forty": 4.537164,
+            "gap_yd_s": -0.285965,
+            "n_attempts": 1,
+            "nfl_id": 57171,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 21.97086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.066078,
+            "equivalent_forty": 4.396078,
+            "gap_yd_s": -0.281339,
+            "n_attempts": 2,
+            "nfl_id": 58293,
+            "official_forty": 4.33,
+            "position": "DB",
+            "tracked_top_mph": 22.716587
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.062813,
+            "equivalent_forty": 4.682813,
+            "gap_yd_s": -0.267439,
+            "n_attempts": 2,
+            "nfl_id": 57253,
+            "official_forty": 4.62,
+            "position": "DB",
+            "tracked_top_mph": 21.229498
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.061984,
+            "equivalent_forty": 4.531984,
+            "gap_yd_s": -0.263909,
+            "n_attempts": 2,
+            "nfl_id": 58239,
+            "official_forty": 4.47,
+            "position": "WR",
+            "tracked_top_mph": 22.087544
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.121257,
+            "equivalent_forty": 4.268743,
+            "gap_yd_s": 0.516276,
+            "n_attempts": 2,
+            "nfl_id": 59278,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 24.098033
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.097453,
+            "equivalent_forty": 4.652547,
+            "gap_yd_s": 0.414928,
+            "n_attempts": 2,
+            "nfl_id": 56250,
+            "official_forty": 4.75,
+            "position": "DB",
+            "tracked_top_mph": 21.957906
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.097206,
+            "equivalent_forty": 4.352794,
+            "gap_yd_s": 0.413874,
+            "n_attempts": 2,
+            "nfl_id": 58302,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 23.528406
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.085105,
+            "equivalent_forty": 4.464895,
+            "gap_yd_s": 0.362354,
+            "n_attempts": 2,
+            "nfl_id": 56015,
+            "official_forty": 4.55,
+            "position": "WR",
+            "tracked_top_mph": 22.963301
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.081403,
+            "equivalent_forty": 4.388597,
+            "gap_yd_s": 0.34659,
+            "n_attempts": 2,
+            "nfl_id": 55931,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 23.264721
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.080662,
+            "equivalent_forty": 4.319338,
+            "gap_yd_s": 0.343436,
+            "n_attempts": 2,
+            "nfl_id": 55938,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.68972
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.079667,
+            "equivalent_forty": 4.580333,
+            "gap_yd_s": 0.339197,
+            "n_attempts": 2,
+            "nfl_id": 56238,
+            "official_forty": 4.66,
+            "position": "WR",
+            "tracked_top_mph": 22.332223
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.071448,
+            "equivalent_forty": 4.558552,
+            "gap_yd_s": 0.304205,
+            "n_attempts": 2,
+            "nfl_id": 56629,
+            "official_forty": 4.63,
+            "position": "DB",
+            "tracked_top_mph": 22.358132
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.070636,
+            "equivalent_forty": 4.289364,
+            "gap_yd_s": 0.300747,
+            "n_attempts": 2,
+            "nfl_id": 55970,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 23.754663
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.069433,
+            "equivalent_forty": 4.500567,
+            "gap_yd_s": 0.295627,
+            "n_attempts": 2,
+            "nfl_id": 58405,
+            "official_forty": 4.57,
+            "position": "DB",
+            "tracked_top_mph": 22.648046
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.26193,
+        -0.210414
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.234868,
+      "gap_sd_mph": 0.331049,
+      "gap_sd_mph_ci95": [
+        0.294802,
+        0.36113
+      ],
+      "gap_sd_yd_s": 0.161846,
+      "gap_sd_yd_s_ci95": [
+        0.144126,
+        0.176553
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.050181,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.041869,
+        0.056671
+      ],
+      "n_attempts": 371,
+      "n_players": 196,
+      "n_players_ge2_attempts": 175,
+      "n_real_gaps": 74,
+      "noise_sd_of_mean_median_yd_s": 0.063223,
+      "p80_abs_eq_gap_s_real": 0.069914,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.058329,
+        0.076946
+      ],
+      "p90_abs_eq_gap_s_real": 0.078819,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.067625,
+        0.086632
+      ],
+      "real_gap_share": 0.377551,
+      "real_gap_share_ci95": [
+        0.306122,
+        0.479592
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.193878,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.142857,
+        0.234694
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.005102,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.020408
+      ],
+      "share_of_real_eq_ge_0p05": 0.513514,
+      "share_of_real_eq_ge_0p10": 0.013514,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.112245,
+            0.204082
+          ],
+          "mean": 0.156406
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.280612,
+            0.367347
+          ],
+          "mean": 0.323541
+        }
+      },
+      "tier_disagreement_share": 0.280612,
+      "tier_disagreement_share_ci95": [
+        0.244898,
+        0.387755
+      ]
+    },
+    "WR+DB|drafted": {
+      "attempt_noise_sd_yd_s": 0.08826,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.076984,
+        0.0991
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.07549,
+            "equivalent_forty": 4.67549,
+            "gap_yd_s": -0.346097,
+            "n_attempts": 2,
+            "nfl_id": 57377,
+            "official_forty": 4.6,
+            "position": "DB",
+            "tracked_top_mph": 21.153192
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.072081,
+            "equivalent_forty": 4.512081,
+            "gap_yd_s": -0.330469,
+            "n_attempts": 2,
+            "nfl_id": 57266,
+            "official_forty": 4.44,
+            "position": "DB",
+            "tracked_top_mph": 22.052678
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.071273,
+            "equivalent_forty": 4.521273,
+            "gap_yd_s": -0.326766,
+            "n_attempts": 1,
+            "nfl_id": 57181,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 22.00086
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.069399,
+            "equivalent_forty": 4.609399,
+            "gap_yd_s": -0.318174,
+            "n_attempts": 2,
+            "nfl_id": 57278,
+            "official_forty": 4.54,
+            "position": "DB",
+            "tracked_top_mph": 21.529043
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.069283,
+            "equivalent_forty": 4.459283,
+            "gap_yd_s": -0.317639,
+            "n_attempts": 2,
+            "nfl_id": 57155,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 22.40995
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.066138,
+            "equivalent_forty": 4.396138,
+            "gap_yd_s": -0.303222,
+            "n_attempts": 2,
+            "nfl_id": 58293,
+            "official_forty": 4.33,
+            "position": "DB",
+            "tracked_top_mph": 22.716587
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.064857,
+            "equivalent_forty": 4.654857,
+            "gap_yd_s": -0.297351,
+            "n_attempts": 2,
+            "nfl_id": 58447,
+            "official_forty": 4.59,
+            "position": "WR",
+            "tracked_top_mph": 21.346356
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.062207,
+            "equivalent_forty": 4.532207,
+            "gap_yd_s": -0.285198,
+            "n_attempts": 1,
+            "nfl_id": 57171,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 21.97086
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.057532,
+            "equivalent_forty": 4.417532,
+            "gap_yd_s": -0.263765,
+            "n_attempts": 2,
+            "nfl_id": 58374,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 22.626641
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.057028,
+            "equivalent_forty": 4.507028,
+            "gap_yd_s": -0.261455,
+            "n_attempts": 2,
+            "nfl_id": 57130,
+            "official_forty": 4.45,
+            "position": "WR",
+            "tracked_top_mph": 22.191087
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.088408,
+            "equivalent_forty": 4.361592,
+            "gap_yd_s": 0.405322,
+            "n_attempts": 2,
+            "nfl_id": 58302,
+            "official_forty": 4.45,
+            "position": "DB",
+            "tracked_top_mph": 23.528406
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.081831,
+            "equivalent_forty": 4.468169,
+            "gap_yd_s": 0.375171,
+            "n_attempts": 2,
+            "nfl_id": 56015,
+            "official_forty": 4.55,
+            "position": "WR",
+            "tracked_top_mph": 22.963301
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.075765,
+            "equivalent_forty": 4.394235,
+            "gap_yd_s": 0.347357,
+            "n_attempts": 2,
+            "nfl_id": 55931,
+            "official_forty": 4.47,
+            "position": "DB",
+            "tracked_top_mph": 23.264721
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.073921,
+            "equivalent_forty": 4.326079,
+            "gap_yd_s": 0.338903,
+            "n_attempts": 2,
+            "nfl_id": 55938,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.68972
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.067321,
+            "equivalent_forty": 4.502679,
+            "gap_yd_s": 0.308648,
+            "n_attempts": 2,
+            "nfl_id": 58405,
+            "official_forty": 4.57,
+            "position": "DB",
+            "tracked_top_mph": 22.648046
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.061552,
+            "equivalent_forty": 4.298448,
+            "gap_yd_s": 0.282196,
+            "n_attempts": 2,
+            "nfl_id": 55970,
+            "official_forty": 4.36,
+            "position": "DB",
+            "tracked_top_mph": 23.754663
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.060329,
+            "equivalent_forty": 4.429671,
+            "gap_yd_s": 0.276591,
+            "n_attempts": 2,
+            "nfl_id": 58419,
+            "official_forty": 4.49,
+            "position": "DB",
+            "tracked_top_mph": 23.023759
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": -0.058022,
+            "equivalent_forty": 4.441978,
+            "gap_yd_s": 0.266014,
+            "n_attempts": 2,
+            "nfl_id": 57345,
+            "official_forty": 4.5,
+            "position": "WR",
+            "tracked_top_mph": 23.003131
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.056613,
+            "equivalent_forty": 4.303387,
+            "gap_yd_s": 0.259555,
+            "n_attempts": 2,
+            "nfl_id": 55990,
+            "official_forty": 4.36,
+            "position": "WR",
+            "tracked_top_mph": 23.73489
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.049432,
+            "equivalent_forty": 4.500568,
+            "gap_yd_s": 0.226629,
+            "n_attempts": 2,
+            "nfl_id": 55960,
+            "official_forty": 4.55,
+            "position": "DB",
+            "tracked_top_mph": 22.591541
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.248116,
+        -0.192015
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.218117,
+      "gap_sd_mph": 0.327092,
+      "gap_sd_mph_ci95": [
+        0.287024,
+        0.356327
+      ],
+      "gap_sd_yd_s": 0.159912,
+      "gap_sd_yd_s_ci95": [
+        0.140323,
+        0.174205
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.044914,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.036889,
+        0.052609
+      ],
+      "n_attempts": 291,
+      "n_players": 154,
+      "n_players_ge2_attempts": 137,
+      "n_real_gaps": 65,
+      "noise_sd_of_mean_median_yd_s": 0.062409,
+      "p80_abs_eq_gap_s_real": 0.061683,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.051804,
+        0.070639
+      ],
+      "p90_abs_eq_gap_s_real": 0.070524,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.059583,
+        0.079491
+      ],
+      "real_gap_share": 0.422078,
+      "real_gap_share_ci95": [
+        0.324675,
+        0.506494
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.149351,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.103896,
+        0.207792
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.0,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.006494
+      ],
+      "share_of_real_eq_ge_0p05": 0.353846,
+      "share_of_real_eq_ge_0p10": 0.0,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.12987,
+            0.233766
+          ],
+          "mean": 0.182071
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.337662,
+            0.428571
+          ],
+          "mean": 0.382656
+        }
+      },
+      "tier_disagreement_share": 0.402597,
+      "tier_disagreement_share_ci95": [
+        0.279221,
+        0.454545
+      ]
+    },
+    "WR|all": {
+      "attempt_noise_sd_yd_s": 0.096949,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.077351,
+        0.116249
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.082146,
+            "equivalent_forty": 4.672146,
+            "gap_yd_s": -0.321741,
+            "n_attempts": 2,
+            "nfl_id": 58447,
+            "official_forty": 4.59,
+            "position": "WR",
+            "tracked_top_mph": 21.346356
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.080292,
+            "equivalent_forty": 4.470292,
+            "gap_yd_s": -0.314479,
+            "n_attempts": 2,
+            "nfl_id": 57155,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 22.40995
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.068967,
+            "equivalent_forty": 4.518967,
+            "gap_yd_s": -0.270124,
+            "n_attempts": 2,
+            "nfl_id": 57130,
+            "official_forty": 4.45,
+            "position": "WR",
+            "tracked_top_mph": 22.191087
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.067963,
+            "equivalent_forty": 4.537963,
+            "gap_yd_s": -0.266192,
+            "n_attempts": 2,
+            "nfl_id": 58239,
+            "official_forty": 4.47,
+            "position": "WR",
+            "tracked_top_mph": 22.087544
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.06266,
+            "equivalent_forty": 4.46266,
+            "gap_yd_s": -0.245421,
+            "n_attempts": 2,
+            "nfl_id": 59004,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 22.507994
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.061964,
+            "equivalent_forty": 4.521964,
+            "gap_yd_s": -0.242696,
+            "n_attempts": 2,
+            "nfl_id": 57277,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 22.178814
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.060393,
+            "equivalent_forty": 4.490393,
+            "gap_yd_s": -0.236542,
+            "n_attempts": 2,
+            "nfl_id": 58514,
+            "official_forty": 4.43,
+            "position": "WR",
+            "tracked_top_mph": 22.354585
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.059805,
+            "equivalent_forty": 4.529805,
+            "gap_yd_s": -0.234238,
+            "n_attempts": 2,
+            "nfl_id": 57355,
+            "official_forty": 4.47,
+            "position": "WR",
+            "tracked_top_mph": 22.152905
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.059129,
+            "equivalent_forty": 4.479129,
+            "gap_yd_s": -0.23159,
+            "n_attempts": 2,
+            "nfl_id": 58338,
+            "official_forty": 4.42,
+            "position": "WR",
+            "tracked_top_mph": 22.449866
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": 0.056608,
+            "equivalent_forty": 4.596608,
+            "gap_yd_s": -0.221717,
+            "n_attempts": 2,
+            "nfl_id": 56239,
+            "official_forty": 4.54,
+            "position": "WR",
+            "tracked_top_mph": 21.766997
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.129371,
+            "equivalent_forty": 4.260629,
+            "gap_yd_s": 0.506707,
+            "n_attempts": 2,
+            "nfl_id": 59278,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 24.098033
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.099158,
+            "equivalent_forty": 4.450842,
+            "gap_yd_s": 0.38837,
+            "n_attempts": 2,
+            "nfl_id": 56015,
+            "official_forty": 4.55,
+            "position": "WR",
+            "tracked_top_mph": 22.963301
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.08809,
+            "equivalent_forty": 4.57191,
+            "gap_yd_s": 0.345023,
+            "n_attempts": 2,
+            "nfl_id": 56238,
+            "official_forty": 4.66,
+            "position": "WR",
+            "tracked_top_mph": 22.332223
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.083798,
+            "equivalent_forty": 4.316202,
+            "gap_yd_s": 0.328212,
+            "n_attempts": 2,
+            "nfl_id": 55938,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.68972
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": -0.067738,
+            "equivalent_forty": 4.432262,
+            "gap_yd_s": 0.265309,
+            "n_attempts": 2,
+            "nfl_id": 57345,
+            "official_forty": 4.5,
+            "position": "WR",
+            "tracked_top_mph": 23.003131
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.059486,
+            "equivalent_forty": 4.300514,
+            "gap_yd_s": 0.232987,
+            "n_attempts": 2,
+            "nfl_id": 55990,
+            "official_forty": 4.36,
+            "position": "WR",
+            "tracked_top_mph": 23.73489
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.053013,
+            "equivalent_forty": 4.406987,
+            "gap_yd_s": 0.207638,
+            "n_attempts": 2,
+            "nfl_id": 55904,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 23.099949
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.048495,
+            "equivalent_forty": 4.411505,
+            "gap_yd_s": 0.189942,
+            "n_attempts": 2,
+            "nfl_id": 58413,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 23.063753
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.04849,
+            "equivalent_forty": 4.64151,
+            "gap_yd_s": 0.189922,
+            "n_attempts": 2,
+            "nfl_id": 56109,
+            "official_forty": 4.69,
+            "position": "WR",
+            "tracked_top_mph": 21.860179
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.04681,
+            "equivalent_forty": 4.35319,
+            "gap_yd_s": 0.183342,
+            "n_attempts": 2,
+            "nfl_id": 55965,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.410175
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.29987,
+        -0.218928
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.255317,
+      "gap_sd_mph": 0.321338,
+      "gap_sd_mph_ci95": [
+        0.26171,
+        0.365265
+      ],
+      "gap_sd_yd_s": 0.157099,
+      "gap_sd_yd_s_ci95": [
+        0.127947,
+        0.178575
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.057869,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.041437,
+        0.067855
+      ],
+      "n_attempts": 176,
+      "n_players": 94,
+      "n_players_ge2_attempts": 82,
+      "n_real_gaps": 30,
+      "noise_sd_of_mean_median_yd_s": 0.068554,
+      "p80_abs_eq_gap_s_real": 0.071232,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.059031,
+        0.08603
+      ],
+      "p90_abs_eq_gap_s_real": 0.084227,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.066877,
+        0.104026
+      ],
+      "real_gap_share": 0.319149,
+      "real_gap_share_ci95": [
+        0.212766,
+        0.478723
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.191489,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.12766,
+        0.287234
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.010638,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.042553
+      ],
+      "share_of_real_eq_ge_0p05": 0.6,
+      "share_of_real_eq_ge_0p10": 0.033333,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.085106,
+            0.234043
+          ],
+          "mean": 0.159335
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.244681,
+            0.37234
+          ],
+          "mean": 0.312293
+        }
+      },
+      "tier_disagreement_share": 0.265957,
+      "tier_disagreement_share_ci95": [
+        0.202128,
+        0.414894
+      ]
+    },
+    "WR|drafted": {
+      "attempt_noise_sd_yd_s": 0.091914,
+      "attempt_noise_sd_yd_s_ci95": [
+        0.072386,
+        0.11098
+      ],
+      "extremes": {
+        "largest_negative": [
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.076404,
+            "equivalent_forty": 4.666404,
+            "gap_yd_s": -0.31599,
+            "n_attempts": 2,
+            "nfl_id": 58447,
+            "official_forty": 4.59,
+            "position": "WR",
+            "tracked_top_mph": 21.346356
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.075043,
+            "equivalent_forty": 4.465043,
+            "gap_yd_s": -0.310364,
+            "n_attempts": 2,
+            "nfl_id": 57155,
+            "official_forty": 4.39,
+            "position": "WR",
+            "tracked_top_mph": 22.40995
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.063503,
+            "equivalent_forty": 4.513503,
+            "gap_yd_s": -0.262636,
+            "n_attempts": 2,
+            "nfl_id": 57130,
+            "official_forty": 4.45,
+            "position": "WR",
+            "tracked_top_mph": 22.191087
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.063442,
+            "equivalent_forty": 4.533442,
+            "gap_yd_s": -0.262383,
+            "n_attempts": 2,
+            "nfl_id": 58239,
+            "official_forty": 4.47,
+            "position": "WR",
+            "tracked_top_mph": 22.087544
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.059058,
+            "equivalent_forty": 4.519058,
+            "gap_yd_s": -0.244252,
+            "n_attempts": 2,
+            "nfl_id": 57277,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 22.178814
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.055716,
+            "equivalent_forty": 4.525716,
+            "gap_yd_s": -0.230429,
+            "n_attempts": 2,
+            "nfl_id": 57355,
+            "official_forty": 4.47,
+            "position": "WR",
+            "tracked_top_mph": 22.152905
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": 0.05111,
+            "equivalent_forty": 4.47111,
+            "gap_yd_s": -0.211379,
+            "n_attempts": 2,
+            "nfl_id": 58338,
+            "official_forty": 4.42,
+            "position": "WR",
+            "tracked_top_mph": 22.449866
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": 0.048624,
+            "equivalent_forty": 4.588624,
+            "gap_yd_s": -0.2011,
+            "n_attempts": 2,
+            "nfl_id": 56118,
+            "official_forty": 4.54,
+            "position": "WR",
+            "tracked_top_mph": 21.842224
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": 0.037753,
+            "equivalent_forty": 4.417753,
+            "gap_yd_s": -0.156139,
+            "n_attempts": 2,
+            "nfl_id": 57256,
+            "official_forty": 4.38,
+            "position": "WR",
+            "tracked_top_mph": 22.781029
+          }
+        ],
+        "largest_positive": [
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.088945,
+            "equivalent_forty": 4.461055,
+            "gap_yd_s": 0.367857,
+            "n_attempts": 2,
+            "nfl_id": 56015,
+            "official_forty": 4.55,
+            "position": "WR",
+            "tracked_top_mph": 22.963301
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.082812,
+            "equivalent_forty": 4.317188,
+            "gap_yd_s": 0.342495,
+            "n_attempts": 2,
+            "nfl_id": 55938,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.68972
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.06389,
+            "equivalent_forty": 4.29611,
+            "gap_yd_s": 0.264234,
+            "n_attempts": 2,
+            "nfl_id": 55990,
+            "official_forty": 4.36,
+            "position": "WR",
+            "tracked_top_mph": 23.73489
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": -0.063155,
+            "equivalent_forty": 4.436845,
+            "gap_yd_s": 0.261198,
+            "n_attempts": 2,
+            "nfl_id": 57345,
+            "official_forty": 4.5,
+            "position": "WR",
+            "tracked_top_mph": 23.003131
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.050107,
+            "equivalent_forty": 4.349893,
+            "gap_yd_s": 0.207232,
+            "n_attempts": 2,
+            "nfl_id": 55965,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.410175
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.049829,
+            "equivalent_forty": 4.410171,
+            "gap_yd_s": 0.206081,
+            "n_attempts": 2,
+            "nfl_id": 55904,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 23.099949
+          },
+          {
+            "draft_year": 2023,
+            "eq_gap_s": -0.046349,
+            "equivalent_forty": 4.643651,
+            "gap_yd_s": 0.191688,
+            "n_attempts": 2,
+            "nfl_id": 56109,
+            "official_forty": 4.69,
+            "position": "WR",
+            "tracked_top_mph": 21.860179
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.04555,
+            "equivalent_forty": 4.41445,
+            "gap_yd_s": 0.188386,
+            "n_attempts": 2,
+            "nfl_id": 58413,
+            "official_forty": 4.46,
+            "position": "WR",
+            "tracked_top_mph": 23.063753
+          },
+          {
+            "draft_year": 2024,
+            "eq_gap_s": -0.04328,
+            "equivalent_forty": 4.40672,
+            "gap_yd_s": 0.178995,
+            "n_attempts": 2,
+            "nfl_id": 57201,
+            "official_forty": 4.45,
+            "position": "WR",
+            "tracked_top_mph": 23.095858
+          },
+          {
+            "draft_year": 2025,
+            "eq_gap_s": -0.040273,
+            "equivalent_forty": 4.359727,
+            "gap_yd_s": 0.166562,
+            "n_attempts": 2,
+            "nfl_id": 58449,
+            "official_forty": 4.4,
+            "position": "WR",
+            "tracked_top_mph": 23.334165
+          }
+        ]
+      },
+      "forty_per_yd_s_slope_ci95": [
+        -0.28977,
+        -0.195411
+      ],
+      "forty_per_yd_s_slope_holding_ten": -0.241792,
+      "gap_sd_mph": 0.310303,
+      "gap_sd_mph_ci95": [
+        0.252843,
+        0.352428
+      ],
+      "gap_sd_yd_s": 0.151704,
+      "gap_sd_yd_s_ci95": [
+        0.123613,
+        0.172299
+      ],
+      "kill_rule_dead": false,
+      "median_abs_eq_gap_s_real": 0.049968,
+      "median_abs_eq_gap_s_real_ci95": [
+        0.035804,
+        0.062832
+      ],
+      "n_attempts": 130,
+      "n_players": 70,
+      "n_players_ge2_attempts": 60,
+      "n_real_gaps": 24,
+      "noise_sd_of_mean_median_yd_s": 0.064993,
+      "p80_abs_eq_gap_s_real": 0.063658,
+      "p80_abs_eq_gap_s_real_ci95": [
+        0.04983,
+        0.079657
+      ],
+      "p90_abs_eq_gap_s_real": 0.075996,
+      "p90_abs_eq_gap_s_real_ci95": [
+        0.055975,
+        0.088685
+      ],
+      "real_gap_share": 0.342857,
+      "real_gap_share_ci95": [
+        0.214286,
+        0.514286
+      ],
+      "share_all_real_and_eq_ge_0p05": 0.171429,
+      "share_all_real_and_eq_ge_0p05_ci95": [
+        0.085714,
+        0.257143
+      ],
+      "share_all_real_and_eq_ge_0p10": 0.0,
+      "share_all_real_and_eq_ge_0p10_ci95": [
+        0.0,
+        0.014286
+      ],
+      "share_of_real_eq_ge_0p05": 0.5,
+      "share_of_real_eq_ge_0p10": 0.0,
+      "tier_disagreement_noise_alone": {
+        "a_null_around_fitted": {
+          "ci95": [
+            0.114286,
+            0.257143
+          ],
+          "mean": 0.184764
+        },
+        "b_around_observed_mean": {
+          "ci95": [
+            0.257143,
+            0.4
+          ],
+          "mean": 0.328579
+        }
+      },
+      "tier_disagreement_share": 0.314286,
+      "tier_disagreement_share_ci95": [
+        0.214286,
+        0.457143
+      ]
+    }
+  },
+  "hard_rule": "combine_tracking, combine_results, players only; no game data",
+  "kill_rule": {
+    "dead_if": "real_gap_share < 0.15 OR median |equivalent gap| among real gaps < 0.02 s",
+    "median_eq_gap_min_s": 0.02,
+    "real_share_min": 0.15
+  },
+  "method": "Stopwatch mis-rank check: how far does tracked forty top speed sit from what the stopwatch implies?\n\nCombine only. HARD RULE: reads combine_tracking.csv, combine_results.csv and players.csv (through\nviability_sg_check.loadCombine). No game data is read; importing viability_sg_check only defines\nfunctions and a path constant.\n\nRun: uv run python notebooks/sg_misrank.py\n\nAttempts: every forty attempt with a start, NO end-of-clip drop (statuses ok + peak_at_end), top speed\n= max of the 5-frame smoothed s within the clip. Player tracked top speed = mean over his attempts.\n\nModel (per group x population, players with official forty, ten_yd_split and >= 1 attempt):\n  top ~ forty + ten_yd_split (+ position FE for WR+DB). Gap = residual (yd/s).\nNoise: pooled within-player SD of attempts (players with >= 2 attempts; equals SD of attempt\n  differences / sqrt 2 for pairs); noise SD of a mean = sigma / sqrt(n_attempts).\nReal gap: |gap| > 1.96 x noise SD of that player's mean.\nEquivalent forty: slope of forty on top holding ten fixed (forty ~ top + ten (+ position FE)); gap in\n  seconds = slope x gap. Equivalent forty = official forty + slope x gap.\nTiers: within position, thirds by official forty (fast first) vs thirds by tracked top speed (fast\n  first), stable ranks on nfl_id order. Noise-alone share by simulation, 2,000 draws:\n  (a) null \"no real gap\": tracked = model fitted value + N(0, noise SD of mean);\n  (b) literal: tracked = observed player mean + N(0, noise SD of mean).\nBootstrap: 2,000 player resamples, everything refit per draw (model, sigma, slope).\nKill rule (fixed in advance): dead if real-gap share < 0.15 OR median |equivalent gap| among real\n  gaps < 0.02 s.\n",
+  "n_boot": 2000,
+  "n_sim": 2000,
+  "question": "How much does the stopwatch mis-rank top-end speed (combine only)?",
+  "seed": 20261111,
+  "verdict_by_cell": {
+    "DB|all": "alive",
+    "DB|drafted": "alive",
+    "WR+DB|all": "alive",
+    "WR+DB|drafted": "alive",
+    "WR|all": "alive",
+    "WR|drafted": "alive"
+  },
+  "verdict_headline_WR+DB_all": "alive"
+}

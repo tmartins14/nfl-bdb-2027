@@ -1,0 +1,99 @@
+{
+  "gate": 0.6,
+  "k": 2,
+  "rechecked": [
+    {
+      "feature": "Kick-Slide Start (OL)",
+      "mean_of_2": 0.679283,
+      "mean_of_2_ci95": [
+        0.384674,
+        0.786942
+      ],
+      "new_verdict": "pass",
+      "old_verdict": "fail",
+      "single_attempt": 0.514329,
+      "single_ci95": [
+        0.23814,
+        0.648726
+      ]
+    },
+    {
+      "feature": "Get-Off Twin (DL)",
+      "mean_of_2": 0.691886,
+      "mean_of_2_ci95": [
+        0.430943,
+        0.833547
+      ],
+      "new_verdict": "pass",
+      "old_verdict": "fail",
+      "single_attempt": 0.528919,
+      "single_ci95": [
+        0.274651,
+        0.714599
+      ]
+    },
+    {
+      "feature": "C-prime Gauntlet Retention (WR)",
+      "mean_of_2": 0.559373,
+      "mean_of_2_ci95": [
+        0.165841,
+        0.761485
+      ],
+      "new_verdict": "fail",
+      "old_verdict": "fail",
+      "single_attempt": 0.388284,
+      "single_ci95": [
+        0.090418,
+        0.614838
+      ]
+    },
+    {
+      "feature": "OL forty top speed, drafted",
+      "mean_of_2": 0.643447,
+      "mean_of_2_ci95": [
+        0.345337,
+        0.784757
+      ],
+      "new_verdict": "pass",
+      "old_verdict": "fail",
+      "single_attempt": 0.474325,
+      "single_ci95": [
+        0.208705,
+        0.645761
+      ]
+    },
+    {
+      "feature": "OL forty top speed, all",
+      "mean_of_2": 0.614572,
+      "mean_of_2_ci95": [
+        0.361047,
+        0.740438
+      ],
+      "new_verdict": "pass",
+      "old_verdict": "fail",
+      "single_attempt": 0.443597,
+      "single_ci95": [
+        0.220291,
+        0.587853
+      ]
+    }
+  ],
+  "rule": "reliability of the feature as used; mean of k attempts -> Spearman-Brown step-up (decided by Tyler 2026-11-13)",
+  "unchanged": [
+    {
+      "feature": "A2 Indy Twin A0 (WR)",
+      "reliability": 0.39,
+      "why": "already a split-half composite"
+    },
+    {
+      "feature": "Z1 post-corner braking (WR)",
+      "reliability": 0.247,
+      "why": "already Spearman-Brown on left/right"
+    },
+    {
+      "feature": "VSP / VSRP forty top speed (WR)",
+      "reliability": null,
+      "why": "already passed"
+    }
+  ]
+}

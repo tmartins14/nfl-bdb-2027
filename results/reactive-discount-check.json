@@ -1,0 +1,3995 @@
+{
+  "cells": [
+    {
+      "ab": {
+        "corrected": 1.070818,
+        "corrected_ci95": [
+          0.99822,
+          1.174332
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.930856,
+        "r2_b_on_a": 0.866493,
+        "r2_b_on_a_ci95": [
+          0.784096,
+          0.922372
+        ],
+        "r_ci95": [
+          0.885492,
+          0.960402
+        ],
+        "rel_a": 0.848136,
+        "rel_a_ci95": [
+          0.737142,
+          0.91752
+        ],
+        "rel_b": 0.890981,
+        "rel_b_ci95": [
+          0.828168,
+          0.941613
+        ],
+        "res_sb": 0.419515,
+        "res_sb_ci95": [
+          -0.260152,
+          0.705491
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 59,
+      "n_A_and_B_by_position": {
+        "WR": 59
+      },
+      "n_A_standalone": 59,
+      "n_B_standalone": 59,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 40,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 26,
+        "combine_x_B": 26,
+        "game_A_and_B_n": 59,
+        "game_A_n": 59,
+        "game_B_n": 59
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.848136,
+          "rel_b": 0.890981,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.417143,
+          "rho_ca_0.3": 0.415492,
+          "rho_ca_0.4": 0.413999
+        },
+        "k": 6,
+        "n": 26,
+        "partial": {
+          "mde_observed_r_alpha05": 0.591184,
+          "rel_residual": 0.419515,
+          "true_r_needed_alpha005": 1.297478,
+          "true_r_needed_alpha05": 1.082056
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.736316,
+        "sb": 0.848136,
+        "sb_ci95": [
+          0.735472,
+          0.920307
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.803395,
+        "sb": 0.890981,
+        "sb_ci95": [
+          0.822961,
+          0.939092
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 0.415492,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.082056,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.123369,
+        "corrected_ci95": [
+          0.987849,
+          1.311584
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.873424,
+        "r2_b_on_a": 0.762869,
+        "r2_b_on_a_ci95": [
+          0.620828,
+          0.886531
+        ],
+        "r_ci95": [
+          0.787926,
+          0.941558
+        ],
+        "rel_a": 0.782088,
+        "rel_a_ci95": [
+          0.621257,
+          0.884242
+        ],
+        "rel_b": 0.772947,
+        "rel_b_ci95": [
+          0.609382,
+          0.922493
+        ],
+        "res_sb": 0.208465,
+        "res_sb_ci95": [
+          -0.463276,
+          0.584621
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 59,
+      "n_A_and_B_by_position": {
+        "WR": 59
+      },
+      "n_A_standalone": 59,
+      "n_B_standalone": 59,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 40,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 26,
+        "combine_x_B": 26,
+        "game_A_and_B_n": 59,
+        "game_A_n": 59,
+        "game_B_n": 59
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.782088,
+          "rel_b": 0.772947,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.553932,
+          "rho_ca_0.3": 0.554307,
+          "rho_ca_0.4": 0.554662
+        },
+        "k": 6,
+        "n": 26,
+        "partial": {
+          "mde_observed_r_alpha05": 0.591184,
+          "rel_residual": 0.208465,
+          "true_r_needed_alpha005": 1.840591,
+          "true_r_needed_alpha05": 1.534996
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.642155,
+        "sb": 0.782088,
+        "sb_ci95": [
+          0.613903,
+          0.88229
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.629921,
+        "sb": 0.772947,
+        "sb_ci95": [
+          0.615932,
+          0.923584
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 0.554307,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.534996,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.08049,
+        "corrected_ci95": [
+          1.004454,
+          1.189688
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.931246,
+        "r2_b_on_a": 0.867219,
+        "r2_b_on_a_ci95": [
+          0.784578,
+          0.922014
+        ],
+        "r_ci95": [
+          0.885764,
+          0.960216
+        ],
+        "rel_a": 0.840335,
+        "rel_a_ci95": [
+          0.722933,
+          0.912816
+        ],
+        "rel_b": 0.883965,
+        "rel_b_ci95": [
+          0.818295,
+          0.935082
+        ],
+        "res_sb": 0.432482,
+        "res_sb_ci95": [
+          -0.203361,
+          0.719022
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 60,
+      "n_A_and_B_by_position": {
+        "WR": 60
+      },
+      "n_A_standalone": 60,
+      "n_B_standalone": 60,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 41,
+        "combine_x_A": 27,
+        "combine_x_A_and_B": 27,
+        "combine_x_B": 27,
+        "game_A_and_B_n": 60,
+        "game_A_n": 60,
+        "game_B_n": 60
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.840335,
+          "rel_b": 0.883965,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.418869,
+          "rho_ca_0.3": 0.417207,
+          "rho_ca_0.4": 0.415538
+        },
+        "k": 6,
+        "n": 27,
+        "partial": {
+          "mde_observed_r_alpha05": 0.57859,
+          "rel_residual": 0.432482,
+          "true_r_needed_alpha005": 1.255121,
+          "true_r_needed_alpha05": 1.043008
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.724636,
+        "sb": 0.840335,
+        "sb_ci95": [
+          0.726801,
+          0.914436
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.792058,
+        "sb": 0.883965,
+        "sb_ci95": [
+          0.818664,
+          0.935026
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 0.417207,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.043008,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.182511,
+        "corrected_ci95": [
+          1.024479,
+          1.53823
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.84791,
+        "r2_b_on_a": 0.718952,
+        "r2_b_on_a_ci95": [
+          0.555263,
+          0.854534
+        ],
+        "r_ci95": [
+          0.74516,
+          0.92441
+        ],
+        "rel_a": 0.766677,
+        "rel_a_ci95": [
+          0.602144,
+          0.865372
+        ],
+        "rel_b": 0.67062,
+        "rel_b_ci95": [
+          0.370773,
+          0.906392
+        ],
+        "res_sb": 0.279101,
+        "res_sb_ci95": [
+          -0.205252,
+          0.521365
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 60,
+      "n_A_and_B_by_position": {
+        "WR": 60
+      },
+      "n_A_standalone": 60,
+      "n_B_standalone": 60,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 41,
+        "combine_x_A": 27,
+        "combine_x_A_and_B": 27,
+        "combine_x_B": 27,
+        "game_A_and_B_n": 60,
+        "game_A_n": 60,
+        "game_B_n": 60
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.766677,
+          "rel_b": 0.67062,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.623216,
+          "rho_ca_0.3": 0.627033,
+          "rho_ca_0.4": 0.630571
+        },
+        "k": 6,
+        "n": 27,
+        "partial": {
+          "mde_observed_r_alpha05": 0.57859,
+          "rel_residual": 0.279101,
+          "true_r_needed_alpha005": 1.562389,
+          "true_r_needed_alpha05": 1.298348
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.621636,
+        "sb": 0.766677,
+        "sb_ci95": [
+          0.611774,
+          0.873147
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.504461,
+        "sb": 0.67062,
+        "sb_ci95": [
+          0.367209,
+          0.911423
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 0.627033,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.298348,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.754941,
+        "corrected_ci95": [
+          0.565457,
+          0.969162
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.608447,
+        "r2_b_on_a": 0.370208,
+        "r2_b_on_a_ci95": [
+          0.204658,
+          0.560972
+        ],
+        "r_ci95": [
+          0.452391,
+          0.748981
+        ],
+        "rel_a": 0.896299,
+        "rel_a_ci95": [
+          0.852206,
+          0.93418
+        ],
+        "rel_b": 0.724713,
+        "rel_b_ci95": [
+          0.50131,
+          0.856682
+        ],
+        "res_sb": 0.622869,
+        "res_sb_ci95": [
+          0.26135,
+          0.815293
+        ]
+      },
+      "group": "DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 63,
+      "n_A_and_B_by_position": {
+        "DB": 63
+      },
+      "n_A_standalone": 63,
+      "n_B_standalone": 63,
+      "overlap": {
+        "combine_as_used_n": 33,
+        "combine_ge1_attempt_n": 67,
+        "combine_ge1_x_A_and_B": 43,
+        "combine_x_A": 22,
+        "combine_x_A_and_B": 22,
+        "combine_x_B": 22,
+        "game_A_and_B_n": 63,
+        "game_A_n": 63,
+        "game_B_n": 63
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.896299,
+          "rel_b": 0.724713,
+          "rel_c": 0.760286,
+          "rho_ab_true_clipped": 0.754941
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.7285,
+          "rho_ca_0.3": 0.734742,
+          "rho_ca_0.4": 0.74126
+        },
+        "k": 6,
+        "n": 22,
+        "partial": {
+          "mde_observed_r_alpha05": 0.650993,
+          "rel_residual": 0.622869,
+          "true_r_needed_alpha005": 1.113947,
+          "true_r_needed_alpha05": 0.945996
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.812085,
+        "sb": 0.896299,
+        "sb_ci95": [
+          0.851799,
+          0.933498
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.568274,
+        "sb": 0.724713,
+        "sb_ci95": [
+          0.517727,
+          0.855187
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.760286,
+        "diff_true_needed_rho_ca_0.3": 0.734742,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.945996,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.880453,
+        "corrected_ci95": [
+          0.723219,
+          0.994579
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.754161,
+        "r2_b_on_a": 0.568758,
+        "r2_b_on_a_ci95": [
+          0.354241,
+          0.741931
+        ],
+        "r_ci95": [
+          0.595181,
+          0.861354
+        ],
+        "rel_a": 0.852184,
+        "rel_a_ci95": [
+          0.760169,
+          0.916524
+        ],
+        "rel_b": 0.860958,
+        "rel_b_ci95": [
+          0.760661,
+          0.920053
+        ],
+        "res_sb": 0.625629,
+        "res_sb_ci95": [
+          0.304464,
+          0.79668
+        ]
+      },
+      "group": "DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 63,
+      "n_A_and_B_by_position": {
+        "DB": 63
+      },
+      "n_A_standalone": 63,
+      "n_B_standalone": 63,
+      "overlap": {
+        "combine_as_used_n": 33,
+        "combine_ge1_attempt_n": 67,
+        "combine_ge1_x_A_and_B": 43,
+        "combine_x_A": 22,
+        "combine_x_A_and_B": 22,
+        "combine_x_B": 22,
+        "game_A_and_B_n": 63,
+        "game_A_n": 63,
+        "game_B_n": 63
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.852184,
+          "rel_b": 0.860958,
+          "rel_c": 0.760286,
+          "rho_ab_true_clipped": 0.880453
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.585397,
+          "rho_ca_0.3": 0.584597,
+          "rho_ca_0.4": 0.584728
+        },
+        "k": 6,
+        "n": 22,
+        "partial": {
+          "mde_observed_r_alpha05": 0.650993,
+          "rel_residual": 0.625629,
+          "true_r_needed_alpha005": 1.111487,
+          "true_r_needed_alpha05": 0.943907
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.742439,
+        "sb": 0.852184,
+        "sb_ci95": [
+          0.754452,
+          0.915086
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.755862,
+        "sb": 0.860958,
+        "sb_ci95": [
+          0.770029,
+          0.919121
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.760286,
+        "diff_true_needed_rho_ca_0.3": 0.584597,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.943907,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.029728,
+        "corrected_ci95": [
+          0.673,
+          2.775085
+        ],
+        "n_boot_nan_corrected": 156,
+        "r": 0.672718,
+        "r2_b_on_a": 0.452549,
+        "r2_b_on_a_ci95": [
+          0.265857,
+          0.623886
+        ],
+        "r_ci95": [
+          0.515613,
+          0.789865
+        ],
+        "rel_a": 0.892136,
+        "rel_a_ci95": [
+          0.851624,
+          0.928179
+        ],
+        "rel_b": 0.478399,
+        "rel_b_ci95": [
+          -0.320291,
+          0.842521
+        ],
+        "res_sb": 0.114628,
+        "res_sb_ci95": [
+          -1.337051,
+          0.78951
+        ]
+      },
+      "group": "DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "DB": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 33,
+        "combine_ge1_attempt_n": 67,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 24,
+        "combine_x_A_and_B": 24,
+        "combine_x_B": 24,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.892136,
+          "rel_b": 0.478399,
+          "rel_c": 0.760286,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.763843,
+          "rho_ca_0.3": 0.779995,
+          "rho_ca_0.4": 0.797153
+        },
+        "k": 6,
+        "n": 24,
+        "partial": {
+          "mde_observed_r_alpha05": 0.61899,
+          "rel_residual": 0.114628,
+          "true_r_needed_alpha005": 2.493717,
+          "true_r_needed_alpha05": 2.096763
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.805276,
+        "sb": 0.892136,
+        "sb_ci95": [
+          0.851026,
+          0.930853
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.314405,
+        "sb": 0.478399,
+        "sb_ci95": [
+          -0.339546,
+          0.844402
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.760286,
+        "diff_true_needed_rho_ca_0.3": 0.779995,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 2.096763,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.009246,
+        "corrected_ci95": [
+          0.881951,
+          1.099508
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.858622,
+        "r2_b_on_a": 0.737232,
+        "r2_b_on_a_ci95": [
+          0.554405,
+          0.851502
+        ],
+        "r_ci95": [
+          0.744584,
+          0.922769
+        ],
+        "rel_a": 0.890211,
+        "rel_a_ci95": [
+          0.82814,
+          0.931513
+        ],
+        "rel_b": 0.81305,
+        "rel_b_ci95": [
+          0.721097,
+          0.924337
+        ],
+        "res_sb": 0.451383,
+        "res_sb_ci95": [
+          0.033171,
+          0.724793
+        ]
+      },
+      "group": "DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "DB": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 33,
+        "combine_ge1_attempt_n": 67,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 24,
+        "combine_x_A_and_B": 24,
+        "combine_x_B": 24,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.890211,
+          "rel_b": 0.81305,
+          "rel_c": 0.760286,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.454998,
+          "rho_ca_0.3": 0.458571,
+          "rho_ca_0.4": 0.462964
+        },
+        "k": 6,
+        "n": 24,
+        "partial": {
+          "mde_observed_r_alpha05": 0.61899,
+          "rel_residual": 0.451383,
+          "true_r_needed_alpha005": 1.256668,
+          "true_r_needed_alpha05": 1.056629
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.802144,
+        "sb": 0.890211,
+        "sb_ci95": [
+          0.832231,
+          0.932377
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.684991,
+        "sb": 0.81305,
+        "sb_ci95": [
+          0.71864,
+          0.926212
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.760286,
+        "diff_true_needed_rho_ca_0.3": 0.458571,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.056629,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.915067,
+        "corrected_ci95": [
+          0.809079,
+          1.019778
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.768208,
+        "r2_b_on_a": 0.633933,
+        "r2_b_on_a_ci95": [
+          0.527061,
+          0.741454
+        ],
+        "r_ci95": [
+          0.678973,
+          0.842277
+        ],
+        "rel_a": 0.873045,
+        "rel_a_ci95": [
+          0.821287,
+          0.913699
+        ],
+        "rel_b": 0.807263,
+        "rel_b_ci95": [
+          0.714582,
+          0.87932
+        ],
+        "res_sb": 0.584902,
+        "res_sb_ci95": [
+          0.316464,
+          0.750274
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 122,
+      "n_A_and_B_by_position": {
+        "DB": 63,
+        "WR": 59
+      },
+      "n_A_standalone": 122,
+      "n_B_standalone": 122,
+      "overlap": {
+        "combine_as_used_n": 67,
+        "combine_ge1_attempt_n": 121,
+        "combine_ge1_x_A_and_B": 83,
+        "combine_x_A": 48,
+        "combine_x_A_and_B": 48,
+        "combine_x_B": 48,
+        "game_A_and_B_n": 122,
+        "game_A_n": 122,
+        "game_B_n": 122
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.873045,
+          "rel_b": 0.807263,
+          "rel_c": 0.750915,
+          "rho_ab_true_clipped": 0.915067
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.365236,
+          "rho_ca_0.3": 0.365504,
+          "rho_ca_0.4": 0.36447
+        },
+        "k": 6,
+        "n": 48,
+        "partial": {
+          "mde_observed_r_alpha05": 0.420758,
+          "rel_residual": 0.584902,
+          "true_r_needed_alpha005": 0.793308,
+          "true_r_needed_alpha05": 0.634885
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.774694,
+        "sb": 0.873045,
+        "sb_ci95": [
+          0.823473,
+          0.913209
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.676816,
+        "sb": 0.807263,
+        "sb_ci95": [
+          0.711093,
+          0.877353
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.750915,
+        "diff_true_needed_rho_ca_0.3": 0.365504,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.634885,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.993301,
+        "corrected_ci95": [
+          0.887708,
+          1.095993
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.809356,
+        "r2_b_on_a": 0.658664,
+        "r2_b_on_a_ci95": [
+          0.539315,
+          0.770128
+        ],
+        "r_ci95": [
+          0.724338,
+          0.875079
+        ],
+        "rel_a": 0.817405,
+        "rel_a_ci95": [
+          0.737323,
+          0.876619
+        ],
+        "rel_b": 0.812232,
+        "rel_b_ci95": [
+          0.69468,
+          0.903862
+        ],
+        "res_sb": 0.485424,
+        "res_sb_ci95": [
+          0.217247,
+          0.682194
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 122,
+      "n_A_and_B_by_position": {
+        "DB": 63,
+        "WR": 59
+      },
+      "n_A_standalone": 122,
+      "n_B_standalone": 122,
+      "overlap": {
+        "combine_as_used_n": 67,
+        "combine_ge1_attempt_n": 121,
+        "combine_ge1_x_A_and_B": 83,
+        "combine_x_A": 48,
+        "combine_x_A_and_B": 48,
+        "combine_x_B": 48,
+        "game_A_and_B_n": 122,
+        "game_A_n": 122,
+        "game_B_n": 122
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.817405,
+          "rel_b": 0.812232,
+          "rel_c": 0.750915,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.339362,
+          "rho_ca_0.3": 0.338528,
+          "rho_ca_0.4": 0.336471
+        },
+        "k": 6,
+        "n": 48,
+        "partial": {
+          "mde_observed_r_alpha05": 0.420758,
+          "rel_residual": 0.485424,
+          "true_r_needed_alpha005": 0.870809,
+          "true_r_needed_alpha05": 0.696909
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.691196,
+        "sb": 0.817405,
+        "sb_ci95": [
+          0.731645,
+          0.876139
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.683831,
+        "sb": 0.812232,
+        "sb_ci95": [
+          0.697689,
+          0.905632
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.750915,
+        "diff_true_needed_rho_ca_0.3": 0.338528,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.696909,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.030516,
+        "corrected_ci95": [
+          0.886187,
+          1.362861
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.801566,
+        "r2_b_on_a": 0.695276,
+        "r2_b_on_a_ci95": [
+          0.597447,
+          0.782812
+        ],
+        "r_ci95": [
+          0.721499,
+          0.862814
+        ],
+        "rel_a": 0.866434,
+        "rel_a_ci95": [
+          0.815421,
+          0.905163
+        ],
+        "rel_b": 0.698285,
+        "rel_b_ci95": [
+          0.399695,
+          0.869178
+        ],
+        "res_sb": 0.190713,
+        "res_sb_ci95": [
+          -0.842869,
+          0.723709
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 128,
+      "n_A_and_B_by_position": {
+        "DB": 68,
+        "WR": 60
+      },
+      "n_A_standalone": 128,
+      "n_B_standalone": 128,
+      "overlap": {
+        "combine_as_used_n": 67,
+        "combine_ge1_attempt_n": 121,
+        "combine_ge1_x_A_and_B": 87,
+        "combine_x_A": 51,
+        "combine_x_A_and_B": 51,
+        "combine_x_B": 51,
+        "game_A_and_B_n": 128,
+        "game_A_n": 128,
+        "game_B_n": 128
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.866434,
+          "rel_b": 0.698285,
+          "rel_c": 0.750915,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.369932,
+          "rho_ca_0.3": 0.372132,
+          "rho_ca_0.4": 0.373315
+        },
+        "k": 6,
+        "n": 51,
+        "partial": {
+          "mde_observed_r_alpha05": 0.407237,
+          "rel_residual": 0.190713,
+          "true_r_needed_alpha005": 1.348201,
+          "true_r_needed_alpha05": 1.076121
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.764344,
+        "sb": 0.866434,
+        "sb_ci95": [
+          0.815275,
+          0.907789
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.536435,
+        "sb": 0.698285,
+        "sb_ci95": [
+          0.393932,
+          0.869745
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.750915,
+        "diff_true_needed_rho_ca_0.3": 0.372132,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.076121,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.081043,
+        "corrected_ci95": [
+          0.983243,
+          1.190546
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.853391,
+        "r2_b_on_a": 0.728852,
+        "r2_b_on_a_ci95": [
+          0.614844,
+          0.824767
+        ],
+        "r_ci95": [
+          0.780603,
+          0.90712
+        ],
+        "rel_a": 0.833812,
+        "rel_a_ci95": [
+          0.759267,
+          0.886236
+        ],
+        "rel_b": 0.747382,
+        "rel_b_ci95": [
+          0.604037,
+          0.880942
+        ],
+        "res_sb": 0.367585,
+        "res_sb_ci95": [
+          0.070226,
+          0.555778
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 128,
+      "n_A_and_B_by_position": {
+        "DB": 68,
+        "WR": 60
+      },
+      "n_A_standalone": 128,
+      "n_B_standalone": 128,
+      "overlap": {
+        "combine_as_used_n": 67,
+        "combine_ge1_attempt_n": 121,
+        "combine_ge1_x_A_and_B": 87,
+        "combine_x_A": 51,
+        "combine_x_A_and_B": 51,
+        "combine_x_B": 51,
+        "game_A_and_B_n": 128,
+        "game_A_n": 128,
+        "game_B_n": 128
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.833812,
+          "rel_b": 0.747382,
+          "rel_c": 0.750915,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.354927,
+          "rho_ca_0.3": 0.355561,
+          "rho_ca_0.4": 0.355003
+        },
+        "k": 6,
+        "n": 51,
+        "partial": {
+          "mde_observed_r_alpha05": 0.407237,
+          "rel_residual": 0.367585,
+          "true_r_needed_alpha005": 0.971105,
+          "true_r_needed_alpha05": 0.775127
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.714989,
+        "sb": 0.833812,
+        "sb_ci95": [
+          0.765653,
+          0.886736
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.596655,
+        "sb": 0.747382,
+        "sb_ci95": [
+          0.606712,
+          0.879675
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.750915,
+        "diff_true_needed_rho_ca_0.3": 0.355561,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.775127,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.075061,
+        "corrected_ci95": [
+          1.007967,
+          1.16248
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.935909,
+        "r2_b_on_a": 0.875926,
+        "r2_b_on_a_ci95": [
+          0.804211,
+          0.928453
+        ],
+        "r_ci95": [
+          0.896778,
+          0.963563
+        ],
+        "rel_a": 0.851178,
+        "rel_a_ci95": [
+          0.763827,
+          0.918686
+        ],
+        "rel_b": 0.89039,
+        "rel_b_ci95": [
+          0.833024,
+          0.936312
+        ],
+        "res_sb": 0.40491,
+        "res_sb_ci95": [
+          -0.254632,
+          0.699942
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 67,
+      "n_A_and_B_by_position": {
+        "WR": 67
+      },
+      "n_A_standalone": 67,
+      "n_B_standalone": 67,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 29,
+        "combine_x_A_and_B": 29,
+        "combine_x_B": 29,
+        "game_A_and_B_n": 67,
+        "game_A_n": 67,
+        "game_B_n": 67
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.851178,
+          "rel_b": 0.89039,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.366546,
+          "rho_ca_0.3": 0.365051,
+          "rho_ca_0.4": 0.36329
+        },
+        "k": 6,
+        "n": 29,
+        "partial": {
+          "mde_observed_r_alpha05": 0.555605,
+          "rel_residual": 0.40491,
+          "true_r_needed_alpha005": 1.187659,
+          "true_r_needed_alpha05": 0.980763
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.740914,
+        "sb": 0.851178,
+        "sb_ci95": [
+          0.748281,
+          0.917244
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.802436,
+        "sb": 0.89039,
+        "sb_ci95": [
+          0.830299,
+          0.936906
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.365051,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.980763,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.09376,
+        "corrected_ci95": [
+          0.995229,
+          1.221584
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.894149,
+        "r2_b_on_a": 0.799503,
+        "r2_b_on_a_ci95": [
+          0.687941,
+          0.897051
+        ],
+        "r_ci95": [
+          0.829422,
+          0.947128
+        ],
+        "rel_a": 0.821784,
+        "rel_a_ci95": [
+          0.702684,
+          0.898039
+        ],
+        "rel_b": 0.81324,
+        "rel_b_ci95": [
+          0.67298,
+          0.932588
+        ],
+        "res_sb": 0.209818,
+        "res_sb_ci95": [
+          -0.338092,
+          0.555463
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 67,
+      "n_A_and_B_by_position": {
+        "WR": 67
+      },
+      "n_A_standalone": 67,
+      "n_B_standalone": 67,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 29,
+        "combine_x_A_and_B": 29,
+        "combine_x_B": 29,
+        "game_A_and_B_n": 67,
+        "game_A_n": 67,
+        "game_B_n": 67
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.821784,
+          "rel_b": 0.81324,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.439335,
+          "rho_ca_0.3": 0.439536,
+          "rho_ca_0.4": 0.439422
+        },
+        "k": 6,
+        "n": 29,
+        "partial": {
+          "mde_observed_r_alpha05": 0.555605,
+          "rel_residual": 0.209818,
+          "true_r_needed_alpha005": 1.649871,
+          "true_r_needed_alpha05": 1.362455
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.697482,
+        "sb": 0.821784,
+        "sb_ci95": [
+          0.70209,
+          0.898095
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.685261,
+        "sb": 0.81324,
+        "sb_ci95": [
+          0.679845,
+          0.937117
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.439536,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.362455,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.083587,
+        "corrected_ci95": [
+          1.014554,
+          1.178832
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.936288,
+        "r2_b_on_a": 0.876636,
+        "r2_b_on_a_ci95": [
+          0.8061,
+          0.926378
+        ],
+        "r_ci95": [
+          0.897831,
+          0.962485
+        ],
+        "rel_a": 0.844053,
+        "rel_a_ci95": [
+          0.745722,
+          0.910386
+        ],
+        "rel_b": 0.884549,
+        "rel_b_ci95": [
+          0.827525,
+          0.93032
+        ],
+        "res_sb": 0.418012,
+        "res_sb_ci95": [
+          -0.190736,
+          0.696979
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "WR": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 47,
+        "combine_x_A": 30,
+        "combine_x_A_and_B": 30,
+        "combine_x_B": 30,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.844053,
+          "rel_b": 0.884549,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.368085,
+          "rho_ca_0.3": 0.366528,
+          "rho_ca_0.4": 0.364582
+        },
+        "k": 6,
+        "n": 30,
+        "partial": {
+          "mde_observed_r_alpha05": 0.545081,
+          "rel_residual": 0.418012,
+          "true_r_needed_alpha005": 1.149953,
+          "true_r_needed_alpha05": 0.946986
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.730182,
+        "sb": 0.844053,
+        "sb_ci95": [
+          0.744398,
+          0.913743
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.792997,
+        "sb": 0.884549,
+        "sb_ci95": [
+          0.823522,
+          0.932234
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.366528,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.946986,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.138277,
+        "corrected_ci95": [
+          1.009972,
+          1.34661
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.874459,
+        "r2_b_on_a": 0.764678,
+        "r2_b_on_a_ci95": [
+          0.630512,
+          0.888172
+        ],
+        "r_ci95": [
+          0.794048,
+          0.942429
+        ],
+        "rel_a": 0.805864,
+        "rel_a_ci95": [
+          0.684451,
+          0.887711
+        ],
+        "rel_b": 0.732354,
+        "rel_b_ci95": [
+          0.51174,
+          0.926416
+        ],
+        "res_sb": 0.276285,
+        "res_sb_ci95": [
+          -0.228187,
+          0.51837
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "WR": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 47,
+        "combine_x_A": 30,
+        "combine_x_A_and_B": 30,
+        "combine_x_B": 30,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.805864,
+          "rel_b": 0.732354,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.492902,
+          "rho_ca_0.3": 0.495303,
+          "rho_ca_0.4": 0.497255
+        },
+        "k": 6,
+        "n": 30,
+        "partial": {
+          "mde_observed_r_alpha05": 0.545081,
+          "rel_residual": 0.276285,
+          "true_r_needed_alpha005": 1.414478,
+          "true_r_needed_alpha05": 1.164822
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.674852,
+        "sb": 0.805864,
+        "sb_ci95": [
+          0.681704,
+          0.887074
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.577727,
+        "sb": 0.732354,
+        "sb_ci95": [
+          0.483542,
+          0.923916
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.495303,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.164822,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.738427,
+        "corrected_ci95": [
+          0.521887,
+          0.984453
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.560431,
+        "r2_b_on_a": 0.314083,
+        "r2_b_on_a_ci95": [
+          0.135864,
+          0.527644
+        ],
+        "r_ci95": [
+          0.368598,
+          0.726391
+        ],
+        "rel_a": 0.893616,
+        "rel_a_ci95": [
+          0.85189,
+          0.930917
+        ],
+        "rel_b": 0.644581,
+        "rel_b_ci95": [
+          0.392019,
+          0.801364
+        ],
+        "res_sb": 0.542917,
+        "res_sb_ci95": [
+          0.192322,
+          0.748327
+        ]
+      },
+      "group": "DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "DB": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 42,
+        "combine_ge1_attempt_n": 84,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 24,
+        "combine_x_A_and_B": 24,
+        "combine_x_B": 24,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.893616,
+          "rel_b": 0.644581,
+          "rel_c": 0.753496,
+          "rho_ab_true_clipped": 0.738427
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.75259,
+          "rho_ca_0.3": 0.761233,
+          "rho_ca_0.4": 0.769565
+        },
+        "k": 6,
+        "n": 24,
+        "partial": {
+          "mde_observed_r_alpha05": 0.61899,
+          "rel_residual": 0.542917,
+          "true_r_needed_alpha005": 1.150997,
+          "true_r_needed_alpha05": 0.96778
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.807691,
+        "sb": 0.893616,
+        "sb_ci95": [
+          0.850805,
+          0.930285
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.475558,
+        "sb": 0.644581,
+        "sb_ci95": [
+          0.388167,
+          0.811521
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.753496,
+        "diff_true_needed_rho_ca_0.3": 0.761233,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.96778,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.87404,
+        "corrected_ci95": [
+          0.736054,
+          0.986041
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.745267,
+        "r2_b_on_a": 0.555423,
+        "r2_b_on_a_ci95": [
+          0.359321,
+          0.721741
+        ],
+        "r_ci95": [
+          0.599434,
+          0.849553
+        ],
+        "rel_a": 0.860299,
+        "rel_a_ci95": [
+          0.779303,
+          0.911685
+        ],
+        "rel_b": 0.845107,
+        "rel_b_ci95": [
+          0.740675,
+          0.909143
+        ],
+        "res_sb": 0.646234,
+        "res_sb_ci95": [
+          0.381824,
+          0.783609
+        ]
+      },
+      "group": "DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 68,
+      "n_A_and_B_by_position": {
+        "DB": 68
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 68,
+      "overlap": {
+        "combine_as_used_n": 42,
+        "combine_ge1_attempt_n": 84,
+        "combine_ge1_x_A_and_B": 46,
+        "combine_x_A": 24,
+        "combine_x_A_and_B": 24,
+        "combine_x_B": 24,
+        "game_A_and_B_n": 68,
+        "game_A_n": 68,
+        "game_B_n": 68
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.860299,
+          "rel_b": 0.845107,
+          "rel_c": 0.753496,
+          "rho_ab_true_clipped": 0.87404
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.565061,
+          "rho_ca_0.3": 0.565566,
+          "rho_ca_0.4": 0.566385
+        },
+        "k": 6,
+        "n": 24,
+        "partial": {
+          "mde_observed_r_alpha05": 0.61899,
+          "rel_residual": 0.646234,
+          "true_r_needed_alpha005": 1.054985,
+          "true_r_needed_alpha05": 0.88705
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.754846,
+        "sb": 0.860299,
+        "sb_ci95": [
+          0.779172,
+          0.9119
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.731763,
+        "sb": 0.845107,
+        "sb_ci95": [
+          0.752257,
+          0.908253
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.753496,
+        "diff_true_needed_rho_ca_0.3": 0.565566,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.88705,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.010134,
+        "corrected_ci95": [
+          0.623693,
+          2.748068
+        ],
+        "n_boot_nan_corrected": 226,
+        "r": 0.618879,
+        "r2_b_on_a": 0.383012,
+        "r2_b_on_a_ci95": [
+          0.191543,
+          0.566073
+        ],
+        "r_ci95": [
+          0.437656,
+          0.752379
+        ],
+        "rel_a": 0.888684,
+        "rel_a_ci95": [
+          0.850849,
+          0.925326
+        ],
+        "rel_b": 0.422383,
+        "rel_b_ci95": [
+          -0.393688,
+          0.797958
+        ],
+        "res_sb": 0.088256,
+        "res_sb_ci95": [
+          -1.331018,
+          0.72729
+        ]
+      },
+      "group": "DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 74,
+      "n_A_and_B_by_position": {
+        "DB": 74
+      },
+      "n_A_standalone": 74,
+      "n_B_standalone": 74,
+      "overlap": {
+        "combine_as_used_n": 42,
+        "combine_ge1_attempt_n": 84,
+        "combine_ge1_x_A_and_B": 50,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 26,
+        "combine_x_B": 26,
+        "game_A_and_B_n": 74,
+        "game_A_n": 74,
+        "game_B_n": 74
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.888684,
+          "rel_b": 0.422383,
+          "rel_c": 0.753496,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.802631,
+          "rho_ca_0.3": 0.819332,
+          "rho_ca_0.4": 0.836747
+        },
+        "k": 6,
+        "n": 26,
+        "partial": {
+          "mde_observed_r_alpha05": 0.591184,
+          "rel_residual": 0.088256,
+          "true_r_needed_alpha005": 2.748909,
+          "true_r_needed_alpha05": 2.292506
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.799668,
+        "sb": 0.888684,
+        "sb_ci95": [
+          0.849804,
+          0.926396
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.267735,
+        "sb": 0.422383,
+        "sb_ci95": [
+          -0.35513,
+          0.803903
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.753496,
+        "diff_true_needed_rho_ca_0.3": 0.819332,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 2.292506,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.989623,
+        "corrected_ci95": [
+          0.867272,
+          1.081385
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.839004,
+        "r2_b_on_a": 0.703928,
+        "r2_b_on_a_ci95": [
+          0.537106,
+          0.822867
+        ],
+        "r_ci95": [
+          0.732875,
+          0.90712
+        ],
+        "rel_a": 0.884762,
+        "rel_a_ci95": [
+          0.83037,
+          0.92311
+        ],
+        "rel_b": 0.812385,
+        "rel_b_ci95": [
+          0.720165,
+          0.912264
+        ],
+        "res_sb": 0.555492,
+        "res_sb_ci95": [
+          0.227623,
+          0.77079
+        ]
+      },
+      "group": "DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 74,
+      "n_A_and_B_by_position": {
+        "DB": 74
+      },
+      "n_A_standalone": 74,
+      "n_B_standalone": 74,
+      "overlap": {
+        "combine_as_used_n": 42,
+        "combine_ge1_attempt_n": 84,
+        "combine_ge1_x_A_and_B": 50,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 26,
+        "combine_x_B": 26,
+        "game_A_and_B_n": 74,
+        "game_A_n": 74,
+        "game_B_n": 74
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.884762,
+          "rel_b": 0.812385,
+          "rel_c": 0.753496,
+          "rho_ab_true_clipped": 0.989623
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.438948,
+          "rho_ca_0.3": 0.441909,
+          "rho_ca_0.4": 0.445268
+        },
+        "k": 6,
+        "n": 26,
+        "partial": {
+          "mde_observed_r_alpha05": 0.591184,
+          "rel_residual": 0.555492,
+          "true_r_needed_alpha005": 1.095704,
+          "true_r_needed_alpha05": 0.913783
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.79334,
+        "sb": 0.884762,
+        "sb_ci95": [
+          0.830997,
+          0.922618
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.684047,
+        "sb": 0.812385,
+        "sb_ci95": [
+          0.721687,
+          0.908713
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.753496,
+        "diff_true_needed_rho_ca_0.3": 0.441909,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.913783,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.913373,
+        "corrected_ci95": [
+          0.798309,
+          1.020334
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.751948,
+        "r2_b_on_a": 0.622486,
+        "r2_b_on_a_ci95": [
+          0.508727,
+          0.735396
+        ],
+        "r_ci95": [
+          0.648964,
+          0.836329
+        ],
+        "rel_a": 0.872539,
+        "rel_a_ci95": [
+          0.826628,
+          0.910672
+        ],
+        "rel_b": 0.776773,
+        "rel_b_ci95": [
+          0.674213,
+          0.855773
+        ],
+        "res_sb": 0.517721,
+        "res_sb_ci95": [
+          0.223715,
+          0.699115
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 135,
+      "n_A_and_B_by_position": {
+        "DB": 68,
+        "WR": 67
+      },
+      "n_A_standalone": 135,
+      "n_B_standalone": 135,
+      "overlap": {
+        "combine_as_used_n": 88,
+        "combine_ge1_attempt_n": 161,
+        "combine_ge1_x_A_and_B": 92,
+        "combine_x_A": 53,
+        "combine_x_A_and_B": 53,
+        "combine_x_B": 53,
+        "game_A_and_B_n": 135,
+        "game_A_n": 135,
+        "game_B_n": 135
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.872539,
+          "rel_b": 0.776773,
+          "rel_c": 0.784392,
+          "rho_ab_true_clipped": 0.913373
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.353626,
+          "rho_ca_0.3": 0.354077,
+          "rho_ca_0.4": 0.353127
+        },
+        "k": 6,
+        "n": 53,
+        "partial": {
+          "mde_observed_r_alpha05": 0.398912,
+          "rel_residual": 0.517721,
+          "true_r_needed_alpha005": 0.785495,
+          "true_r_needed_alpha05": 0.625984
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.773897,
+        "sb": 0.872539,
+        "sb_ci95": [
+          0.827424,
+          0.909566
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.635019,
+        "sb": 0.776773,
+        "sb_ci95": [
+          0.671025,
+          0.855959
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.784392,
+        "diff_true_needed_rho_ca_0.3": 0.354077,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.625984,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.984436,
+        "corrected_ci95": [
+          0.899047,
+          1.073382
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.818033,
+        "r2_b_on_a": 0.674539,
+        "r2_b_on_a_ci95": [
+          0.568968,
+          0.773735
+        ],
+        "r_ci95": [
+          0.743656,
+          0.878137
+        ],
+        "rel_a": 0.838815,
+        "rel_a_ci95": [
+          0.771201,
+          0.887248
+        ],
+        "rel_b": 0.823191,
+        "rel_b_ci95": [
+          0.722958,
+          0.901088
+        ],
+        "res_sb": 0.513115,
+        "res_sb_ci95": [
+          0.273178,
+          0.676765
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "n_A_and_B": 135,
+      "n_A_and_B_by_position": {
+        "DB": 68,
+        "WR": 67
+      },
+      "n_A_standalone": 135,
+      "n_B_standalone": 135,
+      "overlap": {
+        "combine_as_used_n": 88,
+        "combine_ge1_attempt_n": 161,
+        "combine_ge1_x_A_and_B": 92,
+        "combine_x_A": 53,
+        "combine_x_A_and_B": 53,
+        "combine_x_B": 53,
+        "game_A_and_B_n": 135,
+        "game_A_n": 135,
+        "game_B_n": 135
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.838815,
+          "rel_b": 0.823191,
+          "rel_c": 0.784392,
+          "rho_ab_true_clipped": 0.984436
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.302307,
+          "rho_ca_0.3": 0.301383,
+          "rho_ca_0.4": 0.299188
+        },
+        "k": 6,
+        "n": 53,
+        "partial": {
+          "mde_observed_r_alpha05": 0.398912,
+          "rel_residual": 0.513115,
+          "true_r_needed_alpha005": 0.789012,
+          "true_r_needed_alpha05": 0.628787
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.722379,
+        "sb": 0.838815,
+        "sb_ci95": [
+          0.779206,
+          0.886795
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.699512,
+        "sb": 0.823191,
+        "sb_ci95": [
+          0.725946,
+          0.902513
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.784392,
+        "diff_true_needed_rho_ca_0.3": 0.301383,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.628787,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.016965,
+        "corrected_ci95": [
+          0.873725,
+          1.339625
+        ],
+        "n_boot_nan_corrected": 1,
+        "r": 0.781533,
+        "r2_b_on_a": 0.676361,
+        "r2_b_on_a_ci95": [
+          0.572474,
+          0.775117
+        ],
+        "r_ci95": [
+          0.693426,
+          0.8538
+        ],
+        "rel_a": 0.865731,
+        "rel_a_ci95": [
+          0.821475,
+          0.902984
+        ],
+        "rel_b": 0.68218,
+        "rel_b_ci95": [
+          0.386609,
+          0.847508
+        ],
+        "res_sb": 0.161245,
+        "res_sb_ci95": [
+          -0.888226,
+          0.669273
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 142,
+      "n_A_and_B_by_position": {
+        "DB": 74,
+        "WR": 68
+      },
+      "n_A_standalone": 142,
+      "n_B_standalone": 142,
+      "overlap": {
+        "combine_as_used_n": 88,
+        "combine_ge1_attempt_n": 161,
+        "combine_ge1_x_A_and_B": 97,
+        "combine_x_A": 56,
+        "combine_x_A_and_B": 56,
+        "combine_x_B": 56,
+        "game_A_and_B_n": 142,
+        "game_A_n": 142,
+        "game_B_n": 142
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.865731,
+          "rel_b": 0.68218,
+          "rel_c": 0.784392,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.353496,
+          "rho_ca_0.3": 0.355499,
+          "rho_ca_0.4": 0.356407
+        },
+        "k": 6,
+        "n": 56,
+        "partial": {
+          "mde_observed_r_alpha05": 0.387329,
+          "rel_residual": 0.161245,
+          "true_r_needed_alpha005": 1.36956,
+          "true_r_needed_alpha05": 1.089105
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.763251,
+        "sb": 0.865731,
+        "sb_ci95": [
+          0.820461,
+          0.904681
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.517658,
+        "sb": 0.68218,
+        "sb_ci95": [
+          0.389305,
+          0.848469
+        ]
+      },
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.784392,
+        "diff_true_needed_rho_ca_0.3": 0.355499,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 1.089105,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 1.058017,
+        "corrected_ci95": [
+          0.97966,
+          1.146398
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.855665,
+        "r2_b_on_a": 0.7333,
+        "r2_b_on_a_ci95": [
+          0.63573,
+          0.820175
+        ],
+        "r_ci95": [
+          0.793472,
+          0.903975
+        ],
+        "rel_a": 0.845708,
+        "rel_a_ci95": [
+          0.784736,
+          0.888838
+        ],
+        "rel_b": 0.773395,
+        "rel_b_ci95": [
+          0.650818,
+          0.881112
+        ],
+        "res_sb": 0.440665,
+        "res_sb_ci95": [
+          0.199345,
+          0.61588
+        ]
+      },
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 142,
+      "n_A_and_B_by_position": {
+        "DB": 74,
+        "WR": 68
+      },
+      "n_A_standalone": 142,
+      "n_B_standalone": 142,
+      "overlap": {
+        "combine_as_used_n": 88,
+        "combine_ge1_attempt_n": 161,
+        "combine_ge1_x_A_and_B": 97,
+        "combine_x_A": 56,
+        "combine_x_A_and_B": 56,
+        "combine_x_B": 56,
+        "game_A_and_B_n": 142,
+        "game_A_n": 142,
+        "game_B_n": 142
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.845708,
+          "rel_b": 0.773395,
+          "rel_c": 0.784392,
+          "rho_ab_true_clipped": 0.99
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.311727,
+          "rho_ca_0.3": 0.311711,
+          "rho_ca_0.4": 0.31045
+        },
+        "k": 6,
+        "n": 56,
+        "partial": {
+          "mde_observed_r_alpha05": 0.387329,
+          "rel_residual": 0.440665,
+          "true_r_needed_alpha005": 0.828456,
+          "true_r_needed_alpha05": 0.658807
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.732665,
+        "sb": 0.845708,
+        "sb_ci95": [
+          0.787272,
+          0.888848
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.630517,
+        "sb": 0.773395,
+        "sb_ci95": [
+          0.651682,
+          0.88741
+        ]
+      },
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "verdict": {
+        "combine_rel": 0.784392,
+        "diff_true_needed_rho_ca_0.3": 0.311711,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": true,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 0.658807,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": true,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.547333,
+        "corrected_ci95": [
+          -0.081725,
+          1.811834
+        ],
+        "n_boot_nan_corrected": 196,
+        "r": 0.28506,
+        "r2_b_on_a": 0.081259,
+        "r2_b_on_a_ci95": [
+          0.000506,
+          0.298908
+        ],
+        "r_ci95": [
+          -0.039311,
+          0.546725
+        ],
+        "rel_a": 0.916177,
+        "rel_a_ci95": [
+          0.827465,
+          0.964137
+        ],
+        "rel_b": 0.296067,
+        "rel_b_ci95": [
+          -0.21277,
+          0.591394
+        ],
+        "res_sb": 0.213238,
+        "res_sb_ci95": [
+          -0.428692,
+          0.550269
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 40,
+      "n_A_and_B_by_position": {
+        "WR": 40
+      },
+      "n_A_standalone": 59,
+      "n_B_standalone": 40,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 26,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 15,
+        "combine_x_B": 15,
+        "game_A_and_B_n": 40,
+        "game_A_n": 59,
+        "game_B_n": 40
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.916177,
+          "rel_b": 0.296067,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.547333
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": null,
+          "rho_ca_0.3": null,
+          "rho_ca_0.4": null
+        },
+        "k": 6,
+        "n": 15,
+        "partial": {
+          "mde_observed_r_alpha05": 0.81567,
+          "rel_residual": 0.213238,
+          "true_r_needed_alpha005": 2.318854,
+          "true_r_needed_alpha05": 2.094033
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.736316,
+        "sb": 0.848136,
+        "sb_ci95": [
+          0.735472,
+          0.920307
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.173755,
+        "sb": 0.296067,
+        "sb_ci95": [
+          -0.213641,
+          0.593402
+        ]
+      },
+      "summary": "p90",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": null,
+        "gate_A_and_B_rel_ge_0.3_standalone": false,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 2.094033,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.561724,
+        "corrected_ci95": [
+          0.155997,
+          0.966856
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.425107,
+        "r2_b_on_a": 0.180716,
+        "r2_b_on_a_ci95": [
+          0.014353,
+          0.470848
+        ],
+        "r_ci95": [
+          0.119806,
+          0.686183
+        ],
+        "rel_a": 0.818473,
+        "rel_a_ci95": [
+          0.687534,
+          0.909705
+        ],
+        "rel_b": 0.699756,
+        "rel_b_ci95": [
+          0.545773,
+          0.844614
+        ],
+        "res_sb": 0.590661,
+        "res_sb_ci95": [
+          0.037181,
+          0.803741
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 40,
+      "n_A_and_B_by_position": {
+        "WR": 40
+      },
+      "n_A_standalone": 59,
+      "n_B_standalone": 40,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 26,
+        "combine_x_A": 26,
+        "combine_x_A_and_B": 15,
+        "combine_x_B": 15,
+        "game_A_and_B_n": 40,
+        "game_A_n": 59,
+        "game_B_n": 40
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.818473,
+          "rel_b": 0.699756,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.561724
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 1.150196,
+          "rho_ca_0.3": 1.145219,
+          "rho_ca_0.4": 1.144397
+        },
+        "k": 6,
+        "n": 15,
+        "partial": {
+          "mde_observed_r_alpha05": 0.81567,
+          "rel_residual": 0.590661,
+          "true_r_needed_alpha005": 1.393274,
+          "true_r_needed_alpha05": 1.258191
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.642155,
+        "sb": 0.782088,
+        "sb_ci95": [
+          0.613903,
+          0.88229
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.538173,
+        "sb": 0.699756,
+        "sb_ci95": [
+          0.540898,
+          0.842521
+        ]
+      },
+      "summary": "top10",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 1.145219,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.258191,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.547333,
+        "corrected_ci95": [
+          -0.115114,
+          1.902369
+        ],
+        "n_boot_nan_corrected": 197,
+        "r": 0.28506,
+        "r2_b_on_a": 0.081259,
+        "r2_b_on_a_ci95": [
+          0.000493,
+          0.329888
+        ],
+        "r_ci95": [
+          -0.055623,
+          0.574359
+        ],
+        "rel_a": 0.916177,
+        "rel_a_ci95": [
+          0.82888,
+          0.96262
+        ],
+        "rel_b": 0.296067,
+        "rel_b_ci95": [
+          -0.181339,
+          0.610403
+        ],
+        "res_sb": 0.213238,
+        "res_sb_ci95": [
+          -0.469765,
+          0.552469
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 40,
+      "n_A_and_B_by_position": {
+        "WR": 40
+      },
+      "n_A_standalone": 60,
+      "n_B_standalone": 40,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 26,
+        "combine_x_A": 27,
+        "combine_x_A_and_B": 15,
+        "combine_x_B": 15,
+        "game_A_and_B_n": 40,
+        "game_A_n": 60,
+        "game_B_n": 40
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.916177,
+          "rel_b": 0.296067,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.547333
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": null,
+          "rho_ca_0.3": null,
+          "rho_ca_0.4": null
+        },
+        "k": 6,
+        "n": 15,
+        "partial": {
+          "mde_observed_r_alpha05": 0.81567,
+          "rel_residual": 0.213238,
+          "true_r_needed_alpha005": 2.318854,
+          "true_r_needed_alpha05": 2.094033
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.724636,
+        "sb": 0.840335,
+        "sb_ci95": [
+          0.726801,
+          0.914436
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.173755,
+        "sb": 0.296067,
+        "sb_ci95": [
+          -0.213641,
+          0.593402
+        ]
+      },
+      "summary": "p90",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": null,
+        "gate_A_and_B_rel_ge_0.3_standalone": false,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": false,
+        "partial_true_r_needed": 2.094033,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.561724,
+        "corrected_ci95": [
+          0.115876,
+          0.956077
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.425107,
+        "r2_b_on_a": 0.180716,
+        "r2_b_on_a_ci95": [
+          0.009461,
+          0.470389
+        ],
+        "r_ci95": [
+          0.09022,
+          0.685849
+        ],
+        "rel_a": 0.818473,
+        "rel_a_ci95": [
+          0.67958,
+          0.911027
+        ],
+        "rel_b": 0.699756,
+        "rel_b_ci95": [
+          0.542517,
+          0.836407
+        ],
+        "res_sb": 0.590661,
+        "res_sb_ci95": [
+          0.123369,
+          0.792678
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 40,
+      "n_A_and_B_by_position": {
+        "WR": 40
+      },
+      "n_A_standalone": 60,
+      "n_B_standalone": 40,
+      "overlap": {
+        "combine_as_used_n": 34,
+        "combine_ge1_attempt_n": 54,
+        "combine_ge1_x_A_and_B": 26,
+        "combine_x_A": 27,
+        "combine_x_A_and_B": 15,
+        "combine_x_B": 15,
+        "game_A_and_B_n": 40,
+        "game_A_n": 60,
+        "game_B_n": 40
+      },
+      "population": "drafted",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.818473,
+          "rel_b": 0.699756,
+          "rel_c": 0.711538,
+          "rho_ab_true_clipped": 0.561724
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 1.150196,
+          "rho_ca_0.3": 1.145219,
+          "rho_ca_0.4": 1.144397
+        },
+        "k": 6,
+        "n": 15,
+        "partial": {
+          "mde_observed_r_alpha05": 0.81567,
+          "rel_residual": 0.590661,
+          "true_r_needed_alpha005": 1.393274,
+          "true_r_needed_alpha05": 1.258191
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.621636,
+        "sb": 0.766677,
+        "sb_ci95": [
+          0.611774,
+          0.873147
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.538173,
+        "sb": 0.699756,
+        "sb_ci95": [
+          0.540898,
+          0.842521
+        ]
+      },
+      "summary": "top10",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.711538,
+        "diff_true_needed_rho_ca_0.3": 1.145219,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.258191,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.594114,
+        "corrected_ci95": [
+          0.1469,
+          1.238094
+        ],
+        "n_boot_nan_corrected": 30,
+        "r": 0.372757,
+        "r2_b_on_a": 0.138948,
+        "r2_b_on_a_ci95": [
+          0.007335,
+          0.359831
+        ],
+        "r_ci95": [
+          0.080432,
+          0.599859
+        ],
+        "rel_a": 0.915216,
+        "rel_a_ci95": [
+          0.842793,
+          0.958369
+        ],
+        "rel_b": 0.43012,
+        "rel_b_ci95": [
+          0.048211,
+          0.650454
+        ],
+        "res_sb": 0.303331,
+        "res_sb_ci95": [
+          -0.219089,
+          0.581066
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 45,
+      "n_A_and_B_by_position": {
+        "WR": 45
+      },
+      "n_A_standalone": 67,
+      "n_B_standalone": 45,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 29,
+        "combine_x_A": 29,
+        "combine_x_A_and_B": 17,
+        "combine_x_B": 17,
+        "game_A_and_B_n": 45,
+        "game_A_n": 67,
+        "game_B_n": 45
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.915216,
+          "rel_b": 0.43012,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.594114
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 1.133935,
+          "rho_ca_0.3": 1.152937,
+          "rho_ca_0.4": 1.172357
+        },
+        "k": 6,
+        "n": 17,
+        "partial": {
+          "mde_observed_r_alpha05": 0.75758,
+          "rel_residual": 0.303331,
+          "true_r_needed_alpha005": 1.752164,
+          "true_r_needed_alpha05": 1.545064
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.740914,
+        "sb": 0.851178,
+        "sb_ci95": [
+          0.748281,
+          0.917244
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.273983,
+        "sb": 0.43012,
+        "sb_ci95": [
+          0.066855,
+          0.646637
+        ]
+      },
+      "summary": "p90",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 1.152937,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.545064,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.6566,
+        "corrected_ci95": [
+          0.292681,
+          0.943371
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.52084,
+        "r2_b_on_a": 0.271274,
+        "r2_b_on_a_ci95": [
+          0.055201,
+          0.536429
+        ],
+        "r_ci95": [
+          0.234948,
+          0.732413
+        ],
+        "rel_a": 0.849234,
+        "rel_a_ci95": [
+          0.73788,
+          0.919696
+        ],
+        "rel_b": 0.740934,
+        "rel_b_ci95": [
+          0.604133,
+          0.854061
+        ],
+        "res_sb": 0.585271,
+        "res_sb_ci95": [
+          0.165478,
+          0.779098
+        ]
+      },
+      "group": "WR",
+      "min_plays": "primary_50",
+      "n_A_and_B": 45,
+      "n_A_and_B_by_position": {
+        "WR": 45
+      },
+      "n_A_standalone": 67,
+      "n_B_standalone": 45,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 29,
+        "combine_x_A": 29,
+        "combine_x_A_and_B": 17,
+        "combine_x_B": 17,
+        "game_A_and_B_n": 45,
+        "game_A_n": 67,
+        "game_B_n": 45
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.849234,
+          "rel_b": 0.740934,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.6566
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.915585,
+          "rho_ca_0.3": 0.91634,
+          "rho_ca_0.4": 0.919381
+        },
+        "k": 6,
+        "n": 17,
+        "partial": {
+          "mde_observed_r_alpha05": 0.75758,
+          "rel_residual": 0.585271,
+          "true_r_needed_alpha005": 1.261406,
+          "true_r_needed_alpha05": 1.112312
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.697482,
+        "sb": 0.821784,
+        "sb_ci95": [
+          0.70209,
+          0.898095
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.588478,
+        "sb": 0.740934,
+        "sb_ci95": [
+          0.600257,
+          0.85503
+        ]
+      },
+      "summary": "top10",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.91634,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.112312,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.594114,
+        "corrected_ci95": [
+          0.143884,
+          1.291126
+        ],
+        "n_boot_nan_corrected": 30,
+        "r": 0.372757,
+        "r2_b_on_a": 0.138948,
+        "r2_b_on_a_ci95": [
+          0.008767,
+          0.375908
+        ],
+        "r_ci95": [
+          0.089101,
+          0.613114
+        ],
+        "rel_a": 0.915216,
+        "rel_a_ci95": [
+          0.842244,
+          0.959816
+        ],
+        "rel_b": 0.43012,
+        "rel_b_ci95": [
+          0.073531,
+          0.642608
+        ],
+        "res_sb": 0.303331,
+        "res_sb_ci95": [
+          -0.240545,
+          0.5555
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 45,
+      "n_A_and_B_by_position": {
+        "WR": 45
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 45,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 29,
+        "combine_x_A": 30,
+        "combine_x_A_and_B": 17,
+        "combine_x_B": 17,
+        "game_A_and_B_n": 45,
+        "game_A_n": 68,
+        "game_B_n": 45
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.915216,
+          "rel_b": 0.43012,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.594114
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 1.133935,
+          "rho_ca_0.3": 1.152937,
+          "rho_ca_0.4": 1.172357
+        },
+        "k": 6,
+        "n": 17,
+        "partial": {
+          "mde_observed_r_alpha05": 0.75758,
+          "rel_residual": 0.303331,
+          "true_r_needed_alpha005": 1.752164,
+          "true_r_needed_alpha05": 1.545064
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.730182,
+        "sb": 0.844053,
+        "sb_ci95": [
+          0.744398,
+          0.913743
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.273983,
+        "sb": 0.43012,
+        "sb_ci95": [
+          0.066855,
+          0.646637
+        ]
+      },
+      "summary": "p90",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 1.152937,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.545064,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    },
+    {
+      "ab": {
+        "corrected": 0.6566,
+        "corrected_ci95": [
+          0.271078,
+          0.963244
+        ],
+        "n_boot_nan_corrected": 0,
+        "r": 0.52084,
+        "r2_b_on_a": 0.271274,
+        "r2_b_on_a_ci95": [
+          0.047855,
+          0.547922
+        ],
+        "r_ci95": [
+          0.218758,
+          0.740217
+        ],
+        "rel_a": 0.849234,
+        "rel_a_ci95": [
+          0.739534,
+          0.919161
+        ],
+        "rel_b": 0.740934,
+        "rel_b_ci95": [
+          0.607854,
+          0.852254
+        ],
+        "res_sb": 0.585271,
+        "res_sb_ci95": [
+          0.140286,
+          0.775682
+        ]
+      },
+      "group": "WR",
+      "min_plays": "secondary_30",
+      "n_A_and_B": 45,
+      "n_A_and_B_by_position": {
+        "WR": 45
+      },
+      "n_A_standalone": 68,
+      "n_B_standalone": 45,
+      "overlap": {
+        "combine_as_used_n": 46,
+        "combine_ge1_attempt_n": 77,
+        "combine_ge1_x_A_and_B": 29,
+        "combine_x_A": 30,
+        "combine_x_A_and_B": 17,
+        "combine_x_B": 17,
+        "game_A_and_B_n": 45,
+        "game_A_n": 68,
+        "game_B_n": 45
+      },
+      "population": "all",
+      "power": {
+        "alpha": 0.05,
+        "diff_inputs": {
+          "rel_a": 0.849234,
+          "rel_b": 0.740934,
+          "rel_c": 0.792586,
+          "rho_ab_true_clipped": 0.6566
+        },
+        "diff_true_needed": {
+          "rho_ca_0.2": 0.915585,
+          "rho_ca_0.3": 0.91634,
+          "rho_ca_0.4": 0.919381
+        },
+        "k": 6,
+        "n": 17,
+        "partial": {
+          "mde_observed_r_alpha05": 0.75758,
+          "rel_residual": 0.585271,
+          "true_r_needed_alpha005": 1.261406,
+          "true_r_needed_alpha05": 1.112312
+        },
+        "power": 0.8
+      },
+      "rel_A_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.674852,
+        "sb": 0.805864,
+        "sb_ci95": [
+          0.681704,
+          0.887074
+        ]
+      },
+      "rel_B_standalone": {
+        "n_boot_nan": 0,
+        "raw_r": 0.588478,
+        "sb": 0.740934,
+        "sb_ci95": [
+          0.600257,
+          0.85503
+        ]
+      },
+      "summary": "top10",
+      "variant": "Y_wr_after_catch",
+      "verdict": {
+        "combine_rel": 0.792586,
+        "diff_true_needed_rho_ca_0.3": 0.91634,
+        "gate_A_and_B_rel_ge_0.3_standalone": true,
+        "gate_combine_rel_ge_0.6": true,
+        "gate_overlap_n_ge_45": false,
+        "gate_residual_rel_ge_0.3": true,
+        "partial_true_r_needed": 1.112312,
+        "viable_diff_le_0.25": false,
+        "viable_diff_le_0.50": false,
+        "viable_partial_le_0.50": false
+      }
+    }
+  ],
+  "combine_attempt_counts": {
+    "attempts_kept": 615,
+    "attempts_total": 793,
+    "dropped_no_start": 0,
+    "dropped_peak_within_2_frames_of_end": 178,
+    "players_lost_to_drops_vs_no_end_rule_approx": 129,
+    "players_with_any_attempt": 418,
+    "players_with_ge2_kept": 246
+  },
+  "combine_side": {
+    "all|DB": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 7,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 84,
+      "n_complete_covariates_two_attempts": 42,
+      "n_group_players": 122,
+      "n_two_attempts": 42,
+      "resid_icc_single_attempt": 0.604487,
+      "resid_icc_single_ci95": [
+        0.215985,
+        0.714122
+      ],
+      "resid_reliability_mean_of_2": 0.753496,
+      "resid_reliability_mean_of_2_ci95": [
+        0.355243,
+        0.833222
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 93,
+        "raw_icc21": 0.919673,
+        "resid_icc21_ci95": [
+          0.68404,
+          0.838837
+        ],
+        "resid_icc21_forty_ten_ngs": 0.782925
+      }
+    },
+    "all|WR": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 7,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 77,
+      "n_complete_covariates_two_attempts": 46,
+      "n_group_players": 107,
+      "n_two_attempts": 46,
+      "resid_icc_single_attempt": 0.656433,
+      "resid_icc_single_ci95": [
+        0.309376,
+        0.791822
+      ],
+      "resid_reliability_mean_of_2": 0.792586,
+      "resid_reliability_mean_of_2_ci95": [
+        0.472555,
+        0.883818
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 82,
+        "raw_icc21": 0.887523,
+        "resid_icc21_ci95": [
+          0.50305,
+          0.805482
+        ],
+        "resid_icc21_forty_ten_ngs": 0.694552
+      }
+    },
+    "all|WR+DB": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "undrafted",
+        "pos_WR",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 8,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 161,
+      "n_complete_covariates_two_attempts": 88,
+      "n_group_players": 229,
+      "n_two_attempts": 88,
+      "resid_icc_single_attempt": 0.645268,
+      "resid_icc_single_ci95": [
+        0.443523,
+        0.73135
+      ],
+      "resid_reliability_mean_of_2": 0.784392,
+      "resid_reliability_mean_of_2_ci95": [
+        0.614501,
+        0.844832
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 175,
+        "raw_icc21": 0.90599,
+        "resid_icc21_ci95": [
+          0.654778,
+          0.804732
+        ],
+        "resid_icc21_forty_ten_ngs": 0.744975
+      }
+    },
+    "drafted|DB": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 6,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 67,
+      "n_complete_covariates_two_attempts": 33,
+      "n_group_players": 97,
+      "n_two_attempts": 33,
+      "resid_icc_single_attempt": 0.613276,
+      "resid_icc_single_ci95": [
+        0.15764,
+        0.71729
+      ],
+      "resid_reliability_mean_of_2": 0.760286,
+      "resid_reliability_mean_of_2_ci95": [
+        0.272347,
+        0.835374
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 77,
+        "raw_icc21": 0.910773,
+        "resid_icc21_ci95": [
+          0.652175,
+          0.825072
+        ],
+        "resid_icc21_forty_ten_ngs": 0.765586
+      }
+    },
+    "drafted|WR": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 6,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 54,
+      "n_complete_covariates_two_attempts": 34,
+      "n_group_players": 77,
+      "n_two_attempts": 34,
+      "resid_icc_single_attempt": 0.552239,
+      "resid_icc_single_ci95": [
+        0.113808,
+        0.723095
+      ],
+      "resid_reliability_mean_of_2": 0.711538,
+      "resid_reliability_mean_of_2_ci95": [
+        0.204359,
+        0.839298
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 60,
+        "raw_icc21": 0.87951,
+        "resid_icc21_ci95": [
+          0.528203,
+          0.809514
+        ],
+        "resid_icc21_forty_ten_ngs": 0.704987
+      }
+    },
+    "drafted|WR+DB": {
+      "covariates": [
+        "forty",
+        "ten_yd_split",
+        "ngs_athleticism_score",
+        "pick",
+        "pos_WR",
+        "year_2024",
+        "year_2025"
+      ],
+      "k_residualising_covariates": 7,
+      "matches_viability_sg_check_json": true,
+      "n_complete_covariates_ge1_usable_attempt": 121,
+      "n_complete_covariates_two_attempts": 67,
+      "n_group_players": 174,
+      "n_two_attempts": 67,
+      "resid_icc_single_attempt": 0.601173,
+      "resid_icc_single_ci95": [
+        0.370441,
+        0.703997
+      ],
+      "resid_reliability_mean_of_2": 0.750915,
+      "resid_reliability_mean_of_2_ci95": [
+        0.540616,
+        0.826289
+      ],
+      "viability_combine_json_core_cov": {
+        "n_resid": 137,
+        "raw_icc21": 0.899545,
+        "resid_icc21_ci95": [
+          0.651668,
+          0.802153
+        ],
+        "resid_icc21_forty_ten_ngs": 0.741079
+      }
+    }
+  },
+  "constants": {
+    "alpha": 0.05,
+    "bars": {
+      "combine_rel": 0.6,
+      "game_rel": 0.3,
+      "min_overlap": 45,
+      "true_diff_needed_strict": 0.25,
+      "true_needed": 0.5
+    },
+    "catch_events": [
+      "pass_outcome_caught",
+      "pass_outcome_touchdown"
+    ],
+    "end_events": [
+      "tackle",
+      "out_of_bounds",
+      "pass_outcome_incomplete",
+      "touchdown"
+    ],
+    "k_covariates": 6,
+    "min_catches": 15,
+    "min_frames_per_phase": 5,
+    "min_plays": {
+      "primary_50": 50,
+      "secondary_30": 30
+    },
+    "power": 0.8,
+    "rho_ca_grid": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "rho_ca_primary": 0.3
+  },
+  "game_play_counts": {
+    "plays_A": 65105,
+    "plays_B": 64879,
+    "plays_Y": 3653,
+    "tracks": 98337,
+    "tracks_dropped_lt5_frames_A_among_with_pass_forward": 33,
+    "tracks_dropped_lt5_frames_B_among_with_pass_forward": 259,
+    "tracks_with_snap_and_pass_forward": 65116
+  },
+  "game_players_with_any_phase_plays": {
+    "A": 175,
+    "B": 175,
+    "Y": 79
+  },
+  "hard_rule": "no Combine feature correlated or regressed on any game measure; id sets intersected, counts kept; A-B correlations are game vs game",
+  "method": "Reactive Discount viability check (WR + DB): does forty top speed carry to speed after the throw?\n\nOutcome-blind. HARD RULE: no Combine feature is correlated or regressed against any game measure.\nThe Combine side and the game side are computed separately; they meet only as id sets, and only\nthe counts of those intersections are kept. The game-side correlations below are game vs game (Phase A vs Phase B).\n\nRun: uv run python notebooks/reactive_discount_check.py   (writes results/reactive-discount-check.json)\n\nCombine side (reused from viability_sg_check.py): forty top speed as used (mean of the first two\nusable attempts), single-attempt residual ICC net of forty, ten_yd_split, NGS, pick (+ undrafted\nflag, position and draft-year fixed effects). Reliability of the mean of two attempts = Spearman-Brown\nstep-up, 2r/(1+r), the 2026-11-13 gate rule (gate_recheck.py). Cross-check against\nresults/viability-combine.json (core covariates forty, ten_yd_split, NGS).\n\nGame side (REG, not nullified by penalty, pass plays = a pass_forward event exists on the play):\n- Rows: WR combine-position players with a route_ran; DB combine-position players on defence\n  (team != possession_team) who are not rushing (blitzing != TRUE).\n- speed = centred 5-frame mean of s over the whole play track (window shrinks at the ends).\n- Phase A (before the ball): frames snap <= t < pass_forward. Phase B (after the ball): pass_forward\n  <= t <= end, end = first tackle / out_of_bounds / pass_outcome_incomplete / touchdown after\n  pass_forward, else the last frame. A phase counts for a play only with >= 5 frames.\n- WR after-catch variant (Y): own receptions only (target and a pass_outcome_caught /\n  pass_outcome_touchdown event after pass_forward), frames catch <= t <= end, >= 5 frames.\n- Per-play value = max of the smoothed speed in the phase.\n- Per-player summary, fixed before looking: (p90) 90th percentile of the per-play maxima (linear\n  interpolation); (top10) mean of the 10 largest. Halves are odd / even weeks; the half version of\n  p90 is the half's own 90th percentile, of top10 the mean of the half's 5 largest (half the plays,\n  half the top). Minimum plays per phase: 50 (primary) and 30 (secondary), with at least half of\n  that in each half. Y: at least 15 catches, 7 per half.\n- Pooled WR+DB values are z-scored within position (centre and SD from the halves pooled), so every\n  pooled number is within-position.\n- Reliability: odd/even split-half Pearson, Spearman-Brown, 2,000 player bootstrap (vg.reliability).\n- A-B: Pearson r across players of the full-sample summaries (raw), and r / sqrt(relA x relB)\n  (corrected), 2,000 player bootstrap that recomputes everything. Reactive residual: B regressed on\n  A within position (full-sample slope, refit per bootstrap draw); half residuals = B_half minus\n  slope x A_half, centred within position; split-half reliability of those.\n\nPower (no outcomes): the planned tests are (D) r(C,A) - r(C,B) as a dependent-correlation difference\nand (P) a partial r of C on the reactive residual. k = 6 baseline covariates, two-sided alpha 0.05,\n80% power, n = overlap of the Combine ids as used with the game ids qualifying on A and B.\n(D) is analytic (delta method, Steiger covariances of the correlations): the observed\ncorrelations are rho x sqrt(rel x rel); the difference is disattenuated (r_CA/sqrt(relC relA) -\nr_CB/sqrt(relC relB)) so the estimand is the TRUE difference rho_CA - rho_CB; SE evaluated at the\nalternative with variance (1-r^2)^2/(n-k-1). rho_CA is the TRUE C-A correlation (0.2, 0.3, 0.4);\nrho_AB is the true A-B correlation from this file. (P): observed MDE r = tanh(z/sqrt(n-k-3)),\ntrue r needed = MDE / sqrt(relC x relResidual).\nVerdict (strategy notes section 10, adapted): Combine reliability >= 0.6; each game measure >= 0.3;\noverlap n >= 45; true r or true difference needed <= 0.50; separately difference needed <= 0.25.\n",
+  "n_boot": 2000,
+  "prior_combine_to_game_speed_joins": {
+    "joined_combine_speed_to_game_outcome": [
+      {
+        "combine": "forty tracked top speed, mean of attempts (WR)",
+        "file": "results/angle-vsp.json (notebooks/phase_c_angle_vsp.py)",
+        "game": "Vertical Speed Premium: vertical-route minus short-route separation residual",
+        "n": 46,
+        "seen": "partial r -0.31 [-0.54, 0.00], zero-order -0.22"
+      },
+      {
+        "combine": "forty tracked top speed (WR)",
+        "file": "results/angle-vsrp.json (notebooks/vsrp_stage2.py)",
+        "game": "context-adjusted receiver cushion",
+        "n": 47,
+        "seen": "partial r 0.10 [-0.15, 0.40], zero-order -0.02"
+      },
+      {
+        "combine": "gauntlet peak speed (not forty), WR",
+        "file": "results/angle-c-prime.json (notebooks/phase_c_angle_c.py C_PRIME)",
+        "game": "Gauntlet Retention (reception outcome)",
+        "n": 49,
+        "seen": "partial r 0.27 [-0.01, 0.51]"
+      },
+      {
+        "combine": "mean forty top speed (WR)",
+        "file": "results/phase-c-new-angle-checks.json part2",
+        "game": "route_ran counts only (selection check)",
+        "n": null,
+        "seen": "route counts only, no speed"
+      },
+      {
+        "combine": "forty top speed and acceleration, WR / DB included as contrast groups",
+        "file": "results/lineman-stock-tracking.json (notebooks/lineman_stock_tracking.py)",
+        "game": "career starts per season residual (not tracking speed)",
+        "n": null,
+        "seen": "descriptive by stock class; not an in-game speed measure"
+      }
+    ],
+    "killed_before_any_join": [
+      "results/angle-a2.json (A0 reliability gate)",
+      "results/angle-c.json (n=44 < 45)",
+      "Kick-Slide, Get-Off (gate kills in results/angle-vsrp.json BH table)"
+    ],
+    "never_joined_game_speed": "No game speed measure (play max speed, ceiling, peak acceleration, time to 90%, phase speed) has been joined to any Combine feature. viability_sg_check.py intersected id sets only.",
+    "source": "results/ and notebooks/ scan, 2026-11-13"
+  },
+  "question": "Reactive Discount (WR+DB): viability of forty top speed vs before-ball and after-ball game speed. Outcome-blind.",
+  "seed": 20261111,
+  "viable_cells": [
+    {
+      "combine_rel": 0.750915,
+      "diff_true_needed_rho_ca_0.3": 0.365504,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "partial_true_r_needed": 0.634885,
+      "population": "drafted",
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.750915,
+      "diff_true_needed_rho_ca_0.3": 0.338528,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "partial_true_r_needed": 0.696909,
+      "population": "drafted",
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.750915,
+      "diff_true_needed_rho_ca_0.3": 0.372132,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": false,
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "partial_true_r_needed": 1.076121,
+      "population": "drafted",
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.750915,
+      "diff_true_needed_rho_ca_0.3": 0.355561,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "partial_true_r_needed": 0.775127,
+      "population": "drafted",
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.784392,
+      "diff_true_needed_rho_ca_0.3": 0.354077,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "partial_true_r_needed": 0.625984,
+      "population": "all",
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.784392,
+      "diff_true_needed_rho_ca_0.3": 0.301383,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "primary_50",
+      "partial_true_r_needed": 0.628787,
+      "population": "all",
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.784392,
+      "diff_true_needed_rho_ca_0.3": 0.355499,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": false,
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "partial_true_r_needed": 1.089105,
+      "population": "all",
+      "summary": "p90",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    },
+    {
+      "combine_rel": 0.784392,
+      "diff_true_needed_rho_ca_0.3": 0.311711,
+      "gate_A_and_B_rel_ge_0.3_standalone": true,
+      "gate_combine_rel_ge_0.6": true,
+      "gate_overlap_n_ge_45": true,
+      "gate_residual_rel_ge_0.3": true,
+      "group": "WR+DB",
+      "min_plays": "secondary_30",
+      "partial_true_r_needed": 0.658807,
+      "population": "all",
+      "summary": "top10",
+      "variant": "B_all_after_ball",
+      "viable_diff_le_0.25": false,
+      "viable_diff_le_0.50": true,
+      "viable_partial_le_0.50": false
+    }
+  ]
+}
