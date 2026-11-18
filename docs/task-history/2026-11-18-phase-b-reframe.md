@@ -82,9 +82,14 @@ The first attempt stopped because `results/viability-map.json` wasn't on `master
 
 ## Outcome
 
-- In progress, waiting on Tyler's angle decision in the `needs-ceo` PR.
-- **Tyler also needs to** restate WORKFLOW rule 1 for a transfer estimand.
-- **Next step, if he approves:** the analyst runs the game-only deployment decomposition. Then pre-register #11 (and #12) before Nov 24.
+- **2026-11-18:** Tyler chose option 1, Speed Carry primary with Speed Exchange Rate as one bound. The rule 1 exception for transfer estimands was added to `docs/WORKFLOW.md`.
+- **2026-11-18 deployment check** (`results/reframe-deployment-check.json`, game-only):
+  - **T-Vert WR passes:** deployment share 0.05 player-level and 0.02 random intercept, n 61. TE is uninformative at n 21.
+  - **T-Ceiling doesn't pass:** WR 0.49 / 0.66, DB 0.81 / 0.49. It is demoted to a descriptive sensitivity.
+- **Next:** pre-register #11 (T-Vert) and #12 (H2H bound) before Nov 24.
+  - Pin eligibility. The check counted 61 WR + 21 TE, against 68 + 23 in the simulation.
+  - Re-run the T-Vert power cell at that n.
+  - State that route depth reached is excluded as a mediator (including it raises the WR share to 0.98 / 0.73).
 
 ## Where to look for more
 

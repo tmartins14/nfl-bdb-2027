@@ -20,6 +20,8 @@ Nov 18, 2026 · orchestrator (Opus), from the scout, design statistician, ideato
 
 ## Decision for Tyler
 
+**Decided 2026-11-18: option 1.** Tyler approved Speed Carry as primary with Speed Exchange Rate as one bound. The rule 1 exception is now in `docs/WORKFLOW.md`. The deployment check runs next, and its result is below.
+
 | Option | What it means | If chosen |
 |---|---|---|
 | **1. Speed Carry primary + Speed Exchange Rate as one bound (recommended)** | Story: "What the Forty Buys", with capacity, then how much carries, then what it buys. Craft Yards is descriptive only. | Run the deployment check (game-only), then pre-register #11 and #12 by Nov 24 |
@@ -140,6 +142,30 @@ This needs at most 4 figures and 3 named quantities. It turns the expected nulls
 The analyst runs a variance decomposition of the T-Vert and T-Ceiling player outcomes on deployment labels: route mix, slot or wide alignment, target depth, and time to pass_arrived. It uses no Combine join.
 - **If deployment explains more than about half of the between-player variance,** Speed Carry needs role adjustment and a re-simulation, or it falls to option 2 or 3.
 - **Otherwise,** pre-register.
+
+### Result (2026-11-18, analyst, game-only)
+
+Files: `notebooks/reframe_deployment_check.py` → `results/reframe-deployment-check.json`. Combine data was read for `nfl_id` and `combine_position` only.
+
+The share is the fraction of true between-player variance explained by deployment, with 95% player-bootstrap CIs (1,000 reps, seed 20261118). The deployment set covers route mix, slot or wide, man coverage, air yards, snap-to-arrival time, depth from the line of scrimmage, distance from the sideline and lateral distance from the ball.
+
+| Outcome | n | Reliability | Share: player-level | Share: random intercept | Rule |
+|---|---|---|---|---|---|
+| **T-Vert WR** | 61 | 0.82 | 0.05 [−0.11, 0.41] | 0.02 [−0.09, 0.13] | **< 0.3: pre-register as designed** |
+| T-Vert TE | 21 | 0.70 | 0.19 [−1.37, 1.00] | 0.09 [−0.41, 0.29] | < 0.3, but the CI is uninformative |
+| T-Ceiling WR | 49 | 0.90 | 0.49 [0.31, 0.76] | 0.66 [0.39, 1.00] | 0.3–0.5 or > 0.5 |
+| T-Ceiling DB | 68 | 0.44 | 0.81 [0.41, 1.00] | 0.49 [−0.04, 1.00] | > 0.5 or 0.3–0.5 |
+| T-Ceiling TE | 14 | 0.93 | 0.57 (CI undefined) | 0.76 [−5.9, 1.0] | not identified |
+
+**Reading:**
+- **The primary, T-Vert, passes.** Deployment explains little of who reaches higher peak speed on vertical routes. Pre-register it as designed, with deployment adjustment as a sensitivity.
+- **The secondary, T-Ceiling, doesn't pass.** About half or more of its between-player spread is deployment, so it measures role as much as speed. Demote it to a descriptive sensitivity, not a secondary estimate. This confirms the critic's choice of T-Vert as primary.
+
+**Caveats to carry into the pre-registration:**
+- **Eligibility counts differ from the simulation.** The analyst counted 61 WR + 21 TE for T-Vert, against 68 + 23 in `results/reframe-power-sim.json`. The pre-registration must pin one eligibility definition and re-run the T-Vert power cell at that n.
+- **Route depth reached was left out of the primary set** because it's a consequence of speed (a mediator). Including it raises the T-Vert WR share to 0.98 / 0.73. The pre-registration should state this choice and its reason.
+- **The compact covariate set was fixed after a first pass with the full set** (28–35 columns), which saturated the player-level regression at these n. It's game-only, but disclose it.
+- statsmodels isn't installed in the venv, so the random-intercept REML was hand-written and checked on simulated data.
 
 ## What would change the ranking
 
