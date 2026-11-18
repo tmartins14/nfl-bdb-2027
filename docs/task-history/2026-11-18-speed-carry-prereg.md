@@ -233,7 +233,7 @@ Reported only. None can headline or rescue a null.
    - `carry_idset_sha256`, `h2h_rep_set_sha256` and `h2h_ge1_rep_set_sha256`, all from the Stage-0 results files. Stage 2 refuses if a rebuilt population differs.
 4. **Stage 2 (the join):** `SPEED_CARRY_STAGE2=1`, only after Tyler's go-ahead.
    - **Verified:** the refusals with the env var unset and with no lock marker.
-   - **Not yet verified:** the code-commit check. It needs the commit to exist.
+   - **Code-commit check verified (2026-11-18):** against commit `24ebd99`. A clean tree passes, while a non-ancestor commit and an uncommitted edit under `notebooks/` are both refused.
 
 ## Critic review (2026-11-18): needs fixes, all applied
 - **Lock:** it now covers all of `notebooks/` and `src/` through `code_commit`, plus id-set and rep-set hashes, in a shared `notebooks/prereg_lock.py`. The out-of-repo deployment cache is removed; the deployment sensitivity builds from raw data.
