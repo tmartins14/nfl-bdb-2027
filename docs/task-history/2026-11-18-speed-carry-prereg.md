@@ -229,7 +229,12 @@ Reported only. None can headline or rescue a null.
 
 **Why these wait for the lock.** The Monday film queue (`writeup/plan.md`, PR 18) compares each receiver's game speed trace with his own Combine forty trace. Game speed on vertical routes is the #11 outcome, so nothing in this section runs before Stage 2 is unlocked.
 - Its code goes in `notebooks/` before `code_commit`, so the lock covers it.
-- **The auto-excuse cutoffs and cause rules must be fixed in that code before Tyler locks.**
+- **Code (written 2026-11-19):** `notebooks/film_queue.py`, with 25+ synthetic-trace tests in `tests/test_film_queue.py`.
+  - All 32 cutoffs are named constants at the top of the file, each with its football reason and source.
+  - `runPostLock()` calls `requireLocked()` and checks `carry_idset_sha256` before any data is loaded. `main()` refuses otherwise (verified).
+- **The ghost** is the mean of the player's usable forty attempts on a 0.5-yd distance grid, matching the #11 feature.
+- **The gap threshold** is 1.0 yd/s. It's set from football reasoning, with a Combine-only floor rule: max(1.0, 2 × the median attempt-to-attempt speed SD over 5–20 yd). That SD is 0.063 yd/s over 114 WR/TE (`results/film-queue-constants.json`), so the 1.0 minimum binds. Game-side trace noise isn't measured.
+- **Two fields the data lacks:** inline TE alignment and blocking assignments. The TE chip excuse is therefore a trace proxy: speed under 2 yd/s for the first second.
 
 **1. Queue repeatability (pre-written rule).**
 - **Measure:** for each player, the share of non-excused vertical reps tagged with each cause (late to speed, dropped before the ball, never reached).
