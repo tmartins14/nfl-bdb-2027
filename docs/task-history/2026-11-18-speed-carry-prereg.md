@@ -18,7 +18,7 @@ A draft pre-registration for Tyler's review. It covers two tests from the refram
 - **Test #11, Speed Carry.** How much of a receiver's or tight end's Combine forty top speed shows up as his peak speed on vertical routes in regular-season games, within position.
   - **Sample:** 79 players.
   - **Simulated precision:** 95% interval about ±0.21. If the true ρ = 0.3, the interval clears zero 69% of the time.
-- **Test #12, Speed Exchange Rate.** In early-career WR-vs-DB reps where both players were tracked at the Combine, how many yards of separation one yd/s of Combine speed gap buys. It is pitched as an upper bound.
+- **Test #12, Speed Exchange Rate.** In early-career WR-vs-DB reps where both players were tracked at the Combine, how many yards of separation one yd/s of Combine speed gap buys. It was pitched as an upper bound. **Demoted to descriptive (Tyler, 2026-11-19)** after its outcome failed the rule 6 reliability gate in Stage 1.
   - **Sample:** 2,136 reps.
   - **Simulated precision:** half-width 0.33 yd per yd/s. If the true effect is zero, the "bounded" conclusion (U < 0.5 yd) is reached 77% of the time.
 
@@ -143,7 +143,15 @@ Source: `results/speed-carry-sim.json`. 2,000 simulations × 2,000 bootstrap dra
 
 **R3 is unreachable at this n.** The realistic outcomes are R2 ("carries, strength open"), R4 and R5.
 
-## Pre-registration #12: Speed Exchange Rate (draft, not locked)
+## #12: Speed Exchange Rate (descriptive, not a test)
+
+**Demoted 2026-11-19.** Its outcome failed rule 6's reliability gate (Stage 1: WR-level 0.05, DB-level 0.17).
+- Stage 2 still runs `h2h_stage2.py` under the lock.
+- The estimate and interval are shown as one descriptive figure.
+- **The conclusion rows below are not used for any claim.**
+- #12 leaves the BH family.
+
+The definitions below are kept so the figure is reproducible.
 
 Code: `notebooks/h2h_stage2.py`.
 
@@ -214,6 +222,35 @@ Reported only. None can headline or rescue a null.
 - **Rule 1 for #12:** the transfer exception is extended to #12 (`docs/WORKFLOW.md`). The primary has no draft-pick/NGS covariates; the draft-pick/NGS-gap sensitivity is reported next to it.
 - **Stage 1:** run before the lock, on this branch. The result is below.
 
+- **#12 (2026-11-19):** demoted to descriptive and removed from the BH family.
+- **Film queue (2026-11-19):** the post-lock descriptive analyses below are pre-specified here, because they put the Combine trace next to the #11 outcome.
+
+## Post-lock descriptive analyses (pre-specified 2026-11-19)
+
+**Why these wait for the lock.** The Monday film queue (`writeup/plan.md`, PR 18) compares each receiver's game speed trace with his own Combine forty trace. Game speed on vertical routes is the #11 outcome, so nothing in this section runs before Stage 2 is unlocked.
+- Its code goes in `notebooks/` before `code_commit`, so the lock covers it.
+- **The auto-excuse cutoffs and cause rules must be fixed in that code before Tyler locks.**
+
+**1. Queue repeatability (pre-written rule).**
+- **Measure:** for each player, the share of non-excused vertical reps tagged with each cause (late to speed, dropped before the ball, never reached).
+- **Population:** players with at least 5 non-excused reps in each half.
+- **Statistic:** Spearman-Brown reliability of the "late to speed" share, odd vs even weeks, with a 95% player-bootstrap interval.
+- **Wording:**
+  - **"the queue's causes repeat; it describes the player"** only if reliability ≥ 0.3 and the lower bound > 0 (the same bar as rule 6);
+  - otherwise, **"the causes don't repeat at this sample; the queue is a review aid, not a diagnosis"**.
+- The weeks 1–8 vs 9–18 split is reported alongside as a check.
+
+**2. Ghost vs median queue (descriptive).**
+- **The comparison:** build the queue twice.
+  - First with the Combine ghost as each rep's reference (the plan).
+  - Then with the player's own route-type median of game reps, using prior weeks only, as the reference.
+- **Reported:**
+  - the share of flagged reps that differ between the two queues, overall and in weeks 1–4 of the rookie season;
+  - the number of rookie weeks in which the median queue has no reference at all (fewer than 3 prior reps).
+- **No threshold and no claim** beyond describing where the Combine supplies a reference the game history can't yet.
+
+**3. Wording guard.** If #11 lands in R4 or R5, the queue's legend says the ghost is a descriptive reference, not a validated expectation.
+
 ## Stage 1 result (2026-11-18, game-only)
 
 Files: `notebooks/speed_carry_stage1.py` → `results/speed-carry-stage1.json`. Seed 20261118, 1,000 player-bootstrap draws, odd/even NFL week, seasons pooled. Both population hashes matched before anything was computed. Combine values never shared a table with an outcome.
@@ -241,8 +278,8 @@ Separation at pass_forward carries almost no player-level signal at these rep co
 There's no clear sign that eligibility selects on Combine speed. The intervals are wide.
 
 ## Multiple testing
-- **The BH family is fixed now:** m = 12 (10 prior + #11 + #12). The adjusted p is reported, not required (rule 6).
-- **#11 is the one confirmatory claim.** #12 is one figure and one sentence.
+- **The BH family is fixed now:** m = 11 (10 prior + #11). The adjusted p is reported, not required (rule 6).
+- **#11 is the only confirmatory claim.** #12 is descriptive: one figure, no inference.
 - **Craft Yards is descriptive only,** with no interval on Combine speed.
 
 ## Stages
