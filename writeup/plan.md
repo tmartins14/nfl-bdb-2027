@@ -67,15 +67,27 @@ Nov 19, 2026 · orchestrator (Opus), from the scout and the ideator (run on Opus
 
 **Predicted scores (ideator, as pitched):** Football 7, Data Science 6, Writeup 7.5, Viz 8, about 7 weighted. The scout's football estimate is about 6.
 
-## Open decisions for Tyler
+## Decisions (Tyler, 2026-11-19)
 
-1. **#12 head-to-head (PR 17):** demote to descriptive, which is recommended because its outcome failed rule 6.
-2. **"Why the ghost and not his own game median?"** This is the ideator's biggest remaining weakness. A club analyst will ask what the Combine adds, and a null result would threaten eligibility.
-   - **Recommended:** show the ghost queue against a median-only queue, especially weeks 1–4, when a rookie has no game history.
-   - It's descriptive and game-side. It needs the Combine trace but no outcome.
-3. **Rep-level cost check (scout's +1 point):** do flagged, non-excused reps lose separation or EPA against the same player's same-route reps? This would be **test #13.** It needs pre-registration before anyone looks, and it raises the BH family to 13.
-   - **Recommendation:** decide after #2. It's worth a point only if separation or EPA passes a rep-level reliability check first.
-4. **Repeatability gate for the queue:** pre-write "the queue is actionable only if a player's cause mix repeats week to week" with a threshold, before computing it.
+1. **#12 head-to-head is demoted to descriptive:** one figure, no inference. BH m = 11 (PR 17).
+2. **Ghost vs median queue: approved as a descriptive comparison.** It runs **after the lock**: the game speed trace is the #11 outcome, so putting the Combine trace next to it before Stage 2 would break outcome-blindness. Pre-specified in the PR 17 pre-registration.
+3. **Queue repeatability rule: pre-written in PR 17.** It uses the Spearman-Brown reliability of each player's "late to speed" share, odd vs even weeks.
+   - **≥ 0.3 with lower bound > 0:** "the causes repeat".
+   - **Otherwise:** "a review aid, not a diagnosis".
+
+## Still open
+
+- **Rep-level cost check (scout's +1 point):** do flagged, non-excused reps lose separation or EPA against the same player's same-route reps? This would be **test #12** in the BH family now that the old #12 is out. It needs pre-registration before anyone looks, and a rep-level reliability check of the cost outcome first.
+- **Before the lock:** the queue code (auto-excuse cutoffs and cause rules) must be written and committed so that `code_commit` covers it.
+
+## The angle we considered and rejected: "conventional wisdom fails the floor"
+
+A pure "this Combine drill measures nothing" angle fails three ways:
+- **Eligibility:** it has no game link.
+- **Crowding:** measurement audits are 25+ notebooks, and the field already says "speed travels, cuts don't".
+- **Football:** a null tells a club what not to do.
+
+It earns about 100 words in the honesty box instead: only the speed family repeats beyond the stopwatch; there were 10 disclosed nulls; and the 2024 45° back-pedal clips are truncated before the break (our own data-quality finding).
 
 ## What the checks ruled out (Nov 19)
 
