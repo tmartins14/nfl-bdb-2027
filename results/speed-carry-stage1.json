@@ -1,0 +1,163 @@
+{
+  "hard_rule": "no Combine feature value alongside a game outcome; Combine used for eligibility only",
+  "method": "Speed Carry pre-registration, Stage 1 (pre-lock, game-only): outcome reliability and a usage look.\n\nHARD RULE: no table here holds a Combine feature value next to a game outcome. Combine features are used\nonly for eligibility (usable-attempt counts), and population ids / rep-set ids are asserted against the\nStage-0 hashes before anything is computed. Outcome tables carry ids, position, week and outcome only.\n\n1. #11 outcome reliability (pinned outcome of speed_carry_stage2: per-route peak speed snap -> pass_arrived /\n   snap + 6 s, z within season x position on the fixed 102-player scale). For the 79 primary players: split the\n   routes by week parity (odd / even NFL week, seasons pooled), take each player's mean z in each half,\n   correlate across players, step up with Spearman-Brown 2r/(1+r). Per position, 95% percentile player\n   bootstrap (NBOOT). Rules: STOP if WR < 0.3; RE-SIM flag if WR outside [0.72, 0.92] or TE outside [0.55, 0.85].\n2. #12 outcome reliability on the H2H primary rep set: separation_at_pass_forward residualised on route FE\n   (all primary reps, no Combine gap attached), odd/even-week half means per WR and per DB, split-half\n   correlation across players, Spearman-Brown, player bootstrap. Report only.\n3. Usage look (Combine side + eligibility, no outcome): forty top speed of Combine WR/TE with >= 2 usable\n   attempts, included (>= 10 vertical routes, the 79) vs excluded (< 10, including none), per position:\n   n, mean, SD, quartiles, standardised mean difference (included - excluded, pooled SD) with bootstrap CI.\n",
+  "nboot": 1000,
+  "question": "Speed Carry Stage 1 (game-only, pre-lock): outcome reliability for #11 and #12, usage look",
+  "seed": 20261118,
+  "split": "odd vs even NFL week, seasons pooled; Spearman-Brown 2r/(1+r)",
+  "test_11_outcome_reliability": {
+    "TE": {
+      "ci95_SB": [
+        0.241552,
+        0.907632
+      ],
+      "ci95_r_halves": [
+        0.137367,
+        0.830884
+      ],
+      "median_rows_per_player_per_half": [
+        29.0,
+        26.0
+      ],
+      "n_players": 21,
+      "n_players_dropped_one_half_empty": 0,
+      "n_routes": 1521,
+      "r_halves": 0.52358,
+      "reliability_SB": 0.687303
+    },
+    "WR": {
+      "ci95_SB": [
+        0.722005,
+        0.897585
+      ],
+      "ci95_r_halves": [
+        0.564951,
+        0.814199
+      ],
+      "median_rows_per_player_per_half": [
+        62.0,
+        60.0
+      ],
+      "n_players": 57,
+      "n_players_dropped_one_half_empty": 1,
+      "n_routes": 9387,
+      "r_halves": 0.709356,
+      "reliability_SB": 0.829969
+    },
+    "id_set_hash_matches_stage0": true,
+    "n_players": 79,
+    "n_routes": 10908,
+    "rules": {
+      "resim_flag": false,
+      "resim_flag_TE_outside_0.55_0.85": false,
+      "resim_flag_WR_outside_0.72_0.92": false,
+      "simulated_values": {
+        "TE": 0.7,
+        "WR": 0.82
+      },
+      "stop_WR_below_0.3": false
+    }
+  },
+  "test_12_outcome_reliability": {
+    "DB_level": {
+      "ci95_SB": [
+        -0.67492,
+        0.581226
+      ],
+      "ci95_r_halves": [
+        -0.252314,
+        0.409668
+      ],
+      "median_rows_per_player_per_half": [
+        24.0,
+        18.0
+      ],
+      "n_players": 45,
+      "n_players_dropped_one_half_empty": 13,
+      "r_halves": 0.094825,
+      "reliability_SB": 0.173224
+    },
+    "WR_level": {
+      "ci95_SB": [
+        -0.475749,
+        0.376608
+      ],
+      "ci95_r_halves": [
+        -0.192164,
+        0.231989
+      ],
+      "median_rows_per_player_per_half": [
+        15.5,
+        14.0
+      ],
+      "n_players": 52,
+      "n_players_dropped_one_half_empty": 9,
+      "r_halves": 0.02564,
+      "reliability_SB": 0.049998
+    },
+    "id_set_hash_matches_stage0": true,
+    "n_reps": 2136,
+    "n_reps_by_half_odd_even": [
+      1090,
+      1046
+    ],
+    "n_reps_missing_separation": 0,
+    "n_routes_FE": 10,
+    "note": "report only; residual = separation minus route mean over the primary reps; plain means per player",
+    "raw_sd_yd": 1.93492,
+    "residual_sd_yd": 1.858494
+  },
+  "usage_look_combine_side": {
+    "TE": {
+      "excluded": {
+        "mean": 10.410472,
+        "median": 10.420244,
+        "n": 11,
+        "q25": 10.244073,
+        "q75": 10.537602,
+        "sd": 0.291026
+      },
+      "excluded_zero_game_appearance_vert": 6,
+      "included": {
+        "mean": 10.432721,
+        "median": 10.435587,
+        "n": 21,
+        "q25": 10.304917,
+        "q75": 10.552667,
+        "sd": 0.295834
+      },
+      "mean_diff_ydps": 0.022249,
+      "smd_ci95": [
+        -0.653755,
+        0.74673
+      ],
+      "smd_included_minus_excluded": 0.075614
+    },
+    "WR": {
+      "excluded": {
+        "mean": 11.018435,
+        "median": 11.037633,
+        "n": 24,
+        "q25": 10.85651,
+        "q75": 11.202417,
+        "sd": 0.260791
+      },
+      "excluded_zero_game_appearance_vert": 20,
+      "included": {
+        "mean": 11.065284,
+        "median": 11.0525,
+        "n": 58,
+        "q25": 10.853312,
+        "q75": 11.274432,
+        "sd": 0.289109
+      },
+      "mean_diff_ydps": 0.046848,
+      "smd_ci95": [
+        -0.278018,
+        0.65757
+      ],
+      "smd_included_minus_excluded": 0.166565
+    },
+    "definition": "Combine WR/TE with >= 2 usable forty attempts; included = >= 10 vertical routes (the 79)"
+  }
+}
