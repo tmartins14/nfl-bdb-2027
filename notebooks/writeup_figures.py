@@ -58,6 +58,14 @@ def figF3() -> list[Path]:
         m = g == pos
         ax.scatter(x[m], y[m], marker=mk, s=46, fc=S.GAME if filled else S.PAPER, ec=S.GAME,
                    lw=1.5, alpha=0.9, zorder=3)
+    anchor = loadJson("anchor.json")["player"]  # the Figure 1 player: ring and name, no new numbers
+    ai = [i for i, p in enumerate(pl) if p["nfl_id"] == anchor["nfl_id"]]
+    if ai:
+        i = ai[0]
+        ax.scatter([x[i]], [y[i]], s=210, fc="none", ec=S.INK, lw=1.8, zorder=5)
+        ax.annotate(f"{anchor['display_name']} (Figure 1)", (x[i], y[i]), xytext=(-34, -78), textcoords="offset points",
+                    fontsize=9.5, fontweight="bold", color=S.INK, ha="right", va="top",
+                    arrowprops=dict(arrowstyle="-", color=S.INK, lw=1), zorder=7)
     xd, yd = x.copy(), y.copy()  # within-position fit, same centring as the model
     for k in set(g):
         xd[g == k] -= x[g == k].mean(); yd[g == k] -= y[g == k].mean()

@@ -28,7 +28,7 @@ Read it in ten seconds, top to bottom.
 - **Ahead of pace (navy, ▲).** Over the band. Faster there than receivers usually run it, given his forty. Worth showing the room.
 - **Not scored (hatched, –).** We don't score that part on this route. On posts and corners the break falls in the stem, so we leave it out: the card can't tell a slow stem from setting up the break. Wheels aren't scored.
 
-**What "pace" means.** No receiver runs a route at Combine speed. Pace is his forty, slowed by what receivers at his position typically give up in that part of a route. So the meter compares him with himself, adjusted for the job.
+**What "pace" means.** No receiver runs a route at Combine speed. Pace is his forty, slowed by what receivers at his position typically give up in that part of a route. So the meter compares him with how receivers usually run that part, starting from his own forty. Nine times in ten, the colour would be the same if we compared him only with other receivers. His forty mostly sets where his line sits on the chart.
 
 ## Page 4 — Why most verticals aren't on the card
 A rep is skipped before you see it when speed wasn't the point:

@@ -1,0 +1,866 @@
+{
+  "Q1_disagreement": {
+    "all_cells": {
+      "ci95": [
+        0.0759,
+        0.1061
+      ],
+      "n_boot_used": 2000,
+      "n_cells": 3070,
+      "n_differ": 279,
+      "rate": 0.0909
+    },
+    "by_route_all_cells": {
+      "CORNER": {
+        "n_cells": 700,
+        "rate": 0.0714
+      },
+      "GO": {
+        "n_cells": 1622,
+        "rate": 0.1036
+      },
+      "POST": {
+        "n_cells": 748,
+        "rate": 0.0816
+      }
+    },
+    "confusion_all_cells": {
+      "columns_are": "G bin (the room alone)",
+      "counts": {
+        "ahead": {
+          "ahead": 391,
+          "behind": 0,
+          "on_pace": 81
+        },
+        "behind": {
+          "ahead": 0,
+          "behind": 590,
+          "on_pace": 52
+        },
+        "on_pace": {
+          "ahead": 77,
+          "behind": 69,
+          "on_pace": 1810
+        }
+      },
+      "n_cells": 3070,
+      "rows_are": "C bin (the pacer)",
+      "shares": {
+        "ahead": {
+          "ahead": 0.1274,
+          "behind": 0.0,
+          "on_pace": 0.0264
+        },
+        "behind": {
+          "ahead": 0.0,
+          "behind": 0.1922,
+          "on_pace": 0.0169
+        },
+        "on_pace": {
+          "ahead": 0.0251,
+          "behind": 0.0225,
+          "on_pace": 0.5896
+        }
+      }
+    },
+    "confusion_by_phase": {
+      "finish": {
+        "columns_are": "G bin (the room alone)",
+        "counts": {
+          "ahead": {
+            "ahead": 331,
+            "behind": 0,
+            "on_pace": 40
+          },
+          "behind": {
+            "ahead": 0,
+            "behind": 374,
+            "on_pace": 24
+          },
+          "on_pace": {
+            "ahead": 46,
+            "behind": 28,
+            "on_pace": 315
+          }
+        },
+        "n_cells": 1158,
+        "rows_are": "C bin (the pacer)",
+        "shares": {
+          "ahead": {
+            "ahead": 0.2858,
+            "behind": 0.0,
+            "on_pace": 0.0345
+          },
+          "behind": {
+            "ahead": 0.0,
+            "behind": 0.323,
+            "on_pace": 0.0207
+          },
+          "on_pace": {
+            "ahead": 0.0397,
+            "behind": 0.0242,
+            "on_pace": 0.272
+          }
+        }
+      },
+      "release": {
+        "columns_are": "G bin (the room alone)",
+        "counts": {
+          "ahead": {
+            "ahead": 13,
+            "behind": 0,
+            "on_pace": 12
+          },
+          "behind": {
+            "ahead": 0,
+            "behind": 95,
+            "on_pace": 19
+          },
+          "on_pace": {
+            "ahead": 4,
+            "behind": 17,
+            "on_pace": 1185
+          }
+        },
+        "n_cells": 1345,
+        "rows_are": "C bin (the pacer)",
+        "shares": {
+          "ahead": {
+            "ahead": 0.0097,
+            "behind": 0.0,
+            "on_pace": 0.0089
+          },
+          "behind": {
+            "ahead": 0.0,
+            "behind": 0.0706,
+            "on_pace": 0.0141
+          },
+          "on_pace": {
+            "ahead": 0.003,
+            "behind": 0.0126,
+            "on_pace": 0.881
+          }
+        }
+      },
+      "stem": {
+        "columns_are": "G bin (the room alone)",
+        "counts": {
+          "ahead": {
+            "ahead": 47,
+            "behind": 0,
+            "on_pace": 29
+          },
+          "behind": {
+            "ahead": 0,
+            "behind": 121,
+            "on_pace": 9
+          },
+          "on_pace": {
+            "ahead": 27,
+            "behind": 24,
+            "on_pace": 310
+          }
+        },
+        "n_cells": 567,
+        "rows_are": "C bin (the pacer)",
+        "shares": {
+          "ahead": {
+            "ahead": 0.0829,
+            "behind": 0.0,
+            "on_pace": 0.0511
+          },
+          "behind": {
+            "ahead": 0.0,
+            "behind": 0.2134,
+            "on_pace": 0.0159
+          },
+          "on_pace": {
+            "ahead": 0.0476,
+            "behind": 0.0423,
+            "on_pace": 0.5467
+          }
+        }
+      }
+    },
+    "finish": {
+      "ci95": [
+        0.0997,
+        0.1391
+      ],
+      "n_boot_used": 2000,
+      "n_cells": 1158,
+      "n_differ": 138,
+      "rate": 0.1192
+    },
+    "n_players": 76,
+    "n_reps": 1349,
+    "n_scored_cells": 3070,
+    "release": {
+      "ci95": [
+        0.0252,
+        0.0556
+      ],
+      "n_boot_used": 2000,
+      "n_cells": 1345,
+      "n_differ": 52,
+      "rate": 0.0387
+    },
+    "release_and_finish_only": {
+      "ci95": [
+        0.0635,
+        0.0902
+      ],
+      "n_boot_used": 2000,
+      "n_cells": 2503,
+      "n_differ": 190,
+      "rate": 0.0759
+    },
+    "stem": {
+      "ci95": [
+        0.1133,
+        0.2076
+      ],
+      "n_boot_used": 2000,
+      "n_cells": 567,
+      "n_differ": 89,
+      "rate": 0.157
+    }
+  },
+  "Q2_who_drives_it": {
+    "ci95": [
+      -0.017,
+      0.4302
+    ],
+    "n_boot_used": 2000,
+    "n_players": 76,
+    "note": "holds by construction (the two scores differ only by his forty); a check, not a finding",
+    "rho": 0.2005,
+    "x": "|Combine top speed z within position| (Speed Carry's zc over the primary population)",
+    "y": "his pooled share of scored cells where C bin != G bin"
+  },
+  "Q3_card": {
+    "caption": "a typical case, chosen by rule",
+    "median_abs_z_of_those_players": 0.7873,
+    "n_GO_disagreement_cells": 168,
+    "n_players_with_type": 15,
+    "next_five": [
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023110503-2404-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 9
+      },
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023112607-107-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 12
+      },
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023112607-3888-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 12
+      },
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023120308-2717-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 13
+      },
+      {
+        "C_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023122404-1406-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 16
+      }
+    ],
+    "next_five_other_players_earliest_rep": [
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.8576,
+        "nfl_id": 55939,
+        "phase": "stem",
+        "rep_key": "2023110503-2404-55939",
+        "route": "GO",
+        "season": 2023,
+        "week": 9
+      },
+      {
+        "C_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.6908,
+        "nfl_id": 56071,
+        "phase": "stem",
+        "rep_key": "2025112702-2154-56071",
+        "route": "GO",
+        "season": 2025,
+        "week": 13
+      },
+      {
+        "C_bins": {
+          "finish": "ahead",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.6884,
+        "nfl_id": 56070,
+        "phase": "stem",
+        "rep_key": "2025122700-918-56070",
+        "route": "GO",
+        "season": 2025,
+        "week": 17
+      },
+      {
+        "C_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.9232,
+        "nfl_id": 58239,
+        "phase": "stem",
+        "rep_key": "2025092804-1567-58239",
+        "route": "GO",
+        "season": 2025,
+        "week": 4
+      },
+      {
+        "C_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "ahead"
+        },
+        "G_bins": {
+          "finish": "on_pace",
+          "release": "on_pace",
+          "stem": "on_pace"
+        },
+        "abs_combine_z": 0.9395,
+        "nfl_id": 56248,
+        "phase": "stem",
+        "rep_key": "2025092113-3736-56248",
+        "route": "GO",
+        "season": 2025,
+        "week": 3
+      }
+    ],
+    "pick": {
+      "C_bins": {
+        "finish": "ahead",
+        "release": "on_pace",
+        "stem": "ahead"
+      },
+      "G_bins": {
+        "finish": "ahead",
+        "release": "on_pace",
+        "stem": "on_pace"
+      },
+      "abs_combine_z": 0.7873,
+      "nfl_id": 57305,
+      "phase": "stem",
+      "rep_key": "2024121511-2875-57305",
+      "route": "GO",
+      "season": 2024,
+      "week": 15
+    },
+    "top_types_GO_cells": [
+      {
+        "c_bin": "ahead",
+        "g_bin": "on_pace",
+        "n_cells": 29,
+        "phase": "stem"
+      },
+      {
+        "c_bin": "on_pace",
+        "g_bin": "ahead",
+        "n_cells": 27,
+        "phase": "stem"
+      },
+      {
+        "c_bin": "on_pace",
+        "g_bin": "behind",
+        "n_cells": 24,
+        "phase": "stem"
+      },
+      {
+        "c_bin": "on_pace",
+        "g_bin": "behind",
+        "n_cells": 16,
+        "phase": "finish"
+      },
+      {
+        "c_bin": "on_pace",
+        "g_bin": "ahead",
+        "n_cells": 15,
+        "phase": "finish"
+      },
+      {
+        "c_bin": "ahead",
+        "g_bin": "on_pace",
+        "n_cells": 14,
+        "phase": "finish"
+      }
+    ],
+    "type": {
+      "c_bin": "ahead",
+      "g_bin": "on_pace",
+      "n_cells": 29,
+      "phase": "stem"
+    }
+  },
+  "Q4_scaled_band_sensitivity": {
+    "bands_yd_per_s": {
+      "TE|finish": {
+        "band": 2.7993,
+        "mad": 1.1488,
+        "n": 139,
+        "release_mad": 0.4104
+      },
+      "TE|release": {
+        "band": 1.0,
+        "mad": 0.4104,
+        "n": 154,
+        "release_mad": 0.4104
+      },
+      "TE|stem": {
+        "band": 1.4268,
+        "mad": 0.5856,
+        "n": 64,
+        "release_mad": 0.4104
+      },
+      "WR|finish": {
+        "band": 4.2556,
+        "mad": 1.4796,
+        "n": 1019,
+        "release_mad": 0.3477
+      },
+      "WR|release": {
+        "band": 1.0,
+        "mad": 0.3477,
+        "n": 1191,
+        "release_mad": 0.3477
+      },
+      "WR|stem": {
+        "band": 2.3074,
+        "mad": 0.8022,
+        "n": 503,
+        "release_mad": 0.3477
+      }
+    },
+    "bin_distribution": {
+      "locked_band_by_phase": {
+        "finish": {
+          "counts": {
+            "ahead": 371,
+            "behind": 398,
+            "on_pace": 389
+          },
+          "n": 1158,
+          "shares": {
+            "ahead": 0.3204,
+            "behind": 0.3437,
+            "on_pace": 0.3359
+          }
+        },
+        "release": {
+          "counts": {
+            "ahead": 25,
+            "behind": 114,
+            "on_pace": 1206
+          },
+          "n": 1345,
+          "shares": {
+            "ahead": 0.0186,
+            "behind": 0.0848,
+            "on_pace": 0.8967
+          }
+        },
+        "stem": {
+          "counts": {
+            "ahead": 76,
+            "behind": 130,
+            "on_pace": 361
+          },
+          "n": 567,
+          "shares": {
+            "ahead": 0.134,
+            "behind": 0.2293,
+            "on_pace": 0.6367
+          }
+        }
+      },
+      "locked_band_by_position_phase": {
+        "TE|finish": {
+          "counts": {
+            "ahead": 39,
+            "behind": 47,
+            "on_pace": 53
+          },
+          "n": 139,
+          "shares": {
+            "ahead": 0.2806,
+            "behind": 0.3381,
+            "on_pace": 0.3813
+          }
+        },
+        "TE|release": {
+          "counts": {
+            "ahead": 2,
+            "behind": 17,
+            "on_pace": 135
+          },
+          "n": 154,
+          "shares": {
+            "ahead": 0.013,
+            "behind": 0.1104,
+            "on_pace": 0.8766
+          }
+        },
+        "TE|stem": {
+          "counts": {
+            "ahead": 5,
+            "behind": 9,
+            "on_pace": 50
+          },
+          "n": 64,
+          "shares": {
+            "ahead": 0.0781,
+            "behind": 0.1406,
+            "on_pace": 0.7812
+          }
+        },
+        "WR|finish": {
+          "counts": {
+            "ahead": 332,
+            "behind": 351,
+            "on_pace": 336
+          },
+          "n": 1019,
+          "shares": {
+            "ahead": 0.3258,
+            "behind": 0.3445,
+            "on_pace": 0.3297
+          }
+        },
+        "WR|release": {
+          "counts": {
+            "ahead": 23,
+            "behind": 97,
+            "on_pace": 1071
+          },
+          "n": 1191,
+          "shares": {
+            "ahead": 0.0193,
+            "behind": 0.0814,
+            "on_pace": 0.8992
+          }
+        },
+        "WR|stem": {
+          "counts": {
+            "ahead": 71,
+            "behind": 121,
+            "on_pace": 311
+          },
+          "n": 503,
+          "shares": {
+            "ahead": 0.1412,
+            "behind": 0.2406,
+            "on_pace": 0.6183
+          }
+        }
+      },
+      "scaled_band_by_phase": {
+        "finish": {
+          "counts": {
+            "ahead": 0,
+            "behind": 61,
+            "on_pace": 1097
+          },
+          "n": 1158,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.0527,
+            "on_pace": 0.9473
+          }
+        },
+        "release": {
+          "counts": {
+            "ahead": 25,
+            "behind": 114,
+            "on_pace": 1206
+          },
+          "n": 1345,
+          "shares": {
+            "ahead": 0.0186,
+            "behind": 0.0848,
+            "on_pace": 0.8967
+          }
+        },
+        "stem": {
+          "counts": {
+            "ahead": 0,
+            "behind": 37,
+            "on_pace": 530
+          },
+          "n": 567,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.0653,
+            "on_pace": 0.9347
+          }
+        }
+      },
+      "scaled_band_by_position_phase": {
+        "TE|finish": {
+          "counts": {
+            "ahead": 0,
+            "behind": 20,
+            "on_pace": 119
+          },
+          "n": 139,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.1439,
+            "on_pace": 0.8561
+          }
+        },
+        "TE|release": {
+          "counts": {
+            "ahead": 2,
+            "behind": 17,
+            "on_pace": 135
+          },
+          "n": 154,
+          "shares": {
+            "ahead": 0.013,
+            "behind": 0.1104,
+            "on_pace": 0.8766
+          }
+        },
+        "TE|stem": {
+          "counts": {
+            "ahead": 0,
+            "behind": 6,
+            "on_pace": 58
+          },
+          "n": 64,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.0938,
+            "on_pace": 0.9062
+          }
+        },
+        "WR|finish": {
+          "counts": {
+            "ahead": 0,
+            "behind": 41,
+            "on_pace": 978
+          },
+          "n": 1019,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.0402,
+            "on_pace": 0.9598
+          }
+        },
+        "WR|release": {
+          "counts": {
+            "ahead": 23,
+            "behind": 97,
+            "on_pace": 1071
+          },
+          "n": 1191,
+          "shares": {
+            "ahead": 0.0193,
+            "behind": 0.0814,
+            "on_pace": 0.8992
+          }
+        },
+        "WR|stem": {
+          "counts": {
+            "ahead": 0,
+            "behind": 31,
+            "on_pace": 472
+          },
+          "n": 503,
+          "shares": {
+            "ahead": 0.0,
+            "behind": 0.0616,
+            "on_pace": 0.9384
+          }
+        }
+      }
+    },
+    "check_locked_matches_queue_validity_json": {
+      "here": 0.6231,
+      "queue_validity_json": 0.6231
+    },
+    "finish_behind_share_locked_vs_scaled": {
+      "finish": {
+        "locked": 0.3437,
+        "scaled": 0.0527
+      },
+      "release": {
+        "locked": 0.0848,
+        "scaled": 0.0848
+      },
+      "stem": {
+        "locked": 0.2293,
+        "scaled": 0.0653
+      }
+    },
+    "fixed_text": "The scaled band evens out each part's spread by construction, so a smaller finish behind-share under it is expected and says nothing about the artifact's cause.",
+    "n_players_same_set_as_qe1": 35,
+    "never_upgrades_qe1_wording": true,
+    "qe1_primary_C_reliability_under_scaled_band": {
+      "C_locked": {
+        "ci95_SB": [
+          -0.0636,
+          0.818
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.6231
+      },
+      "C_scaled": {
+        "ci95_SB": [
+          -1.2727,
+          0.7707
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.2086
+      },
+      "C_scaled_minus_C_locked": {
+        "ci95": [
+          -1.8572,
+          0.2257
+        ],
+        "diff": -0.4145
+      },
+      "n_players": 35
+    }
+  },
+  "band_yps_cards": 1.0,
+  "checks": {
+    "C_bins_match_film_meter_json": "1349/1349"
+  },
+  "implementation_choices": [
+    "Scored cell = any release, stem or finish cell present under both C and G (they share cells by construction, asserted). The overall rate uses all three parts. Also reported: release+finish only (Q-E1's scored parts). The wording branch uses the all-parts rate.",
+    "3 x 3 table: rows C bin, columns G bin, over all scored cells; also by phase.",
+    "Player bootstrap resamples the players with at least one scored cell; the rate is pooled cells over pooled cells; every group (overall, release, stem, finish, release+finish) uses the same resamples (2,000, seed fq.SEED).",
+    "|Combine z| is Speed Carry's zc (cbar standardised within position over the 79-player primary population) from speed_carry_stage2.speedCarry. The 76 players with non-excused reps are a subset. Player disagreement share = pooled differing cells / pooled cells over all his non-excused reps. rho uses film_meter.spearmanBoot with seed fq.SEED.",
+    "Card type = (phase, G bin -> C bin) among GO reps' cells only; most common first; ties go to the type involving the finish, then the stem, then the release, then text order. 'Players with that type' = players with at least one GO cell of that type.",
+    "Step 2 ties: lowest nfl_id. Step 3 'earliest in the season' = (season, week), then lowest play id, then game id.",
+    "'Next five': continue the same ordering, i.e. his other reps of the type (step-3 order), then the next-closest players each by step 3. A supplement lists the next five distinct players' earliest reps.",
+    "Scaled band: band[pos|part] = 1.0 x MAD(C peer scores of that position x part) / MAD(that position's release C peer scores). So the release band stays +-1.0 for both positions (the release MAD is the same position's, not pooled over WR and TE). MAD is unscaled (median |x - median|). n per MAD is reported (stem exists for GO reps only).",
+    "Scaled-band C reliability uses Q-E1's primary design on Q-E1's same-player set (>= 5 scored reps per half under G, C and C'), odd/even weeks, Spearman-Brown, 95% player bootstrap (2,000, seed fq.SEED), difference vs locked-band C on the same resamples. Scored-rep eligibility depends on cell existence, not bins, so the set is the same.",
+    "Wording percentages and rho are rounded for the text (whole percent, 2 decimals); the branch is decided on the unrounded point rate vs 0.15.",
+    "queue_validity.versionBins (pure, new) builds the cell values, the position x phase reference over all non-excused reps, and the bins for G, C and C'; run() there now calls it and its output was checked byte-identical before and after."
+  ],
+  "label": "post-lock, exploratory",
+  "n_non_excused_reps": 1349,
+  "n_players_with_cells": 76,
+  "nboot": 2000,
+  "question": "Q-E3 (pre-written rule, 2026-11-20; nothing tuned)",
+  "seed": 20261118,
+  "wording": {
+    "branch": "disagreement_below_15pct",
+    "final_wording": "The pacer and the room rarely disagree (9% [8%, 11%]). The card is effectively scored against the room, with his forty drawn for reference.",
+    "if_low_all_deliverables_say": "All three deliverables then describe the card as \"room-relative, with his Combine forty as the reference line\".",
+    "never_say": "the pacer's call is more accurate than the room's; the forty improves the card",
+    "rate": 0.0909,
+    "threshold": 0.15
+  }
+}

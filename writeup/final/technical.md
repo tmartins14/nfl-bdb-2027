@@ -210,6 +210,50 @@ The next five picks are rendered in `results/figures/hero_next5.png`. The Monday
 print(json.dumps(numbers["hero"], indent=1)[:800])
 ```
 
+## 9b. Q-E3: what the Combine half of the card adds (post-lock; rule written and approved first)
+
+The rule is in `docs/task-history/2026-11-20-phase-e-build.md`. G (room only) and C (the card) are compared cell by cell over the 1,349 non-excused reps (3,070 scored cells).
+
+```python
+q3 = J("qe3-disagreement.json")
+print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)}, indent=1)[:1800])
+```
+
+- **The pacer and the room disagree on 9.1% [7.6%, 10.6%] of scored cells:**
+  - release 3.9%;
+  - stem 15.7%;
+  - finish 11.9%.
+- **They never flip.** Behind never meets ahead.
+- **Who drives it:** disagreement tracks how far his forty sits from his position's average, ρ 0.20 [−0.02, 0.43]. This holds by construction.
+- **The coded wording, below 15%:** "The pacer and the room rarely disagree. The card is effectively scored against the room, with his forty drawn for reference."
+- **The scaled band (sensitivity only; the cards keep ±1.0):**
+  - finish behind-share falls from 34.4% to 5.3%;
+  - C's reliability falls from 0.62 to 0.21 [−1.27, 0.77].
+  - The scaled band evens out each part's spread by construction, so a smaller finish behind-share under it is expected and says nothing about the artifact's cause.
+- **The "where they disagree" card,** chosen by rule ("a typical case"), is `results/figures/qe3_disagreement_pair.png`.
+
+## 10b. The anchor and the leaderboard (post-lock; rules written and approved first)
+
+**The anchor** (`results/anchor.json`) is Rome Odunze, the Figure 1 rep.
+- His Speed Carry is +0.002.
+- The prologue shows his first usable forty attempt. Both attempts are equally close to his mean, so the earlier one is shown. The card's pacer is built from the mean of his attempts.
+
+**The leaderboard** (`results/leaderboard.json`). The gate was computed from ids only, before any names were read.
+- **Speed Carry's odd/even-week reliability is 0.78** (73 players).
+- **The game-block bootstrap range is [0.49, 0.78], and it does not cover its own estimate.** Every draw resamples games within both halves, which adds noise and pulls the correlation down, so the range is biased low by construction. The gate used the point estimate, as the rule is written. Under a lower-bound reading it would have failed. We report both.
+- **The P(top 10) check:** 9 of the top 10 have P(top 10) ≥ 0.5.
+- **Intervals:**
+  - 17 players' intervals sit entirely above 0, and 15 entirely below.
+  - All intervals cover game-to-game noise only, not model-fit error, so they are too narrow, most for extreme forties.
+- **The metric is not adjusted** for draft slot, athleticism, role or targets.
+
+```python
+lb = J("leaderboard.json")
+for end in ("top", "bottom"):
+    for r in lb["table"][end]:
+        print(r["rank"], r["name"], r["position"], round(r["speed_carry"], 2), [round(x, 2) for x in r["speed_carry_ci95_game_bootstrap"]], r["rank_ci95"])
+```
+
 ## 11. Limitations
 
 - **Separation cost.** The cost of a slow release is not identified. An outcome-blind power simulation bounded it to about ±0.4 yd at the throw, so it was dropped (`results/q5-power-sim.json`).

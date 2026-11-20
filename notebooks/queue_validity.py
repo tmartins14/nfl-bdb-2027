@@ -76,6 +76,28 @@ def binCells(position: str, vals: dict[str, float | None], ref: dict[str, dict[s
     return {ph: fm.binGap(s) for ph, s in fm.peerScores(position, vals, ref).items()}
 
 
+def cellValues(reps: list[fq.Rep], version: str) -> list[dict[str, float | None]]:
+    """Per-rep phase cell values for one version: G (game speed), C (game minus Combine gap) or Cp (C on traces trimmed to the run start)."""
+    if version == "G":
+        return [phaseGameSpeeds(r) for r in reps]
+    if version == "C":
+        return [fm.phaseGaps(r) for r in reps]
+    if version == "Cp":
+        trimmed = [trimToRun(r) for r in reps]
+        return [fm.phaseGaps(t) if t is not None else dict.fromkeys(fm.phasesFor(r.route)) for r, t in zip(reps, trimmed, strict=True)]
+    raise ValueError(f"unknown version {version!r}")
+
+
+def versionBins(reps: list[fq.Rep], version: str, thr: float = fm.BIN_YPS) -> tuple[list[dict[str, float | None]], dict[str, dict[str, float | int]], list[dict[str, str | None]]]:
+    """Pure: (cell values, position x phase reference medians over all the given reps' cells, per-rep bins) for one version.
+
+    The reference is computed once over every cell of the given reps (pass the non-excused reps) before any binning, as Q-E1 does."""
+    vals = cellValues(reps, version)
+    ref = medianBy([(reps[i].position, ph, x) for i in range(len(reps)) for ph, x in vals[i].items() if x is not None])
+    bins = [{ph: fm.binGap(s, thr) for ph, s in fm.peerScores(reps[i].position, vals[i], ref).items()} for i in range(len(reps))]
+    return vals, ref, bins
+
+
 def scoredCounts(bins: dict[str, str | None]) -> tuple[int, int]:
     """(behind cells, cells) over the release and finish phases of one rep; (0, 0) means the rep is not scored."""
     cells = [bins.get(ph) for ph in SCORED_PHASES if bins.get(ph) is not None]
@@ -181,13 +203,10 @@ def run() -> None:
     n = len(R)
 
     # cell values per version, then ONE reference per version (all non-excused reps) before any binning
-    vals: dict[str, list[dict[str, float | None]]] = {"G": [phaseGameSpeeds(r) for r in R], "C": [fm.phaseGaps(r) for r in R]}
     trimmed = [trimToRun(r) for r in R]
-    vals["Cp"] = [fm.phaseGaps(t) if t is not None else dict.fromkeys(fm.phasesFor(r.route)) for r, t in zip(R, trimmed, strict=True)]
-    refs, bins = {}, {}
+    vals, refs, bins = {}, {}, {}
     for v in VERSIONS:
-        refs[v] = medianBy([(R[i].position, ph, x) for i in range(n) for ph, x in vals[v][i].items() if x is not None])
-        bins[v] = [binCells(R[i].position, vals[v][i], refs[v]) for i in range(n)]
+        vals[v], refs[v], bins[v] = versionBins(R, v)
     # sanity: C reproduces the stored meter
     stored = json.loads((resultsDir() / "film-meter.json").read_text())["A_meter"]["cells_by_rep"]
     c_match = int(sum(stored[key(R[i])]["bin"] == bins["C"][i] for i in range(n)))
