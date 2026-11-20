@@ -65,6 +65,85 @@ The cards show C, so "describes the player" needs C to repeat, and needs that re
 - **If the clip-start interval excludes 0:** add "The flags partly track how his Combine clip started (ρ X [lo, hi])", whichever wording above applies.
 - **Note on power:** at about 35 players, an interval clearing 0 needs a reliability of about 0.5. Say that next to the result, whichever way it lands.
 
+## Draft rule for Q-E2: does vertical-route speed go with production? (2026-11-20; DRAFT v2 after critic + scout, not approved, nothing run)
+
+The judge's top-ranked gain (`writeup/final/judge.md`): the #11 outcome is a movement trait, and nothing yet links it to a football result. Post-lock and exploratory. It sits **outside** the BH family (m stays 11) and is disclosed as an added look. **Nothing below has been computed, and no production number has been joined to a speed number.**
+
+### Question
+**Q-E2.** Do the receivers who reach higher peak speeds on vertical routes also gain more per vertical route, once role, talent and team passing are allowed for?
+- **Population:** WR + TE, the 79 players of #11.
+- **Why it matters:** it tests whether the trait the forty predicts goes with production, the link Writeup §2 leans on.
+
+### What has already touched these data (disclosure)
+- **VSP** (Phase C): Combine forty top speed vs separation on the same vertical routes. Null.
+- **Target rate:** its week-to-week reliability was profiled, game-only (`results/viability-game.json`). It was never joined to speed.
+- **Receiving yards** have not been used in any earlier test.
+- **Choosing the outcome.** Yards per route was chosen over target rate, catch rate and air yards before any join, though target-rate reliability was already known.
+
+### The coupling problem, and the fix (critic and scout, independently)
+- **The problem.** The #11 peak window runs from the snap to the pass's arrival (`notebooks/speed_carry_stage2.py`). A deep target lengthens the window, which raises his peak, and the same play produces the yards. A quick throw elsewhere cuts the window and scores 0. Role adds to this: the first read runs full speed and the decoy throttles down. Left alone, this coupling could make the link appear with no real relationship.
+- **Fix 1, cross-fitting (primary):** speed from odd weeks against yards from even weeks, and the reverse, averaged. No play contributes to both sides.
+- **Fix 2, a sensitivity:** the speed side taken only from his **untargeted** vertical routes. Their window doesn't depend on his own target.
+
+### Outcome
+**Yards per vertical route run (vYPRR):** total `rec_yards` ÷ total vertical routes, over the #11 route set (GO, POST, CORNER, WHEEL; nullified plays excluded as in #11).
+- Incompletions, interceptions, sacks and untargeted routes count 0. Negative yards stay.
+- Defensive pass interference counts as 0 yards, and its count is reported.
+- Players are weighted equally.
+- **Dropped:** the runway-only secondary. Throw timing happens after the snap and is partly caused by speed (a collider), and the set drops plays with no throw.
+
+### Step 1: gates before any join (game-only)
+- **Reliability:** the half-week reliability of vYPRR, and of each decomposition outcome (vertical target rate, yards per vertical target). Odd vs even, Spearman-Brown, at least 0.3 (rule 6). An outcome below 0.3 is not run, and is reported as "too noisy to test".
+- **Outcome-blind power simulation** (design-statistician):
+  - inputs: the real #11 values, simulated outcomes at the measured reliability, and the **cross-fitted, fully adjusted** estimator;
+  - reported: the interval width and P(lower > 0) at latent r 0 / 0.15 / 0.3 / 0.45.
+  - **If P(lower > 0 | r = 0.3) < 0.5, Tyler decides** whether to run it. The critic expects this to trigger, because cross-fitting halves reliability.
+
+### Estimate
+- **Primary, E2a (game-only, cross-fitted):** the partial r of his odd-week #11 outcome with his even-week vYPRR, and the reverse, averaged.
+  - **Covariates:**
+    - position FE and class FE;
+    - log pick with an undrafted flag;
+    - the NGS athleticism score (missing values are flagged and their count reported);
+    - his shares of GO / POST / CORNER / WHEEL;
+    - route-weighted team-season pass yards per dropback, excluding his own.
+  - **Inference:** player bootstrap, 2,000 draws, seed 20261118, 95% interval.
+- **Reported, E2b (Combine → production):** the same model with his Combine forty top speed in place of game speed (no cross-fit needed). It can't headline.
+- **Sensitivities, reported:**
+  - WR only (n 58), the version a coach would trust;
+  - speed side from untargeted routes only (fix 2);
+  - the plain same-route, unadjusted version. If the link shows there but disappears under cross-fitting, it was the window mechanism, not production.
+- **Decomposition, reported:** E2a with vertical target rate, and with yards per vertical target, as the outcome, if each passes its gate. Target rate is the most player-owned part. Yards per target is mostly QB and coverage.
+
+### Wording (fixed now; uses the lower bound of r, as #11 does)
+| Row | Condition | Wording |
+|---|---|---|
+| P1 | lower95 > 0 | "In an added, exploratory look, receivers with higher vertical peaks also gain more per vertical route (r L to U), after pick, athleticism, route mix and team passing. It's descriptive: it doesn't separate speed from talent, role, targets or who is the first read." |
+| P2 | interval covers 0, upper95 ≥ 0.3 | "Not resolved at 79 players: we can't tell whether vertical peak speed goes with yards per route." |
+| P3 | interval covers 0, upper95 < 0.3 | "No detectable link, and below 0.3: vertical peak speed is not shown to go with yards per route." |
+| P4 | upper95 < 0 | "Unexpected sign: receivers with higher vertical peaks gain less per vertical route. Check clear-out roles first." |
+
+**E2b, fixed wording:**
+- lower95 > 0: "Combine top speed also relates to yards per vertical route (r L to U)."
+- Otherwise: "Combine top speed is not shown to relate to yards per vertical route at 79 players."
+
+**Rules for the result:**
+- **Which version decides:** the primary only. Sensitivities and decomposition are reported and can't change the row.
+- **Where it goes:** the result replaces the "speed is not production" limit with one sentence in §2 of the Writeup. No new figure. The full table goes in technical §5.
+- **Never say:**
+  - that speed causes yards;
+  - that the card improves production;
+  - "effort";
+  - that Combine speed predicts yards, unless E2b's lower95 > 0.
+- **Expected football read (scout):**
+  - P1 is mostly confirmation;
+  - P3 is actionable for pro personnel ("don't pay for tracked speed alone");
+  - E2b is the draft-board link.
+
+### Film checks if run (scout)
+- The three longest-window targeted verticals of a top-quartile #11 player.
+- **Counter-example:** the highest-#11 player's untargeted verticals with the throw before 2.5 s.
+
 ## What was done
 
 ### 2026-11-20 — Setup and concept pass
