@@ -49,3 +49,38 @@ Ideator acting as the judging panel, on Opus. It read `writeup/final/writeup.md`
   - F5 shows every scored rep;
   - F6's caption names all three versions;
   - figure footers drop JSON keys.
+
+# Final judge's read, after the presentation-themes round (2026-11-20)
+
+Ideator on Opus, reading the draft with Q-E3, the named anchor (Rome Odunze), the leaderboard and the Combine prologue.
+
+| Criterion | Previous | Now |
+|---|---|---|
+| Football | 6.5 | 6.5 |
+| Data Science | 7.0 | 7.0 |
+| Writeup | 7.5 | 7.5 |
+| Visualization | 7.5 | 7.75 |
+
+**Weighted: 7.10.** Likely placement is top 10–25.
+
+**Finalist themes:**
+- **Landed:** named metric, named leaderboard with a gut check, the validation chart, the coaching use, takeaway captions, a one-paragraph limits section.
+- **Partly landed:**
+  - the anchor (he isn't in F2, §1 or §2);
+  - animations (one GIF, against the finalists' 2–3).
+
+**Applied after this read:**
+- the leaderboard range: a player-resampled 0.64–0.87 is added;
+- Tyler's call: the top and bottom 10 are shown as unranked ends with rank ranges;
+- the finish-band numbers (34% against 5%) are in the limits;
+- F4's title, label and tag are fixed;
+- Holker is named in the gut check;
+- the Figure 1 caption no longer says he "worked back to the ball";
+- "per rookie" is now "per player";
+- the "Speed Carry" name collision is fixed;
+- the tables are renumbered;
+- the prologue says "clip time".
+
+**Judge's top remaining gains** (not done; each needs a rule written first):
+1. **A rule-picked "same forty, different clip" pair as the Day-2 visual** (about Football +0.4, Viz +0.2). It could replace F2 or F6 and would add a second animation slot.
+2. **Make the scouting finding the spine:** retitle around reading the clip, not the stopwatch, and move F4 ahead of the runway section (about Writeup +0.3).

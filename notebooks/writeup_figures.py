@@ -108,11 +108,11 @@ def figF4() -> list[Path]:
         ("Ten-yard split alone", t10["r"], t10["r_lo95"], t10["r_hi95"], False, False),
         ("Draft pick", pk["r"], pk["r_lo95"], pk["r_hi95"], True, False),
         ("NGS athleticism score", ng["r"], ng["r_lo95"], ng["r_hi95"], True, False),
-        ("Tracked top speed beyond the\nstopwatch, pick and NGS score", sw["r"], sw["r_lo95"], sw["r_hi95"], True, False),
+        ("Tracked top speed beyond stopwatch,\nten-yard split, pick and NGS score", sw["r"], sw["r_lo95"], sw["r_hi95"], True, False),
     ]
     fig, ax = plt.subplots(figsize=(9.6, 5.8))
     fig.subplots_adjust(left=0.28, right=0.87, top=0.82, bottom=0.20)
-    S.sentenceTitle(fig, "What carries to game speed: tracked Combine top speed most; draft slot and NGS score, no detectable link",
+    S.sentenceTitle(fig, "What carries to game speed: tracked Combine top speed does; draft slot and NGS score show no detectable link",
                     f"Correlation with peak speed on vertical routes, {P['n']} players. Dot = estimate, bar = range (95%).")
     ys = [5, 4, 3, 2, 1, -0.5]
     for (lab, r, lo, hi, pre, hl), y in zip(rows, ys):
@@ -129,7 +129,7 @@ def figF4() -> list[Path]:
     ax.set_ylim(-1.2, 5.6); ax.set_xlim(-0.35, 0.8)
     ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
     ax.set_xlabel("Correlation with peak speed on vertical routes  (0 = no link)")
-    ax.text(0.8, 0.5, "robustness check", fontsize=8.5, color=S.REFERENCE, va="bottom", ha="right", style="italic")
+    ax.text(0.8, 0.12, "robustness check (below)", fontsize=8.5, color=S.REFERENCE, va="bottom", ha="right", style="italic")
     ax.legend(handles=[
         Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="set before the data was opened"),
         Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added after the lock")],

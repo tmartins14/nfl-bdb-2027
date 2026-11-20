@@ -93,6 +93,21 @@ def halfReliability(yOdd: np.ndarray, yEven: np.ndarray, fit: np.ndarray, eligib
     return fq.spearmanBrown(float(np.corrcoef(a, b)[0, 1]))
 
 
+def playerBootstrapReliability(yOdd: np.ndarray, yEven: np.ndarray, fit: np.ndarray, eligible: np.ndarray,
+                               nboot: int = fq.N_BOOT, seed: int = fq.SEED) -> list[float]:
+    """95% interval of halfReliability from resampling eligible PLAYERS with replacement (halves kept as observed).
+    Added after the critic's final read (2026-11-20): unlike the game-block bootstrap it does not add noise inside each half,
+    so it is centred on the point estimate. Reported alongside; the approved gate (point estimate) is unchanged."""
+    idx = np.where(eligible & np.isfinite(yOdd) & np.isfinite(yEven))[0]
+    rng = np.random.default_rng(seed)
+    ones = np.ones(len(idx), bool)
+    draws = []
+    for _ in range(nboot):
+        j = idx[rng.integers(0, len(idx), len(idx))]
+        draws.append(halfReliability(yOdd[j], yEven[j], fit[j], ones))
+    return percentileCi(np.array(draws))
+
+
 def rankDraws(sc: np.ndarray) -> np.ndarray:
     """Ranks per draw, 1 = highest Speed Carry (draws x players)."""
     return (-sc).argsort(axis=1, kind="stable").argsort(axis=1, kind="stable") + 1
@@ -161,7 +176,8 @@ def computeGate(sc: Any, prim: Any, nboot: int = fq.N_BOOT, seed: int = fq.SEED)
             "reliability": {"odd_even_SB": relPoint, "ci95": relCi, "n_players": int(eligible.sum()), "n_boot_used": int(np.isfinite(relDraws).sum()),
                             "boot_median": float(np.nanmedian(relDraws)), "boot_mean": float(np.nanmean(relDraws)),
                             "note": "players are fixed and only their games are resampled, so every draw adds resampling noise to each half and the draws sit below the point estimate; the interval can fail to cover the point",
-                            "min_routes_per_half": fq.MIN_REPS_PER_HALF}}
+                            "min_routes_per_half": fq.MIN_REPS_PER_HALF,
+                            "ci95_player_bootstrap": playerBootstrapReliability(pt["y_odd"], pt["y_even"], fit, eligible, nboot, seed)}}
 
 
 def run() -> None:

@@ -224,13 +224,13 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
   - stem 15.7%;
   - finish 11.9%.
 - **They never flip.** Behind never meets ahead.
-- **Who drives it:** disagreement tracks how far his forty sits from his position's average, ρ 0.20 [−0.02, 0.43]. This holds by construction.
-- **The coded wording, below 15%:** "The pacer and the room rarely disagree. The card is effectively scored against the room, with his forty drawn for reference."
+- **Who drives it:** disagreement leans with how far his forty sits from his position's average, ρ 0.20 [−0.02, 0.43]. That is expected by construction, and the interval spans 0.
+- **The coded wording, below 15%:** "The pacer and the room rarely disagree (9% [8%, 11%]). The card is effectively scored against the room, with his forty drawn for reference." From here on, all three deliverables describe the card as room-relative, with his Combine forty as the reference line.
 - **The scaled band (sensitivity only; the cards keep ±1.0):**
   - finish behind-share falls from 34.4% to 5.3%;
   - C's reliability falls from 0.62 to 0.21 [−1.27, 0.77].
   - The scaled band evens out each part's spread by construction, so a smaller finish behind-share under it is expected and says nothing about the artifact's cause.
-- **The "where they disagree" card,** chosen by rule ("a typical case"), is `results/figures/qe3_disagreement_pair.png`.
+- **The "where they disagree" card,** chosen by rule ("a typical case"), is `results/figures/qe3_disagreement_pair.png`. The next five picks are listed in `results/qe3-disagreement.json`. Both cards draw the pacer's line and shading; only the meter row differs.
 
 ## 10b. The anchor and the leaderboard (post-lock; rules written and approved first)
 
@@ -239,9 +239,11 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
 - The prologue shows his first usable forty attempt. Both attempts are equally close to his mean, so the earlier one is shown. The card's pacer is built from the mean of his attempts.
 
 **The leaderboard** (`results/leaderboard.json`). The gate was computed from ids only, before any names were read.
-- **Speed Carry's odd/even-week reliability is 0.78** (73 players).
-- **The game-block bootstrap range is [0.49, 0.78], and it does not cover its own estimate.** Every draw resamples games within both halves, which adds noise and pulls the correlation down, so the range is biased low by construction. The gate used the point estimate, as the rule is written. Under a lower-bound reading it would have failed. We report both.
+- **Speed Carry's odd/even-week reliability is 0.780** (73 players).
+- **Player-resampled 95% range: [0.639, 0.868]** (`ci95_player_bootstrap`). This was added after the critic's final read. It is centred on the estimate, and its low end is below the 0.7 bar.
+- **The game-block bootstrap range is [0.489, 0.776], and it does not cover its own estimate.** Every draw resamples games within both halves, which adds noise and pulls the correlation down, so the range is biased low by construction. The gate used the point estimate, as the rule is written. Under a lower-bound reading it would have failed. We report both.
 - **The P(top 10) check:** 9 of the top 10 have P(top 10) ≥ 0.5.
+- **Tyler's call:** the Writeup shows the top and bottom 10 as two unranked ends, with each player's rank range, not as a ranking.
 - **Intervals:**
   - 17 players' intervals sit entirely above 0, and 15 entirely below.
   - All intervals cover game-to-game noise only, not model-fit error, so they are too narrow, most for extreme forties.
@@ -251,7 +253,8 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
 lb = J("leaderboard.json")
 for end in ("top", "bottom"):
     for r in lb["table"][end]:
-        print(r["rank"], r["name"], r["position"], round(r["speed_carry"], 2), [round(x, 2) for x in r["speed_carry_ci95_game_bootstrap"]], r["rank_ci95"])
+        print(r["rank"], r["name"], r["position"], r["class"], r["draft_slot"], r["vertical_routes"], round(r["speed_carry"], 2),
+              [round(x, 2) for x in r["speed_carry_ci95_game_bootstrap"]], r["rank_ci95"], round(r["combine_top_speed_z_within_position"], 2))
 ```
 
 ## 11. Limitations

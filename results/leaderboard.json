@@ -1050,6 +1050,10 @@
         0.4886,
         0.7759
       ],
+      "ci95_player_bootstrap": [
+        0.639,
+        0.8678
+      ],
       "min_routes_per_half": 5,
       "n_boot_used": 2000,
       "n_players": 73,

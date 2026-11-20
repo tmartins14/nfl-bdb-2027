@@ -23,17 +23,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "src"))
 
-import matplotlib  # noqa: E402
+import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.figure import Figure  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+import film_queue as fq
+import matplotlib.pyplot as plt
+import writeup_numbers as wn
+from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
-import film_queue as fq  # noqa: E402
-import writeup_numbers as wn  # noqa: E402
-from bowl import style as S  # noqa: E402
-from bowl.paths import rawDataDir, resultsDir  # noqa: E402
+from bowl import style as S
+from bowl.paths import rawDataDir, resultsDir
 
 CACHE = Path(os.environ.get("CARD_CACHE", "/private/tmp/claude-501/cards"))
 FIGS = resultsDir() / "figures"
@@ -105,9 +105,8 @@ def prepBundle() -> dict[str, Any]:
     f = CACHE / "bundle.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())
-    import polars as pl
-
     import film_meter as fm
+    import polars as pl
 
     numbers = json.loads((resultsDir() / "writeup-numbers.json").read_text())
     hero = numbers["hero"]
@@ -144,9 +143,8 @@ def prepQe3Bundle() -> dict[str, Any]:
         out = pickle.loads(f.read_bytes())
         if out["key"] == pick["rep_key"]:
             return out
-    import polars as pl
-
     import film_meter as fm
+    import polars as pl
 
     reps = fm.buildReps()[0]
     mine = [r for r in reps if repKey(r) == pick["rep_key"]]
@@ -265,8 +263,18 @@ def drawCard(fig: Figure, rect: tuple[float, float, float, float], rep: fq.Rep, 
     pi = np.interp(geo["dg"], d, pace)
     gs = rep.game_speed
     dd, ss, pp_ = geo["dg"][: k + 1], gs[: k + 1], pi[: k + 1]
-    sp_.fill_between(dd, ss, pp_ - S_BAND, where=ss < pp_ - S_BAND, color=S.BEHIND, alpha=0.45, lw=0, interpolate=True, zorder=1)
-    sp_.fill_between(dd, ss, pp_ + S_BAND, where=ss > pp_ + S_BAND, color=S.AHEAD, alpha=0.35, lw=0, interpolate=True, zorder=1)
+    # shade only inside parts of the route whose meter box carries that call, so shading and box never disagree
+    spans = {"release": (fq.STANCE_ALLOW_YD, 10.0), "stem": (10.0, geo["dFwd"]), "finish": (geo["dFwd"], float(geo["dg"][-1]) + 1)}
+    inBehind = np.zeros(len(dd), bool)
+    inAhead = np.zeros(len(dd), bool)
+    for ph, (lo, hi) in spans.items():
+        m = (dd >= lo) & (dd <= hi)
+        if cell["bin"].get(ph) == "behind":
+            inBehind |= m
+        elif cell["bin"].get(ph) == "ahead":
+            inAhead |= m
+    sp_.fill_between(dd, ss, pp_ - S_BAND, where=(ss < pp_ - S_BAND) & inBehind, color=S.BEHIND, alpha=0.45, lw=0, interpolate=True, zorder=1)
+    sp_.fill_between(dd, ss, pp_ + S_BAND, where=(ss > pp_ + S_BAND) & inAhead, color=S.AHEAD, alpha=0.35, lw=0, interpolate=True, zorder=1)
     line, = sp_.plot(dd, ss, color=S.GAME, lw=2.4, zorder=3)
     for xb in (fq.STANCE_ALLOW_YD, 10.0, geo["dFwd"]):
         sp_.axvline(xb, color=S.RULE, lw=0.9, zorder=0)
@@ -362,7 +370,7 @@ def comboFrame(a: np.ndarray, k: int, anchor: dict[str, Any], cls: int, W: float
     lane.axvline(40, color=S.INK, lw=1.6)
     lane.plot(d[: k + 1], np.zeros(k + 1), color=S.GAME, lw=2.4, zorder=2)
     lane.plot([d[k]], [0], marker="o", ms=12, color=S.GAME, mec="white", mew=1.2, zorder=5)
-    lane.text(-1.2, 0.8, f"{k * DT:.1f} s", ha="left", va="top", fontsize=10, fontweight="bold", color=S.INK)
+    lane.text(-1.2, 0.8, f"clip time {k * DT:.1f} s", ha="left", va="top", fontsize=10, fontweight="bold", color=S.INK)
     lane.set_xticks([])
     lane.set_yticks([])
     for sp in lane.spines.values():
@@ -509,7 +517,7 @@ def figF5(b: dict[str, Any]) -> list[Path]:
     nAll = len(scored(s, w))
     nb = sum(1 for r in scored(s, w) if "behind" in cellsBy[repKey(r)]["bin"].values())
     shown = f" ({n} shown)" if n < nAll else ""
-    S.sentenceTitle(fig, f"Monday, {s} week {w}: {len(week)} vertical routes, {nAll} worth a look{shown}, {nb} with a part of the route behind pace",
+    S.sentenceTitle(fig, f"Monday, {s} week {w}: {len(week)} vertical routes, {nAll} scored{shown}, {nb} with a part of the route behind pace",
                     f"{hero.position} · {b['cls']} class. Every scored rep is a card; skipped reps are listed by reason. Week chosen by rule: {rule}. "
                     "Pace = his forty, slowed by what receivers typically lose; the calls are effectively room-relative.")
     ref = meter["reference_medians_all_non_excused"]
