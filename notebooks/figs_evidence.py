@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from bowl import style as S  # noqa: E402
 from bowl.paths import resultsDir  # noqa: E402
 
 OUT = resultsDir() / "figures"
+COACH = os.environ.get("COACH_FIGS") == "1"  # coach version: no source footer, written as f2_runway_coach
 X_MAX = 4.0  # seconds; right tail beyond this is clipped from view (counted in a note)
 
 
@@ -58,10 +60,10 @@ def figF2() -> list[Path]:
     fig, ax = plt.subplots(figsize=(8.6, 5.6))
     fig.subplots_adjust(left=0.09, right=0.97, top=0.82, bottom=0.27)
     S.sentenceTitle(fig, "On 7 of 10 vertical routes, the ball is out before he could reach top speed",
-                    "One bar is one tenth of a second. Each rep is one vertical route that had a throw.")
+                    f"Every vertical route, by when the ball came out ({n_nothrow:,} with no throw are counted in the {n_vert:,} but not drawn).")
     neg = keep & (lo < -1e-9)
     pos = keep & (lo >= -1e-9)
-    ax.bar(lo[neg] + w / 2, cnt[neg], width=w, color=S.BEHIND, ec=S.PAPER, lw=0.4, hatch="////", zorder=3)
+    ax.bar(lo[neg] + w / 2, cnt[neg], width=w, color=S.PAPER, ec=S.REFERENCE, lw=0.4, hatch="////", zorder=3)
     ax.bar(lo[pos] + w / 2, cnt[pos], width=w, color=S.GAME, ec=S.PAPER, lw=0.4, zorder=3)
     ax.axvline(0, color=S.INK, lw=1.4, zorder=4)
     top = cnt.max()
@@ -69,7 +71,7 @@ def figF2() -> list[Path]:
     ax.set_xlim(lo.min(), X_MAX)
     ax.text(-0.08, top * 1.5, f"{n_exc:,} of {n_vert:,} reps ({share:.0%})\nthrown before the runway ended",
             ha="right", va="top", fontsize=11.5, fontweight="bold", color=S.INK)
-    ax.text(-0.08, top * 1.25, "These are excused: the ball left too early\nfor top speed to matter.",
+    ax.text(-0.08, top * 1.25, "These are skipped: the ball left too early\nfor top speed to matter.",
             ha="right", va="top", fontsize=9.5, color=S.REFERENCE)
     ax.text(0.08, top * 1.5, f"{n_there:,} reps: the runway was there",
             ha="left", va="top", fontsize=11.5, fontweight="bold", color=S.GAME)
@@ -80,6 +82,9 @@ def figF2() -> list[Path]:
     ax.set_ylabel("Vertical-route reps (count)")
     ax.grid(axis="y", color=S.RULE, lw=0.6, zorder=0)
     ax.set_axisbelow(True)
+    if COACH:
+        ax.set_ylabel("vertical routes")
+        return save(fig, "f2_runway_coach")
     fig.text(0.02, 0.025,
              f"Source: results/writeup-numbers.json, results/film-meter.json. {n_nothrow:,} reps had no throw and are not shown. "
              f"View clipped at +{X_MAX:.0f} s ({clipped} later reps off the right edge).\n"
@@ -126,7 +131,7 @@ def figF6() -> list[Path]:
     fig.text(0.02, 0.025,
              "The card's version needs its whole range above zero to pass: it does not (line crosses 0). "
              "Scored against the room only, the range clears 0.\nSource: results/queue-validity.json. "
-             "Agreement is the Spearman-Brown corrected split-half correlation.",
+             "Agreement = how closely the odd-week and even-week shares match, stepped up to a full season.",
              ha="left", va="bottom", fontsize=8.2, color=S.REFERENCE)
     return save(fig, "f6_stability")
 

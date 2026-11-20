@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-20T13:56:03.902671</dc:date>
+    <dc:date>2026-11-20T15:13:00.135837</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,18 +40,18 @@ z
    <g id="line2d_1">
     <path d="M 193.536 278.870824 
 L 601.344 278.870824 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #d5d9de"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #d5d9de"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_2">
       <defs>
-       <path id="m19b066f327" d="M 0 0 
+       <path id="m9e5e3b8e73" d="M 0 0 
 L 0 3.5 
 " style="stroke: #1b1f24; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m19b066f327" x="246.728348" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="246.728348" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -61,7 +61,7 @@ L 0 3.5
     <g id="xtick_2">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m19b066f327" x="317.651478" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="317.651478" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -71,7 +71,7 @@ L 0 3.5
     <g id="xtick_3">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m19b066f327" x="388.574609" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="388.574609" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -81,7 +81,7 @@ L 0 3.5
     <g id="xtick_4">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#m19b066f327" x="459.497739" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="459.497739" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -91,7 +91,7 @@ L 0 3.5
     <g id="xtick_5">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m19b066f327" x="530.42087" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="530.42087" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -101,7 +101,7 @@ L 0 3.5
     <g id="xtick_6">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#m19b066f327" x="601.344" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m9e5e3b8e73" x="601.344" y="334.08" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -154,7 +154,7 @@ L 0 3.5
    <g id="line2d_14">
     <path d="M 317.651478 334.08 
 L 317.651478 75.168 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #1b1f24; stroke-width: 1.2; stroke-linecap: square"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #1b1f24; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="patch_3">
     <path d="M 193.536 334.08 
@@ -164,7 +164,7 @@ L 601.344 334.08
    <g id="line2d_15">
     <path d="M 403.216334 98.013176 
 L 520.648726 98.013176 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #1450b0; stroke-width: 4"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #1450b0; stroke-width: 4"/>
    </g>
    <g id="text_14">
     <text style="font-weight: 700; font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="101.024676" transform="rotate(-0 605.42208 101.024676)">0.42  [0.24, 0.57]</text>
@@ -172,7 +172,7 @@ L 520.648726 98.013176
    <g id="line2d_16">
     <path d="M 356.765585 136.088471 
 L 484.852758 136.088471 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
    </g>
    <g id="text_15">
     <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="139.099971" transform="rotate(-0 605.42208 139.099971)">0.30  [0.11, 0.47]</text>
@@ -180,7 +180,7 @@ L 484.852758 136.088471
    <g id="line2d_17">
     <path d="M 266.835055 174.163765 
 L 431.802257 174.163765 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
    </g>
    <g id="text_16">
     <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="177.175265" transform="rotate(-0 605.42208 177.175265)">0.09  [-0.14, 0.32]</text>
@@ -188,7 +188,7 @@ L 431.802257 174.163765
    <g id="line2d_18">
     <path d="M 252.428085 212.239059 
 L 401.945392 212.239059 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
    </g>
    <g id="text_17">
     <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="215.250559" transform="rotate(-0 605.42208 215.250559)">0.03  [-0.18, 0.24]</text>
@@ -196,7 +196,7 @@ L 401.945392 212.239059
    <g id="line2d_19">
     <path d="M 246.81381 250.314353 
 L 400.214513 250.314353 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
    </g>
    <g id="text_18">
     <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="253.325853" transform="rotate(-0 605.42208 253.325853)">0.01  [-0.20, 0.23]</text>
@@ -204,7 +204,7 @@ L 400.214513 250.314353
    <g id="line2d_20">
     <path d="M 343.066073 307.427294 
 L 502.404105 307.427294 
-" clip-path="url(#p8b7c80fc24)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
+" clip-path="url(#p3e5582779c)" style="fill: none; stroke: #7a8490; stroke-width: 2.2"/>
    </g>
    <g id="text_19">
     <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="605.42208" y="310.438794" transform="rotate(-0 605.42208 310.438794)">0.32  [0.07, 0.52]</text>
@@ -214,7 +214,7 @@ L 502.404105 307.427294
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="mb3458cfa97" d="M 0 5.700877 
+     <path id="m8b463fca62" d="M 0 5.700877 
 C 1.51189 5.700877 2.962061 5.100197 4.031129 4.031129 
 C 5.100197 2.962061 5.700877 1.51189 5.700877 0 
 C 5.700877 -1.51189 5.100197 -2.962061 4.031129 -4.031129 
@@ -226,31 +226,31 @@ C -2.962061 5.100197 -1.51189 5.700877 0 5.700877
 z
 " style="stroke: #1450b0; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#mb3458cfa97" x="465.320174" y="98.013176" style="fill: #1450b0; stroke: #1450b0; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m8b463fca62" x="465.320174" y="98.013176" style="fill: #1450b0; stroke: #1450b0; stroke-width: 2"/>
     </g>
    </g>
    <g id="PathCollection_2">
     <defs>
-     <path id="maa46c1ef5e" d="M -0 5.91608 
+     <path id="m837a0660c0" d="M -0 5.91608 
 L 5.91608 0 
 L 0 -5.91608 
 L -5.91608 -0 
 z
 " style="stroke: #7a8490; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#maa46c1ef5e" x="423.894328" y="136.088471" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m837a0660c0" x="423.894328" y="136.088471" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2"/>
     </g>
    </g>
    <g id="PathCollection_3">
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#maa46c1ef5e" x="350.878965" y="174.163765" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m837a0660c0" x="350.878965" y="174.163765" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2"/>
     </g>
    </g>
    <g id="PathCollection_4">
     <defs>
-     <path id="m07dcbfd2a3" d="M 0 4.1833 
+     <path id="m50f074d023" d="M 0 4.1833 
 C 1.109424 4.1833 2.173559 3.742521 2.95804 2.95804 
 C 3.742521 2.173559 4.1833 1.109424 4.1833 0 
 C 4.1833 -1.109424 3.742521 -2.173559 2.95804 -2.95804 
@@ -262,24 +262,24 @@ C -2.173559 3.742521 -1.109424 4.1833 0 4.1833
 z
 " style="stroke: #7a8490; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#m07dcbfd2a3" x="328.539243" y="212.239059" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m50f074d023" x="328.539243" y="212.239059" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
     </g>
    </g>
    <g id="PathCollection_5">
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#m07dcbfd2a3" x="322.161126" y="250.314353" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m50f074d023" x="322.161126" y="250.314353" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
     </g>
    </g>
    <g id="PathCollection_6">
-    <g clip-path="url(#p8b7c80fc24)">
-     <use xlink:href="#m07dcbfd2a3" x="430.124215" y="307.427294" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
+    <g clip-path="url(#p3e5582779c)">
+     <use xlink:href="#m50f074d023" x="430.124215" y="307.427294" style="fill: #7a8490; stroke: #7a8490; stroke-width: 2"/>
     </g>
    </g>
    <g id="legend_1">
     <g id="line2d_21">
      <defs>
-      <path id="m871093c806" d="M 0 3.5 
+      <path id="mc2dc000244" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
 C 3.131218 1.81853 3.5 0.928211 3.5 0 
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
@@ -292,7 +292,7 @@ z
 " style="stroke: #7a8490"/>
      </defs>
      <g>
-      <use xlink:href="#m871093c806" x="251.549044" y="381.68856" style="fill: #7a8490; stroke: #7a8490"/>
+      <use xlink:href="#mc2dc000244" x="251.549044" y="381.68856" style="fill: #7a8490; stroke: #7a8490"/>
      </g>
     </g>
     <g id="text_21">
@@ -300,7 +300,7 @@ z
     </g>
     <g id="line2d_22">
      <defs>
-      <path id="mc037050024" d="M -0 4.596194 
+      <path id="ma8e754edc4" d="M -0 4.596194 
 L 4.596194 0 
 L 0 -4.596194 
 L -4.596194 -0 
@@ -308,7 +308,7 @@ z
 " style="stroke: #7a8490; stroke-width: 2; stroke-linejoin: miter"/>
      </defs>
      <g>
-      <use xlink:href="#mc037050024" x="392.542481" y="381.68856" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2; stroke-linejoin: miter"/>
+      <use xlink:href="#ma8e754edc4" x="392.542481" y="381.68856" style="fill: #ffffff; stroke: #7a8490; stroke-width: 2; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_22">
@@ -317,17 +317,17 @@ z
    </g>
   </g>
   <g id="text_23">
-   <text style="font-weight: 700; font-size: 15px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="13.824" y="21.264" transform="rotate(-0 13.824 21.264)">What carries to game speed: tracked Combine speed does, the usual measures barely do</text>
+   <text style="font-weight: 700; font-size: 15px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="13.824" y="21.264" transform="rotate(-0 13.824 21.264)">What carries to game speed: tracked Combine top speed most; draft slot and NGS score, no detectable link</text>
   </g>
   <g id="text_24">
    <text style="font-size: 10px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="13.824" y="45.064" transform="rotate(-0 13.824 45.064)">Correlation with peak speed on vertical routes, 79 players. Dot = estimate, bar = range (95%).</text>
   </g>
   <g id="text_25">
-   <text style="font-size: 7.8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="13.824" y="412.5888" transform="rotate(-0 13.824 412.5888)">Source: results/speed-carry.json, results/film-meter.json (F_forty_alone). Draft pick and NGS score are reported alongside, not removed from the main result.</text>
+   <text style="font-size: 7.8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="13.824" y="412.5888" transform="rotate(-0 13.824 412.5888)">Source: results/speed-carry.json, results/film-meter.json. Draft pick and NGS score are reported alongside, not removed from the main result.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p8b7c80fc24">
+  <clipPath id="p3e5582779c">
    <rect x="193.536" y="75.168" width="407.808" height="258.912"/>
   </clipPath>
  </defs>

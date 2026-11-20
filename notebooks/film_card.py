@@ -39,14 +39,15 @@ CACHE = Path(os.environ.get("CARD_CACHE", "/private/tmp/claude-501/cards"))
 FIGS = resultsDir() / "figures"
 DT = fq.DT_S
 FIELD = "#F4F5F2"
+COACH = os.environ.get("COACH_FIGS") == "1"  # coach version of F5: no label footer
 RIBBON = "#ECEAE4"
 ROUTE_WORD = {"GO": "go", "POST": "post", "CORNER": "corner", "WHEEL": "wheel"}
 EXCUSE_WORD = {"ball_out_before_runway": "ball out before the runway", "no_pass": "no pass",
                "play_over_elsewhere": "play went elsewhere", "back_shoulder_timing": "back-shoulder or timing throw",
                "te_chip_release": "TE chip"}
-WATCH = {"release": "Re-routed, or a planned stutter?",
-         "stem": "Reading leverage, or stacking the defender?",
-         "finish": "Adjusting to the throw, or tracking it late? Check the throw first.",
+WATCH = {"release": "Jammed or re-routed, a planned hesitation, or squeezed to the sideline?",
+         "stem": "Selling something, reading the safety, or caught in a hand-fight?",
+         "finish": "Came back for an underthrow, or slowed to find the ball? Check the throw first.",
          "ahead": "Teaching tape: what did he do right?",
          "on_pace": "Nothing to fix on speed."}
 STATE_WORD = {"behind": "behind pace", "on_pace": "on pace", "ahead": "ahead of pace", None: "not scored"}
@@ -202,7 +203,7 @@ def drawCard(fig: Figure, rect: tuple[float, float, float, float], rep: fq.Rep, 
     trail, = lane.plot(geo["lat"][: k + 1], geo["up"][: k + 1], color=S.GAME, lw=2.4, zorder=2)
     if k >= geo["kFwd"]:
         lane.plot(geo["lat"][geo["kFwd"]], geo["up"][geo["kFwd"]], marker="D", ms=6 * fs, color=S.INK, zorder=4)
-        lane.text(geo["lat"][geo["kFwd"]] + 1.0, geo["up"][geo["kFwd"]], "throw", fontsize=8 * fs, va="center", color=S.INK)
+        lane.text(geo["lat"][geo["kFwd"]] - 1.2, geo["up"][geo["kFwd"]], "throw", fontsize=8 * fs, va="center", ha="right", color=S.INK)
     pacer, = lane.plot([geo["px"][k]], [geo["py"][k]], marker="o", ms=11 * fs, mfc="none", mec=S.REFERENCE, mew=2.2, zorder=3)
     me, = lane.plot([geo["lat"][k]], [geo["up"][k]], marker="o", ms=10 * fs, color=S.GAME, mec="white", mew=1.2, zorder=5)
     lane.set_xticks([])
@@ -218,8 +219,9 @@ def drawCard(fig: Figure, rect: tuple[float, float, float, float], rep: fq.Rep, 
     sp_.fill_between(d, pace - S_BAND, pace + S_BAND, color=RIBBON, lw=0, zorder=0)
     sp_.plot(d, pace, color=S.REFERENCE, lw=1.6, ls=(0, (4, 2)), zorder=2)
     sp_.plot(d, geo["forty"], color=S.REFERENCE, lw=0.8, alpha=0.6, zorder=1)
-    fortyEnd = np.nanmax(np.where(np.isfinite(geo["forty"]), d, np.nan))
-    sp_.text(min(fortyEnd, xmax - 1), float(np.nanmax(geo["forty"])) + 0.3, "his forty", ha="right", va="bottom", fontsize=7.5 * fs, color=S.REFERENCE)
+    xl = min(16.0, 0.45 * xmax)
+    sp_.text(xl, float(np.interp(xl, d, np.nan_to_num(geo["forty"], nan=float(np.nanmax(geo["forty"]))))) + 0.35, "his forty",
+             ha="center", va="bottom", fontsize=7.5 * fs, color=S.REFERENCE)
     pi = np.interp(geo["dg"], d, pace)
     gs = rep.game_speed
     dd, ss, pp_ = geo["dg"][: k + 1], gs[: k + 1], pi[: k + 1]
@@ -232,14 +234,14 @@ def drawCard(fig: Figure, rect: tuple[float, float, float, float], rep: fq.Rep, 
     for name, a, b in (("release", 2.0, 10.0), ("stem", 10.0, geo["dFwd"]), ("finish", geo["dFwd"], xmax)):
         if b - a > 2.5:
             sp_.text((a + b) / 2, ytop - 0.2, name, ha="center", va="top", fontsize=8.5 * fs, color=S.REFERENCE)
-    sp_.text(geo["dFwd"], ytop - 1.0, " throw", ha="left", va="top", fontsize=8 * fs, fontweight="bold", color=S.INK)
+    sp_.text(geo["dFwd"] - 0.25, 0.04 * ytop, "throw", rotation=90, ha="right", va="bottom", fontsize=8 * fs, fontweight="bold", color=S.INK)
     sp_.set_xlim(0, xmax)
     sp_.set_ylim(0, ytop)
-    sp_.set_ylabel("speed (yd/s)", fontsize=8.5 * fs)
+    sp_.set_ylabel("speed (yd/s; 1 yd/s ≈ 2 mph)", fontsize=8.5 * fs)
     sp_.set_xlabel("yards run since the snap", fontsize=8.5 * fs, labelpad=8)
     sp_.tick_params(labelsize=8 * fs)
-    sp_.text(0.01, 0.02, "dashed: pace (his forty at route pace) · band: within 1 yd/s", transform=sp_.transAxes,
-             fontsize=7.5 * fs, color=S.REFERENCE, va="bottom")
+    sp_.set_title("dashed: pace (his forty at route pace) · band: within 1 yd/s · thin: his forty", fontsize=8 * fs,
+                  color=S.REFERENCE, loc="left", pad=3)
 
     # meter + watch
     mt = fig.add_axes((x0 + 0.36 * w, y0 + 0.05 * h, 0.61 * w, 0.25 * h))
@@ -296,7 +298,8 @@ def figF1(b: dict[str, Any]) -> list[Path]:
         if title:
             S.sentenceTitle(fig, caption(rep, cell), "His real route against the pacer: his own Combine forty, slowed by what a typical receiver loses on a route.")
         drawCard(fig, (0.02, 0.06, 0.96, 0.80), rep, geo, cell, hdr, upto=k)
-        fig.text(0.02, 0.02, rule, fontsize=8, color=S.REFERENCE)
+        if not COACH:
+            fig.text(0.02, 0.02, rule, fontsize=8, color=S.REFERENCE)
         return fig
 
     fig = frame(None)
@@ -367,7 +370,7 @@ def figF5(b: dict[str, Any]) -> list[Path]:
         weeks = sorted({(r.season, r.week) for r in rook}, key=lambda sw: (-len(scored(*sw)), sw))
         s, w = weeks[0]
         rule = "his rookie week with the most scored reps"
-    show = sorted(scored(s, w), key=lambda r: (r.play[0], r.play[1]))[:4]
+    show = sorted(scored(s, w), key=lambda r: (r.play[0], r.play[1]))[:6]
     week = [r for r in mine if r.season == s and r.week == w]
     reasons: dict[str, int] = {}
     for r in week:
@@ -375,12 +378,13 @@ def figF5(b: dict[str, Any]) -> list[Path]:
             why = fq.excuseReason(r) or "not scored"
             reasons[why] = reasons.get(why, 0) + 1
     n = len(show)
-    rows = 2 if n > 2 else 1
-    fig = plt.figure(figsize=(16, 4.9 * rows + 1.6))
+    cols = 3 if n > 4 else 2
+    rows = (n + cols - 1) // cols
+    fig = plt.figure(figsize=(8 * cols, 4.9 * rows + 1.6))
     nAll = len(scored(s, w))
     nb = sum(1 for r in scored(s, w) if "behind" in cellsBy[repKey(r)]["bin"].values())
     shown = f" ({n} shown)" if n < nAll else ""
-    S.sentenceTitle(fig, f"Monday, {s} week {w}: {len(week)} vertical routes, {nAll} worth a look{shown}, {nb} with a phase behind pace",
+    S.sentenceTitle(fig, f"Monday, {s} week {w}: {len(week)} vertical routes, {nAll} worth a look{shown}, {nb} with a part of the route behind pace",
                     f"{hero.position} · {b['cls']} class. Every scored rep is a card; skipped reps are listed by reason. Week chosen by rule: {rule}.")
     ref = meter["reference_medians_all_non_excused"]
     top = 1 - 1.3 / fig.get_figheight()
@@ -389,13 +393,15 @@ def figF5(b: dict[str, Any]) -> list[Path]:
         key = repKey(r)
         geo = cardGeometry(r, b["paths"][key], b["plays"][key], ref)
         cell = cellsBy[key]
-        col, row = i % 2, i // 2
-        drawCard(fig, (0.01 + col * 0.495, top - (row + 1) * hgt + 0.01, 0.485, hgt - 0.02), r, geo, cell,
+        col, row = i % cols, i // cols
+        cw = 0.98 / cols
+        drawCard(fig, (0.01 + col * cw, top - (row + 1) * hgt + 0.01, cw - 0.01, hgt - 0.02), r, geo, cell,
                  headerText(r, b["plays"][key], b["cls"], cell.get("context", [])), compact=True)
     skipped = " · ".join(f"{EXCUSE_WORD.get(k, k.replace('_', ' '))}: {v}" for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]))
     fig.text(0.01, 0.025, f"Skipped this week ({sum(reasons.values())}): {skipped}", fontsize=10, color=S.INK)
-    fig.text(0.99, 0.025, "Post-lock, exploratory.", ha="right", fontsize=8, color=S.REFERENCE)
-    p = FIGS / "f5_monday_page.png"
+    if not COACH:
+        fig.text(0.99, 0.025, "Post-lock, exploratory.", ha="right", fontsize=8, color=S.REFERENCE)
+    p = FIGS / ("f5_monday_page_coach.png" if COACH else "f5_monday_page.png")
     fig.savefig(p, dpi=110)
     plt.close(fig)
     return [p]

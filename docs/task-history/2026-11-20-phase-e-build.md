@@ -1,11 +1,11 @@
 ---
 title: Phase E build — coaching packet, technical packet and Writeup
-status: in-progress
+status: done
 started: 2026-11-20
-completed: ongoing
+completed: 2026-11-20
 repo: nfl-bdb-2027
 area: writeup, notebooks, results
-related_prs: [20, 23]
+related_prs: [20, 23, 24]
 related_docs: [writeup/mock/judge.md, writeup/plan.md, docs/task-history/2026-11-20-film-meter.md, docs/task-history/2026-11-20-speed-carry-stage2.md]
 tags: [phase-e, writeup, presentation, film-queue, meter, exploratory, post-lock]
 ---
@@ -14,7 +14,7 @@ tags: [phase-e, writeup, presentation, film-queue, meter, exploratory, post-lock
 
 ## Summary
 
-Phase E turns the locked Speed Carry result and the post-lock film meter into three deliverables: a coaching packet, a technical packet (mostly the public notebook) and the Kaggle Writeup. Tyler's goal (2026-11-20) is an output a club's technical and coaching staff can both use, with presentation as the top priority. The order is: a concept pass that Tyler picks from, then the judge's fixes, then production, then a fresh judge's read with scout and critic sign-offs. **In progress:** the concept pass is done and the queue-validity rule below is written. Nothing in this doc has been run yet.
+Phase E turns the locked Speed Carry result and the post-lock film meter into three deliverables: a coaching packet, a technical packet (mostly the public notebook) and the Kaggle Writeup. Tyler's goal (2026-11-20) is an output a club's technical and coaching staff can both use, with presentation as the top priority. The order is: a concept pass that Tyler picks from, then the judge's fixes, then production, then a fresh judge's read with scout and critic sign-offs. **Done:** all three deliverables are drafted with real figures. Q-E1 came back "a review aid, not a diagnosis", so every "describes the player" line is cut. The fresh judge's read is 7.05 (from 6.45). The scout and critic signed off after their edits were applied.
 
 ## Context
 
@@ -71,6 +71,37 @@ The cards show C, so "describes the player" needs C to repeat, and needs that re
 - **PR 23 (the mock) is merged** (2026-11-20 17:12 UTC).
 - **Concept pass:** the ideator (run on Opus) and the viz agent (a real-data hero still, GIF and style tile) ran in parallel. The results are in `writeup/concept/`.
 
+### 2026-11-20 — Q-E1 run (`notebooks/queue_validity.py` → `results/queue-validity.json`)
+- Implemented as written. **n 35, odd vs even weeks:**
+  - G (room-only): 0.60 [0.02, 0.81];
+  - C (the card's meter): 0.62 [−0.06, 0.82];
+  - C′ (matched starts): 0.63 [−0.19, 0.83];
+  - C − G: +0.02 [−0.19, 0.17].
+- **Coded wording: "The meter is a review aid, not a diagnosis."**
+- Clip-start ρ for the C share is 0.09 [−0.15, 0.32], n 76.
+
+### 2026-11-20 — Writeup numbers (`notebooks/writeup_numbers.py`)
+- **Runway margin:** the time test reproduces 7,803.
+- **The pacer:** `pacerTrace`. The yards-at-arrival figure is sensitive to how the first 2 yd are handled, so it is never printed.
+- **Hero pick:** rep `2024092902-621-57130`. Pattern: on pace / on pace / behind.
+- **BH family** (`notebooks/bh_family.py`): #11 adjusted p 0.011 at m = 11, 0.012 at m = 12.
+
+### 2026-11-20 — Production
+- **Style:** `src/bowl/style.py`.
+- **Figures:**
+  - F3, F4 and F7: `notebooks/writeup_figures.py`;
+  - F2 and F6: `notebooks/figs_evidence.py`;
+  - F1 (GIF, still, filmstrip), F5 and the gallery: `notebooks/film_card.py`.
+- **Coaching PDF:** `notebooks/coaching_packet.py` → `results/coaching-packet.pdf`, using coach versions of the figures (`COACH_FIGS=1`).
+- **Public notebook:** `notebooks/build_public_notebook.py` → `writeup/final/the-pacer-technical.ipynb`.
+- The viz agent for F1 and F5 hit the usage limit, so the orchestrator built `film_card.py` itself.
+
+### 2026-11-20 — Reviews
+- **Judge (ideator, Opus):** 7.05, recorded in `writeup/final/judge.md`.
+- **Scout:** signed off with changes, all applied.
+- **Critic:** "not yet", with wording fixes (the "ball waits" framing, denominators, deployment scope, overclaims), all applied.
+- Both re-checked the applied edits.
+
 ## Key decisions
 
 **Tyler, 2026-11-20, from `writeup/concept/concept.md`:**
@@ -87,10 +118,22 @@ The cards show C, so "describes the player" needs C to repeat, and needs that re
 
 ## Outcome
 
-In progress. **Next step:** Tyler picks a concept and approves the rule above. Then run Q-E1, fix the judge's points and produce the three deliverables.
+**Shipped in this PR:**
+- `writeup/final/writeup.md` (1,929 words, 7 figures and 1 table);
+- `results/coaching-packet.pdf` (9 pages);
+- `writeup/final/the-pacer-technical.ipynb`;
+- every figure in `results/figures/`.
+
+**Open, for Tyler:**
+- **The judge's top two gains.** Both are post-lock and exploratory, and each needs a rule written first:
+  - a football consequence for the outcome (targets, catches, air yards on reps where the runway was there);
+  - justifying the Combine part of the card (C vs G disagreement; a phase-scaled band).
+- **Kaggle upload:** attach `results/` as a dataset; upload the GIF and PNGs as writeup images. Tyler submits.
 
 ## Where to look for more
 
 - `writeup/mock/judge.md`
 - `writeup/concept/`
+- `writeup/final/` (writeup, technical packet, coaching copy, judge's read)
+- `results/queue-validity.json`, `results/writeup-numbers.json`, `results/bh-family.json`, `results/coaching-packet.pdf`
 - `notebooks/film_meter.py`, `notebooks/film_queue.py`

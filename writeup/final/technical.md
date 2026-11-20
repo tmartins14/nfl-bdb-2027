@@ -67,7 +67,7 @@ print(carry["results"]["wording"])
 ```
 
 ### Disclosure: this is the eleventh test
-The ten earlier pre-registered tests on these data found nothing. They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family and at m = 12 with the descriptive #12 shown alongside (`notebooks/bh_family.py`). The adjusted p is reported, not required.
+None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family and at m = 12 with the descriptive #12 shown alongside (`notebooks/bh_family.py`). The adjusted p is reported, not required.
 
 ```python
 for f in ("primary_family", "alongside_m12"):
@@ -91,7 +91,9 @@ for k, s in carry["results"]["sensitivities"].items():
     print(f"  {k:<28} n={s['n']:<3} r={s['r']:.2f} [{s['r_lo95']:.2f}, {s['r_hi95']:.2f}]")
 ```
 
-**Result.** r = 0.42 [0.24, 0.57], n 79. The pre-written verdict: "carries; at least r = 0.24, strength not resolved". All sensitivities give the same verdict, and no sign flips.
+**Result.** r = 0.42 [0.24, 0.57], n 79. The pre-written verdict: "carries; at least r = 0.24, strength not resolved". The four sign-flip sensitivities keep the verdict, and none flips the sign. The beyond-stopwatch sensitivity is interval only: 0.32 [0.07, 0.52].
+
+**What the outcome is not.** It averages **all** vertical routes, not only those where the ball waited. The runway excuse in §7 is a film-queue rule; it does not condition this test.
 
 **What this does not say:**
 - An absolute share of Combine speed is not identified.
@@ -112,7 +114,7 @@ The deployment-adjusted sensitivity uses a compact covariate set (route mix, ali
 - Adding route depth reached raises this to **73–98%**.
 - Depth was excluded in advance as a mediator: speed causes depth by the time the ball arrives (`results/reframe-deployment-check.json`).
 
-Both figures are shown so the reader can judge.
+Both figures are WR only (n 61), from a game-only check run before the lock. The compact set was fixed after a first full-set pass saturated the model (full set: player-level share 0.43). Both figures are shown so the reader can judge.
 
 ## 5. Comparators, post-lock
 
@@ -190,7 +192,7 @@ print("clip-start:", validity["clip_start_rho"])
 - C′: 0.63 [−0.19, 0.83];
 - C − G: +0.02 [−0.19, 0.17].
 
-**The coded wording: "The meter is a review aid, not a diagnosis."** The Combine curve isn't what makes the meter repeat (C ≈ G), and the meter doesn't track clip start (ρ 0.09 [−0.15, 0.32], n 76). But at 35 players, the card's version doesn't clear the bar.
+**The coded wording: "The meter is a review aid, not a diagnosis."** Whether the Combine curve adds to the repeatability is not resolved: C − G is +0.02 [−0.19, 0.17], and the secondary splits lean positive (release-only +0.37, weeks 1–8 vs 9–18 +0.30). The behind-share doesn't clearly track clip start (ρ 0.09 [−0.15, 0.32], n 76), but the meter's release score leans that way (−0.23 [−0.46, 0.02], `film-meter.json` `B_Q1_clip_start`). At 35 players, the card's version doesn't clear the bar. G and C both give 502 any-behind reps; 62 reps differ between them, so the match is a coincidence of counts.
 
 **Secondary splits and role stability** are in `results/queue-validity.json`. All their intervals span 0.
 
@@ -215,10 +217,13 @@ print(json.dumps(numbers["hero"], indent=1)[:800])
 - **TE sample.** There are 21 TEs. Nothing is claimed for them separately.
 - **No out-of-time test.** There is no 2026 game data. A leave-one-season-out check would be post-lock and exploratory, and was not run.
 - **Meter stability.** It is not established at 35 players.
+- **Speed is not production.** Peak speed is not linked to separation, catches or yards.
+- **The band.** It's ±1 yd/s in every part of the route, while the typical finish loss is much larger than the release loss, so finish cells leave the band more easily.
 - **Value to clubs.** The card's value is argued, not measured.
 
 ## 12. Reproducing
 
+- **On Kaggle:** attach this repository's `results/` folder as a dataset and set `R` in the first cell to its mount path. The locked Stage 2 scripts check a git commit, so they can't rerun on Kaggle; they run locally at `1b9e0a7`.
 - **Environment:** Python 3.12, with numpy, polars and matplotlib. Pillow is used for the GIF, and it ships with matplotlib.
 - **Order:**
   1. `notebooks/speed_carry_stage2.py --stage2`, `h2h_stage2.py --stage2` and `film_queue.py --run-post-lock`, at commit `1b9e0a7` with `SPEED_CARRY_STAGE2=1`. These are the locked runs.

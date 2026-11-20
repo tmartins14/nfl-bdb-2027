@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Mapping, Optional
+from collections.abc import Mapping
 
 import matplotlib as mpl
 from matplotlib import font_manager
@@ -61,7 +61,7 @@ def hatchedRect(ax: Axes, x: float, y: float, w: float, h: float, **kw: object) 
     return r
 
 
-def drawMeterCell(ax: Axes, x: float, y: float, w: float, h: float, state: Optional[str],
+def drawMeterCell(ax: Axes, x: float, y: float, w: float, h: float, state: str | None,
                   fontsize: float = 9, word: bool = False) -> None:
     """One meter cell at (x, y) of size w by h: state colour, glyph, and (word=True) the state word under the glyph."""
     st = state or "none"
@@ -74,7 +74,7 @@ def drawMeterCell(ax: Axes, x: float, y: float, w: float, h: float, state: Optio
         ax.text(x + w / 2, y + 0.30 * h, name, ha="center", va="center", color=fg, fontsize=fontsize * 0.82)
 
 
-def drawMeter(ax: Axes, bins: Mapping[str, Optional[str]], x: float, y: float,
+def drawMeter(ax: Axes, bins: Mapping[str, str | None], x: float, y: float,
               cell: float = 1.0, labels: bool = True) -> None:
     """Three cells R, S, F in a row at (x, y). A missing or None phase draws '–' (not scored)."""
     for i, ph in enumerate(PHASES):
@@ -84,7 +84,7 @@ def drawMeter(ax: Axes, bins: Mapping[str, Optional[str]], x: float, y: float,
                     ha="center", va="bottom", fontsize=8, color=REFERENCE)
 
 
-def drawMiniMeter(ax: Axes, bins: Mapping[str, Optional[str]], x: float, y: float,
+def drawMiniMeter(ax: Axes, bins: Mapping[str, str | None], x: float, y: float,
                   cell: float = 1.0) -> None:
     """Tiny meter: three stacked squares (release at the bottom, finish on top)."""
     for i, ph in enumerate(PHASES):

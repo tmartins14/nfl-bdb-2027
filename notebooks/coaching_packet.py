@@ -145,13 +145,13 @@ def build() -> Path:
                 drawText(fig, [ln for ln in lines if ln.startswith("**What")], 0.05, y - 0.02, 125, 11.5)
             elif fg.startswith("F2"):
                 y = drawText(fig, lines, 0.05, 0.85, 70, 11.5)
-                placeImage(fig, "f2_runway.png", (0.47, 0.10, 0.50, 0.74))
+                placeImage(fig, "f2_runway_coach.png", (0.47, 0.10, 0.50, 0.74))
             elif fg.startswith("F5"):
                 drawText(fig, lines, 0.05, 0.85, 140, 11)
-                placeImage(fig, "f5_monday_page.png", (0.03, 0.06, 0.94, 0.72))
+                placeImage(fig, "f5_monday_page_coach.png", (0.03, 0.06, 0.94, 0.72))
             elif fg.startswith("F7"):
                 drawText(fig, lines, 0.05, 0.85, 140, 11)
-                placeImage(fig, "f7_season_strip.png", (0.03, 0.06, 0.94, 0.60))
+                placeImage(fig, "f7_season_strip_coach.png", (0.03, 0.06, 0.94, 0.60))
             else:
                 drawText(fig, lines, 0.05, 0.84, 120, 12)
             pdf.savefig(fig)

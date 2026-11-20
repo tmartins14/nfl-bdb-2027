@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Optional
@@ -25,6 +26,7 @@ from bowl import style as S  # noqa: E402
 from bowl.paths import resultsDir  # noqa: E402
 
 OUT = resultsDir() / "figures"
+COACH = os.environ.get("COACH_FIGS") == "1"  # coach versions: no source/label footers, written as *_coach
 
 
 def loadJson(name: str) -> dict[str, Any]:
@@ -48,7 +50,7 @@ def figF3() -> list[Path]:
     P, pl = res["primary"], res["speed_carry_metric"]["players"]
     fig, ax = plt.subplots(figsize=(8.6, 6.2))
     fig.subplots_adjust(left=0.10, right=0.97, top=0.84, bottom=0.17)
-    S.sentenceTitle(fig, "When the ball waits, Combine speed carries to Sunday",
+    S.sentenceTitle(fig, "On vertical routes, Combine top speed carries to Sunday",
                     "Each dot is one player. Faster at the Combine, higher peak speed on vertical routes.")
     x = np.array([p["zc"] for p in pl]); y = np.array([p["ybar"] for p in pl])
     g = np.array([p["combine_position"] for p in pl])
@@ -81,7 +83,7 @@ def figF3() -> list[Path]:
     fig.text(0.02, 0.012, "Source: results/speed-carry.json. Range = 95% interval from resampling players. "
              "Correlation is after removing differences between positions and draft classes.",
              fontsize=7.8, color=S.REFERENCE)
-    return save(fig, "f3_when_the_ball_waits")
+    return save(fig, "f3_combine_speed_carries")
 
 
 def figF4() -> list[Path]:
@@ -102,7 +104,7 @@ def figF4() -> list[Path]:
     ]
     fig, ax = plt.subplots(figsize=(9.6, 5.8))
     fig.subplots_adjust(left=0.28, right=0.87, top=0.82, bottom=0.20)
-    S.sentenceTitle(fig, "What carries to game speed: tracked Combine speed does, the usual measures barely do",
+    S.sentenceTitle(fig, "What carries to game speed: tracked Combine top speed most; draft slot and NGS score, no detectable link",
                     f"Correlation with peak speed on vertical routes, {P['n']} players. Dot = estimate, bar = range (95%).")
     ys = [5, 4, 3, 2, 1, -0.5]
     for (lab, r, lo, hi, pre, hl), y in zip(rows, ys):
@@ -124,7 +126,7 @@ def figF4() -> list[Path]:
         Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="set before the data was opened"),
         Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added after the lock")],
         loc="upper center", bbox_to_anchor=(0.4, -0.13), ncol=2, frameon=False, fontsize=9)
-    fig.text(0.02, 0.012, "Source: results/speed-carry.json, results/film-meter.json (F_forty_alone). "
+    fig.text(0.02, 0.012, "Source: results/speed-carry.json, results/film-meter.json. "
              "Draft pick and NGS score are reported alongside, not removed from the main result.",
              fontsize=7.8, color=S.REFERENCE)
     return save(fig, "f4_what_carries")
@@ -170,9 +172,10 @@ def figF7(nflId: Optional[str] = None) -> list[Path]:
             maxStack = max(maxStack, sum(c.values()))
     nCells = sum(tot.values())
     worst = max(S.PHASES, key=lambda p: behindBy[p] / graded[p] if graded[p] else 0)
-    title = (f"{info['combine_position']}, {info['draft_year']} class: behind pace in "
-             f"{tot['behind'] / nCells:.0%} of graded phases, most often in the {S.PHASE_WORD[worst]}")
-    sub = (f"{nGraded} graded vertical-route reps over {len(seasons)} seasons ({nCells} phase grades). "
+    title = (f"{info['combine_position']}, {info['draft_year']} class, review log: look first at "
+             f"weeks with runs of orange")
+    sub = (f"{nGraded} scored vertical-route reps over {len(seasons)} seasons; behind pace in {tot['behind'] / nCells:.0%} of scored "
+           f"parts of the route, most often the {S.PHASE_WORD[worst]}. "
            f"{nExcused} more reps were skipped because speed was not the point (reasons on the Monday page).")
     fig, ax = plt.subplots(figsize=(14, 6.4))
     fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.20)
@@ -199,17 +202,18 @@ def figF7(nflId: Optional[str] = None) -> list[Path]:
     ax.set_xlabel("NFL week")
     ax.set_xlim(-0.3, x + 0.3); ax.set_ylim(-3.7, maxStack + 2.2)
     ax.set_yticks(range(0, maxStack + 1, 1 if maxStack < 8 else 2))
-    ax.set_ylabel("graded reps in the week\n(one block per rep, per phase)")
+    ax.set_ylabel("scored reps in the week\n(one block per rep, per part of the route)")
     ax.spines["left"].set_bounds(0, maxStack)
-    ax.text(-0.25, -3.5, f"hatched, below the line: excused reps (tallest = {maxExc})", fontsize=8.5, color=S.REFERENCE)
+    ax.text(-0.25, -3.5, f"hatched, below the line: skipped reps (tallest = {maxExc})", fontsize=8.5, color=S.REFERENCE)
     handles = [Patch(fc=S.STATES[s][0], ec=S.REFERENCE, label=f"{S.STATES[s][1]} {S.STATES[s][2]}")
                for s in ("behind", "on_pace", "ahead")]
-    handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="– excused"))
+    handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="– skipped"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=4, frameon=False, fontsize=9.5)
     ax.text(1.0, 1.0, "each week: release | stem | finish", transform=ax.transAxes, ha="right", va="center", fontsize=8.5, color=S.REFERENCE)
-    fig.text(0.02, 0.012, "Source: results/film-meter.json (A_meter.player_weekly_strip). Pace = a typical receiver's loss in that "
-             "phase; within about 1 yd/s counts as on pace. Post-lock, exploratory.", fontsize=7.8, color=S.REFERENCE)
-    return save(fig, "f7_season_strip")
+    if not COACH:
+        fig.text(0.02, 0.012, "Source: results/film-meter.json. Pace = a typical receiver's loss in that "
+                 "part of the route; within about 1 yd/s counts as on pace. Post-lock, exploratory.", fontsize=7.8, color=S.REFERENCE)
+    return save(fig, "f7_season_strip" + ("_coach" if COACH else ""))
 
 
 FIGS = {"f3": lambda a: figF3(), "f4": lambda a: figF4(), "f7": lambda a: figF7(a.player)}
