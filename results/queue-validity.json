@@ -1,0 +1,343 @@
+{
+  "any_behind_share_of_non_excused_reps": {
+    "C": {
+      "n_any_behind": 502,
+      "n_non_excused": 1349,
+      "n_reps_with_a_cell": 1345,
+      "share_of_all_non_excused": 0.3721,
+      "share_of_reps_with_a_cell": 0.3732
+    },
+    "G": {
+      "n_any_behind": 502,
+      "n_non_excused": 1349,
+      "n_reps_with_a_cell": 1345,
+      "share_of_all_non_excused": 0.3721,
+      "share_of_reps_with_a_cell": 0.3732
+    }
+  },
+  "bin_yps": 1.0,
+  "checks": {
+    "C_bins_match_film_meter_json": "1349/1349",
+    "n_reps_with_C_prime_cells": 1349
+  },
+  "clip_start_rho": {
+    "ci95": [
+      -0.1501,
+      0.3206
+    ],
+    "n_boot_used": 2000,
+    "n_players": 76,
+    "n_players_with_non_excused_reps": 76,
+    "rho": 0.09,
+    "x": "mean over usable forty attempts of speed at the first frame of the trimmed attempt",
+    "y": "his C share of release and finish cells behind, pooled over all his scored reps"
+  },
+  "implementation_choices": [
+    "G cells use the same distance grid, phase masks and minimum-points rule as film_meter.phaseGaps (grid ends at the shorter of the game and ghost runs), so G and C have the same cells; G only drops the ghost from the value.",
+    "Every version's position x phase median is over all non-excused reps and cells of that version, computed once before binning (C's is the stored film-meter.json reference; checked).",
+    "C' trims each trace at its first frame >= 1.0 yd/s (game from the snap frame; ghost from its trimmed-forty start) and moves t_forward by the game trim; a rep whose game trace never reaches 1.0 yd/s has no C' cells. C' phases and bins use film_meter.phaseGaps/binGap on the trimmed traces.",
+    "Player outcome = behind cells / (release + finish cells) pooled over his scored reps in a half (not a mean of per-rep shares). Scored rep = at least one release or finish cell under that version.",
+    "'Same players' = intersection of the players meeting >= 5 scored reps per half under G, C and C'. The per-version eligible counts are given next to each result.",
+    "Release-only / finish-only: >= 5 reps with that cell in each half (odd/even). Weeks 1-8 vs 9-18 uses fq.EARLY_LATE_SPLIT_WEEK and its own eligible set.",
+    "Role stability (target share, GO share): share of his non-excused reps that are targeted / GO, same players as the matching split's primary set.",
+    "C minus G is the Spearman-Brown difference with a 95% interval from the same player resamples (2,000 draws, seed fq.SEED).",
+    "Any-behind share counts any phase cell (release, stem or finish) behind; reported over all non-excused reps and over reps with at least one cell.",
+    "Clip-start rho: C share (all weeks, pooled cells), Spearman with film_meter.spearmanBoot, 2,000 draws, seed fq.SEED (the rule gives that seed for reliabilities; used for rho too).",
+    "Wording slots in the C reliability [CI] and n of the primary (odd/even, same-player) set. The power-note sentence is the rule's text with the actual n added in brackets.",
+    "Bootstrap draws with a constant half-share vector are skipped and counted (n_boot_used)."
+  ],
+  "label": "post-lock, exploratory",
+  "n_non_excused_reps": 1349,
+  "n_players_with_non_excused_reps": 76,
+  "nboot": 2000,
+  "primary_oddEven_scored_cells_behind_share": {
+    "C": {
+      "ci95_SB": [
+        -0.0636,
+        0.818
+      ],
+      "n_boot_used": 2000,
+      "reliability_SB": 0.6231
+    },
+    "C_minus_G": {
+      "ci95": [
+        -0.191,
+        0.1685
+      ],
+      "diff": 0.0206
+    },
+    "Cp": {
+      "ci95_SB": [
+        -0.1852,
+        0.8277
+      ],
+      "n_boot_used": 2000,
+      "reliability_SB": 0.6252
+    },
+    "G": {
+      "ci95_SB": [
+        0.0201,
+        0.8106
+      ],
+      "n_boot_used": 2000,
+      "reliability_SB": 0.6025
+    },
+    "n_players": 35,
+    "n_players_eligible_by_version": {
+      "C": 35,
+      "Cp": 35,
+      "G": 35
+    }
+  },
+  "question": "Q-E1 queue validity (pre-written rule, 2026-11-20; nothing tuned)",
+  "reference_medians": {
+    "C": {
+      "TE|finish": {
+        "median": -4.317,
+        "n": 139
+      },
+      "TE|release": {
+        "median": -1.0275,
+        "n": 154
+      },
+      "TE|stem": {
+        "median": -2.3811,
+        "n": 64
+      },
+      "WR|finish": {
+        "median": -4.3947,
+        "n": 1019
+      },
+      "WR|release": {
+        "median": -0.83,
+        "n": 1191
+      },
+      "WR|stem": {
+        "median": -2.2984,
+        "n": 503
+      }
+    },
+    "Cp": {
+      "TE|finish": {
+        "median": -4.3,
+        "n": 140
+      },
+      "TE|release": {
+        "median": -1.0473,
+        "n": 154
+      },
+      "TE|stem": {
+        "median": -2.39,
+        "n": 64
+      },
+      "WR|finish": {
+        "median": -4.3714,
+        "n": 1022
+      },
+      "WR|release": {
+        "median": -0.8305,
+        "n": 1191
+      },
+      "WR|stem": {
+        "median": -2.2911,
+        "n": 503
+      }
+    },
+    "G": {
+      "TE|finish": {
+        "median": 5.638,
+        "n": 139
+      },
+      "TE|release": {
+        "median": 6.024,
+        "n": 154
+      },
+      "TE|stem": {
+        "median": 7.086,
+        "n": 64
+      },
+      "WR|finish": {
+        "median": 6.3948,
+        "n": 1019
+      },
+      "WR|release": {
+        "median": 6.5792,
+        "n": 1191
+      },
+      "WR|stem": {
+        "median": 7.7901,
+        "n": 503
+      }
+    }
+  },
+  "role_stability": {
+    "oddEven": {
+      "GO_share": {
+        "ci95_SB": [
+          -0.3486,
+          0.6738
+        ],
+        "n_boot_used": 2000,
+        "n_players": 35,
+        "reliability_SB": 0.2944
+      },
+      "target_share": {
+        "ci95_SB": [
+          -1.2075,
+          0.5316
+        ],
+        "n_boot_used": 2000,
+        "n_players": 35,
+        "reliability_SB": -0.0922
+      }
+    },
+    "weeks_1_8_vs_9_18": {
+      "GO_share": {
+        "ci95_SB": [
+          -3.607,
+          0.029
+        ],
+        "n_boot_used": 2000,
+        "n_players": 30,
+        "reliability_SB": -0.9971
+      },
+      "target_share": {
+        "ci95_SB": [
+          -1.2287,
+          0.642
+        ],
+        "n_boot_used": 2000,
+        "n_players": 30,
+        "reliability_SB": 0.0721
+      }
+    }
+  },
+  "secondary": {
+    "finish_only_oddEven": {
+      "C": {
+        "ci95_SB": [
+          -0.1382,
+          0.7757
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.4959
+      },
+      "C_minus_G": {
+        "ci95": [
+          -0.3737,
+          0.4432
+        ],
+        "diff": -0.0663
+      },
+      "Cp": {
+        "ci95_SB": [
+          -0.2738,
+          0.779
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.4764
+      },
+      "G": {
+        "ci95_SB": [
+          -0.1909,
+          0.8298
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.5622
+      },
+      "n_players": 29,
+      "n_players_eligible_by_version": {
+        "C": 30,
+        "Cp": 29,
+        "G": 30
+      }
+    },
+    "release_only_oddEven": {
+      "C": {
+        "ci95_SB": [
+          -0.538,
+          0.7855
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.3463
+      },
+      "C_minus_G": {
+        "ci95": [
+          -0.1723,
+          0.7759
+        ],
+        "diff": 0.3654
+      },
+      "Cp": {
+        "ci95_SB": [
+          -0.5861,
+          0.7944
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.4045
+      },
+      "G": {
+        "ci95_SB": [
+          -0.857,
+          0.6135
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": -0.019
+      },
+      "n_players": 35,
+      "n_players_eligible_by_version": {
+        "C": 35,
+        "Cp": 35,
+        "G": 35
+      }
+    },
+    "weeks_1_8_vs_9_18": {
+      "C": {
+        "ci95_SB": [
+          -0.3292,
+          0.7405
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.4292
+      },
+      "C_minus_G": {
+        "ci95": [
+          -0.0951,
+          1.0328
+        ],
+        "diff": 0.2984
+      },
+      "Cp": {
+        "ci95_SB": [
+          -0.3886,
+          0.7512
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.4362
+      },
+      "G": {
+        "ci95_SB": [
+          -1.0297,
+          0.6287
+        ],
+        "n_boot_used": 2000,
+        "reliability_SB": 0.1308
+      },
+      "n_players": 30,
+      "n_players_eligible_by_version": {
+        "C": 30,
+        "Cp": 30,
+        "G": 30
+      }
+    }
+  },
+  "seed": 20261118,
+  "wording": {
+    "C_passes": false,
+    "G_passes": true,
+    "branch": "otherwise",
+    "clip_start_interval_excludes_0": false,
+    "cut_describes_the_player_sentences": true,
+    "final_wording": "The meter is a review aid, not a diagnosis. At about 35 players, an interval clearing 0 needs a reliability of about 0.5 (here n = 35 players)."
+  }
+}

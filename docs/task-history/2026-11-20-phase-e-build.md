@@ -71,6 +71,20 @@ The cards show C, so "describes the player" needs C to repeat, and needs that re
 - **PR 23 (the mock) is merged** (2026-11-20 17:12 UTC).
 - **Concept pass:** the ideator (run on Opus) and the viz agent (a real-data hero still, GIF and style tile) ran in parallel. The results are in `writeup/concept/`.
 
+## Key decisions
+
+**Tyler, 2026-11-20, from `writeup/concept/concept.md`:**
+- Direction **B, "film-room clipboard"**.
+- The reference runner is **"the pacer"**. The judged line is **pace**: his forty minus the typical loss for his position in each phase, drawn with a ±1 yd/s ribbon.
+- The coaching packet is a **PDF**, rendered by the notebook.
+- **The Q-E1 rule above is approved as written.**
+- The hero rep is picked by the ideator's rule:
+  1. take the rookie WR with the most non-excused vertical reps;
+  2. find the most common league-wide GO meter pattern with at least one cell not on pace;
+  3. take his GO rep with that pattern that sits closest to the pattern's median peer scores;
+  4. break ties by the earliest week.
+  The notebook shows the next five reps the rule would pick.
+
 ## Outcome
 
 In progress. **Next step:** Tyler picks a concept and approves the rule above. Then run Q-E1, fix the judge's points and produce the three deliverables.
