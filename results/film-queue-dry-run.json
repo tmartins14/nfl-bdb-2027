@@ -1,0 +1,224 @@
+{
+  "above_combine_best": {
+    "by_position": {
+      "TE": {
+        "n_players": 21,
+        "n_reps": 1521,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "WR": {
+        "n_players": 58,
+        "n_reps": 9387,
+        "share_players": 0.0172,
+        "share_reps": 0.0001
+      }
+    },
+    "by_position_season": {
+      "TE_2023": {
+        "n_players": 7,
+        "n_reps": 227,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "TE_2024": {
+        "n_players": 16,
+        "n_reps": 576,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "TE_2025": {
+        "n_players": 19,
+        "n_reps": 718,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "WR_2023": {
+        "n_players": 23,
+        "n_reps": 1916,
+        "share_players": 0.0435,
+        "share_reps": 0.0005
+      },
+      "WR_2024": {
+        "n_players": 36,
+        "n_reps": 3123,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "WR_2025": {
+        "n_players": 48,
+        "n_reps": 4348,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      }
+    },
+    "by_season": {
+      "2023": {
+        "n_players": 30,
+        "n_reps": 2143,
+        "share_players": 0.0333,
+        "share_reps": 0.0005
+      },
+      "2024": {
+        "n_players": 52,
+        "n_reps": 3699,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      },
+      "2025": {
+        "n_players": 67,
+        "n_reps": 5066,
+        "share_players": 0.0,
+        "share_reps": 0.0
+      }
+    },
+    "calibration_share_cutoff": 0.25,
+    "caveat": "Combine and game tracking may be calibrated differently; a rep above the Combine best can reflect sensor offset, a flying start or a longer runway, not only a faster player. If more than 25% of players have such a rep, read the chip as calibration, not performance.",
+    "overall": {
+      "n_players": 79,
+      "n_reps": 10908,
+      "share_players": 0.0127,
+      "share_reps": 0.0001
+    },
+    "read_chip_as_calibration": false
+  },
+  "carry_idset_sha256": "DRY-RUN",
+  "code_commit": "DRY-RUN",
+  "constants": {
+    "ABOVE_CEILING_CALIBRATION_SHARE": 0.25,
+    "BAND_STEP_YD": 2.0,
+    "CEILING_MARGIN_YPS": 0.13,
+    "CHIP_MAX_SPEED_YPS": 2.0,
+    "CHIP_WINDOW_S": 1.0,
+    "DROPPED_BEFORE_BALL_FRAC": 0.85,
+    "DT_S": 0.1,
+    "EARLY_LATE_SPLIT_WEEK": 8,
+    "FIELD_WIDTH_YD": 53.3,
+    "GAP_PERSIST_YD": 1.0,
+    "GAP_THRESHOLD_YPS": 1.0,
+    "GRID_YD": 0.5,
+    "LATE_GAP_DIST_YD": 10.0,
+    "LONG_DROPBACK_S": 3.5,
+    "MAX_ALIGN_YD": 40.0,
+    "MAX_FLAGGED": 4,
+    "MIN_PRIOR_REPS": 3,
+    "MIN_REPS_PER_HALF": 5,
+    "MIN_REPS_WEEK": 3,
+    "NEVER_REACHED_FRAC": 0.9,
+    "N_BEST": 1,
+    "N_BOOT": 2000,
+    "N_EXCUSED": 1,
+    "PEAK_TIE_BIN_YPS": 0.25,
+    "PRESS_CUSHION_YD": 2.0,
+    "REPEAT_STRONG": 0.3,
+    "ROLLING_WEEKS": 3,
+    "ROOKIE_EARLY_WEEKS": 4,
+    "SEED": 20261118,
+    "SHORT_GO_PASS_LENGTH_YD": 15.0,
+    "SIDELINE_YD": 3.0,
+    "SLOW_BEFORE_ARRIVAL_FRAC": 0.85,
+    "STANCE_ALLOW_S": 0.3,
+    "STANCE_ALLOW_YD": 2.0,
+    "TOP_SPEED_FRAC": 0.95
+  },
+  "dry_run": {
+    "derangement_report": {
+      "derangement_held": true,
+      "fixed_points": 0,
+      "units": 79,
+      "units_in_singleton_groups": 0
+    },
+    "seed": 20261120
+  },
+  "ghost_vs_median": {
+    "overall": {
+      "n_differ": 1242,
+      "n_flagged_either": 1361,
+      "n_ghost_only": 1242,
+      "n_median_only": 0,
+      "n_reps": 10908,
+      "share_differ": 0.9126
+    },
+    "rookie": {
+      "n_differ": 633,
+      "n_flagged_either": 690,
+      "n_ghost_only": 633,
+      "n_median_only": 0,
+      "n_reps": 5501,
+      "share_differ": 0.9174
+    },
+    "rookie_player_weeks": 889,
+    "rookie_player_weeks_no_reference": 193,
+    "rookie_player_weeks_no_reference_weeks_1_to_4": 107,
+    "rookie_player_weeks_weeks_1_to_4": 178,
+    "rookie_weeks_1_to_4": {
+      "n_differ": 109,
+      "n_flagged_either": 110,
+      "n_ghost_only": 109,
+      "n_median_only": 0,
+      "n_reps": 956,
+      "share_differ": 0.9909
+    }
+  },
+  "n_player_weeks": 1695,
+  "n_players": 79,
+  "n_reps": 10908,
+  "notes": "descriptive; ghost = mean of each player's usable forty attempts on the distance grid (as the #11 feature); relative to own norm only",
+  "player_weeks_rolling": 458,
+  "question": "Monday film queue SHUFFLED-REP DRY RUN; noise by construction, not a result",
+  "queue_entries_by_kind": {
+    "best": 16,
+    "excused": 1689,
+    "flagged": 1543
+  },
+  "queue_excused_by_reason": {
+    "back_shoulder_timing": 26,
+    "ball_out_before_runway": 1430,
+    "no_pass": 206,
+    "play_over_elsewhere": 24,
+    "te_chip_release": 3
+  },
+  "queue_flagged_by_cause": {
+    "dropped_before_ball": 139,
+    "late_to_speed": 1148,
+    "never_reached": 256
+  },
+  "queue_length": {
+    "max": 6,
+    "median": 2.0
+  },
+  "repeatability": {
+    "odd_even": {
+      "cause": "late_to_speed",
+      "ci95_SB": [
+        0.8045,
+        0.921
+      ],
+      "n_players": 37,
+      "r_halves": 0.7718,
+      "reliability_SB": 0.8712,
+      "split": "oddEven",
+      "wording": "the causes repeat; it describes the player"
+    },
+    "weeks_1_8_vs_9_18": {
+      "cause": "late_to_speed",
+      "ci95_SB": [
+        0.7172,
+        0.9394
+      ],
+      "n_players": 32,
+      "r_halves": 0.7509,
+      "reliability_SB": 0.8577,
+      "split": "earlyLate",
+      "wording": "the causes repeat; it describes the player"
+    }
+  },
+  "reps_by_excuse_reason": {
+    "back_shoulder_timing": 136,
+    "ball_out_before_runway": 7758,
+    "no_pass": 1402,
+    "none": 1378,
+    "play_over_elsewhere": 224,
+    "te_chip_release": 10
+  }
+}

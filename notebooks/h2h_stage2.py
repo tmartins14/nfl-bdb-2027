@@ -39,6 +39,7 @@ import numpy as np
 import polars as pl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prereg_dryrun as dry  # noqa: E402
 import prereg_lock  # noqa: E402
 import reframe_power_sim as ps  # noqa: E402
 
@@ -392,19 +393,30 @@ def covariateSensitivity(reps: pl.DataFrame, y: np.ndarray) -> dict[str, Any]:
 # ---------------------------------------------------------------------------------------------
 def joinOutcome(reps: pl.DataFrame) -> pl.DataFrame:
     """Attach separation_at_pass_forward (the ONLY place a game outcome value is read). Guarded."""
-    prereg_lock.requireLocked()
+    isDry = dry.isDryRun()
+    if not isDry:
+        prereg_lock.requireLocked()
     sep = pl.read_csv(rawDataDir() / "player_play.csv", null_values=["NA"], infer_schema_length=20000,
                       columns=[*KEY, "separation_at_pass_forward"])
-    return reps.join(sep, on=KEY, how="left").drop_nulls("separation_at_pass_forward")
+    j = reps.join(sep, on=KEY, how="left").drop_nulls("separation_at_pass_forward")
+    if isDry:  # dry run: the unscrambled outcome never leaves this function
+        j, rep = dry.scrambleWithinGroup(j, ["separation_at_pass_forward"], "route_ran", dry.dryRng(1), "h2h separation within route")
+        DRY_REPORTS.append(rep)
+    return j
+
+
+DRY_REPORTS: list[dict[str, Any]] = []
 
 
 def runStage2() -> dict[str, Any]:
     """Primary estimate plus sensitivities. Guarded; not run during pre-registration."""
-    lock = prereg_lock.requireLocked()
+    isDry = dry.isDryRun()
+    lock = dry.DRY_LOCK if isDry else prereg_lock.requireLocked()
     allReps = attachFeatures(buildReps(), ps.loadCombineSpeed()[0])
     reps = primaryReps(allReps)
-    prereg_lock.requireHash(lock, "h2h_rep_set_sha256", repSetSha(reps))
-    prereg_lock.requireHash(lock, "h2h_ge1_rep_set_sha256", repSetSha(allReps))
+    if not isDry:
+        prereg_lock.requireHash(lock, "h2h_rep_set_sha256", repSetSha(reps))
+        prereg_lock.requireHash(lock, "h2h_ge1_rep_set_sha256", repSetSha(allReps))
     reps = joinOutcome(reps)
     y = reps["separation_at_pass_forward"].to_numpy()
     out = {"primary": estimateDelta(reps, y), "code_commit": lock["code_commit"]}
@@ -413,7 +425,12 @@ def runStage2() -> dict[str, Any]:
     out["sens_route_x_season_fe"] = estimateDelta(reps, y, fe="route_season")
     out["sens_calibrated_feature"] = estimateDelta(reps, y, feature="gap_cal", withCal=False)
     out["sens_baseline_covariates"] = covariateSensitivity(reps, y)
-    path = writeResults("h2h-stage2", ps.r6(out))
+    if isDry:
+        out["dry_run"] = {"note": "SHUFFLED-OUTCOME DRY RUN; noise by construction, not a result", "seed": dry.DRYRUN_SEED,
+                          "derangement_reports": DRY_REPORTS}
+        path = dry.dryWrite(dry.outName("h2h", True), ps.r6(out))
+    else:
+        path = writeResults("h2h-stage2", ps.r6(out))
     print(f"wrote {path.name}")
     return out
 

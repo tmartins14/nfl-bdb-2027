@@ -229,7 +229,16 @@ Reported only. None can headline or rescue a null.
 
 **Why these wait for the lock.** The Monday film queue (`writeup/plan.md`, PR 18) compares each receiver's game speed trace with his own Combine forty trace. Game speed on vertical routes is the #11 outcome, so nothing in this section runs before Stage 2 is unlocked.
 - Its code goes in `notebooks/` before `code_commit`, so the lock covers it.
-- **The auto-excuse cutoffs and cause rules must be fixed in that code before Tyler locks.**
+- **Code (written 2026-11-19):** `notebooks/film_queue.py`, with 25+ synthetic-trace tests in `tests/test_film_queue.py`.
+  - All 32 cutoffs are named constants at the top of the file, each with its football reason and source.
+  - `runPostLock()` calls `requireLocked()` and checks `carry_idset_sha256` before any data is loaded. `main()` refuses otherwise (verified).
+- **The ghost** is the mean of the player's usable forty attempts on a 0.5-yd distance grid, matching the #11 feature.
+- **The gap threshold** is 1.0 yd/s. It's set from football reasoning, with a Combine-only floor rule: max(1.0, 2 × the median attempt-to-attempt speed SD over 5–20 yd). That SD is 0.063 yd/s over 114 WR/TE (`results/film-queue-constants.json`), so the 1.0 minimum binds. Game-side trace noise isn't measured.
+- **Attempt band and the "above his Combine best" chip (Tyler, 2026-11-20).**
+  - **Band:** each card shows a band from the player's slowest to his fastest usable attempt around the mean ghost. Flags use the mean ghost only.
+  - **Chip:** a rep gets it when its game peak ≥ the fastest attempt's top speed + 0.13 yd/s (2 × the Combine noise floor). The chip never excuses, flags or reorders a rep, but the best-rep slot prefers a chipped rep.
+  - **Calibration caveat, pinned:** Combine and game sensors may differ, so a chip can reflect offset or a flying start. If more than 25% of players have a chipped rep, the writeup reads the chip as calibration, not performance.
+- **Two fields the data lacks:** inline TE alignment and blocking assignments. The TE chip excuse is therefore a trace proxy: speed under 2 yd/s for the first second.
 
 **1. Queue repeatability (pre-written rule).**
 - **Measure:** for each player, the share of non-excused vertical reps tagged with each cause (late to speed, dropped before the ball, never reached).
@@ -295,6 +304,30 @@ There's no clear sign that eligibility selects on Combine speed. The intervals a
 4. **Stage 2 (the join):** `SPEED_CARRY_STAGE2=1`, only after Tyler's go-ahead.
    - **Verified:** the refusals with the env var unset and with no lock marker.
    - **Code-commit check verified (2026-11-18):** against commit `24ebd99`. A clean tree passes, while a non-ancestor commit and an uncommitted edit under `notebooks/` are both refused.
+
+## Shuffled-outcome dry run (2026-11-20, before the lock)
+
+All three Stage-2 paths ran end to end on the real data with outcomes deliberately scrambled. The Combine-to-game link is broken by construction, so the dry run reveals nothing about any result.
+- **How it's built:** `notebooks/prereg_dryrun.py` sets `SPEED_CARRY_DRYRUN=1`, which refuses if `SPEED_CARRY_STAGE2` is also set. Each script has one mandatory scramble point, a seeded derangement (seed 20261120) applied inside the outcome builder:
+  - #11: player outcomes across players within position;
+  - #12: separation across reps within route;
+  - the queue: rep owners across same-position players.
+- **Where outputs go:** only to the four `*-dry-run.json` names, through an allowlist. 21 tests in `tests/test_prereg_dryrun.py`.
+- **Derangements:** zero fixed points everywhere, except one in the #12 ≥ 1-attempt set, where one route has a single rep. That's reported in the JSON.
+- **Result:** no data-loading, join, shape or runtime bugs, and nothing was changed because of an output. All estimates are finite.
+- **Sizes and runtimes:**
+
+| Script | Runtime | Output size |
+|---|---|---|
+| #11 | 30 s | 27 KB |
+| #12 | 29 s | 3 KB |
+| Queue | 41 s | 6 KB summary; 3.1 MB cards (3,248 cards) |
+
+  - The cards file isn't committed.
+  - **Size rule:** if the real cards file exceeds 5 MB, the band arrays drop to every second grid step.
+- **What the dry run doesn't exercise:**
+  - #12's jackknife under cluster-correlated noise (the within-route scramble breaks the clusters);
+  - comparability across sensitivities, because each table is scrambled independently.
 
 ## Critic review (2026-11-18): needs fixes, all applied
 - **Lock:** it now covers all of `notebooks/` and `src/` through `code_commit`, plus id-set and rep-set hashes, in a shared `notebooks/prereg_lock.py`. The out-of-repo deployment cache is removed; the deployment sensitivity builds from raw data.

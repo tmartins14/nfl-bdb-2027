@@ -65,6 +65,7 @@ import polars as pl
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reframe_deployment_check as rdc  # noqa: E402
 import viability_sg_check as vs  # noqa: E402
+import prereg_dryrun as dry  # noqa: E402
 from prereg_lock import requireHash, requireLocked  # noqa: E402
 from reframe_game_structure import KEY, SEASONS, VERTICAL, loadPopulation, r6  # noqa: E402
 
@@ -483,15 +484,34 @@ def runOne(d: pl.DataFrame, out: pl.DataFrame, pooled: dict[str, float], rng: np
     return res
 
 
+def gameOutcomes(isDry: bool, v: pl.DataFrame) -> tuple[tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame], dict[str, Any]]:
+    """The three game-only outcome tables. In dry-run mode they leave here scrambled across players within position
+    (seeded derangement, asserted), so no caller can reach an unscrambled outcome."""
+    tables = [routeOutcomes(), routeOutcomes(rookieOnly=True), deploymentAdjustedOutcomes()]
+    if not isDry:
+        return (tables[0], tables[1], tables[2]), {}
+    positions = dict(v.select("nfl_id", "combine_position").unique(subset="nfl_id").iter_rows())
+    rng = dry.dryRng()
+    reports, scr = {}, []
+    for nm, t in zip(("all", "rookie", "deployment"), tables, strict=True):
+        s, rep = dry.scrambleOutcomes(t, positions, rng, f"speed-carry outcomes {nm}")
+        scr.append(s)
+        reports[nm] = rep
+    return (scr[0], scr[1], scr[2]), reports
+
+
 def stage2() -> None:
-    lock = requireLocked()
+    isDry = dry.isDryRun()
+    lock = dry.DRY_LOCK if isDry else requireLocked()
     rng = np.random.default_rng(SEED)
     ft = featureTable()
     pooled = pooledAttemptVar(ft)
-    counts = routeCounts(verticalRoutes(withValues=False))
+    v = verticalRoutes(withValues=False)
+    counts = routeCounts(v)
     prim = population(ft, counts)
-    requireHash(lock, "carry_idset_sha256", idsetSha(prim["nfl_id"].to_list()))
-    outAll, outRookie, outDep = routeOutcomes(), routeOutcomes(rookieOnly=True), deploymentAdjustedOutcomes()
+    if not isDry:
+        requireHash(lock, "carry_idset_sha256", idsetSha(prim["nfl_id"].to_list()))
+    (outAll, outRookie, outDep), scramble = gameOutcomes(isDry, v)
     ftL = ft.with_columns(pl.col("pick").log().alias("log_pick"), (~pl.col("drafted")).cast(pl.Float64).alias("undrafted"))
     primL = population(ftL, counts)
     res: dict[str, Any] = {"primary": runOne(prim, outAll, pooled, rng)}
@@ -519,8 +539,14 @@ def stage2() -> None:
     payload = {"question": "Speed Carry (test #11) Stage 2, locked run", "method": __doc__, "seed": SEED,
                "nboot": NBOOT, "wording_rows": WORDING, "carry_idset_sha256": lock["carry_idset_sha256"],
                "code_commit": lock["code_commit"], "results": res}
+    if isDry:
+        payload["question"] = "Speed Carry (test #11) SHUFFLED-OUTCOME DRY RUN; noise by construction, not a result"
+        payload["dry_run"] = {"seed": dry.DRYRUN_SEED, "derangement_reports": scramble}
     print("wording:", res["wording"]["raw_row"], "->", res["wording"]["final_row"])
-    print("wrote", writeResults("speed-carry", r6(payload)).name)
+    if isDry:
+        print("wrote", dry.dryWrite(dry.outName("speed-carry", True), r6(payload)).name)
+    else:
+        print("wrote", writeResults("speed-carry", r6(payload)).name)
 
 
 def checkGameSide() -> None:
