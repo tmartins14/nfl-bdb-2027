@@ -65,7 +65,7 @@ The cards show C, so "describes the player" needs C to repeat, and needs that re
 - **If the clip-start interval excludes 0:** add "The flags partly track how his Combine clip started (ρ X [lo, hi])", whichever wording above applies.
 - **Note on power:** at about 35 players, an interval clearing 0 needs a reliability of about 0.5. Say that next to the result, whichever way it lands.
 
-## Draft rule for Q-E2: does vertical-route speed go with production? (2026-11-20; DRAFT v2 after critic + scout, not approved, nothing run)
+## Rule for Q-E2: does vertical-route speed go with production? (2026-11-20; v2 after critic + scout; approved by Tyler 2026-11-20 to run Step 1 gates; stopped at the gates, see What was done)
 
 The judge's top-ranked gain (`writeup/final/judge.md`): the #11 outcome is a movement trait, and nothing yet links it to a football result. Post-lock and exploratory. It sits **outside** the BH family (m stays 11) and is disclosed as an added look. **Nothing below has been computed, and no production number has been joined to a speed number.**
 
@@ -174,6 +174,33 @@ The judge's top-ranked gain (`writeup/final/judge.md`): the #11 outcome is a mov
 - **Coaching PDF:** `notebooks/coaching_packet.py` → `results/coaching-packet.pdf`, using coach versions of the figures (`COACH_FIGS=1`).
 - **Public notebook:** `notebooks/build_public_notebook.py` → `writeup/final/the-pacer-technical.ipynb`.
 - The viz agent for F1 and F5 hit the usage limit, so the orchestrator built `film_card.py` itself.
+
+### 2026-11-20 — Q-E2 Step 1 gates (`notebooks/qe2_gates.py` → `results/qe2-gates.json`)
+Run by the design-statistician, outcome-blind: no speed quantity was joined to a real production number.
+
+**Reliability, odd vs even weeks (n 76):**
+
+| Outcome | Reliability | Gate (0.3) |
+|---|---|---|
+| vYPRR (primary) | 0.27 [−0.17, 0.62] | fails |
+| Vertical target rate | 0.45 [0.11, 0.68] | passes |
+| Yards per vertical target | 0.19 [−0.45, 0.55] | fails |
+
+**The rule's decision: "not run: vYPRR is too noisy to test".**
+
+**The power trigger also fired.** P(lower > 0 at r 0.3) was:
+- 0.19 for the primary;
+- 0.21 for E2b;
+- 0.36 for target rate, which was simulated as an extra and isn't in the rule.
+
+No version reaches 0.5. Q-E2 stops here: the "speed is not production" limit stays, and the gate result is disclosed.
+
+**Not done:** target rate was not switched in as the outcome. That would change the outcome after seeing the gate result, which is a forking path.
+
+**Lessons for any future rule:**
+- **The P3 wording would have overclaimed.** Under cross-fitting the estimate is attenuated, so P3 ("below 0.3") would land 57% of the time even at a latent r of 0.3.
+- **Accepted DPIs never reach the route set:** those plays are nullified.
+- **The venv's `bowl` package resolves to the main checkout.** Scripts in this worktree must put the worktree's `src/` first on the path (`PYTHONPATH=<worktree>/src`).
 
 ### 2026-11-20 — Reviews
 - **Judge (ideator, Opus):** 7.05, recorded in `writeup/final/judge.md`.

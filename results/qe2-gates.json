@@ -1,0 +1,580 @@
+{
+  "covariates": {
+    "design_columns_full": 11,
+    "dropback_definition": "REG, not nullified, play-level pass_result in C/I/IN/S/R; yards = pre_penalty_yards_gained; offence = possession_team; his targeted dropbacks (any route) removed; weights = his #11 vertical routes per (team_abbr, season)",
+    "missing_counts_before_fill": {
+      "cbar": 0,
+      "combine_position": 0,
+      "draft_year": 0,
+      "log_pick": 0,
+      "ngs_athleticism_score": 0,
+      "share_CORNER": 0,
+      "share_GO": 0,
+      "share_POST": 0,
+      "team_ypd_ex_own": 0
+    },
+    "ngs_fill": "position mean of the analysed players, with an ngs_missing flag"
+  },
+  "decision": {
+    "p_lower95_gt0_at_r0p3": 0.193,
+    "power_trigger_lt_0p5": true,
+    "primary_decision": "not run: vYPRR is too noisy to test",
+    "reliability_passes": {
+      "tgt_rate": true,
+      "vyprr": false,
+      "ypt": false
+    },
+    "too_noisy_to_test": [
+      "vyprr",
+      "ypt"
+    ]
+  },
+  "disclosure": {
+    "outside_bh_family": "m stays 11",
+    "reused_data": [
+      "#11 (Speed Carry) route set, population and route-z outcome (results/speed-carry.json)",
+      "VSP (Phase C): Combine forty vs separation on the same vertical routes",
+      "target-rate week-to-week reliability profiled game-only (results/viability-game.json)"
+    ]
+  },
+  "gate": 0.3,
+  "hard_rule": "no speed quantity joined to a real production outcome; real production used only for its own reliability and distribution; speed side meets simulated outcomes only",
+  "label": "post-lock, exploratory; outcome-blind gates",
+  "method": "Q-E2 Step 1 (gates only): outcome reliability, covariates and an outcome-blind power simulation. POST-LOCK, EXPLORATORY.\n\nImplements Step 1 of \"Rule for Q-E2\" in docs/task-history/2026-11-20-phase-e-build.md (approved by Tyler 2026-11-20).\nNothing here joins a speed quantity (game peak speed, the #11 outcome, Combine speed) to a REAL production number.\n\nOUTCOME-BLIND DESIGN\n- The production side (rec_yards, targets) is built from route KEYS only (speed_carry_stage2.verticalRoutes(withValues=False)),\n  and is used only for its own half-week reliability and its own distribution.\n- The speed side (#11 route z, Combine forty top speed) is built separately and only ever meets SIMULATED outcomes.\n- The real production numbers enter the simulation only as (a) a pooled, player-anonymous pool of within-player-centred\n  per-route yards (the noise distribution), and (b) one scalar, the measured half-week reliability.\n- The game-only-adjusted reliability (used to calibrate the simulation) adjusts for position FE, route shares and team passing\n  only: no Combine measurement, no pick and no class, so no Combine feature touches a real outcome.\n\nPOPULATION: the 79 WR/TE of #11 (speed_carry_stage2.population; prereg_lock.readLock + requireHash on carry_idset_sha256;\nrequireLocked is deliberately NOT called). Route set: the #11 pinned vertical routes (GO/POST/CORNER/WHEEL, REG, not nullified,\ntracked >= 2 s, vmax_route defined).\n\nOUTCOMES (per player, equal weight)\n- vYPRR = sum(rec_yards) / vertical routes. rec_yards null -> 0 (incompletions, INT, sacks, untargeted). Negatives kept.\n- vertical target rate = targets / vertical routes.\n- yards per vertical target = sum(rec_yards) / targets (players with >= 1 target in each half for its reliability).\n- DPI: an ACCEPTED defensive pass interference is coded play_nullified_by_penalty = 'Y' in player_play, so those routes are\n  already outside the #11 route set (they drop out rather than count 0). Their count is reported, as are declined-DPI\n  completions that stay in with their catch yards.\n- Half-week reliability: odd vs even week, players with >= MIN_HALF_ROUTES routes in each half; Pearson r of the halves,\n  Spearman-Brown, 95% percentile player bootstrap (NBOOT, SEED). Gate: SB >= GATE.\n\nCOVARIATES (E2a/E2b design): position FE, class FE, log pick (undrafted = 260) + undrafted flag, NGS athleticism score\n(missing filled with the position mean of the analysed players, plus a missing flag), route shares GO/POST/CORNER (WHEEL is the\nreference; the four sum to 1), and route-weighted team-season pass yards per dropback excluding his own targets.\n- Dropback (recorded choice): a REG, non-nullified play whose play-level pass_result is C, I, IN, S or R (complete, incomplete,\n  interception, sack, scramble). Yards: pre_penalty_yards_gained (so penalty yards never count, matching the outcome's DPI rule).\n- Offence: possession_team. Excluding his own: every dropback on which he was the target (any route) leaves both numerator and\n  denominator of his team-season. Route-weighted: weights are his #11 vertical routes per (team_abbr, season).\n- player_play holds plays with at least one Combine-tracked player, so team totals are over those plays (~all, not every play).\n\nSIMULATION (outcome-blind; the X side is real, outcomes are simulated)\n- Latent speed trait T: regression calibration on his real all-route #11 mean xbar: prior mean F b, between-player variance\n  tau2 = residual variance of xbar on F minus mean error variance (pooled within-player route-z variance / n). T | xbar is drawn\n  per replicate. The real odd-week and even-week #11 means are the estimator's X (never re-simulated).\n- Latent production P = s (r zT_perp + sqrt(1 - r^2) u), zT_perp = T residualised on F and standardised: r is the latent PARTIAL\n  correlation with the speed trait. E2b uses the latent Combine capacity C (speed_carry_sim regression calibration) instead.\n- Observed half vYPRR = P + mean of n_half draws from the real pooled route-yard noise pool. s^2 is set (calibrateSignalVar,\n  1,000-replicate pilot) so the MEAN simulated half-week correlation equals the measured one (the LOWER of raw and\n  game-only-adjusted, i.e. conservative). E2a_primary_at_raw_reliability repeats the primary at the raw value (optimistic).\n- INFO_E2a_target_rate (not in the rule, decides nothing): E2a with vertical target rate, noise from the pooled target indicator.\n- Estimators: E2a = mean of partial r(odd #11, even vYPRR | F) and partial r(even #11, odd vYPRR | F); E2b = partial\n  r(Combine forty top speed, full vYPRR | F); WR-only = E2a on WRs (no position FE). 95% percentile player bootstrap; every draw\n  refits F. Rows: P1 lower > 0; P2 covers 0, upper >= 0.3; P3 covers 0, upper < 0.3; P4 upper < 0.\n- Not simulated: the window coupling the cross-fit removes (no coupling exists in the simulated data), the untargeted-speed and\n  same-route sensitivities, and the decomposition outcomes.\nRun: TMPDIR=<cache dir> BDB_DATA_DIR=<raw dir> python notebooks/qe2_gates.py  ->  results/qe2-gates.json\n",
+  "nboot_reliability": 2000,
+  "nboot_sim": 2000,
+  "nsim": 1000,
+  "population": {
+    "by_position": {
+      "TE": 21,
+      "WR": 58
+    },
+    "idset_hash_checked": "carry_idset_sha256 (prereg_lock.requireHash; requireLocked not called)",
+    "n": 79,
+    "n_with_ge3_routes_each_half": 76
+  },
+  "question": "Q-E2 Step 1 gates: outcome reliability, covariates, outcome-blind power of E2a (primary), E2b and WR-only.",
+  "reliability": {
+    "distribution": {
+      "players_with_ge1_target_each_half": 68,
+      "targets_per_player_median": 9.0,
+      "tgt_rate_full_mean": 0.100751,
+      "vyprr_full_mean": 1.029665,
+      "vyprr_full_sd": 0.70559
+    },
+    "min_routes_per_half": 3,
+    "tgt_rate": {
+      "ci95_SB": [
+        0.114154,
+        0.681555
+      ],
+      "n_boot_used": 2000,
+      "n_players": 76,
+      "r_half": 0.290516,
+      "reliability_SB": 0.450232
+    },
+    "tgt_rate_game_only_adjusted": {
+      "adjusted_for": "position FE, route shares GO/POST/CORNER, team pass yards per dropback ex own (no Combine measurement)",
+      "ci95_SB": [
+        0.096518,
+        0.684508
+      ],
+      "n_boot_used": 2000,
+      "n_players": 76,
+      "note": "residualised once on the full sample; bootstrap resamples the residuals",
+      "r_half": 0.290557,
+      "reliability_SB": 0.450282
+    },
+    "vyprr": {
+      "ci95_SB": [
+        -0.169734,
+        0.623675
+      ],
+      "n_boot_used": 2000,
+      "n_players": 76,
+      "r_half": 0.157534,
+      "reliability_SB": 0.272189
+    },
+    "vyprr_game_only_adjusted": {
+      "adjusted_for": "position FE, route shares GO/POST/CORNER, team pass yards per dropback ex own (no Combine measurement)",
+      "ci95_SB": [
+        -0.421027,
+        0.573957
+      ],
+      "n_boot_used": 2000,
+      "n_players": 76,
+      "note": "residualised once on the full sample; bootstrap resamples the residuals",
+      "r_half": 0.096465,
+      "reliability_SB": 0.175956
+    },
+    "ypt": {
+      "ci95_SB": [
+        -0.44826,
+        0.547214
+      ],
+      "min_targets_per_half": 1,
+      "n_boot_used": 2000,
+      "n_players": 68,
+      "r_half": 0.102813,
+      "reliability_SB": 0.186456
+    }
+  },
+  "route_set_and_dpi": {
+    "dpi_accepted_in_route_set": 0,
+    "dpi_accepted_nullified_plays_with_one_of_the_79_on_field_any_route": 0,
+    "dpi_accepted_vertical_routes_excluded": "not identifiable: nullified plays carry no route_ran in player_play",
+    "dpi_declined_routes_kept_with_catch_yards": 14,
+    "dropback_plays_total": 54447,
+    "n_routes_production_side": 10908,
+    "n_routes_speed_side": 10908,
+    "negative_rec_yards_routes": 1,
+    "rec_yards_on_untargeted_routes_kept": 1,
+    "team_ypd_cells_missing": 0
+  },
+  "seed": 20261118,
+  "simulation": {
+    "E2a_WR_only": {
+      "by_position": {
+        "WR": 56
+      },
+      "by_r": {
+        "r=0.0": {
+          "ci95_halfwidth": 0.2278,
+          "coverage_of_expected_estimate": 0.962,
+          "coverage_of_latent_r": 0.957,
+          "mean_r_hat": 0.00893,
+          "p_lower95_gt0": 0.028,
+          "p_rows": {
+            "P1": 0.028,
+            "P2": 0.273,
+            "P3": 0.684,
+            "P4": 0.015
+          },
+          "p_upper95_lt0": 0.015,
+          "sd_r_hat": 0.115975,
+          "simulated_SB_mean": 0.16798,
+          "simulated_half_reliability_mean": 0.091691
+        },
+        "r=0.15": {
+          "ci95_halfwidth": 0.225681,
+          "coverage_of_expected_estimate": 0.952,
+          "coverage_of_latent_r": 0.897,
+          "mean_r_hat": 0.053858,
+          "p_lower95_gt0": 0.077,
+          "p_rows": {
+            "P1": 0.077,
+            "P2": 0.347,
+            "P3": 0.573,
+            "P4": 0.003
+          },
+          "p_upper95_lt0": 0.003,
+          "sd_r_hat": 0.11592,
+          "simulated_SB_mean": 0.171335,
+          "simulated_half_reliability_mean": 0.093694
+        },
+        "r=0.3": {
+          "ci95_halfwidth": 0.225648,
+          "coverage_of_expected_estimate": 0.94,
+          "coverage_of_latent_r": 0.579,
+          "mean_r_hat": 0.089716,
+          "p_lower95_gt0": 0.136,
+          "p_rows": {
+            "P1": 0.136,
+            "P2": 0.443,
+            "P3": 0.417,
+            "P4": 0.004
+          },
+          "p_upper95_lt0": 0.004,
+          "sd_r_hat": 0.120794,
+          "simulated_SB_mean": 0.167522,
+          "simulated_half_reliability_mean": 0.091419
+        },
+        "r=0.45": {
+          "ci95_halfwidth": 0.220667,
+          "coverage_of_expected_estimate": 0.949,
+          "coverage_of_latent_r": 0.192,
+          "mean_r_hat": 0.134706,
+          "p_lower95_gt0": 0.25,
+          "p_rows": {
+            "P1": 0.25,
+            "P2": 0.486,
+            "P3": 0.264,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.115807,
+          "simulated_SB_mean": 0.164298,
+          "simulated_half_reliability_mean": 0.089501
+        }
+      },
+      "design_columns": 10,
+      "n": 56,
+      "noise_pool_var": 33.054182,
+      "residual_df": 46,
+      "signal_var": 0.080994,
+      "signal_var_closed_form": 0.106282,
+      "speed_latent": {
+        "mean_error_var": 0.01226,
+        "mean_lambda": 0.898113,
+        "tau2_resid": 0.094631
+      },
+      "target_half_reliability": 0.096465
+    },
+    "E2a_primary_at_raw_reliability": {
+      "by_position": {
+        "TE": 20,
+        "WR": 56
+      },
+      "by_r": {
+        "r=0.0": {
+          "ci95_halfwidth": 0.188277,
+          "coverage_of_expected_estimate": 0.944,
+          "coverage_of_latent_r": 0.945,
+          "mean_r_hat": 0.000595,
+          "p_lower95_gt0": 0.037,
+          "p_rows": {
+            "P1": 0.037,
+            "P2": 0.105,
+            "P3": 0.84,
+            "P4": 0.018
+          },
+          "p_upper95_lt0": 0.018,
+          "sd_r_hat": 0.101735,
+          "simulated_SB_mean": 0.29099,
+          "simulated_half_reliability_mean": 0.170268
+        },
+        "r=0.15": {
+          "ci95_halfwidth": 0.191094,
+          "coverage_of_expected_estimate": 0.959,
+          "coverage_of_latent_r": 0.863,
+          "mean_r_hat": 0.057531,
+          "p_lower95_gt0": 0.085,
+          "p_rows": {
+            "P1": 0.085,
+            "P2": 0.243,
+            "P3": 0.671,
+            "P4": 0.001
+          },
+          "p_upper95_lt0": 0.001,
+          "sd_r_hat": 0.094845,
+          "simulated_SB_mean": 0.282452,
+          "simulated_half_reliability_mean": 0.16445
+        },
+        "r=0.3": {
+          "ci95_halfwidth": 0.190187,
+          "coverage_of_expected_estimate": 0.949,
+          "coverage_of_latent_r": 0.543,
+          "mean_r_hat": 0.113863,
+          "p_lower95_gt0": 0.258,
+          "p_rows": {
+            "P1": 0.258,
+            "P2": 0.285,
+            "P3": 0.457,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.10061,
+          "simulated_SB_mean": 0.277614,
+          "simulated_half_reliability_mean": 0.16118
+        },
+        "r=0.45": {
+          "ci95_halfwidth": 0.187406,
+          "coverage_of_expected_estimate": 0.937,
+          "coverage_of_latent_r": 0.172,
+          "mean_r_hat": 0.172801,
+          "p_lower95_gt0": 0.482,
+          "p_rows": {
+            "P1": 0.482,
+            "P2": 0.303,
+            "P3": 0.215,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.10023,
+          "simulated_SB_mean": 0.293046,
+          "simulated_half_reliability_mean": 0.171678
+        }
+      },
+      "design_columns": 11,
+      "n": 76,
+      "noise_pool_var": 33.054182,
+      "residual_df": 65,
+      "signal_var": 0.20949,
+      "signal_var_closed_form": 0.227312,
+      "speed_latent": {
+        "mean_error_var": 0.015172,
+        "mean_lambda": 0.857203,
+        "tau2_resid": 0.076881
+      },
+      "target_half_reliability": 0.157534
+    },
+    "E2a_primary_crossfit": {
+      "by_position": {
+        "TE": 20,
+        "WR": 56
+      },
+      "by_r": {
+        "r=0.0": {
+          "ci95_halfwidth": 0.187862,
+          "coverage_of_expected_estimate": 0.948,
+          "coverage_of_latent_r": 0.948,
+          "mean_r_hat": 0.0094,
+          "p_lower95_gt0": 0.032,
+          "p_rows": {
+            "P1": 0.032,
+            "P2": 0.107,
+            "P3": 0.841,
+            "P4": 0.02
+          },
+          "p_upper95_lt0": 0.02,
+          "sd_r_hat": 0.096941,
+          "simulated_SB_mean": 0.202944,
+          "simulated_half_reliability_mean": 0.112931
+        },
+        "r=0.15": {
+          "ci95_halfwidth": 0.186699,
+          "coverage_of_expected_estimate": 0.936,
+          "coverage_of_latent_r": 0.838,
+          "mean_r_hat": 0.05034,
+          "p_lower95_gt0": 0.091,
+          "p_rows": {
+            "P1": 0.091,
+            "P2": 0.181,
+            "P3": 0.72,
+            "P4": 0.008
+          },
+          "p_upper95_lt0": 0.008,
+          "sd_r_hat": 0.099888,
+          "simulated_SB_mean": 0.183566,
+          "simulated_half_reliability_mean": 0.101059
+        },
+        "r=0.3": {
+          "ci95_halfwidth": 0.187089,
+          "coverage_of_expected_estimate": 0.944,
+          "coverage_of_latent_r": 0.424,
+          "mean_r_hat": 0.09021,
+          "p_lower95_gt0": 0.193,
+          "p_rows": {
+            "P1": 0.193,
+            "P2": 0.235,
+            "P3": 0.57,
+            "P4": 0.002
+          },
+          "p_upper95_lt0": 0.002,
+          "sd_r_hat": 0.101672,
+          "simulated_SB_mean": 0.182476,
+          "simulated_half_reliability_mean": 0.100398
+        },
+        "r=0.45": {
+          "ci95_halfwidth": 0.185355,
+          "coverage_of_expected_estimate": 0.939,
+          "coverage_of_latent_r": 0.092,
+          "mean_r_hat": 0.1406,
+          "p_lower95_gt0": 0.365,
+          "p_rows": {
+            "P1": 0.365,
+            "P2": 0.288,
+            "P3": 0.347,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.09841,
+          "simulated_SB_mean": 0.199551,
+          "simulated_half_reliability_mean": 0.110834
+        }
+      },
+      "design_columns": 11,
+      "n": 76,
+      "noise_pool_var": 33.054182,
+      "residual_df": 65,
+      "signal_var": 0.122146,
+      "signal_var_closed_form": 0.129775,
+      "speed_latent": {
+        "mean_error_var": 0.015172,
+        "mean_lambda": 0.857203,
+        "tau2_resid": 0.076881
+      },
+      "target_half_reliability": 0.096465
+    },
+    "E2b_combine_speed": {
+      "by_position": {
+        "TE": 20,
+        "WR": 56
+      },
+      "by_r": {
+        "r=0.0": {
+          "ci95_halfwidth": 0.234366,
+          "coverage_of_expected_estimate": 0.969,
+          "coverage_of_latent_r": 0.968,
+          "mean_r_hat": 0.00639,
+          "p_lower95_gt0": 0.016,
+          "p_rows": {
+            "E2b_not_shown": 0.984,
+            "E2b_relates": 0.016
+          },
+          "p_upper95_lt0": 0.016,
+          "sd_r_hat": 0.112809,
+          "simulated_SB_mean": 0.188483,
+          "simulated_half_reliability_mean": 0.104047
+        },
+        "r=0.15": {
+          "ci95_halfwidth": 0.229747,
+          "coverage_of_expected_estimate": 0.948,
+          "coverage_of_latent_r": 0.89,
+          "mean_r_hat": 0.064087,
+          "p_lower95_gt0": 0.071,
+          "p_rows": {
+            "E2b_not_shown": 0.929,
+            "E2b_relates": 0.071
+          },
+          "p_upper95_lt0": 0.004,
+          "sd_r_hat": 0.114812,
+          "simulated_SB_mean": 0.184542,
+          "simulated_half_reliability_mean": 0.10165
+        },
+        "r=0.3": {
+          "ci95_halfwidth": 0.231501,
+          "coverage_of_expected_estimate": 0.938,
+          "coverage_of_latent_r": 0.737,
+          "mean_r_hat": 0.137393,
+          "p_lower95_gt0": 0.208,
+          "p_rows": {
+            "E2b_not_shown": 0.792,
+            "E2b_relates": 0.208
+          },
+          "p_upper95_lt0": 0.001,
+          "sd_r_hat": 0.118807,
+          "simulated_SB_mean": 0.183616,
+          "simulated_half_reliability_mean": 0.101089
+        },
+        "r=0.45": {
+          "ci95_halfwidth": 0.226504,
+          "coverage_of_expected_estimate": 0.947,
+          "coverage_of_latent_r": 0.441,
+          "mean_r_hat": 0.20835,
+          "p_lower95_gt0": 0.416,
+          "p_rows": {
+            "E2b_not_shown": 0.584,
+            "E2b_relates": 0.416
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.112712,
+          "simulated_SB_mean": 0.196024,
+          "simulated_half_reliability_mean": 0.108662
+        }
+      },
+      "design_columns": 11,
+      "n": 76,
+      "noise_pool_var": 33.054182,
+      "residual_df": 65,
+      "signal_var": 0.122146,
+      "signal_var_closed_form": 0.129775,
+      "target_half_reliability": 0.096465
+    },
+    "INFO_E2a_target_rate": {
+      "by_position": {
+        "TE": 20,
+        "WR": 56
+      },
+      "by_r": {
+        "r=0.0": {
+          "ci95_halfwidth": 0.197338,
+          "coverage_of_expected_estimate": 0.948,
+          "coverage_of_latent_r": 0.946,
+          "mean_r_hat": 0.002417,
+          "p_lower95_gt0": 0.035,
+          "p_rows": {
+            "P1": 0.035,
+            "P2": 0.133,
+            "P3": 0.813,
+            "P4": 0.019
+          },
+          "p_upper95_lt0": 0.019,
+          "sd_r_hat": 0.099472,
+          "simulated_SB_mean": 0.451451,
+          "simulated_half_reliability_mean": 0.291531
+        },
+        "r=0.15": {
+          "ci95_halfwidth": 0.195003,
+          "coverage_of_expected_estimate": 0.945,
+          "coverage_of_latent_r": 0.904,
+          "mean_r_hat": 0.079835,
+          "p_lower95_gt0": 0.136,
+          "p_rows": {
+            "P1": 0.136,
+            "P2": 0.279,
+            "P3": 0.582,
+            "P4": 0.003
+          },
+          "p_upper95_lt0": 0.003,
+          "sd_r_hat": 0.099601,
+          "simulated_SB_mean": 0.443932,
+          "simulated_half_reliability_mean": 0.285291
+        },
+        "r=0.3": {
+          "ci95_halfwidth": 0.192684,
+          "coverage_of_expected_estimate": 0.943,
+          "coverage_of_latent_r": 0.691,
+          "mean_r_hat": 0.154289,
+          "p_lower95_gt0": 0.364,
+          "p_rows": {
+            "P1": 0.364,
+            "P2": 0.327,
+            "P3": 0.309,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.099313,
+          "simulated_SB_mean": 0.45415,
+          "simulated_half_reliability_mean": 0.293787
+        },
+        "r=0.45": {
+          "ci95_halfwidth": 0.192238,
+          "coverage_of_expected_estimate": 0.944,
+          "coverage_of_latent_r": 0.336,
+          "mean_r_hat": 0.21823,
+          "p_lower95_gt0": 0.591,
+          "p_rows": {
+            "P1": 0.591,
+            "P2": 0.311,
+            "P3": 0.098,
+            "P4": 0.0
+          },
+          "p_upper95_lt0": 0.0,
+          "sd_r_hat": 0.096664,
+          "simulated_SB_mean": 0.445335,
+          "simulated_half_reliability_mean": 0.286451
+        }
+      },
+      "design_columns": 11,
+      "n": 76,
+      "noise_pool_var": 0.093219,
+      "residual_df": 65,
+      "signal_var": 0.00136,
+      "signal_var_closed_form": 0.001404,
+      "speed_latent": {
+        "mean_error_var": 0.015172,
+        "mean_lambda": 0.857203,
+        "tau2_resid": 0.076881
+      },
+      "status": "informational for Tyler's decision; not part of the approved rule, decides nothing",
+      "target_half_reliability": 0.290516
+    }
+  },
+  "simulation_calibration": {
+    "chosen_as": "lower of raw and game-only-adjusted vYPRR half-week correlation",
+    "half_reliability_used": 0.096465,
+    "noise_pool_size": 10908,
+    "pooled_within_player_route_z_var": 0.910068
+  },
+  "wording_rows_E2a": {
+    "P1": "lower95 > 0",
+    "P2": "interval covers 0, upper95 >= 0.3",
+    "P3": "interval covers 0, upper95 < 0.3",
+    "P4": "upper95 < 0"
+  },
+  "wording_rows_E2b": {
+    "E2b_not_shown": "otherwise",
+    "E2b_relates": "lower95 > 0"
+  }
+}

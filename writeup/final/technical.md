@@ -217,7 +217,7 @@ print(json.dumps(numbers["hero"], indent=1)[:800])
 - **TE sample.** There are 21 TEs. Nothing is claimed for them separately.
 - **No out-of-time test.** There is no 2026 game data. A leave-one-season-out check would be post-lock and exploratory, and was not run.
 - **Meter stability.** It is not established at 35 players.
-- **Speed is not production.** Peak speed is not linked to separation, catches or yards.
+- **Speed is not production.** Peak speed is not linked to separation, catches or yards. A pre-written check (Q-E2) stopped at its gates: yards per vertical route run repeats too little between odd and even weeks to test (reliability 0.27 [−0.17, 0.62], gate 0.3; `results/qe2-gates.json`), and no version had even odds of a clear answer at 76 players.
 - **The band.** It's ±1 yd/s in every part of the route, while the typical finish loss is much larger than the release loss, so finish cells leave the band more easily.
 - **Value to clubs.** The card's value is argued, not measured.
 
