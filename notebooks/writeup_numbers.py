@@ -44,6 +44,14 @@ def runwayMargins(game: np.ndarray, ghost: np.ndarray, tForward: float | None, d
             "yards_margin": yThrow - float(dc[iTop]), "yards_margin_allow": yThrow - float(dc[iAllow])}
 
 
+def histogram01s(x: np.ndarray) -> dict[str, Any]:
+    """Counts in 0.1 s bins [lo, lo+0.1), lo in tenths of a second (bin_lo_s = tenths / 10)."""
+    k = np.floor(np.round(np.asarray(x) * 10, 6)).astype(int)
+    lo = int(k.min())
+    cnt = np.bincount(k - lo, minlength=int(k.max()) - lo + 1)
+    return {"bin_lo_s": [round((lo + i) / 10, 1) for i in range(len(cnt))], "count": [int(c) for c in cnt]}
+
+
 def histogram1yd(x: np.ndarray) -> dict[str, Any]:
     """Counts in 1-yd bins [lo, lo+1)."""
     lo = int(np.floor(np.min(x)))
@@ -171,6 +179,9 @@ def run() -> None:
         "yards_margin_negative_count": int((ym < 0).sum()), "yards_margin_allow_negative_count": int((ya < 0).sum()),
         "yards_margin_negative_count_among_time_negative": int(sum(1 for m, t in zip(M, tm, strict=True) if np.isfinite(t) and t < 0 and m["yards_margin"] < 0)),
         "yards_margin_percentiles_5_25_50_75_95": q(ym), "time_margin_percentiles_s_5_25_50_75_95": q(tm[np.isfinite(tm)]),
+        "time_hist": {"quantity": "t_forward - (ghost time to 95% of peak + STANCE_ALLOW_S), seconds; negative = the excuse's test",
+                      "n_with_throw": int(thrown.sum()), "negative_all_throws": int(negTime.sum()),
+                      "negative_excluding_no_pass_first": int((negTime & notNoPass).sum()), **histogram01s(tm[np.isfinite(tm)])},
         "yards_margin_histogram_1yd": histogram1yd(ym), "yards_margin_allow_histogram_1yd": histogram1yd(ya),
         "definition": "yards run by the game trace at pass_forward minus the yards his mean Combine forty needs to reach 95% of its peak; the excuse itself is the time test t_forward < ghost time-to-top + 0.3 s"}
 

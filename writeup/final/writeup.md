@@ -1,6 +1,6 @@
 # The Pacer: Combine Speed That Carries to Sunday, and a Film Card That Shows Where
 
-![A real rookie vertical route, his Combine forty running beside him as the pacer, the meter filling in phase by phase.](figs/f1_hero.gif)
+![A real rookie vertical route, his Combine forty running beside him as the pacer, the meter filling in phase by phase.](../../results/figures/f1_hero.gif)
 
 **Figure 1.** One real rep, picked by a fixed rule. The blue dot is the receiver. The hollow ring is **the pacer**: his own Combine forty, slowed by what a typical receiver at his position gives up on a route in that part of the route, and run along his actual path. The three boxes fill in as each part of the route ends.
 
@@ -17,6 +17,8 @@ We used every regular-season vertical route from 2023–25 by the 79 receivers a
 
 **On 7,803 of the 10,908 (71.5%), the ball was out first** (Figure 2). On most verticals, top speed isn't what the play asks for. A film review that grades a rookie's speed on every go route would mostly be grading the quarterback's clock. That's why the film card below skips those reps before it shows a coach anything.
 
+![Histogram of vertical routes by when the throw came relative to his Combine runway](../../results/figures/f2_runway.png)
+
 **Figure 2.** Yards run when the ball came out, minus the yards his Combine forty needed to reach top speed, for every vertical route. Left of zero, the ball beat the runway.
 
 ## 2. When the ball waits, Combine speed carries
@@ -27,6 +29,8 @@ Before joining any Combine number to a game number, we wrote down the test, the 
 - **Game side:** his peak speed on vertical routes, from the snap to the ball's arrival. It's stable across weeks (0.84).
 
 **Result:** within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**. Allowing for measurement noise on both sides, it's 0.47 (0.27 to 0.64). The verdict we had written in advance: *it carries, at least 0.24; how strongly is not settled.* All five robustness checks give the same verdict (0.32 to 0.46): drafted players only, rookie season only, single-attempt players added, controlling for deployment, and beyond the stopwatch.
+
+![Scatter of Combine top speed against vertical-route peak speed, 79 players](../../results/figures/f3_when_the_ball_waits.png)
 
 **Figure 3.** Each receiver's Combine top speed against his vertical-route peak, both measured against his position group.
 
@@ -39,6 +43,8 @@ Before joining any Combine number to a game number, we wrote down the test, the 
 - the NGS athleticism score: 0.01.
 
 Tracked top speed still adds 0.32 (0.07 to 0.52) after the stopwatch, pick and NGS are all taken out. Draft position prices routes, hands and production, and nobody expects it to predict top speed. But neither it nor the athleticism score tracks the one thing a vertical route asks for. If a team is buying a deep threat, it should read the top speed in the tracking clip, not the time. The gap between 0.42 and 0.30 is not itself settled at 79 players. We say so rather than lean on it.
+
+![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
 **Figure 4.** What carries to vertical-route peak speed. Each row is a correlation with its 95% range. Filled marks were pre-registered; hollow marks were added after the lock for context.
 
@@ -63,27 +69,41 @@ If Combine speed shows up on the routes that let it, a coach can use a rookie's 
 
 That leaves 1,349 of the 10,908. A typical player-week yields two cards. Each card carries one "Watch:" question, never a grade.
 
+![A Monday page of film cards for one rookie week](../../results/figures/f5_monday_page.png)
+
 **Figure 5.** A Monday page: one rookie's week, every scored rep as a card, and the excused reps listed by reason.
 
-## 4. Does the meter describe the player?
+## 4. Does the meter describe the player? Not yet.
 
-A card is worth a coach's time only if it points at something that is still there next week. The judge of our own mock asked the right question. Our earlier repeatability check compared each player against his own fixed Combine curve, so any error in that curve would repeat automatically.
+A card is worth a coach's time only if it points at something that is still there next week. Our first check compared each player against his own fixed Combine curve, so any error in that curve would repeat automatically and look like a trait.
 
 **So before running anything, we wrote a stricter rule.**
-- Score each rep against the room with no Combine curve at all: game-only.
-- Score it again the way the card does.
+- Score every rep a second way, against the room only, with no Combine curve at all.
 - Split each player's weeks into odd and even.
-- Call the meter a description of the player only if both versions repeat (reliability at least 0.3 with the low end of its range above zero).
+- Call the meter a description of the player only if both versions repeat: stability of at least 0.3, with the low end of its range above zero.
 
-{{QE1_RESULT}}
+**The result:**
+- the room-only version repeats at 0.60 (range 0.02 to 0.81);
+- the card's version repeats at 0.62 (range −0.06 to 0.82);
+- 35 players have enough reps in both halves.
 
-{{QE1_CLIPSTART}}
+The card's version misses the bar, so by our own rule **the meter is a review aid, not a diagnosis**. It points a coach at tape; it doesn't tell him who the player is. Two things in its favour:
+- **The Combine curve isn't doing the work.** The two versions differ by 0.02.
+- **The clip start doesn't drive it.** Our old locked flags did track how fast each Combine clip started (0.25, range 0.01 to 0.47). The meter doesn't (0.09, range −0.15 to 0.32).
 
-**Figure 6.** {{QE1_FIG_CAPTION}}
+At 35 players, clearing the bar would take stability near 0.5 with a tight range. One more season of rookies would settle it.
+
+![Week-to-week stability of the meter for three scoring versions against the pre-set bar](../../results/figures/f6_stability.png)
+
+**Figure 6.** Week-to-week stability of the meter, odd weeks against even, for the room-only score and the card's score, with 95% ranges. The dashed line is the bar we set in advance.
 
 ## 5. One rookie, chosen by rule
 
-{{STRIP_TEXT}}
+The player in Figures 1, 5 and 7 was picked by rule, not by eye: of the 52 rookie receivers, he had the most vertical reps that survived the excuses (38 in his rookie year). Over two seasons, 72 of his vertical reps were scored and 287 were skipped. He was behind pace in 21% of scored phases, most often in the finish.
+
+Read the strip as a review log, not a label. Runs of orange tell a coach which weeks to pull up together. The previous section is why we don't call it "who he is".
+
+![One rookie receiver review log by week](../../results/figures/f7_season_strip.png)
 
 **Figure 7.** One rookie's verticals by week. Each column is a week, each stack one scored rep (release, stem, finish), with excused reps as ticks along the baseline.
 

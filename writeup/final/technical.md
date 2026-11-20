@@ -1,0 +1,231 @@
+# The Pacer: technical packet
+
+*Companion notebook to the Kaggle Writeup "The Pacer". It is for a club's analytics staff: how every number was made, what was fixed in advance, what came after, and what the data can't support.*
+
+**How to read the labels.** Every result is tagged one of two ways:
+- **Pre-registered:** fixed before any Combine measure was joined to a game outcome, and run once under a code lock.
+- **Post-lock, exploratory:** computed after the lock. It describes; it doesn't confirm.
+
+Every number in this notebook is read from a `results/*.json` file written by a script in the repository. The cells below load those files; the scripts that write them are named in each section.
+
+```python
+import json
+from pathlib import Path
+R = Path("results")
+J = lambda name: json.loads((R / name).read_text())
+carry, meter, queue = J("speed-carry.json"), J("film-meter.json"), J("film-queue.json")
+validity, numbers, bh = J("queue-validity.json"), J("writeup-numbers.json"), J("bh-family.json")
+print("pre-registered code commit:", queue["code_commit"][:7])
+```
+
+## 1. Figure map
+
+| Writeup figure | What it shows | Produced by | Status |
+|---|---|---|---|
+| F1 hero GIF, F5 Monday page | Film card(s) on real reps | `notebooks/film_card.py f1 f5` | Post-lock, exploratory |
+| F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
+| F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
+| F4 comparison | Tracked top speed vs stopwatch, ten split, pick, NGS | `writeup_figures.py f4` | Mixed (marked on the figure) |
+| F6 stability | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
+| F7 season strip | One rookie's meter by week | `writeup_figures.py f7 --player 57130` | Post-lock, exploratory |
+| T1 Wednesday | Meter pattern → film question → drill → lever | Football reasoning, no numbers | — |
+
+## 2. Data and who is in it
+
+- **Data.** NFL Big Data Bowl 2027: 10 Hz Combine tracking (2023–25 classes) and 10 Hz regular-season game tracking (2023–25).
+- **Who is tracked in games.** Game tracking includes only Combine-tracked players. Every player here is in his first three seasons, and most defenders on any play are not tracked.
+- **Who is in the sample.** Combine WR and TE with at least 2 usable forty attempts and at least 10 regular-season vertical routes (GO, POST, CORNER, WHEEL): **79 players** (58 WR, 21 TE). They ran **10,908** vertical routes.
+- **What counts as a route.** The play isn't nullified, the player is tracked at least 2 s after the snap, and the route-window peak is defined.
+- **Paths.** Data is read through `bowl.paths.rawDataDir()`, so the same code runs locally and on Kaggle.
+
+```python
+p = carry["results"]["primary"]
+print("n =", p["n"], p["by_position"])
+```
+
+## 3. The pre-registration
+
+- **Order of work.**
+  1. The test, its population, the outcome, five sensitivities and six pre-written verdicts were committed.
+  2. Outcome-blind power simulations on the real Combine values with simulated outcomes: 2,000 × 2,000 (`results/speed-carry-sim.json`).
+  3. A shuffled-outcome dry run.
+  4. A lock file (`docs/prereg/speed-carry.lock`) pinning code commit `8ebddd1` and the hash of the player-id set.
+- **The lock.** The Stage 2 scripts refuse to run unless `notebooks/` and `src/` match the locked commit byte for byte. Stage 2 ran at `1b9e0a7`, whose code is identical to `8ebddd1`.
+- **What the simulations told us before the data.**
+  - At n = 79, the 95% interval is about ±0.21.
+  - "Carries weakly" (detectable and bounded below 0.3) was unreachable, so it was never a possible claim.
+- **The six verdicts, in plain words.**
+  - Lower end above 0.3: carries.
+  - Lower end between 0 and 0.3, and the corrected upper end at least 0.3: carries, strength not settled.
+  - Detectable but bounded below 0.3: carries weakly.
+  - Two "no detectable carry" variants.
+  - Unexpected sign.
+  - If any of four sensitivities flips the sign, the verdict drops one step.
+
+```python
+print(carry["results"]["wording"])
+```
+
+### Disclosure: this is the eleventh test
+The ten earlier pre-registered tests on these data found nothing. They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family and at m = 12 with the descriptive #12 shown alongside (`notebooks/bh_family.py`). The adjusted p is reported, not required.
+
+```python
+for f in ("primary_family", "alongside_m12"):
+    fam = bh[f]
+    print(f, "m =", fam["m"])
+    for t in fam["tests"]:
+        print(f"  {t['test']:<40} p={t['p']:.3f}  BH={t['bh_adjusted_p']:.3f}")
+```
+
+## 4. Speed Carry (#11), pre-registered
+
+- **Feature:** the mean forty top speed (yd/s) over usable attempts. Reliability as used is 0.95.
+- **Outcome:** the peak speed on each vertical route from the snap to the pass's arrival (snap + 6 s if none). It is z-scored within season × position, then averaged per player. Week-to-week reliability is 0.84.
+- **Estimate:** the partial correlation given position and Combine-class fixed effects, with a 2,000-draw player bootstrap.
+
+```python
+p = carry["results"]["primary"]
+print(f"r = {p['r']:.2f} [{p['r_lo95']:.2f}, {p['r_hi95']:.2f}]  (99.5%: [{p['r_lo995']:.2f}, {p['r_hi995']:.2f}])")
+print(f"disattenuated rho = {p['rho']:.2f} [{p['rho_lo95']:.2f}, {p['rho_hi95']:.2f}]")
+for k, s in carry["results"]["sensitivities"].items():
+    print(f"  {k:<28} n={s['n']:<3} r={s['r']:.2f} [{s['r_lo95']:.2f}, {s['r_hi95']:.2f}]")
+```
+
+**Result.** r = 0.42 [0.24, 0.57], n 79. The pre-written verdict: "carries; at least r = 0.24, strength not resolved". All sensitivities give the same verdict, and no sign flips.
+
+**What this does not say:**
+- An absolute share of Combine speed is not identified.
+- The slope is not interpreted (a slope below 1 is regression to the mean).
+- Nothing is said about separation or production.
+- The descriptive game-to-Combine SD ratio is reported in the JSON but carries no claim.
+
+### Draft pick and NGS
+Under the transfer-estimand exception (`docs/WORKFLOW.md` rule 1), these are reported alongside the result, not partialled out:
+- log pick: r 0.03;
+- NGS athleticism: r 0.01.
+
+The "beyond the stopwatch" sensitivity partials out pick, NGS, the forty time and the ten split: 0.32 [0.07, 0.52]. Its simulated power was 0.19, so it is reported as an interval only.
+
+### Deployment
+The deployment-adjusted sensitivity uses a compact covariate set (route mix, alignment, timing) on LOS-filtered routes.
+- With that set, deployment accounts for **2–5%** of the WR between-player variance.
+- Adding route depth reached raises this to **73–98%**.
+- Depth was excluded in advance as a mediator: speed causes depth by the time the ball arrives (`results/reframe-deployment-check.json`).
+
+Both figures are shown so the reader can judge.
+
+## 5. Comparators, post-lock
+
+Each is run through the same model, fixed effects and bootstrap as the primary:
+- the stopwatch forty alone: r 0.30 [0.11, 0.47];
+- the ten-yard split alone: 0.09 [−0.14, 0.32].
+
+The 0.42 vs 0.30 difference is **not** itself resolved at n 79.
+
+```python
+f = meter["F_forty_alone"]
+for k in ("forty_alone", "ten_split_alone"):
+    print(k, round(f[k]["r"], 2), [round(f[k]["r_lo95"], 2), round(f[k]["r_hi95"], 2)])
+```
+
+## 6. The Combine reference and alignment
+
+- **The reference curve.** Each usable forty attempt is trimmed from the last frame at or under 0.5 yd/s before the first frame at or over 1.0 yd/s. The attempts are averaged on a 0.5-yd distance grid (`film_queue.meanGhost`).
+- **Alignment.** Game reps are aligned to the reference by **distance run since the snap**, not by time.
+- **Clip starts.** Many forty clips start with the player already moving. After trimming, the player-mean clip-start speed has a median of 0.60 yd/s. A virtual standing-start correction would move the reference by about 0.1 yd, below the grid. A matched-start version (both traces zeroed at their first frame at or above 1.0 yd/s) is reported in §9 as C′.
+- **The pacer.** The cards draw **pace**: his forty speed at each distance, plus the median (game − forty) gap for his position in that phase. That is, his forty slowed by what a typical receiver loses there.
+  - Release is 2–10 yd, stem 10 yd to the throw, finish the throw to arrival. Before 2 yd, the release median is used.
+  - Pace is floored at 0.5 yd/s.
+  - The pacer dot's position is drawn for illustration only. Its "yards ahead or behind at arrival" depends on how the first 2 yd are handled (median +0.07 yd under the rule as written, −2.2 yd with no offset before 2 yd), so **no such number is reported anywhere**.
+
+## 7. The runway excuse, post-lock
+
+A rep is excused as "ball out before runway" when the throw comes before the reference's time to 95% of its peak, plus 0.3 s for reacting to the snap.
+
+```python
+q = queue["reps_by_excuse_reason"]; print(q)
+print("runway share:", meter["E_Q4_runway"]["share"])
+```
+
+**7,803 of 10,908 vertical reps (71.5%) are excused this way.** The other excuses (no pass, back-shoulder or timing, play over elsewhere, TE chip) bring the total to 9,559, which leaves 1,349 non-excused reps.
+
+## 8. The locked film queue, and why it was replaced
+
+The pre-registered queue rule tagged non-excused reps by trace shape against the raw reference: late to speed, dropped before the ball, never reached.
+- It tagged **1,343 of 1,349 (99.6%)**, so it does not discriminate.
+- Its cause repeatability (0.80 [0.62, 0.92], odd vs even weeks, n 35) was computed against each player's fixed curve, so any error in that curve repeats automatically.
+- Its share also tracked the clip-start speed: ρ 0.25 [0.01, 0.47], n 76.
+
+It is reported as pre-registered, and the cause tags are not used on the cards.
+
+**The meter** (post-lock) scores each phase as the game − forty gap minus the position × phase median gap. The bins are ±1.0 yd/s, the locked gap threshold, not retuned.
+
+```python
+print(meter["A_meter"]["bin_distribution_by_phase"])
+```
+
+## 9. Q-E1: is the meter stable for the same player? (post-lock; rule written and approved first)
+
+The rule and its revision are in `docs/task-history/2026-11-20-phase-e-build.md`. It was written before running, reviewed by the critic and approved by Tyler.
+
+**Three versions of the meter, on the same cells:**
+- **G, room-only:** the phase's mean game speed against the position × phase median, with no Combine curve.
+- **C:** the card's meter.
+- **C′:** C with matched starts.
+
+**The outcome:** each player's share of release and finish cells that are behind, odd vs even weeks, Spearman-Brown, 95% player bootstrap. Players need at least 5 scored reps in each half.
+
+**Pre-written wording:** "describes the player" only if G and C both reach at least 0.3 with the lower bound above 0.
+
+```python
+v = validity["primary_oddEven_scored_cells_behind_share"]
+print(json.dumps(v, indent=1)[:1500])
+print(validity["wording"]["final_wording"])
+print("clip-start:", validity["clip_start_rho"])
+```
+
+**Result** (n 35):
+- G: 0.60 [0.02, 0.81];
+- C: 0.62 [−0.06, 0.82];
+- C′: 0.63 [−0.19, 0.83];
+- C − G: +0.02 [−0.19, 0.17].
+
+**The coded wording: "The meter is a review aid, not a diagnosis."** The Combine curve isn't what makes the meter repeat (C ≈ G), and the meter doesn't track clip start (ρ 0.09 [−0.15, 0.32], n 76). But at 35 players, the card's version doesn't clear the bar.
+
+**Secondary splits and role stability** are in `results/queue-validity.json`. All their intervals span 0.
+
+## 10. The hero rep and the gallery
+
+The hero rep (F1) is chosen by a rule fixed before rendering:
+1. take the rookie WR with the most non-excused vertical reps;
+2. find the most common league-wide GO meter pattern with at least one cell not on pace;
+3. take his GO rep with that pattern closest to the pattern's median peer scores;
+4. break ties by the earliest week.
+
+The next five picks are rendered in `results/figures/hero_next5.png`. The Monday page (F5) uses the hero's week when it has at least 2 scored reps; his week 4 had fewer, so it shows his rookie week with the most scored reps (2024 week 9).
+
+```python
+print(json.dumps(numbers["hero"], indent=1)[:800])
+```
+
+## 11. Limitations
+
+- **Separation cost.** The cost of a slow release is not identified. An outcome-blind power simulation bounded it to about ±0.4 yd at the throw, so it was dropped (`results/q5-power-sim.json`).
+- **What the tracking can't see.** Most defenders are untracked, so coverage is known only from play-level labels. A behind finish can be an underthrow.
+- **TE sample.** There are 21 TEs. Nothing is claimed for them separately.
+- **No out-of-time test.** There is no 2026 game data. A leave-one-season-out check would be post-lock and exploratory, and was not run.
+- **Meter stability.** It is not established at 35 players.
+- **Value to clubs.** The card's value is argued, not measured.
+
+## 12. Reproducing
+
+- **Environment:** Python 3.12, with numpy, polars and matplotlib. Pillow is used for the GIF, and it ships with matplotlib.
+- **Order:**
+  1. `notebooks/speed_carry_stage2.py --stage2`, `h2h_stage2.py --stage2` and `film_queue.py --run-post-lock`, at commit `1b9e0a7` with `SPEED_CARRY_STAGE2=1`. These are the locked runs.
+  2. `notebooks/film_meter.py`
+  3. `notebooks/queue_validity.py`
+  4. `notebooks/writeup_numbers.py`
+  5. `notebooks/bh_family.py`
+  6. `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
+  7. `notebooks/coaching_packet.py`
+- **Hashes:** the lock file pins the player-id set (`carry_idset_sha256`), and every post-lock script re-checks it before reading reps.

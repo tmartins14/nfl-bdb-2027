@@ -173,7 +173,7 @@ def figF7(nflId: Optional[str] = None) -> list[Path]:
     title = (f"{info['combine_position']}, {info['draft_year']} class: behind pace in "
              f"{tot['behind'] / nCells:.0%} of graded phases, most often in the {S.PHASE_WORD[worst]}")
     sub = (f"{nGraded} graded vertical-route reps over {len(seasons)} seasons ({nCells} phase grades). "
-           f"{nExcused} more reps were excused: the play did not give him the runway.")
+           f"{nExcused} more reps were skipped because speed was not the point (reasons on the Monday page).")
     fig, ax = plt.subplots(figsize=(14, 6.4))
     fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.20)
     S.sentenceTitle(fig, title, sub)

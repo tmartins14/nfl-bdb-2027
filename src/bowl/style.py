@@ -61,17 +61,24 @@ def hatchedRect(ax: Axes, x: float, y: float, w: float, h: float, **kw: object) 
     return r
 
 
+def drawMeterCell(ax: Axes, x: float, y: float, w: float, h: float, state: Optional[str],
+                  fontsize: float = 9, word: bool = False) -> None:
+    """One meter cell at (x, y) of size w by h: state colour, glyph, and (word=True) the state word under the glyph."""
+    st = state or "none"
+    col, glyph, name = STATES[st]
+    ax.add_patch(Rectangle((x, y), w, h, fc=col, ec=REFERENCE, lw=0.8))
+    fg = PAPER if st == "ahead" else INK
+    cy = y + h / 2 + (0.14 * h if word else 0)
+    ax.text(x + w / 2, cy, glyph if st != "none" else "–", ha="center", va="center", color=fg, fontsize=fontsize)
+    if word:
+        ax.text(x + w / 2, y + 0.30 * h, name, ha="center", va="center", color=fg, fontsize=fontsize * 0.82)
+
+
 def drawMeter(ax: Axes, bins: Mapping[str, Optional[str]], x: float, y: float,
               cell: float = 1.0, labels: bool = True) -> None:
     """Three cells R, S, F in a row at (x, y). A missing or None phase draws '–' (not scored)."""
     for i, ph in enumerate(PHASES):
-        st = bins.get(ph) or "none"
-        col, glyph, _ = STATES[st]
-        ax.add_patch(Rectangle((x + i * cell, y), cell, cell, fc=col, ec=REFERENCE, lw=0.8))
-        txt = glyph if st != "none" else "–"
-        light = st in ("ahead",)
-        ax.text(x + i * cell + cell / 2, y + cell / 2, txt, ha="center", va="center",
-                color=PAPER if light else INK, fontsize=9)
+        drawMeterCell(ax, x + i * cell, y, cell, cell, bins.get(ph))
         if labels:
             ax.text(x + i * cell + cell / 2, y + cell + 0.12 * cell, PHASE_LETTER[ph],
                     ha="center", va="bottom", fontsize=8, color=REFERENCE)
