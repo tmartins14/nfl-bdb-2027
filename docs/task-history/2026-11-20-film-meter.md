@@ -71,8 +71,9 @@ After Stage 2, the scout reviewed the results and Tyler approved two pieces of w
 
 ## Outcome
 
+**Q5 decision (Tyler, 2026-11-20): dropped.** It isn't pre-registered. The writeup reports it as a limitation: at the throw, a release-phase slowdown's separation cost can be bounded only to about ±0.4 yd. The BH family stays at m = 11.
+
 **Open for the next session:**
-- whether to pre-register Release-behind → separation as an exploratory test #12;
 - writeup and figures per `writeup/plan.md`, updated for the meter and the fair-comparison framing (the stopwatch forty, not draft pick).
 
 **Notes:**
