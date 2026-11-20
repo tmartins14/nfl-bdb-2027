@@ -272,3 +272,43 @@ def test_noise_floor_and_threshold_rule():
     assert 0.1 < out["floor"] < 0.2
     assert fq.gapThresholdFromFloor(0.063) == 1.0  # minimum binds
     assert fq.gapThresholdFromFloor(0.8) == 1.6
+
+
+def test_band_orders_around_mean():
+    att = [ramp(peak=8.0), ramp(peak=9.0, tau=0.9), ramp(peak=8.5, tau=0.7)]
+    b = fq.ghostBand(att)
+    assert np.all(b["lo"] <= b["mean"] + 1e-9) and np.all(b["mean"] <= b["hi"] + 1e-9)
+    assert np.all(b["lo"][5:] < b["hi"][5:])
+    assert b["dist"][0] == 0
+
+
+def test_above_ceiling_chip_margin():
+    top = fq.gamePeak(rep())
+    assert not fq.aboveCeiling(rep())  # no ceiling known
+    assert fq.aboveCeiling(rep(ceiling_yps=top - fq.CEILING_MARGIN_YPS))
+    assert not fq.aboveCeiling(rep(ceiling_yps=top - fq.CEILING_MARGIN_YPS + 0.01))
+    assert "above Combine best" in fq.contextChips(rep(ceiling_yps=top - 1.0))
+
+
+def test_chip_never_changes_flags_or_excuses():
+    for kw in ({}, {"game": ramp(tau=1.6)[:50]}, {"pass_result": "S"}):
+        a = fq.assess(rep(**kw))
+        b = fq.assess(rep(ceiling_yps=0.0, **kw))
+        assert a == b
+
+
+def test_best_slot_prefers_above_ceiling():
+    low_ceiling = rep(game=ramp(peak=8.0)[:45], ghost_speed=ramp(peak=8.0), play=(1, 1), median_peak=8.0, ceiling_yps=7.0)  # above ceiling, modest vs norm
+    high_vs_norm = rep(play=(1, 2), median_peak=5.0, ceiling_yps=20.0)  # best vs own norm, not above ceiling
+    q = fq.buildQueue([high_vs_norm, low_ceiling])
+    assert next(e for e in q if e["kind"] == "best")["play"] == [1, 1]
+    # flags are unaffected by the chip
+    assert [e["kind"] for e in q] == ["best"]
+
+
+def test_above_ceiling_summary_and_calibration_read():
+    reps = [rep(nfl_id=i, ceiling_yps=1.0 if i < 3 else 50.0, season=2024) for i in range(4)]
+    out = fq.aboveCeilingSummary(reps)
+    assert out["overall"]["share_players"] == 0.75 and out["read_chip_as_calibration"] is True
+    assert out["by_position"]["WR"]["n_reps"] == 4 and "2024" in out["by_season"]
+    assert out["caveat"] == fq.CALIBRATION_CAVEAT

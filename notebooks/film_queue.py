@@ -53,6 +53,13 @@ CHIP_WINDOW_S = 1.0  # a TE held up by a chip/ block shows it in the first secon
 CHIP_MAX_SPEED_YPS = 2.0  # under ~2 yd/s (walking pace) for that whole second = he did not release [football]
 PRESS_CUSHION_YD = 2.0  # man coverage with a cornerback within 2 yd at the snap = press look (context chip only) [football]
 PEAK_TIE_BIN_YPS = 0.25  # peaks within 0.25 yd/s (~0.5 mph) of own median count as tied, so targeted/3rd-down tiebreaks can act [football]
+CEILING_MARGIN_YPS = 0.13  # chip when game peak >= his fastest Combine attempt top + 2 x the Combine attempt-noise floor (0.063 yd/s, rounded 2x = 0.13) [combine; results/film-queue-constants.json]
+ABOVE_CEILING_CALIBRATION_SHARE = 0.25  # if more than 25% of players have an above-ceiling rep, read the chip as calibration, not performance [football]
+BAND_STEP_YD = 2.0  # card band traces are written every 2 yd to keep the cards file small [football]
+CALIBRATION_CAVEAT = (
+    "Combine and game tracking may be calibrated differently; a rep above the Combine best can reflect sensor offset, "
+    "a flying start or a longer runway, not only a faster player. If more than 25% of players have such a rep, "
+    "read the chip as calibration, not performance.")
 MAX_FLAGGED = 4  # film-room load: 4 flagged clips per player-week [spec]
 N_BEST = 1  # one best rep as teaching tape [spec]
 N_EXCUSED = 1  # one auto-excused low-peak rep as the counter-example [spec]
@@ -73,7 +80,7 @@ WORDING_NOT_REPEAT = "the causes don't repeat at this sample; the queue is a rev
 OUT_NAME = "film-queue"
 CONSTANT_NAMES = [
     "SEED", "N_BOOT", "DT_S", "GRID_YD", "MAX_ALIGN_YD", "TOP_SPEED_FRAC", "STANCE_ALLOW_S", "STANCE_ALLOW_YD",
-    "GAP_THRESHOLD_YPS", "GAP_PERSIST_YD", "LATE_GAP_DIST_YD", "NEVER_REACHED_FRAC", "DROPPED_BEFORE_BALL_FRAC",
+    "GAP_THRESHOLD_YPS", "CEILING_MARGIN_YPS", "ABOVE_CEILING_CALIBRATION_SHARE", "BAND_STEP_YD", "GAP_PERSIST_YD", "LATE_GAP_DIST_YD", "NEVER_REACHED_FRAC", "DROPPED_BEFORE_BALL_FRAC",
     "SLOW_BEFORE_ARRIVAL_FRAC", "SHORT_GO_PASS_LENGTH_YD", "SIDELINE_YD", "FIELD_WIDTH_YD", "LONG_DROPBACK_S",
     "CHIP_WINDOW_S", "CHIP_MAX_SPEED_YPS", "PRESS_CUSHION_YD", "PEAK_TIE_BIN_YPS", "MAX_FLAGGED", "N_BEST",
     "N_EXCUSED", "MIN_REPS_WEEK", "ROLLING_WEEKS", "MIN_REPS_PER_HALF", "MIN_PRIOR_REPS", "REPEAT_STRONG",
@@ -108,6 +115,8 @@ class Rep:
     man: bool | None = None
     cushion: float | None = None
     median_peak: float | None = None  # his own route-type median game peak, set by the caller (see ownRouteMedian)
+    ceiling_yps: float | None = None  # top speed of his fastest usable forty attempt (Combine only)
+    band: dict[str, np.ndarray] | None = None  # ghostBand(): dist, lo, mean, hi on the distance grid (cards only)
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -268,6 +277,11 @@ def causeTag(rep: Rep) -> str | None:
     return None
 
 
+def aboveCeiling(rep: Rep) -> bool:
+    """Chip only: game peak >= his fastest Combine attempt top + CEILING_MARGIN_YPS. Never excuses, flags or reorders."""
+    return rep.ceiling_yps is not None and gamePeak(rep) >= rep.ceiling_yps + CEILING_MARGIN_YPS
+
+
 def contextChips(rep: Rep) -> list[str]:
     """Context shown on the card; never used to flag or excuse."""
     chips = []
@@ -275,6 +289,8 @@ def contextChips(rep: Rep) -> list[str]:
         chips.append("man")
         if rep.cushion is not None and rep.cushion < PRESS_CUSHION_YD:
             chips.append("press")
+    if aboveCeiling(rep):
+        chips.append("above Combine best")
     if rep.target:
         chips.append("targeted")
     if rep.down == 3:
@@ -298,6 +314,12 @@ def _orderKey(rep: Rep, a: dict[str, Any]) -> tuple:
             0 if rep.down == 3 else 1, rep.play)
 
 
+def _bandOut(rep: Rep, key: str) -> list[float]:
+    """Band trace every BAND_STEP_YD, rounded to 2 decimals, for the card."""
+    step = max(1, int(round(BAND_STEP_YD / GRID_YD)))
+    return [round(float(v), 2) for v in rep.band[key][::step]]  # type: ignore[index]
+
+
 def buildQueue(reps: list[Rep]) -> list[dict[str, Any]]:
     """Queue for one player-week (or rolling cut-up): up to MAX_FLAGGED flagged reps in order, N_BEST best rep, N_EXCUSED counter-example.
 
@@ -305,13 +327,16 @@ def buildQueue(reps: list[Rep]) -> list[dict[str, Any]]:
     scored = [(r, assess(r)) for r in reps]
     flagged = sorted([x for x in scored if x[1]["flagged"]], key=lambda x: _orderKey(*x))[:MAX_FLAGGED]
     clean = [x for x in scored if not x[1]["excuse"] and not x[1]["flagged"]]
-    best = sorted(clean, key=lambda x: (-x[1]["deficit"], x[0].play))[:N_BEST]
+    best = sorted(clean, key=lambda x: (not aboveCeiling(x[0]), -gamePeak(x[0]) if aboveCeiling(x[0]) else -x[1]["deficit"],
+                                        x[0].play))[:N_BEST]  # above-ceiling reps first (tie-break on peak), else peak vs own norm
     excused = sorted([x for x in scored if x[1]["excuse"]], key=lambda x: (x[1]["deficit"], x[0].play))[:N_EXCUSED]
     out = []
     for kind, xs in (("flagged", flagged), ("best", best), ("excused", excused)):
         for r, a in xs:
             out.append({"kind": kind, "play": list(r.play), "route": r.route, "cause": a["cause"], "excuse": a["excuse"],
-                        "peak_vs_norm": a["deficit"], "context": contextChips(r)})
+                        "peak_vs_norm": a["deficit"], "context": contextChips(r), "nfl_id": r.nfl_id, "season": r.season,
+                        "week": r.week}
+                       | ({"band_lo": _bandOut(r, "lo"), "band_hi": _bandOut(r, "hi")} if r.band is not None else {}))
     return out
 
 
@@ -482,6 +507,47 @@ def meanGhost(attempts: list[np.ndarray], dt: float = DT_S) -> np.ndarray:
     return np.interp(frames, t_mean, np.mean(sp, axis=0))
 
 
+def attemptTop(a: np.ndarray) -> float:
+    """Top speed of one attempt: peak of the centred 5-frame moving mean (the Combine feature's definition)."""
+    a = np.asarray(a, dtype=float)
+    num = np.convolve(a, np.ones(5), mode="same")
+    den = np.convolve(np.ones(len(a)), np.ones(5), mode="same")
+    return float(np.max(num / den))
+
+
+def ghostBand(attempts: list[np.ndarray], dt: float = DT_S) -> dict[str, np.ndarray]:
+    """Slowest and fastest usable attempt on the same distance grid as meanGhost (up to the shortest attempt's reach).
+
+    lo/hi are the pointwise min/max of attempt speed at each grid distance and mean their mean, so lo <= mean <= hi."""
+    reach = min(min(float(cumDist(a, dt)[-1]) for a in attempts), MAX_ALIGN_YD)
+    grid = np.arange(0.0, reach + 1e-9, GRID_YD)
+    mat = np.array([_onGrid(a, grid, dt)[0] for a in attempts])
+    return {"dist": grid, "lo": mat.min(axis=0), "mean": mat.mean(axis=0), "hi": mat.max(axis=0)}
+
+
+def aboveCeilingSummary(reps: list[Rep]) -> dict[str, Any]:
+    """Descriptive: share of reps and of players with >= 1 above-ceiling rep, by position and season, plus the calibration read."""
+    def block(rs: list[Rep]) -> dict[str, Any]:
+        players = {r.nfl_id for r in rs}
+        hit = {r.nfl_id for r in rs if aboveCeiling(r)}
+        return {"n_reps": len(rs), "share_reps": (sum(aboveCeiling(r) for r in rs) / len(rs)) if rs else None,
+                "n_players": len(players), "share_players": (len(hit) / len(players)) if players else None}
+
+    rs = [r for r in reps if r.ceiling_yps is not None]
+    out: dict[str, Any] = {"overall": block(rs), "by_position": {}, "by_season": {}, "by_position_season": {},
+                           "caveat": CALIBRATION_CAVEAT, "calibration_share_cutoff": ABOVE_CEILING_CALIBRATION_SHARE}
+    for pos in sorted({r.position for r in rs}):
+        out["by_position"][pos] = block([r for r in rs if r.position == pos])
+    for se in sorted({r.season for r in rs}):
+        out["by_season"][str(se)] = block([r for r in rs if r.season == se])
+    for pos in sorted({r.position for r in rs}):
+        for se in sorted({r.season for r in rs}):
+            out["by_position_season"][f"{pos}_{se}"] = block([r for r in rs if r.position == pos and r.season == se])
+    sp = out["overall"]["share_players"]
+    out["read_chip_as_calibration"] = bool(sp is not None and sp > ABOVE_CEILING_CALIBRATION_SHARE)
+    return out
+
+
 def ghostTraces(ids: set[int]) -> dict[int, np.ndarray]:
     """COMBINE-ONLY: each player's ghost = the mean of his usable forty attempts (meanGhost), matching the #11 feature."""
     return {p: meanGhost(a) for p, a in usableForty(ids).items()}
@@ -603,10 +669,15 @@ def runPostLock() -> None:
     positions = dict(zip(prim["nfl_id"].to_list(), prim["combine_position"].to_list(), strict=True))
     rookieYear = dict(zip(v["nfl_id"].to_list(), v["draft_year"].to_list(), strict=True))
     reps = gameReps(keys, positions, rookieYear)
-    ghosts = ghostTraces(ids)
-    reps = [r for r in reps if r.nfl_id in ghosts]
+    attempts = usableForty(ids)
+    reps = [r for r in reps if r.nfl_id in attempts]
+    ghosts = {p: meanGhost(a) for p, a in attempts.items()}
+    bands = {p: ghostBand(a) for p, a in attempts.items()}
+    ceilings = {p: max(attemptTop(x) for x in a) for p, a in attempts.items()}
     for r in reps:
         r.ghost_speed = ghosts[r.nfl_id]
+        r.band = bands[r.nfl_id]
+        r.ceiling_yps = ceilings[r.nfl_id]
     for r in reps:
         r.median_peak = ownRouteMedian(r, reps, priorOnly=False)[0]
 
@@ -616,10 +687,12 @@ def runPostLock() -> None:
     bySW: dict[int, dict[tuple[int, int], list[Rep]]] = {}
     for (pid, s, w), rs in byPlayerWeek.items():
         bySW.setdefault(pid, {})[(s, w)] = rs
+    cards: list[dict[str, Any]] = []
     sizes, rolling, kinds, causes, excuses = [], 0, {"flagged": 0, "best": 0, "excused": 0}, dict.fromkeys(CAUSES, 0), {}
     for (pid, s, w) in byPlayerWeek:
         rs, roll = rollingReps(bySW[pid], s, w)
         q = buildQueue(rs)
+        cards += q
         sizes.append(len(q))
         rolling += int(roll)
         for e in q:
@@ -641,10 +714,11 @@ def runPostLock() -> None:
         "player_weeks_rolling": rolling, "queue_entries_by_kind": kinds, "queue_flagged_by_cause": causes,
         "queue_excused_by_reason": excuses, "reps_by_excuse_reason": allEx,
         "repeatability": {"odd_even": repeatability(nonEx, "oddEven"), "weeks_1_8_vs_9_18": repeatability(nonEx, "earlyLate")},
-        "ghost_vs_median": ghostVsMedian(reps),
+        "ghost_vs_median": ghostVsMedian(reps), "above_combine_best": aboveCeilingSummary(reps),
         "notes": "descriptive; ghost = mean of each player's usable forty attempts on the distance grid (as the #11 feature); relative to own norm only",
     }
     print("wrote", writeResults(OUT_NAME, _round(res)).name)
+    print("wrote", writeResults(OUT_NAME + "-cards", _round({"band_step_yd": BAND_STEP_YD, "cards": cards})).name)
 
 
 def printConstants() -> None:

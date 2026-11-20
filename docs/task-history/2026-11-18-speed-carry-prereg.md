@@ -234,6 +234,10 @@ Reported only. None can headline or rescue a null.
   - `runPostLock()` calls `requireLocked()` and checks `carry_idset_sha256` before any data is loaded. `main()` refuses otherwise (verified).
 - **The ghost** is the mean of the player's usable forty attempts on a 0.5-yd distance grid, matching the #11 feature.
 - **The gap threshold** is 1.0 yd/s. It's set from football reasoning, with a Combine-only floor rule: max(1.0, 2 × the median attempt-to-attempt speed SD over 5–20 yd). That SD is 0.063 yd/s over 114 WR/TE (`results/film-queue-constants.json`), so the 1.0 minimum binds. Game-side trace noise isn't measured.
+- **Attempt band and the "above his Combine best" chip (Tyler, 2026-11-20).**
+  - **Band:** each card shows a band from the player's slowest to his fastest usable attempt around the mean ghost. Flags use the mean ghost only.
+  - **Chip:** a rep gets it when its game peak ≥ the fastest attempt's top speed + 0.13 yd/s (2 × the Combine noise floor). The chip never excuses, flags or reorders a rep, but the best-rep slot prefers a chipped rep.
+  - **Calibration caveat, pinned:** Combine and game sensors may differ, so a chip can reflect offset or a flying start. If more than 25% of players have a chipped rep, the writeup reads the chip as calibration, not performance.
 - **Two fields the data lacks:** inline TE alignment and blocking assignments. The TE chip excuse is therefore a trace proxy: speed under 2 yd/s for the first second.
 
 **1. Queue repeatability (pre-written rule).**
