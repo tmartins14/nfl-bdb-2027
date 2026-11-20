@@ -1,0 +1,126 @@
+{
+  "code_commit": "8ebddd178c7fd365a443f050c7ab5067cb4809ab",
+  "primary": {
+    "ci95": [
+      -0.149843,
+      0.431286
+    ],
+    "ci95_calibrated": [
+      -0.161007,
+      0.460386
+    ],
+    "conclusion": {
+      "bound_U": 0.460386,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.46 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": 0.140722,
+    "est_calibrated": 0.149689,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.336242,
+    "se": 0.145103,
+    "se_cgm": 0.1333
+  },
+  "sens_baseline_covariates": {
+    "ci95": [
+      -0.215493,
+      0.408314
+    ],
+    "covariates": [
+      "d_log_pick",
+      "d_undrafted",
+      "d_ngs"
+    ],
+    "est": 0.096411,
+    "n_reps": 2136,
+    "note": "report-only; in case the WORKFLOW rule-1 exception is not extended to #12",
+    "p_two_sided_t": 0.538401,
+    "se": 0.15576
+  },
+  "sens_calibrated_feature": {
+    "ci95": [
+      -0.161007,
+      0.460386
+    ],
+    "conclusion": {
+      "bound_U": 0.460386,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.46 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": 0.149689,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.338739,
+    "se": 0.155157,
+    "se_cgm": 0.142492
+  },
+  "sens_ge1_attempt": {
+    "ci95": [
+      -0.142991,
+      0.42516
+    ],
+    "ci95_calibrated": [
+      -0.149631,
+      0.45508
+    ],
+    "conclusion": {
+      "bound_U": 0.45508,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.46 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 65,
+    "est": 0.141084,
+    "est_calibrated": 0.152724,
+    "method": "jack_cgm_t",
+    "n_db": 66,
+    "n_pairs": 686,
+    "n_reps": 2917,
+    "n_wr": 72,
+    "p_two_sided_t": 0.324941,
+    "se": 0.142241,
+    "se_cgm": 0.132066
+  },
+  "sens_route_x_season_fe": {
+    "ci95": [
+      -0.168429,
+      0.418347
+    ],
+    "ci95_calibrated": [
+      -0.179842,
+      0.446826
+    ],
+    "conclusion": {
+      "bound_U": 0.446826,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.45 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": 0.124959,
+    "est_calibrated": 0.133492,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.397292,
+    "se": 0.146513,
+    "se_cgm": 0.130989
+  }
+}
