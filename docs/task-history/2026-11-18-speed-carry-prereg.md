@@ -305,6 +305,30 @@ There's no clear sign that eligibility selects on Combine speed. The intervals a
    - **Verified:** the refusals with the env var unset and with no lock marker.
    - **Code-commit check verified (2026-11-18):** against commit `24ebd99`. A clean tree passes, while a non-ancestor commit and an uncommitted edit under `notebooks/` are both refused.
 
+## Shuffled-outcome dry run (2026-11-20, before the lock)
+
+All three Stage-2 paths ran end to end on the real data with outcomes deliberately scrambled. The Combine-to-game link is broken by construction, so the dry run reveals nothing about any result.
+- **How it's built:** `notebooks/prereg_dryrun.py` sets `SPEED_CARRY_DRYRUN=1`, which refuses if `SPEED_CARRY_STAGE2` is also set. Each script has one mandatory scramble point, a seeded derangement (seed 20261120) applied inside the outcome builder:
+  - #11: player outcomes across players within position;
+  - #12: separation across reps within route;
+  - the queue: rep owners across same-position players.
+- **Where outputs go:** only to the four `*-dry-run.json` names, through an allowlist. 21 tests in `tests/test_prereg_dryrun.py`.
+- **Derangements:** zero fixed points everywhere, except one in the #12 ≥ 1-attempt set, where one route has a single rep. That's reported in the JSON.
+- **Result:** no data-loading, join, shape or runtime bugs, and nothing was changed because of an output. All estimates are finite.
+- **Sizes and runtimes:**
+
+| Script | Runtime | Output size |
+|---|---|---|
+| #11 | 30 s | 27 KB |
+| #12 | 29 s | 3 KB |
+| Queue | 41 s | 6 KB summary; 3.1 MB cards (3,248 cards) |
+
+  - The cards file isn't committed.
+  - **Size rule:** if the real cards file exceeds 5 MB, the band arrays drop to every second grid step.
+- **What the dry run doesn't exercise:**
+  - #12's jackknife under cluster-correlated noise (the within-route scramble breaks the clusters);
+  - comparability across sensitivities, because each table is scrambled independently.
+
 ## Critic review (2026-11-18): needs fixes, all applied
 - **Lock:** it now covers all of `notebooks/` and `src/` through `code_commit`, plus id-set and rep-set hashes, in a shared `notebooks/prereg_lock.py`. The out-of-repo deployment cache is removed; the deployment sensitivity builds from raw data.
 - **H2H wording:**

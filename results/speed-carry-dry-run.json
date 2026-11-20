@@ -1,0 +1,865 @@
+{
+  "carry_idset_sha256": "DRY-RUN",
+  "code_commit": "DRY-RUN",
+  "dry_run": {
+    "derangement_reports": {
+      "all": {
+        "derangement_held": true,
+        "fixed_points": 0,
+        "units": 102,
+        "units_in_singleton_groups": 0
+      },
+      "deployment": {
+        "derangement_held": true,
+        "fixed_points": 0,
+        "units": 82,
+        "units_in_singleton_groups": 0
+      },
+      "rookie": {
+        "derangement_held": true,
+        "fixed_points": 0,
+        "units": 93,
+        "units_in_singleton_groups": 0
+      }
+    },
+    "seed": 20261120
+  },
+  "method": "Speed Carry (test #11, T-Vert): population, feature, outcome and estimation for the pre-registration.\n\nQuestion (pre-written, docs/angles-reframe.md, Tyler 2026-11-18): how much of a receiver's Combine forty\ntop speed shows up as his peak speed on vertical routes in regular-season games, within position?\nTransfer estimand (WORKFLOW rule 1 exception): draft pick and NGS are reported alongside, not partialled\nout in the primary.\n\nSTAGES\n- Stage 0 (default, `main()`): counts, eligibility reconciliation and feature reliability. Combine side and\n  game side are computed separately; only id sets and route COUNTS meet. No game speed value is read\n  (route eligibility uses vmax_route.is_not_null() only). Writes results/speed-carry-stage0.json.\n- `--check-game-side`: builds the game-only outcome tables (no Combine feature loaded) and prints shapes\n  only, to prove the Stage-2 code paths run. Writes nothing.\n- Stage 2 (the join): runs only if prereg_lock.requireLocked() passes (SPEED_CARRY_STAGE2=1, the lock\n  marker docs/prereg/speed-carry.lock exists, notebooks/ and src/ unchanged since its code_commit) AND the\n  rebuilt primary id set hashes to the marker's carry_idset_sha256 (idsetSha: SHA-256 of the sorted primary\n  nfl_ids joined by \",\"; Stage 0 writes it to results/speed-carry-stage0.json). Otherwise it refuses.\n- Game tracking is always rebuilt from raw data (rawDataDir) with reframe_deployment_check.seasonDeploy,\n  pointed at a process-lifetime temporary directory: no cache path outside the repo is read.\n\nDEFINITIONS (pinned)\n- Population: combine_results position WR or TE; all players, drafted or not.\n  Feature eligibility (rule 6, reliability as used): >= 2 usable forty attempts.\n  Game eligibility: >= MIN_VERT REG vertical routes (route_ran in GO/POST/CORNER/WHEEL), 2023-25, play not\n  nullified by penalty, player tracked >= 2 s after the snap, peak speed in the route window defined\n  (vmax_route not null). No line-of-scrimmage requirement (that filter belongs to the deployment\n  sensitivity only, because game tracking holds only Combine players and the LOS proxy needs a tracked\n  Combine interior lineman on the play).\n- Feature: mean forty top speed (yd/s) over usable attempts (viability_sg_check.fortyAttempt statuses ok and\n  peak_at_end; no end-of-clip drop).\n- Outcome: per vertical route, peak raw speed from ball_snap to pass_arrived (snap + 6 s if none); z-scored\n  within season x position over all game-eligible Combine WR/TE routes (fixed scale for every sensitivity);\n  player outcome = mean z over his routes, all seasons pooled.\n- Primary: partial r of feature with outcome given position FE + Combine-class (draft_year) FE; 95% and\n  99.5% percentile player bootstrap (NBOOT, SEED).\n  The 99.5% interval is DESCRIPTIVE (reported for the BH disclosure only; no wording uses it).\n  BH p (family m = 12): two-sided bootstrap p = min(1, 2 min((#{r* <= 0} + 1)/(B + 1), (#{r* >= 0} + 1)/(B + 1))).\n- Secondary: rho = r / sqrt(rel_x * rel_y), both reliabilities method-of-moments on the same FE residual\n  scale, re-estimated inside every bootstrap draw. No OLS slope claim.\n- Descriptive only: SD ratio (true between-player game SD in yd/s / true Combine SD, Combine variance taken\n  after class FE within position) per position.\n- Rule-1 quantities (reported, not partialled): partial r of log pick (undrafted = 260, undrafted flag in\n  the design) and of NGS athleticism score with the outcome, same FE, 95% bootstrap intervals.\n- Named metric (Stage 2 only), speedCarry(): Speed Carry_i = ybar_i - fitted ybar_i from the primary OLS of\n  the player outcome on position FE + class FE + the position-standardised Combine feature\n  zc_i = (cbar_i - position mean) / position SD. Positive = reaches more game speed than his Combine speed\n  and class predict (over-carry); in outcome z units. zc_i is reported next to it.\n- Wording rows: see WORDING (claims of carrying use the lower bound of r; claims bounding carry use the\n  upper bound of rho, the less flattering scale for each claim). Sign-flip rule (finalRow): if the point r\n  of any of the sensitivities one_attempt_added, drafted_only, rookie_season_only, deployment_adjusted has\n  the opposite sign to the primary point r, the row drops one step: R1->R2, R2->R4, R3->R5; R4, R5 and R6\n  stay (R4->R5 was in the critic's map but R5 asserts upper95(rho) < 0.3, which an R4 result has not shown). The Stopwatch Gap version never triggers it. Both raw and final rows are reported.\n",
+  "nboot": 2000,
+  "question": "Speed Carry (test #11) SHUFFLED-OUTCOME DRY RUN; noise by construction, not a result",
+  "results": {
+    "descriptive_sd_ratio_game_over_combine": {
+      "TE": {
+        "ci95": [
+          0.368826,
+          1.594631
+        ],
+        "n": 21,
+        "sd_ratio": 0.774449
+      },
+      "WR": {
+        "ci95": [
+          0.772904,
+          1.365262
+        ],
+        "n": 58,
+        "sd_ratio": 0.999334
+      }
+    },
+    "notes": {
+      "bh_family_m": 12,
+      "interval_995": "descriptive, for BH reporting only",
+      "sensitivities": "cannot rescue a null primary; Stopwatch Gap version is an interval only"
+    },
+    "primary": {
+      "by_position": {
+        "TE": 21,
+        "WR": 58
+      },
+      "n": 79,
+      "p_boot_two_sided": 0.213893,
+      "r": -0.153001,
+      "r_hi95": 0.080477,
+      "r_hi995": 0.183925,
+      "r_lo95": -0.360768,
+      "r_lo995": -0.458094,
+      "rel_x": 0.950747,
+      "rel_y": 0.842525,
+      "rho": -0.170951,
+      "rho_hi95": 0.092911,
+      "rho_lo95": -0.405887,
+      "wording_row": "R5_no_strong_carry"
+    },
+    "rule1_reported_not_partialled": {
+      "log_pick_given_undrafted_flag": {
+        "by_position": {
+          "TE": 21,
+          "WR": 58
+        },
+        "n": 79,
+        "p_boot_two_sided": 0.133933,
+        "r": 0.162502,
+        "r_hi95": 0.398078,
+        "r_hi995": 0.494604,
+        "r_lo95": -0.048443,
+        "r_lo995": -0.14827,
+        "rel_x": 1.0,
+        "rel_y": 0.844285,
+        "rho": 0.176854,
+        "rho_hi95": 0.444257,
+        "rho_lo95": -0.053274,
+        "wording_row": "R4_no_detectable_carry_open"
+      },
+      "ngs_athleticism_score": {
+        "by_position": {
+          "TE": 21,
+          "WR": 58
+        },
+        "n": 79,
+        "p_boot_two_sided": 0.630685,
+        "r": -0.059698,
+        "r_hi95": 0.169022,
+        "r_hi995": 0.248012,
+        "r_lo95": -0.265251,
+        "r_lo995": -0.362419,
+        "rel_x": 1.0,
+        "rel_y": 0.842525,
+        "rho": -0.065038,
+        "rho_hi95": 0.184047,
+        "rho_lo95": -0.293323,
+        "wording_row": "R5_no_strong_carry"
+      }
+    },
+    "sensitivities": {
+      "deployment_adjusted": {
+        "by_position": {
+          "TE": 17,
+          "WR": 47
+        },
+        "n": 64,
+        "p_boot_two_sided": 0.249875,
+        "r": 0.133976,
+        "r_hi95": 0.341714,
+        "r_hi995": 0.448896,
+        "r_lo95": -0.088888,
+        "r_lo995": -0.193871,
+        "rel_x": 0.954385,
+        "rel_y": 0.832009,
+        "rho": 0.15035,
+        "rho_hi95": 0.381395,
+        "rho_lo95": -0.102307,
+        "wording_row": "R4_no_detectable_carry_open"
+      },
+      "drafted_only": {
+        "by_position": {
+          "TE": 18,
+          "WR": 52
+        },
+        "n": 70,
+        "p_boot_two_sided": 0.714643,
+        "r": -0.040107,
+        "r_hi95": 0.174666,
+        "r_hi995": 0.250329,
+        "r_lo95": -0.266704,
+        "r_lo995": -0.371051,
+        "rel_x": 0.94488,
+        "rel_y": 0.832167,
+        "rho": -0.04523,
+        "rho_hi95": 0.205388,
+        "rho_lo95": -0.29961,
+        "wording_row": "R5_no_strong_carry"
+      },
+      "one_attempt_added": {
+        "by_position": {
+          "TE": 23,
+          "WR": 68
+        },
+        "n": 91,
+        "p_boot_two_sided": 0.104948,
+        "r": -0.171497,
+        "r_hi95": 0.036643,
+        "r_hi995": 0.124073,
+        "r_lo95": -0.367755,
+        "r_lo995": -0.444249,
+        "rel_x": 0.94397,
+        "rel_y": 0.859015,
+        "rho": -0.190448,
+        "rho_hi95": 0.041409,
+        "rho_lo95": -0.408746,
+        "wording_row": "R5_no_strong_carry"
+      },
+      "rookie_season_only": {
+        "by_position": {
+          "TE": 19,
+          "WR": 54
+        },
+        "n": 73,
+        "p_boot_two_sided": 0.491754,
+        "r": -0.090057,
+        "r_hi95": 0.167829,
+        "r_hi995": 0.259566,
+        "r_lo95": -0.303961,
+        "r_lo995": -0.384979,
+        "rel_x": 0.950421,
+        "rel_y": 0.820313,
+        "rho": -0.101993,
+        "rho_hi95": 0.196553,
+        "rho_lo95": -0.347423,
+        "wording_row": "R5_no_strong_carry"
+      },
+      "stopwatch_gap_partial_pick_ngs_forty_ten": {
+        "by_position": {
+          "TE": 21,
+          "WR": 58
+        },
+        "n": 79,
+        "p_boot_two_sided": 0.187906,
+        "r": -0.186562,
+        "r_hi95": 0.075695,
+        "r_hi995": 0.158555,
+        "r_lo95": -0.413559,
+        "r_lo995": -0.50005,
+        "rel_x": 0.796691,
+        "rel_y": 0.845571,
+        "rho": -0.227302,
+        "rho_hi95": 0.101238,
+        "rho_lo95": -0.516869,
+        "wording_row": "R5_no_strong_carry"
+      }
+    },
+    "speed_carry_metric": {
+      "definition": "Named metric (Stage 2 only): residual of the player outcome on the primary model (FE + standardised feature).\n\n    zc = (cbar - position mean) / position SD; Speed Carry = ybar - fitted(ybar | position FE, class FE, zc).",
+      "players": [
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57304,
+          "speed_carry": -0.238635,
+          "ybar": -0.149352,
+          "zc": -0.384343
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55887,
+          "speed_carry": -0.413216,
+          "ybar": -0.417659,
+          "zc": 0.271888
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57155,
+          "speed_carry": 0.198437,
+          "ybar": 0.287421,
+          "zc": -0.378002
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58239,
+          "speed_carry": -0.349182,
+          "ybar": -0.225608,
+          "zc": -0.923199
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 56012,
+          "speed_carry": -0.034386,
+          "ybar": -0.011659,
+          "zc": -0.364127
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57152,
+          "speed_carry": -0.144636,
+          "ybar": -0.081362,
+          "zc": 0.168506
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 59278,
+          "speed_carry": -0.610383,
+          "ybar": -0.646753,
+          "zc": 2.476588
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2025,
+          "nfl_id": 58251,
+          "speed_carry": -0.02824,
+          "ybar": 0.018338,
+          "zc": 0.654972
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 56027,
+          "speed_carry": -0.077755,
+          "ybar": -0.194108,
+          "zc": 2.592207
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 56036,
+          "speed_carry": -0.245656,
+          "ybar": -0.177448,
+          "zc": -1.330886
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58284,
+          "speed_carry": 0.122492,
+          "ybar": 0.168878,
+          "zc": 0.71753
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55920,
+          "speed_carry": -0.416934,
+          "ybar": -0.384186,
+          "zc": -0.518664
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57221,
+          "speed_carry": -0.185968,
+          "ybar": -0.106855,
+          "zc": -0.168161
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57203,
+          "speed_carry": 0.497064,
+          "ybar": 0.546441,
+          "zc": 0.40545
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2025,
+          "nfl_id": 58272,
+          "speed_carry": 0.33636,
+          "ybar": 0.413295,
+          "zc": 0.009687
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55938,
+          "speed_carry": 0.27268,
+          "ybar": 0.196999,
+          "zc": 1.786121
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58275,
+          "speed_carry": -0.014399,
+          "ybar": 0.046247,
+          "zc": 0.414417
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56060,
+          "speed_carry": -0.262205,
+          "ybar": -0.233363,
+          "zc": -0.43565
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57355,
+          "speed_carry": -0.156698,
+          "ybar": -0.047264,
+          "zc": -0.812671
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56248,
+          "speed_carry": 0.586895,
+          "ybar": 0.639441,
+          "zc": -0.939497
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55965,
+          "speed_carry": -0.278109,
+          "ybar": -0.331551,
+          "zc": 1.313404
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55959,
+          "speed_carry": -0.193281,
+          "ybar": -0.130809,
+          "zc": -1.150491
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58308,
+          "speed_carry": -0.051026,
+          "ybar": -0.017466,
+          "zc": 0.990157
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58341,
+          "speed_carry": 0.878447,
+          "ybar": 0.95243,
+          "zc": 0.130929
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58338,
+          "speed_carry": -0.054022,
+          "ybar": 0.040727,
+          "zc": -0.310503
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57153,
+          "speed_carry": -0.518651,
+          "ybar": -0.506798,
+          "zc": 1.26152
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56075,
+          "speed_carry": 0.105797,
+          "ybar": 0.076926,
+          "zc": 0.791109
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56084,
+          "speed_carry": 0.334228,
+          "ybar": 0.347015,
+          "zc": -0.094371
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57201,
+          "speed_carry": -0.280834,
+          "ybar": -0.246416,
+          "zc": 0.781885
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57305,
+          "speed_carry": 0.116171,
+          "ybar": 0.224412,
+          "zc": -0.787306
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 56400,
+          "speed_carry": -0.008242,
+          "ybar": -0.013927,
+          "zc": 0.239816
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57174,
+          "speed_carry": -0.278448,
+          "ybar": -0.218787,
+          "zc": 0.186858
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57213,
+          "speed_carry": -0.158539,
+          "ybar": -0.083711,
+          "zc": -0.077077
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2025,
+          "nfl_id": 58368,
+          "speed_carry": -0.688501,
+          "ybar": -0.605292,
+          "zc": -0.123669
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 55900,
+          "speed_carry": 0.059824,
+          "ybar": 0.101104,
+          "zc": -0.758492
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58440,
+          "speed_carry": 0.089545,
+          "ybar": 0.194805,
+          "zc": -0.533921
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57228,
+          "speed_carry": 0.297838,
+          "ybar": 0.297864,
+          "zc": 1.454462
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57130,
+          "speed_carry": 0.292155,
+          "ybar": 0.398551,
+          "zc": -0.748105
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57234,
+          "speed_carry": 0.11992,
+          "ybar": 0.156996,
+          "zc": 0.72539
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58413,
+          "speed_carry": 0.532113,
+          "ybar": 0.578025,
+          "zc": 0.727595
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 56040,
+          "speed_carry": 0.079593,
+          "ybar": 0.165294,
+          "zc": -1.702716
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58279,
+          "speed_carry": -0.288393,
+          "ybar": -0.138568,
+          "zc": -1.481194
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57231,
+          "speed_carry": -0.035474,
+          "ybar": 0.056928,
+          "zc": -0.450639
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56070,
+          "speed_carry": 0.199558,
+          "ybar": 0.240293,
+          "zc": -0.688438
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55939,
+          "speed_carry": 0.22988,
+          "ybar": 0.278575,
+          "zc": -0.857637
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57252,
+          "speed_carry": -0.304989,
+          "ybar": -0.226935,
+          "zc": -0.204127
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55915,
+          "speed_carry": -0.263579,
+          "ybar": -0.26739,
+          "zc": 0.258437
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56052,
+          "speed_carry": -0.085762,
+          "ybar": -0.082612,
+          "zc": 0.110473
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57222,
+          "speed_carry": 0.610652,
+          "ybar": 0.676302,
+          "zc": 0.059535
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55990,
+          "speed_carry": 0.070919,
+          "ybar": -0.008355,
+          "zc": 1.862505
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56121,
+          "speed_carry": 0.383101,
+          "ybar": 0.413517,
+          "zc": -0.469086
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57291,
+          "speed_carry": -0.068865,
+          "ybar": 0.00287,
+          "zc": -0.011358
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58333,
+          "speed_carry": 0.191919,
+          "ybar": 0.232369,
+          "zc": 0.843693
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57565,
+          "speed_carry": 0.218402,
+          "ybar": 0.389454,
+          "zc": -2.122443
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56118,
+          "speed_carry": 0.34011,
+          "ybar": 0.411405,
+          "zc": -1.33804
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58363,
+          "speed_carry": -0.141302,
+          "ybar": -0.09384,
+          "zc": 0.694653
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56109,
+          "speed_carry": -0.221649,
+          "ybar": -0.151782,
+          "zc": -1.307679
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58315,
+          "speed_carry": -0.228251,
+          "ybar": -0.206313,
+          "zc": 1.237187
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57351,
+          "speed_carry": -0.262152,
+          "ybar": -0.225233,
+          "zc": 0.670238
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 55904,
+          "speed_carry": -0.11383,
+          "ybar": -0.142592,
+          "zc": 0.788803
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56541,
+          "speed_carry": -0.16375,
+          "ybar": -0.185515,
+          "zc": 0.64007
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57205,
+          "speed_carry": 0.100616,
+          "ybar": 0.156622,
+          "zc": 0.323003
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2025,
+          "nfl_id": 58378,
+          "speed_carry": -0.404328,
+          "ybar": -0.260103,
+          "zc": -1.42063
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57741,
+          "speed_carry": -0.056238,
+          "ybar": 0.004429,
+          "zc": 0.16545
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58274,
+          "speed_carry": -0.298204,
+          "ybar": -0.232812,
+          "zc": 0.313529
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56559,
+          "speed_carry": -0.38514,
+          "ybar": -0.317696,
+          "zc": -1.25618
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58408,
+          "speed_carry": 0.090393,
+          "ybar": 0.177274,
+          "zc": -0.14324
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56220,
+          "speed_carry": -0.050772,
+          "ybar": 0.035837,
+          "zc": -1.663562
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 55958,
+          "speed_carry": -0.097577,
+          "ybar": -0.142436,
+          "zc": 1.072491
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2025,
+          "nfl_id": 58325,
+          "speed_carry": 0.572359,
+          "ybar": 0.701339,
+          "zc": -1.096573
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57277,
+          "speed_carry": -0.15766,
+          "ybar": -0.050288,
+          "zc": -0.768858
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56071,
+          "speed_carry": 0.277574,
+          "ybar": 0.253423,
+          "zc": 0.6908
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58313,
+          "speed_carry": 0.423936,
+          "ybar": 0.42934,
+          "zc": 1.588633
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2024,
+          "nfl_id": 57256,
+          "speed_carry": 0.401651,
+          "ybar": 0.461115,
+          "zc": 0.249502
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2025,
+          "nfl_id": 58447,
+          "speed_carry": -0.081333,
+          "ybar": 0.101205,
+          "zc": -2.176565
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2024,
+          "nfl_id": 57649,
+          "speed_carry": -0.00512,
+          "ybar": 0.083655,
+          "zc": -0.432014
+        },
+        {
+          "combine_position": "TE",
+          "draft_year": 2023,
+          "nfl_id": 55943,
+          "speed_carry": 0.037943,
+          "ybar": 0.047206,
+          "zc": -0.07793
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56056,
+          "speed_carry": 0.355973,
+          "ybar": 0.30047,
+          "zc": 1.357216
+        },
+        {
+          "combine_position": "WR",
+          "draft_year": 2023,
+          "nfl_id": 56062,
+          "speed_carry": -0.022234,
+          "ybar": 0.010514,
+          "zc": -0.518664
+        }
+      ]
+    },
+    "wording": {
+      "U_capped": 0.092911,
+      "final_row": "R5_no_strong_carry",
+      "raw_row": "R5_no_strong_carry",
+      "sign_flips": [
+        "deployment_adjusted"
+      ]
+    }
+  },
+  "seed": 20261118,
+  "wording_rows": {
+    "R1_carries_strongly": "lower95(r) > 0.3: 'Combine top speed carries to vertical routes (r at least L)'",
+    "R2_carries_strength_open": "0 < lower95(r) <= 0.3 and upper95(rho) >= 0.3: 'carries; at least r = L, strength not resolved'",
+    "R3_carries_weakly": "lower95(r) > 0 and upper95(rho) < 0.3: 'carries weakly: detectable, and below rho 0.3'",
+    "R4_no_detectable_carry_open": "interval of r covers 0 and upper95(rho) >= 0.3: 'no detectable carry; cannot rule out rho up to U' (U = min(upper95(rho), 1))",
+    "R5_no_strong_carry": "interval of r covers 0 and upper95(rho) < 0.3: 'no detectable carry, and carry is below rho 0.3'",
+    "R6_negative": "upper95(r) < 0: 'faster Combine players reach lower vertical-route peaks (unexpected sign)'"
+  }
+}

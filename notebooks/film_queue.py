@@ -26,6 +26,7 @@ from typing import Any
 
 import numpy as np
 
+import prereg_dryrun as dry
 from prereg_lock import requireHash, requireLocked
 
 # ---------------------------------------------------------------------------------------------
@@ -653,7 +654,8 @@ def _round(o: Any, nd: int = 4) -> Any:
 
 def runPostLock() -> None:
     """Lock check FIRST, then build the real queue, repeatability and ghost-vs-median, and write results/film-queue.json."""
-    lock = requireLocked()
+    isDry = dry.isDryRun()
+    lock = dry.DRY_LOCK if isDry else requireLocked()
     import polars as pl
     import speed_carry_stage2 as sc
 
@@ -662,13 +664,19 @@ def runPostLock() -> None:
     ft = sc.featureTable()
     v = sc.verticalRoutes(withValues=False)
     prim = sc.population(ft, sc.routeCounts(v))
-    requireHash(lock, "carry_idset_sha256", sc.idsetSha(prim["nfl_id"].to_list()))
+    if not isDry:
+        requireHash(lock, "carry_idset_sha256", sc.idsetSha(prim["nfl_id"].to_list()))
     ids = set(prim["nfl_id"].to_list())
     keys = v.filter(pl.col("nfl_id").is_in(list(ids)) & pl.col("long_enough") & pl.col("vr_ok")).select(
         "game_id", "play_id", "nfl_id", "season", "route_ran")
     positions = dict(zip(prim["nfl_id"].to_list(), prim["combine_position"].to_list(), strict=True))
     rookieYear = dict(zip(v["nfl_id"].to_list(), v["draft_year"].to_list(), strict=True))
     reps = gameReps(keys, positions, rookieYear)
+    scrambleReport: dict[str, Any] = {}
+    if isDry:  # each ghost is compared to another same-position player's traces, before any ghost is attached
+        owner, scrambleReport = dry.scrambleReps([r.nfl_id for r in reps], positions, dry.dryRng(2), "film queue rep owners")
+        for r in reps:
+            r.nfl_id = owner[r.nfl_id]
     attempts = usableForty(ids)
     reps = [r for r in reps if r.nfl_id in attempts]
     ghosts = {p: meanGhost(a) for p, a in attempts.items()}
@@ -717,8 +725,15 @@ def runPostLock() -> None:
         "ghost_vs_median": ghostVsMedian(reps), "above_combine_best": aboveCeilingSummary(reps),
         "notes": "descriptive; ghost = mean of each player's usable forty attempts on the distance grid (as the #11 feature); relative to own norm only",
     }
-    print("wrote", writeResults(OUT_NAME, _round(res)).name)
-    print("wrote", writeResults(OUT_NAME + "-cards", _round({"band_step_yd": BAND_STEP_YD, "cards": cards})).name)
+    cardsOut = {"band_step_yd": BAND_STEP_YD, "cards": cards}
+    if isDry:
+        res["question"] = "Monday film queue SHUFFLED-REP DRY RUN; noise by construction, not a result"
+        res["dry_run"] = {"seed": dry.DRYRUN_SEED, "derangement_report": scrambleReport}
+        print("wrote", dry.dryWrite(dry.outName(OUT_NAME, True), _round(res)).name)
+        print("wrote", dry.dryWrite(dry.outName(OUT_NAME + "-cards", True), _round(cardsOut)).name)
+    else:
+        print("wrote", writeResults(OUT_NAME, _round(res)).name)
+        print("wrote", writeResults(OUT_NAME + "-cards", _round(cardsOut)).name)
 
 
 def printConstants() -> None:
@@ -738,8 +753,9 @@ def main() -> None:
     if a.run_post_lock:
         runPostLock()
     else:
-        requireLocked()
-        print("locked; pass --run-post-lock to build the queue")
+        if not dry.isDryRun():
+            requireLocked()
+        print("locked (or dry run); pass --run-post-lock to build the queue")
 
 
 if __name__ == "__main__":

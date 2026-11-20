@@ -1,0 +1,144 @@
+{
+  "code_commit": "DRY-RUN",
+  "dry_run": {
+    "derangement_reports": [
+      {
+        "derangement_held": true,
+        "fixed_points": 0,
+        "units": 2136,
+        "units_in_singleton_groups": 0
+      },
+      {
+        "derangement_held": true,
+        "fixed_points": 1,
+        "units": 2917,
+        "units_in_singleton_groups": 1
+      }
+    ],
+    "note": "SHUFFLED-OUTCOME DRY RUN; noise by construction, not a result",
+    "seed": 20261120
+  },
+  "primary": {
+    "ci95": [
+      -0.357705,
+      0.389621
+    ],
+    "ci95_calibrated": [
+      -0.37569,
+      0.414047
+    ],
+    "conclusion": {
+      "bound_U": 0.414047,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.41 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": 0.015958,
+    "est_calibrated": 0.019178,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.932147,
+    "se": 0.186602,
+    "se_cgm": 0.173427
+  },
+  "sens_baseline_covariates": {
+    "ci95": [
+      -0.379951,
+      0.425171
+    ],
+    "covariates": [
+      "d_log_pick",
+      "d_undrafted",
+      "d_ngs"
+    ],
+    "est": 0.02261,
+    "n_reps": 2136,
+    "note": "report-only; in case the WORKFLOW rule-1 exception is not extended to #12",
+    "p_two_sided_t": 0.910846,
+    "se": 0.201033
+  },
+  "sens_calibrated_feature": {
+    "ci95": [
+      -0.37569,
+      0.414047
+    ],
+    "conclusion": {
+      "bound_U": 0.414047,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.41 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": 0.019178,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.922864,
+    "se": 0.197191,
+    "se_cgm": 0.183207
+  },
+  "sens_ge1_attempt": {
+    "ci95": [
+      -0.067536,
+      0.359831
+    ],
+    "ci95_calibrated": [
+      -0.066262,
+      0.387894
+    ],
+    "conclusion": {
+      "bound_U": 0.387894,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.39 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 65,
+    "est": 0.146148,
+    "est_calibrated": 0.160816,
+    "method": "jack_cgm_t",
+    "n_db": 66,
+    "n_pairs": 686,
+    "n_reps": 2917,
+    "n_wr": 72,
+    "p_two_sided_t": 0.176668,
+    "se": 0.106995,
+    "se_cgm": 0.10101
+  },
+  "sens_route_x_season_fe": {
+    "ci95": [
+      -0.379619,
+      0.367017
+    ],
+    "ci95_calibrated": [
+      -0.399189,
+      0.390191
+    ],
+    "conclusion": {
+      "bound_U": 0.390191,
+      "lower_gt_0": false,
+      "row": "bounded",
+      "text": "a 1 yd/s Combine speed edge buys less than 0.39 yd of separation",
+      "upper_lt_0p5": true
+    },
+    "df": 57,
+    "est": -0.006301,
+    "est_calibrated": -0.004499,
+    "method": "jack_cgm_t",
+    "n_db": 58,
+    "n_pairs": 497,
+    "n_reps": 2136,
+    "n_wr": 61,
+    "p_two_sided_t": 0.973156,
+    "se": 0.186429,
+    "se_cgm": 0.169852
+  }
+}
