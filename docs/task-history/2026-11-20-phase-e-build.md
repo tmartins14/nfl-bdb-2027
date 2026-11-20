@@ -144,7 +144,7 @@ The judge's top-ranked gain (`writeup/final/judge.md`): the #11 outcome is a mov
 - The three longest-window targeted verticals of a top-quartile #11 player.
 - **Counter-example:** the highest-#11 player's untargeted verticals with the throw before 2.5 s.
 
-## Draft rule for Q-E3: what does the Combine half of the card add? (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+## Rule for Q-E3: what does the Combine half of the card add? (2026-11-20; v2 after critic; approved by Tyler 2026-11-20)
 
 The judge's second-ranked gain: the room-only meter (G) repeats as well as the card's meter (C) (C − G +0.02 [−0.19, 0.17]), so "what does the forty add?" is the obvious margin question. Post-lock, exploratory and descriptive. It uses only the 1,349 non-excused reps and the bins defined in Q-E1. **Nothing below has been computed.** Q-E3 grew out of Q-E1's C − G result. Every quantity below is reported in the technical notebook, whichever way it lands.
 
@@ -178,7 +178,7 @@ The judge's second-ranked gain: the room-only meter (G) repeats as well as the c
   - It never upgrades Q-E1's wording.
   - Fixed text for it: "The scaled band evens out each part's spread by construction, so a smaller finish behind-share under it is expected and says nothing about the artifact's cause."
 
-## Draft rules for the anchor and the leaderboard (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+## Rules for the anchor and the leaderboard (2026-11-20; v2 after critic; approved by Tyler 2026-11-20)
 
 From `docs/presentation-themes.md`. Both are descriptive. They use the #11 outcome, which is already unblinded, and nothing new is joined.
 
@@ -280,6 +280,11 @@ No version reaches 0.5. Q-E2 stops here: the "speed is not production" limit sta
   3. take his GO rep with that pattern that sits closest to the pattern's median peer scores;
   4. break ties by the earliest week.
   The notebook shows the next five reps the rule would pick.
+
+**Tyler, 2026-11-20 (second round):**
+- **Q-E3 rule:** approved.
+- **Band:** the cards keep the locked ±1.0 yd/s band, decided before the run. The scaled band is a sensitivity only.
+- **Names:** real players are named. That covers the anchor and the leaderboard (Table 2, the 9th slot), if the leaderboard passes its gate.
 
 ## Outcome
 
