@@ -144,6 +144,65 @@ The judge's top-ranked gain (`writeup/final/judge.md`): the #11 outcome is a mov
 - The three longest-window targeted verticals of a top-quartile #11 player.
 - **Counter-example:** the highest-#11 player's untargeted verticals with the throw before 2.5 s.
 
+## Draft rule for Q-E3: what does the Combine half of the card add? (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+
+The judge's second-ranked gain: the room-only meter (G) repeats as well as the card's meter (C) (C − G +0.02 [−0.19, 0.17]), so "what does the forty add?" is the obvious margin question. Post-lock, exploratory and descriptive. It uses only the 1,349 non-excused reps and the bins defined in Q-E1. **Nothing below has been computed.** Q-E3 grew out of Q-E1's C − G result. Every quantity below is reported in the technical notebook, whichever way it lands.
+
+### Question
+**Q-E3.** How often do the pacer (C) and the room alone (G) give different calls on the same part of a route? For which receivers? How should the card be described as a result?
+
+### Quantities
+1. **Disagreement rate.**
+   - The share of scored cells where the C bin differs from the G bin, overall and by part of the route.
+   - The 3 × 3 table of C against G.
+   - A 95% player-bootstrap interval (2,000 draws, seed 20261118).
+2. **Who drives it.** Spearman ρ between each player's disagreement share and |Combine top speed z within position|, with a bootstrap interval, over the 76 players with non-excused reps. **This holds by construction:** the two scores differ only by his forty. It is reported as a check, not a finding.
+3. **One "where the pacer and the room disagree" card, chosen by rule:**
+   1. take the most common disagreement type among GO cells (ties go to the type involving the finish, then the stem);
+   2. among players with that type, take the one whose |Combine z| is closest to the median |z| of those players;
+   3. use his rep of that type that came earliest in the season (then the lowest play id).
+   - Drawn as a pair: the room's call beside the pacer's call, on the same rep. Captioned "a typical case, chosen by rule".
+   - The next five picks are rendered in the notebook.
+4. **A band scaled by part of the route (sensitivity):**
+   - each part's band is ±1.0 yd/s × (that position × part's median absolute deviation of C peer scores ÷ the release median absolute deviation);
+   - the n behind each median absolute deviation is reported (TE stem has 64);
+   - reported: the bin distribution by part, and Q-E1's primary C reliability under the scaled band.
+
+### Wording (fixed now)
+- **Disagreement ≥ 15% of scored cells:** "The pacer and the room give different calls on N% [lo, hi] of scored parts of the route. They differ only by his forty, so by construction this concentrates on receivers far from their position's average (ρ X [lo, hi]). Disagreement shows the forty moves the call, not that it improves it. Which call is right is a film question; Figure X shows one typical case."
+- **Disagreement < 15%:** "The pacer and the room rarely disagree (N% [lo, hi]). The card is effectively scored against the room, with his forty drawn for reference." All three deliverables then describe the card as "room-relative, with his Combine forty as the reference line".
+- **The 15% threshold** is a judgement made before computing, not derived from how often a coach would see the difference.
+- **Never say** the pacer's call is more accurate than the room's, or that the forty improves the card.
+- **The scaled band:**
+  - The cards keep ±1.0 yd/s unless Tyler decides otherwise **before** the run.
+  - It never upgrades Q-E1's wording.
+  - Fixed text for it: "The scaled band evens out each part's spread by construction, so a smaller finish behind-share under it is expected and says nothing about the artifact's cause."
+
+## Draft rules for the anchor and the leaderboard (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+
+From `docs/presentation-themes.md`. Both are descriptive. They use the #11 outcome, which is already unblinded, and nothing new is joined.
+
+### Anchor (`results/anchor.json`)
+- **The anchor is the Figure 1 rep and player,** under the rule already approved (Key decisions). Nothing is re-picked.
+- **Combine attempt for the GIF prologue:** the usable forty attempt whose top speed is closest to his mean. With two attempts both are equally close, so the rule takes the earlier one; it says so.
+- **What the prologue states:** it shows one real attempt, and the card's pacer is built from the **mean** of his usable attempts (`film_queue.meanGhost`).
+- **Recorded:** the rule text, the ids, the attempt index and his Speed Carry value.
+- **"Never chosen for his outcome":** the rule picks on non-excused volume and the league's most common meter pattern only.
+
+### Leaderboard (`results/leaderboard.json`, Table 2): gate first, names last
+1. **Gate, computed before anyone sees names:**
+   - Speed Carry's own odd/even-week reliability (fitted part held fixed, Spearman-Brown, game-block bootstrap);
+   - each player's P(in the top 10) and P(in the bottom 10) from a game-block bootstrap (2,000 draws, seed 20261118).
+   - **If reliability < 0.7, or fewer than half the top 10 have P(top 10) ≥ 0.5:** no ranked table. It becomes unranked "ends" (players whose interval excludes 0, either side), or is dropped if no player's interval excludes 0.
+2. **Metric:** Speed Carry per player (`results/speed-carry.json` `speed_carry_metric`): his vertical-peak outcome minus what position, class and his Combine speed predict. Positive means he reaches higher vertical peaks than his forty predicts.
+3. **Intervals:** 95% from resampling his **games** (2,000 draws, seed 20261118), with the fitted part held fixed. It covers game-to-game noise only, not model-fit error, so it is too narrow, most for extreme forties. Say so under the table.
+4. **Columns:** name, position, class, draft slot, vertical routes, Speed Carry [interval], 95% rank interval, and Combine top speed vs his position.
+5. **Required text:**
+   - "Speed Carry sorts receivers into ends, not ranks (reliability R [lo, hi])."
+   - "Not adjusted for draft slot, athleticism, role or targets. A low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player."
+6. **Gut check:** the scout writes one paragraph after seeing the list. Surprises are shown, never hidden.
+7. **Never say:** "effort", "plays harder", "underrated", "sleeper", "undervalued", or "doesn't play to his speed".
+
 ## What was done
 
 ### 2026-11-20 — Setup and concept pass
