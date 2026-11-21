@@ -1,0 +1,68 @@
+{
+  "clip_choice": {
+    "both_matched": false,
+    "inputs": "results/same-forty-pair.json (pick block, unchanged); combine_tracking.csv",
+    "label": "post-lock, exploratory, descriptive; Combine data only",
+    "players": {
+      "faster_clip": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "attempt_index": 0,
+            "event_id": "20240302100700_1709411240935_000",
+            "status": "ok",
+            "top_speed_ydps": 11.06,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.4606,
+            "tracked_time_to_40yd_s": 4.6424
+          },
+          {
+            "attempt": 2,
+            "attempt_index": 1,
+            "event_id": "20240302100700_1709411910295_000",
+            "status": "ok",
+            "top_speed_ydps": 11.026,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.6212,
+            "tracked_time_to_40yd_s": 4.8061
+          }
+        ],
+        "chosen_attempt": 1,
+        "chosen_event_id": "20240302100700_1709411240935_000",
+        "chosen_tracked_time_to_40yd_s": 4.6424,
+        "matched_official_time": false,
+        "name": "Jalen McMillan",
+        "nfl_id": 57213,
+        "official_forty_s": 4.47
+      },
+      "slower_clip": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "attempt_index": 0,
+            "event_id": "20240302100800_1709420476503_000",
+            "status": "ok",
+            "top_speed_ydps": 10.812000000000001,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.7437,
+            "tracked_time_to_40yd_s": 5.0281
+          },
+          {
+            "attempt": 2,
+            "attempt_index": 1,
+            "event_id": "20240302100800_1709421199069_000",
+            "status": "ok",
+            "top_speed_ydps": 10.873999999999999,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.9,
+            "tracked_time_to_40yd_s": 4.9
+          }
+        ],
+        "chosen_attempt": 1,
+        "chosen_event_id": "20240302100800_1709420476503_000",
+        "chosen_tracked_time_to_40yd_s": 5.0281,
+        "matched_official_time": false,
+        "name": "Jamari Thrash",
+        "nfl_id": 57277,
+        "official_forty_s": 4.46
+      }
+    },
+    "rule": "use the usable attempt whose tracked time to 40 yd (sfp.runStartIndex/timeToForty) is within 0.05 s of the official forty (closest, then earlier); else keep the pick-file attempt"
+  }
+}
