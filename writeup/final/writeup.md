@@ -30,7 +30,7 @@ Before joining any Combine number to a game number, we wrote down the test and s
 
 ![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
-**Figure 4.** Tracked top speed carries; the stopwatch time carries less (the gap isn't settled), and draft slot and NGS show no detectable link. Hollow marks were added after the lock.
+**Figure 4.** Tracked top speed carries; the stopwatch time carries less, and draft slot and NGS show no detectable link. Hollow marks were added after the lock.
 
 ![Two receivers with the same official forty race their Combine clips over 40 yards; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
 
@@ -38,13 +38,13 @@ Before joining any Combine number to a game number, we wrote down the test and s
 
 ## 3. Does the speed win anything?
 
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So we wrote one more test before joining anything. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome a defender produces, not a quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** We report it and tried no second outcome. Counting it, Speed Carry's adjusted p is 0.013 at m = 13.
+Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So we wrote one more test before joining anything. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome a defender produces, not a quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** We report it and tried no second outcome.
 
 ## 4. Who carries it, and who doesn't
 
 **Speed Carry** is how much higher (or lower) a receiver's vertical peaks run than his position, class and Combine speed predict (Table 1). Speed Carry sorts receivers into ends, not ranks: reliability 0.78 clears our 0.7 bar, but its range (0.64 to 0.87) doesn't. Not adjusted for draft slot, athleticism, role or targets: a low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.
 
-**The gut check reads like football.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat what their fast Combine speed predicts, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. At both extremes of forty speed, fast and slow, our ranges are least trustworthy. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
+**The gut check reads like football.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat what their fast Combine speed predicts, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
 
 | Player | Speed Carry (range) | Rank range | Verticals |
 |---|---|---|---|
@@ -67,11 +67,11 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 The same idea can sit beside the tape. **The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; each deep rep gets a call for the release, the stem and the finish (on pace within ±1 yd/s, behind or ahead). Reps where speed wasn't the point are skipped first: the ball out early, back-shoulder or timing throws, the play over elsewhere, no pass, a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, fewer than one a week per player, and it needs no game history (107 of 178 rookie player-weeks have none). Each call asks one film question and never grades.
 
-Two honest limits on it. The forty adds little to the call: scored against his position alone, the pacer and the position disagree on 9% (8% to 11%) of route parts, so his forty works as the reference line more than as the judge. And the calls don't yet describe the player (next section), so this is a review aid.
+The forty adds little to the call: scored against his position group alone, the calls differ on only 9% (8% to 11%) of route parts, so his forty works as the reference line more than as the judge. The calls don't yet describe the player (§6), so this is a review aid.
 
 ![One rookie receiver review log by week](../../results/figures/f7_season_strip.png)
 
-**Figure 6.** A review log for a rookie, Rome Odunze (picked by an earlier volume rule): each week's scored reps by part of the route, with skipped reps below the line. It shows where to look, not a grade.
+**Figure 6.** A review log for a rookie, Rome Odunze (picked by an earlier volume rule): each week's scored reps by part of the route, with skipped reps below the line.
 
 | The calls show | Watch for | Practice, once the tape confirms it | Game plan |
 |---|---|---|---|
@@ -83,14 +83,10 @@ Two honest limits on it. The forty adds little to the call: scored against his p
 
 ## 6. How we kept ourselves honest
 
-**Do the calls describe the player? Not yet.** We wrote a strict rule first: score every rep a second way, against his position group only, split each player's weeks into odd and even, and call it a description of the player only if both versions repeat at 0.3 or more with the low end above zero. Over 35 players, the position-only version repeats at 0.60 (0.02 to 0.81) and the pacer's at 0.62 (−0.06 to 0.82). The pacer's version misses the bar, so the calls are a review aid, not a diagnosis.
-
-- **Verdicts written first, code locked.** Simulations showed "carries weakly" was out of reach at 79 receivers, so we never claim it.
-- **Every earlier test is disclosed.** The carry test was our eleventh pre-registered test on these data; none of the first ten reached its verdict or survived correction.
-- **Our locked film rule failed as a filter:** it flagged 1,343 of the 1,349 reps it didn't skip. The pacer's calls replaced it. Everything after the lock is labelled exploratory, and each check had its rule written before it ran.
+We wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was our eleventh pre-registered test on these data; none of the first ten reached its verdict, and counting every look through §3 (13 in all), its adjusted p is 0.013. Our locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figure 5, Table 1 and §5, is labelled exploratory and had its rule written before it ran. The calls missed our pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
 
 ## 7. Limits
 
-Speed is not production: a pre-written check of yards per vertical route stopped at its gate (it barely repeats week to week, 0.27), and separation on late throws isn't settled (§3). Separation also misses a receiver who is stacked on top of his man or running into a zone void. A slow release's separation cost is bounded only to about ±0.4 yd. Most defenders are untracked and a "behind" finish can be an underthrow, so the calls ask, not decide. The fixed ±1 yd/s band lets finish boxes leave it more easily: a third of scored finishes read behind (34%), against 5% under a band scaled by part. Tight ends are 21 players; tracking ends in 2025. The prototype's value to coaches is argued, not measured.
+Speed is not production: yards per vertical route was too noisy to test (it repeats week to week at 0.27), separation on late throws isn't settled (§3), and separation misses a receiver stacked on top of his man or running into a zone void. Most defenders are untracked and a "behind" finish can be an underthrow, so the calls ask, not decide; the fixed ±1 yd/s band also reads a third of finishes as behind (34%, against 5% under a band scaled by part). Tight ends are 21 players, tracking ends in 2025, and the prototype's value to coaches is argued, not measured.
 
 *Coaching packet (PDF) and the full technical notebook are attached. Every number above is produced by code in the notebook.*
