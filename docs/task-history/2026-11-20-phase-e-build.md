@@ -203,7 +203,7 @@ From `docs/presentation-themes.md`. Both are descriptive. They use the #11 outco
 6. **Gut check:** the scout writes one paragraph after seeing the list. Surprises are shown, never hidden.
 7. **Never say:** "effort", "plays harder", "underrated", "sleeper", "undervalued", or "doesn't play to his speed".
 
-## Draft rule for the "same forty, different clip" pair (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+## Rule for the "same forty, different clip" pair (2026-11-20; v2 after critic; approved by Tyler 2026-11-21, Option A: replaces F6)
 
 The judge's top remaining gain (`writeup/final/judge.md`): make the Day-2 finding concrete with names, and add a second animation. Post-lock, exploratory and descriptive.
 - **The pair is picked from Combine data by a fixed rule,** and the pick file is committed before any game value is joined.
