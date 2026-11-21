@@ -399,7 +399,7 @@ def titleCard(W: float = 12.0, H: float = 6.75) -> Figure:
 
 
 def figF1(b: dict[str, Any]) -> list[Path]:
-    """Hero still, filmstrip and GIF (Indianapolis forty, a title card, then the Sunday rep) for the rule-picked rep."""
+    """Odunze hero (anchor v1, kept for the notebook; files carry the _odunze suffix). Figure 1 itself is figF1V2."""
     S.applyClipboardStyle()
     rep, geo, cell, hdr0 = heroBits(b, b["heroKey"])
     anchor = anchorData()
@@ -421,7 +421,7 @@ def figF1(b: dict[str, Any]) -> list[Path]:
         return fig
 
     fig = frame(None)
-    p = FIGS / "f1_hero.png"
+    p = FIGS / "f1_hero_odunze.png"
     fig.savefig(p, dpi=150)
     plt.close(fig)
     out.append(p)
@@ -448,7 +448,7 @@ def figF1(b: dict[str, Any]) -> list[Path]:
     axs.flat[5].text(0.0, 0.40, "The dashed line on each Sunday card is pace:\nhis forty, slowed by what receivers typically\nlose in each part of the route.",
                      fontsize=10.5, color=S.REFERENCE, transform=axs.flat[5].transAxes, va="center")
     fig.tight_layout()
-    p = FIGS / "f1_filmstrip.png"
+    p = FIGS / "f1_filmstrip_odunze.png"
     fig.savefig(p, dpi=110)
     plt.close(fig)
     out.append(p)
@@ -477,9 +477,220 @@ def figF1(b: dict[str, Any]) -> list[Path]:
     durs[0] = 1200
     durs[len(cf) - 1] = 800
     durs[-1] = 3500
-    p = FIGS / "f1_hero.gif"
+    p = FIGS / "f1_hero_odunze.gif"
     q[0].save(p, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
     assert p.stat().st_size <= 4 * 1024 * 1024, f"GIF {p.stat().st_size} bytes > 4 MB"
+    out.append(p)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Figure 1, anchor v2 (results/anchor-v2.json): simplified to read at about 700 px wide
+# ---------------------------------------------------------------------------------------------
+HW, HH, HDPI = 7.0, 4.8, 100  # 700 x 480 px frames
+HFS = 11  # smallest text on the figure, pt
+
+
+def anchorV2() -> dict[str, Any]:
+    return json.loads((resultsDir() / "anchor-v2.json").read_text())
+
+
+def prepBundleV2() -> dict[str, Any]:
+    """The v2 anchor rep (results/anchor-v2.json pick): rep, tracking path, play context, draft class, cached outside the repo."""
+    pick = anchorV2()["pick"]
+    key = f"{pick['game_id']}-{pick['play_id']}-{pick['nfl_id']}"
+    f = CACHE / "bundle_v2.pkl"
+    if f.exists():
+        out = pickle.loads(f.read_bytes())
+        if out["heroKey"] == key:
+            return out
+    import film_meter as fm
+    import polars as pl
+
+    mine = [r for r in fm.buildReps()[0] if repKey(r) == key]
+    assert len(mine) == 1, "v2 pick rep not found"
+    paths, plays = loadTracking(mine)
+    cls = int(pl.read_csv(rawDataDir() / "players.csv", null_values=["NA"], columns=["nfl_id", "draft_year"])
+              .filter(pl.col("nfl_id") == pick["nfl_id"])["draft_year"][0])
+    out = {"reps": mine, "paths": paths, "plays": plays, "heroKey": key, "player": pick["nfl_id"], "cls": cls, "next": []}
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(pickle.dumps(out))
+    return out
+
+
+def heroTitle(pick: dict[str, Any]) -> str:
+    """One takeaway sentence, built from the recorded phase pattern (only release/stem/finish calls the data shows)."""
+    pat = pick["phase_pattern"]
+    assert (pat["release"], pat["stem"], pat["finish"]) == ("behind", "on_pace", "ahead"), "title text assumes behind / on pace / ahead"
+    return (f"Beside a pacer built from his Combine forty, he started behind, held pace, then finished ahead "
+            f"on a {int(pick['rec_yards'])}-yard catch")
+
+
+def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: dict[str, Any], cls: int, k: int) -> Figure:
+    """One Sunday frame: his path with the pacer ring, speed against the pacer, and the three calls as they are earned."""
+    from matplotlib.lines import Line2D
+
+    fig = plt.figure(figsize=(HW, HH))
+    fig.text(0.02, 0.985, heroTitle(pick), ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK, wrap=True)
+    fig.text(0.02, 0.855, f"{pick['display_name']} · {pick['position']} · {rep.season} week {rep.week} · go route, {int(pick['rec_yards'])}-yard catch",
+             ha="left", va="top", fontsize=HFS, color=S.INK)
+
+    # lane
+    lane = fig.add_axes((0.02, 0.20, 0.25, 0.56))
+    lane.set_facecolor(FIELD)
+    upMax = max(float(np.max(geo["up"])), float(np.max(geo["py"]))) + 3
+    latMin = min(float(np.min(geo["lat"])), float(np.min(geo["px"]))) - 4
+    latMax = max(float(np.max(geo["lat"])), float(np.max(geo["px"]))) + 4
+    half = max(latMax - latMin, upMax / 1.6) / 2
+    mid = (latMax + latMin) / 2
+    lane.set_xlim(mid - half, mid + half)
+    lane.set_ylim(-3, upMax)
+    for yd in (10, 20, 30):
+        if yd < upMax:
+            lane.axhline(yd, color="white", lw=1.4, zorder=0)
+            lane.text(mid + half - 0.4, yd + 0.3, f"{yd} yd", ha="right", va="bottom", fontsize=HFS, color=S.REFERENCE)
+    lane.axhline(0, color=S.INK, lw=1.6)
+    lane.plot(geo["lat"], geo["up"], color=S.RULE, lw=1.2, zorder=1)
+    lane.plot(geo["lat"][: k + 1], geo["up"][: k + 1], color=S.GAME, lw=2.6, zorder=2)
+    if k >= geo["kFwd"]:
+        lane.plot(geo["lat"][geo["kFwd"]], geo["up"][geo["kFwd"]], marker="D", ms=6, color=S.INK, zorder=4)
+        lane.text(geo["lat"][geo["kFwd"]] + 1.0, geo["up"][geo["kFwd"]], "throw", fontsize=HFS, va="center", ha="left", color=S.INK)
+    lane.plot([geo["px"][k]], [geo["py"][k]], marker="o", ms=12, mfc="none", mec=S.REFERENCE, mew=2.4, zorder=3)
+    lane.plot([geo["lat"][k]], [geo["up"][k]], marker="o", ms=10, color=S.GAME, mec="white", mew=1.2, zorder=5)
+    lane.set_xticks([])
+    lane.set_yticks([])
+    for sp in lane.spines.values():
+        sp.set_visible(False)
+
+    # speed against the pacer
+    sp_ = fig.add_axes((0.40, 0.31, 0.57, 0.45))
+    d, pace = geo["dAxis"], geo["pace"]
+    xmax = float(geo["dg"][-1]) + 1
+    gs = rep.game_speed
+    pi = np.interp(geo["dg"], d, pace)
+    sp_.fill_between(d, pace - S_BAND, pace + S_BAND, color=RIBBON, lw=0, zorder=0)
+    sp_.plot(d, pace, color=S.REFERENCE, lw=1.8, ls=(0, (4, 2)), zorder=2)
+    dd, ss, pp_ = geo["dg"][: k + 1], gs[: k + 1], pi[: k + 1]
+    spans = {"release": (fq.STANCE_ALLOW_YD, 10.0), "stem": (10.0, geo["dFwd"]), "finish": (geo["dFwd"], xmax)}
+    inBehind = np.zeros(len(dd), bool)
+    inAhead = np.zeros(len(dd), bool)
+    for ph, (lo, hi) in spans.items():  # shade only inside parts of the route whose call matches, as in the cards
+        m = (dd >= lo) & (dd <= hi)
+        if cell["bin"].get(ph) == "behind":
+            inBehind |= m
+        elif cell["bin"].get(ph) == "ahead":
+            inAhead |= m
+    sp_.fill_between(dd, ss, pp_ - S_BAND, where=(ss < pp_ - S_BAND) & inBehind, color=S.BEHIND, alpha=0.55, lw=0, interpolate=True, zorder=1)
+    sp_.fill_between(dd, ss, pp_ + S_BAND, where=(ss > pp_ + S_BAND) & inAhead, color=S.AHEAD, alpha=0.30, lw=0, interpolate=True, zorder=1)
+    sp_.plot(dd, ss, color=S.GAME, lw=2.6, zorder=3)
+    for xb in (10.0, geo["dFwd"]):
+        sp_.axvline(xb, color=S.RULE, lw=0.9, zorder=0)
+    sp_.text(geo["dFwd"] - 0.4, 0.3, "throw", rotation=90, ha="right", va="bottom", fontsize=HFS, color=S.INK)
+    sp_.set_xlim(0, xmax)
+    sp_.set_ylim(0, max(float(np.max(gs)), float(np.max(pace)) + S_BAND) + 0.8)
+    sp_.set_ylabel("speed (yd/s)", fontsize=HFS)
+    sp_.set_xlabel("yards run since the snap", fontsize=HFS)
+    sp_.tick_params(labelsize=HFS)
+
+    # the three calls, filled in as each part of the route ends
+    st = fig.add_axes((0.40, 0.10, 0.57, 0.09))
+    st.set_xlim(0, 3.0)
+    st.set_ylim(0, 1)
+    st.axis("off")
+    ends = {"release": geo["kRel"], "stem": geo["kFwd"], "finish": geo["n"] - 1}
+    for i, ph in enumerate(S.PHASES):
+        s_ = cell["bin"].get(ph)
+        if s_ is None or k < ends[ph]:
+            st.add_patch(Rectangle((i + 0.03, 0.0), 0.94, 1.0, fc=S.PAPER, ec=S.RULE, lw=1.0))
+            st.text(i + 0.5, 0.5, ph, ha="center", va="center", fontsize=HFS, color=S.REFERENCE)
+        else:
+            col, glyph, _ = S.STATES[s_]
+            st.add_patch(Rectangle((i + 0.03, 0.0), 0.94, 1.0, fc=col, ec=S.REFERENCE, lw=0.8))
+            word = {"behind": "behind", "on_pace": "on pace", "ahead": "ahead"}[s_]
+            st.text(i + 0.5, 0.5, f"{ph}: {word}", ha="center", va="center", fontsize=HFS, color=S.PAPER if s_ == "ahead" else S.INK)
+
+    # the one legend line
+    fig.legend(handles=[Line2D([], [], color=S.GAME, lw=2.6, label="him"),
+                        Line2D([], [], color=S.REFERENCE, lw=1.8, ls=(0, (4, 2)), label="the pacer"),
+                        Rectangle((0, 0), 1, 1, fc=RIBBON, label="on pace: within 1 yd/s")],
+               loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False, fontsize=HFS, handlelength=2.0, columnspacing=1.6)
+    return fig
+
+
+def comboFrameV2(a: np.ndarray, k: int, pick: dict[str, Any], cls: int, att: dict[str, Any]) -> Figure:
+    """The Combine prologue: a dot on a 40-yd lane and speed against yards run, drawing in (his chosen attempt, real time)."""
+    d = fq.cumDist(a)
+    fig = plt.figure(figsize=(HW, HH))
+    fig.text(0.02, 0.985, "First, his Combine forty", ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
+    fig.text(0.02, 0.905, f"{pick['display_name']} · {pick['position']} · {cls} class · Indianapolis", ha="left", va="top", fontsize=HFS, color=S.INK)
+    lane = fig.add_axes((0.05, 0.58, 0.90, 0.17))
+    lane.set_facecolor(FIELD)
+    lane.set_xlim(-1.5, 42)
+    lane.set_ylim(-1, 1)
+    for yd in (0, 10, 20, 30, 40):
+        lane.axvline(yd, color="white", lw=1.4, zorder=0)
+        lane.text(yd, -1.15, "start" if yd == 0 else f"{yd} yd", ha="center", va="top", fontsize=HFS, color=S.REFERENCE)
+    lane.axvline(40, color=S.INK, lw=1.6)
+    lane.plot(d[: k + 1], np.zeros(k + 1), color=S.GAME, lw=2.6, zorder=2)
+    lane.plot([d[k]], [0], marker="o", ms=12, color=S.GAME, mec="white", mew=1.2, zorder=5)
+    lane.set_xticks([])
+    lane.set_yticks([])
+    for sp in lane.spines.values():
+        sp.set_visible(False)
+    sp_ = fig.add_axes((0.12, 0.12, 0.83, 0.32))
+    sp_.plot(d[: k + 1], a[: k + 1], color=S.GAME, lw=2.6, zorder=3)
+    sp_.set_xlim(-1.5, 42)
+    sp_.set_ylim(0, float(np.max(a)) + 1.6)
+    sp_.set_xlabel("yards run", fontsize=HFS)
+    sp_.set_ylabel("speed (yd/s)", fontsize=HFS)
+    sp_.tick_params(labelsize=HFS)
+    if k >= len(a) - 1:
+        top = float(att["chosen_top_speed_yps"])
+        sp_.axhline(top, color=S.REFERENCE, lw=1.0, ls=(0, (4, 2)), zorder=1)
+        sp_.text(1.0, top + 0.25, f"top speed {top:.1f} yd/s", ha="left", va="bottom", fontsize=HFS, color=S.INK)
+    return fig
+
+
+def figF1V2(b: dict[str, Any]) -> list[Path]:
+    """Figure 1 from the v2 anchor: Combine prologue, then the Sunday rep. Writes f1_hero.gif / .png / .svg."""
+    from PIL import Image
+
+    S.applyClipboardStyle()
+    a2 = anchorV2()
+    pick, att = a2["pick"], a2["prologue_attempt"]
+    rep, geo, cell, _ = heroBits(b, b["heroKey"])
+    assert {p: cell["bin"].get(p) for p in S.PHASES} == pick["phase_pattern"], "film-meter bins differ from anchor-v2.json"
+    pid = int(att["nfl_id"])
+    combo = np.asarray(fq.usableForty({pid})[pid][int(att["chosen_index"])], dtype=float)
+    assert abs(fq.attemptTop(combo) - att["chosen_top_speed_yps"]) < 5e-3, "prologue attempt does not match anchor-v2.json"
+    out: list[Path] = []
+
+    fin = heroFrameV2(rep, geo, cell, pick, b["cls"], geo["n"] - 1)
+    for ext, dpi in (("png", 200), ("svg", None)):
+        p = FIGS / f"f1_hero.{ext}"
+        fin.savefig(p, dpi=dpi) if dpi else fin.savefig(p)
+        out.append(p)
+    plt.close(fin)
+
+    def grab(f: Figure) -> Image.Image:
+        buf = io.BytesIO()
+        f.savefig(buf, dpi=HDPI, format="png")
+        plt.close(f)
+        return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
+
+    cf = [grab(comboFrameV2(combo, k, pick, b["cls"], att)) for k in range(len(combo))]
+    sf = [grab(heroFrameV2(rep, geo, cell, pick, b["cls"], k)) for k in range(geo["n"])]
+    palA = cf[-1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
+    palB = sf[-1].quantize(colors=48, method=Image.Quantize.MEDIANCUT)
+    q = [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in cf] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in sf]
+    durs = [int(DT * 1000)] * len(q)
+    durs[0] = 1000
+    durs[len(cf) - 1] = 1200
+    durs[len(cf)] = 800
+    durs[-1] = 4000
+    p = FIGS / "f1_hero.gif"
+    q[0].save(p, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
+    assert p.stat().st_size <= 8 * 1024 * 1024, f"GIF {p.stat().st_size} bytes > 8 MB"
     out.append(p)
     return out
 
@@ -605,13 +816,16 @@ def figQe3Pair(_b: dict[str, Any] | None = None) -> list[Path]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("what", nargs="+", choices=["prep", "f1", "f5", "gallery", "qe3", "all"])
+    ap.add_argument("--anchor", choices=["v1", "v2"], default="v2",
+                    help="f1 only: v2 = Ferguson (Figure 1, results/anchor-v2.json), v1 = Odunze (writes the _odunze files). f5/gallery/qe3 always use the Odunze bundle.")
     a = ap.parse_args()
     b = prepBundle()
     print(f"bundle: {len(b['reps'])} reps, {len(b['paths'])} paths, hero {b['heroKey']}")
-    todo = {"f1": figF1, "f5": figF5, "gallery": figGallery, "qe3": figQe3Pair}
+    todo = {"f1": figF1V2 if a.anchor == "v2" else figF1, "f5": figF5, "gallery": figGallery, "qe3": figQe3Pair}
     for name, fn in todo.items():
         if name in a.what or "all" in a.what:
-            for p in fn(b):
+            bb = prepBundleV2() if (name == "f1" and a.anchor == "v2") else b
+            for p in fn(bb):
                 print(f"wrote {p.relative_to(resultsDir().parent)} ({p.stat().st_size // 1024} KB)")
 
 

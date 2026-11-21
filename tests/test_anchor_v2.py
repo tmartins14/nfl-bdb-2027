@@ -8,7 +8,7 @@ import anchor_v2 as a2
 
 
 def test_sortKeyOrder() -> None:
-    base = dict(recYards=50, margin=1.0, speedCarry=0.5, season=2024, week=5, gameId=10, playId=10)
+    base = {"recYards": 50, "margin": 1.0, "speedCarry": 0.5, "season": 2024, "week": 5, "gameId": 10, "playId": 10}
     rows = [("yards", {**base, "recYards": 60}), ("margin", {**base, "margin": 1.5}), ("carry", {**base, "speedCarry": 0.6}), ("season", {**base, "season": 2023}),
             ("week", {**base, "week": 4}), ("game", {**base, "gameId": 9}), ("play", {**base, "playId": 9}), ("base", base)]
     keys = [a2.sortKey(**kw) for _, kw in rows]

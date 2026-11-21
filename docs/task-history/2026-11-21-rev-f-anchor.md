@@ -1,8 +1,8 @@
 ---
 title: Revision F — a new anchor rep for Figure 1
-status: in-progress
+status: done
 started: 2026-11-21
-completed: ongoing
+completed: 2026-11-21
 repo: nfl-bdb-2027
 area: notebooks, results/figures
 related_prs: [24]
@@ -56,11 +56,37 @@ The scout wrote a fixed rule for a vivid, real rep, and Tyler approved it (2026-
 
 ## What was done
 
-Pending: run the rule, then rebuild the Figure 1 GIF from it. The rebuild is simplified to read at about 700 px, following item E: fewer labels, bigger text, one takeaway.
+### 2026-11-21 — The pick (analyst; `notebooks/anchor_v2.py` → `results/anchor-v2.json`)
+- **The top-5 pool had no qualifying rep, so the fallback triggered.**
+  - Of the 23 completed targets among the pool players, 6 pass the runway test, and back-shoulder or timing excuses remove 3 of those.
+  - One Walker CORNER rep is dropped for missing arrival tracking.
+- **Even the top-10 pool (9 players after the interval filter) gives only 2 qualifying reps,** both Terrance Ferguson's. So "next five" has one entry. This is a shortfall against the rule's six, and it is recorded in the JSON.
+- **The pick:** Terrance Ferguson (TE), 2025 week 10, game 2025110909, play 3224.
+  - A GO route with a 32-yard catch.
+  - Runway margin 0.0 s: thrown exactly when he could reach top speed.
+  - Speed Carry +0.43 [0.14, 0.68] (Table 1 rank 7).
+  - Phase pattern, reported only: release behind, stem on pace, finish ahead.
+- **Next:** Ferguson, game 2025122900, play 2446. A 27-yard CORNER with a 0.6 s margin.
+
+### 2026-11-21 — Figure 1 rebuilt (viz; `notebooks/film_card.py --anchor v2`)
+- **New hero:** `results/figures/f1_hero.gif` (700 × 480, 105 KB), plus a PNG and SVG of the final frame.
+- **Simplified to read at about 700 px:**
+  - one sentence title;
+  - one legend line;
+  - text 11 pt or larger;
+  - the release, stem and finish calls fill in under the speed panel.
+- **Kept for the notebook** (`--anchor v1`): the Odunze version, as `f1_hero_odunze.*` and `f1_filmstrip_odunze.png`.
+- `f1_filmstrip.png` is still the Odunze filmstrip, and the writeup no longer uses it.
+- The Monday page and the review log (Figure 7) are unchanged.
+
+**Caption for the writeup (with the fixed disclosure clause):** "Terrance Ferguson's Combine forty, then his 32-yard go catch with the pacer (that forty, slowed by what tight ends typically lose in each part of a route) beside him: behind off the line, on pace, ahead at the finish. Picked by a fixed rule written after Table 1 and every receiving result had been seen; it illustrates the metric and is not evidence for it."
 
 ## Outcome
 
-In progress.
+**Done.**
+- Figure 1 is the new anchor.
+- The writeup text changes (caption, §5's "the rookie in Figures 1, 6 and 7") land with item B's re-spine.
+- The scout's readability sign-off on all figures happens in the final read.
 
 ## Where to look for more
 
