@@ -117,6 +117,13 @@ The deployment-adjusted sensitivity uses a compact covariate set (route mix, ali
 
 Both figures (now reported here only, cut from the Writeup for space) are WR only (n 61), from a game-only check run before the lock. The compact set was fixed after a first full-set pass saturated the model (full set: player-level share 0.43). Both figures are shown so the reader can judge.
 
+### Late-throw verticals (Q-E4, post-lock; rule written and approved first, stopped at its gate)
+§1 says most verticals grade the quarterback's clock, while the outcome above averages all verticals. A pre-written check asked whether the carry also shows on reps with a late throw (at or after a fixed per-position line, set from Combine traces only and committed first: WR 3.65 s, TE 3.60 s).
+- 1,517 of 10,908 verticals qualify; 41 of the 79 have at least 12 (34 WR, 7 TE).
+- The outcome repeats: odd vs even weeks 0.79 [0.50, 0.91], n 39 (gate 0.3).
+- Outcome-blind power at 41 players was too low: P(lower95 > 0) is 0.16 / 0.41 / 0.77 at ρ 0.15 / 0.3 / 0.45, under the 0.5 bar at ρ 0.3. **Tyler stopped it there; no Combine feature was joined to a late-throw outcome** (`results/qe4-gates.json`, `notebooks/qe4_late_throw.py`).
+- Even a clear result would have described late throws only: which reps qualify depends on throw timing, which a receiver's speed can affect.
+
 ## 5. Comparators, post-lock
 
 Each is run through the same model, fixed effects and bootstrap as the primary:
@@ -310,4 +317,5 @@ for end in ("top", "bottom"):
   5. `notebooks/bh_family.py`
   6. `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
   7. `notebooks/coaching_packet.py`
+  8. Gate-only checks: `notebooks/qe2_gates.py`, `notebooks/qe4_late_throw.py --stage tpos` then `--stage gates`
 - **Hashes:** the lock file pins the player-id set (`carry_idset_sha256`), and every post-lock script re-checks it before reading reps.

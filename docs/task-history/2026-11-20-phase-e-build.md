@@ -246,7 +246,7 @@ Two receivers ran about the same stopwatch forty, but their tracking clips show 
 - **Option B:** it replaces F2 (runway). Not recommended: §1 rests on F2.
 - The figure and table count stays at 9.
 
-## Rule for Q-E4: the carry on late-throw verticals (2026-11-21; v2 after critic, approved by Tyler 2026-11-21: "Run the gates")
+## Rule for Q-E4: the carry on late-throw verticals (2026-11-21; v2 after critic, approved by Tyler 2026-11-21: "Run the gates"; stopped at its power gate, Tyler: "Stop here")
 
 **Why:** the final judge's read flags a tension. §1 says most verticals grade the quarterback's clock, but the #11 outcome averages all verticals. This is post-lock, exploratory and descriptive. **It never replaces or re-words the locked #11 result**: it is reported beside it, and §2's existing clause is kept.
 
@@ -384,6 +384,7 @@ Each rule below was written first, checked by the critic and approved by Tyler b
 - **Gate 1, outcome reliability:** 0.79 [0.50, 0.91], n 39. Passes the 0.3 bar.
 - **Gate 2, outcome-blind power** (41 players, 400 sims × 400 boot draws): P(lower95 > 0) is 0.16 / **0.41** / 0.77 at ρ 0.15 / 0.3 / 0.45; half-width about 0.29.
 - **Below the 0.5 bar at ρ 0.3, so by the rule Tyler decides.** Nothing joined a Combine feature to a late-throw outcome.
+- **Tyler, 2026-11-21: "Stop here."** Step 2 is not run. The Writeup's §2 sentence stays as it is; the gate results go in technical §4 as a stopped check.
 
 ### 2026-11-20 — Reviews
 - **Judge (ideator, Opus):** 7.05, recorded in `writeup/final/judge.md`.
