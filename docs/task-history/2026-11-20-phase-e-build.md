@@ -246,6 +246,58 @@ Two receivers ran about the same stopwatch forty, but their tracking clips show 
 - **Option B:** it replaces F2 (runway). Not recommended: §1 rests on F2.
 - The figure and table count stays at 9.
 
+## Draft rule for Q-E4: the carry on late-throw verticals (2026-11-21; DRAFT v2 after critic, not approved, nothing run)
+
+**Why:** the final judge's read flags a tension. §1 says most verticals grade the quarterback's clock, but the #11 outcome averages all verticals. This is post-lock, exploratory and descriptive. **It never replaces or re-words the locked #11 result**: it is reported beside it, and §2's existing clause is kept.
+
+**Honest limit, written up front (critic):** which reps qualify depends on when the ball was thrown, and a receiver's speed can affect that (QBs hold the ball for fast deep receivers, or throw early once one is open). The peak window also lengthens with throw time. So this estimate describes **late-throw reps**, not "speed when given the runway", and it can't cleanly separate speed from QB timing.
+
+### Question
+**Q-E4.** Within position, does Combine forty top speed correlate with peak speed on vertical routes with a late throw?
+
+### The rep set
+- **Primary:** reps whose throw (`t_forward`) comes at or after **T_pos**, which is fixed for everyone in a position group.
+  - **T_pos** = the median time to 95% of top speed over all usable forty attempts of that position within the 79, + 0.3 s.
+  - It is computed from **the Combine traces of the 79** (no game values), written to the results file before any game join, and never tuned.
+  - No-pass reps are excluded.
+- **Window and route set:** as #11.
+- **Reported only:** the own-curve set (Figure 2's definition), labelled as at risk of feature-dependent selection.
+- **No other quantile, offset or minimum is run or reported.** The 95% and the +0.3 s are inherited from the locked film queue.
+
+### Players and outcome
+- **Outcome:** the #11 per-route z, averaged over his qualifying reps.
+- **Population:** players among the 79 with **at least 12 qualifying reps.** At the #11 per-rep consistency, about 12 reps gives a player-level reliability near 0.3. The share of the 79 that survive is reported, with counts by position.
+- **Gates, game-only, before any Combine join:**
+  1. **Outcome reliability:** odd vs even weeks, Spearman-Brown. Below 0.3 means it is not run ("too noisy on late-throw reps").
+  2. **Outcome-blind power simulation** (design-statistician): real feature values for the surviving players, simulated outcomes at the measured reliability, the same estimator.
+     - Reported: half-width and P(lower > 0) at ρ 0.15 / 0.3 / 0.45.
+     - **If P(lower > 0 | ρ 0.3) < 0.5, Tyler decides.**
+
+### Estimate
+- **The carry:** as `speed_carry_stage2.estimateCarry` (position + class FE, partial r, 2,000-draw player bootstrap, seed 20261118, disattenuated ρ).
+- **Selection check (always reported):** the same partial r of the feature against
+  - each player's **share of qualifying reps**, and
+  - his **mean `t_forward`** on those reps.
+
+  If either interval clears 0, throw timing depends on the feature, and the result carries that caveat in its sentence.
+
+### Wording (fixed now; reported beside the locked 0.42, never instead of it)
+| Condition | Wording |
+|---|---|
+| lower95 > 0 | "On verticals with a late throw (after the position's typical time to top speed), Combine top speed also correlates with peak speed: r X (L to U), n players. Which reps qualify depends on throw timing, which a receiver's speed can affect." |
+| interval covers 0, upper95 ≥ 0.3 | "On verticals with a late throw, the correlation isn't resolved at n players (r X, L to U)." |
+| interval covers 0, upper95 < 0.3 | "On verticals with a late throw, no detectable correlation; the upper bound is under 0.3 (r X, L to U, n players). Throw timing decides which reps qualify, so this doesn't separate speed from QB timing." |
+| upper95 < 0 | "Unexpected sign on late-throw reps (r X, L to U)." |
+
+**Always added when a selection-check interval clears 0:** "Throw timing itself varies with Combine speed here (selection check), so treat this as description of late throws, not of the runway."
+
+**Rules for the result:**
+- **Where it goes:** one sentence in §2, added beside the existing clause, which is kept. The full table and the selection check go in technical §4. No new figure.
+- **Never say:**
+  - that this is the "real" carry;
+  - that it upgrades or downgrades the pre-registered verdict;
+  - that a null means the all-vertical result is an artifact.
+
 ## What was done
 
 ### 2026-11-20 — Setup and concept pass
