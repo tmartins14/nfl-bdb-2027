@@ -42,7 +42,7 @@ FIELD = "#F4F5F2"
 COACH = os.environ.get("COACH_FIGS") == "1"  # coach version of F5: no label footer
 RIBBON = "#ECEAE4"
 ROUTE_WORD = {"GO": "go", "POST": "post", "CORNER": "corner", "WHEEL": "wheel"}
-EXCUSE_WORD = {"ball_out_before_runway": "ball out before the runway", "no_pass": "no pass",
+EXCUSE_WORD = {"ball_out_before_runway": "ball out before he could reach top speed", "no_pass": "no pass",
                "play_over_elsewhere": "play went elsewhere", "back_shoulder_timing": "back-shoulder or timing throw",
                "te_chip_release": "TE chip"}
 WATCH = {"release": "Jammed or re-routed, a planned hesitation, or squeezed to the sideline?",
@@ -334,7 +334,7 @@ def caption(rep: fq.Rep, cell: dict[str, Any]) -> str:
 
 
 SUBTITLE = ("His real route against the pacer: his Combine forty, slowed by what receivers typically lose in each part of the route. "
-            "The meter's calls are effectively room-relative.")
+            "The calls are effectively judged against his position group.")
 TITLE_CARD = "Sunday: the same speed as a pacer, slowed by what receivers lose on a route"
 
 
@@ -445,7 +445,7 @@ def figF1(b: dict[str, Any]) -> list[Path]:
     axs.flat[5].set_axis_off()
     axs.flat[5].text(0.0, 0.62, "Left, then across: his Combine forty,\nthen his Sunday route.", fontsize=12, fontweight="bold", color=S.INK,
                      transform=axs.flat[5].transAxes, va="center")
-    axs.flat[5].text(0.0, 0.40, "The dashed line on each Sunday card is pace:\nhis forty, slowed by what receivers typically\nlose in each part of the route.",
+    axs.flat[5].text(0.0, 0.40, "The dashed line on each Sunday film clip is pace:\nhis forty, slowed by what receivers typically\nlose in each part of the route.",
                      fontsize=10.5, color=S.REFERENCE, transform=axs.flat[5].transAxes, va="center")
     fig.tight_layout()
     p = FIGS / "f1_filmstrip_odunze.png"
@@ -610,6 +610,8 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
             st.text(i + 0.5, 0.5, f"{ph}: {word}", ha="center", va="center", fontsize=HFS, color=S.PAPER if s_ == "ahead" else S.INK)
 
     # the one legend line
+    fig.text(0.01, 0.066, "Each call scores the part's average gap to the pacer, net of the typical receiver's gap in that part; within 1 yd/s is on pace.",
+             ha="left", va="bottom", fontsize=HFS, color=S.REFERENCE)
     fig.legend(handles=[Line2D([], [], color=S.GAME, lw=2.6, label="him"),
                         Line2D([], [], color=S.REFERENCE, lw=1.8, ls=(0, (4, 2)), label="the pacer"),
                         Rectangle((0, 0), 1, 1, fc=RIBBON, label="on pace: within 1 yd/s")],
@@ -729,8 +731,8 @@ def figF5(b: dict[str, Any]) -> list[Path]:
     nb = sum(1 for r in scored(s, w) if "behind" in cellsBy[repKey(r)]["bin"].values())
     shown = f" ({n} shown)" if n < nAll else ""
     S.sentenceTitle(fig, f"Monday, {s} week {w}: {len(week)} vertical routes, {nAll} scored{shown}, {nb} with a part of the route behind pace",
-                    f"{hero.position} · {b['cls']} class. Every scored rep is a card; skipped reps are listed by reason. Week chosen by rule: {rule}. "
-                    "Pace = his forty, slowed by what receivers typically lose; the calls are effectively room-relative.")
+                    f"{hero.position} · {b['cls']} class. Every scored rep gets a film clip; skipped reps are listed by reason. Week chosen by rule: {rule}. "
+                    "Pace = his forty, slowed by what receivers typically lose; the calls are effectively judged against his position group.")
     ref = meter["reference_medians_all_non_excused"]
     top = 1 - 1.3 / fig.get_figheight()
     hgt = (top - 0.9 / fig.get_figheight()) / rows
@@ -799,13 +801,13 @@ def figQe3Pair(_b: dict[str, Any] | None = None) -> list[Path]:
     cellG = {**cellC, "bin": dict(pick["G_bins"])}
     hdr = headerText(rep, qb["plays"][key], qb["cls"], cellC.get("context", []))
     fig = plt.figure(figsize=(16, 6.6))
-    S.sentenceTitle(fig, "Where the pacer and the room disagree: the same route, two meter readings",
-                    f"{q3['caption'][0].upper() + q3['caption'][1:]}. Same card on both sides; only the meter row and its label change.")
-    for i, (cell, lab) in enumerate(((cellG, "Room only: " + binsText(cellG["bin"])), (cellC, "Pacer: " + binsText(cellC["bin"])))):
+    S.sentenceTitle(fig, "Where the pacer and his position group disagree: the same route, two readings",
+                    f"{q3['caption'][0].upper() + q3['caption'][1:]}. Same rep on both sides; only the call row and its label change.")
+    for i, (cell, lab) in enumerate(((cellG, "Position group only: " + binsText(cellG["bin"])), (cellC, "Pacer: " + binsText(cellC["bin"])))):
         x0 = 0.01 + i * 0.495
         fig.text(x0 + 0.01, 0.855, lab, ha="left", va="center", fontsize=12, fontweight="bold", color=S.INK)
         drawCard(fig, (x0, 0.06, 0.485, 0.76), rep, geo, cell, hdr, compact=True)
-    fig.text(0.01, 0.02, "A typical case, chosen by rule (results/qe3-disagreement.json). Room only = him against what receivers typically do; "
+    fig.text(0.01, 0.02, "A typical case, chosen by rule (results/qe3-disagreement.json). Position group only = him against what receivers typically do; "
              "pacer = against his forty slowed by that. The speed-panel line and shading are the pacer's on both sides. Post-lock, exploratory.", fontsize=8, color=S.REFERENCE)
     p = FIGS / "qe3_disagreement_pair.png"
     fig.savefig(p, dpi=130)

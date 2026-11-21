@@ -69,11 +69,11 @@ def figF2() -> list[Path]:
     top = cnt.max()
     ax.set_ylim(0, top * 1.55)
     ax.set_xlim(lo.min(), X_MAX)
-    ax.text(-0.08, top * 1.5, f"{n_exc:,} of {n_vert:,} reps ({share:.0%})\nthrown before the runway ended",
+    ax.text(-0.08, top * 1.5, f"{n_exc:,} of {n_vert:,} reps ({share:.0%})\nthrown before he could reach top speed",
             ha="right", va="top", fontsize=11.5, fontweight="bold", color=S.INK)
     ax.text(-0.08, top * 1.25, "These are skipped: the ball left too early\nfor top speed to matter.",
             ha="right", va="top", fontsize=9.5, color=S.REFERENCE)
-    ax.text(0.08, top * 1.5, f"{n_there:,} reps: the runway was there",
+    ax.text(0.08, top * 1.5, f"{n_there:,} reps: the throw came after\nhe could reach top speed",
             ha="left", va="top", fontsize=11.5, fontweight="bold", color=S.GAME)
     ax.text(0.08, top * 1.25, "The throw came after he could have\nreached top speed.",
             ha="left", va="top", fontsize=9.5, color=S.REFERENCE)
@@ -91,7 +91,7 @@ def figF2() -> list[Path]:
     fig.text(0.02, 0.025,
              f"Source: results/writeup-numbers.json, results/film-meter.json. {n_nothrow:,} reps had no throw and are not shown. "
              f"View clipped at +{X_MAX:.0f} s ({clipped} later reps off the right edge).\n"
-             f"{n_other} reps threw early but were excused for another reason; they are shaded here, not counted in the {n_exc:,}.",
+             f"{n_other} reps threw early but were skipped for another reason; they are shaded here, not counted in the {n_exc:,}.",
              ha="left", va="bottom", fontsize=8.2, color=S.REFERENCE)
     return save(fig, "f2_runway")
 
@@ -101,12 +101,12 @@ def figF6() -> list[Path]:
     P = q["primary_oddEven_scored_cells_behind_share"]
     n = P["n_players"]
     bar = 0.3
-    rows = [("G", "Scored against the room only\n(no Combine curve)", "o", S.GAME),
-            ("C", "Scored as the card does", "s", S.INK),
-            ("Cp", "Card, with matched starts", "D", S.REFERENCE)]
+    rows = [("G", "Scored against his position group\nonly (no Combine curve)", "o", S.GAME),
+            ("C", "Scored as the film clip does", "s", S.INK),
+            ("Cp", "Film clip, with matched starts", "D", S.REFERENCE)]
     fig, ax = plt.subplots(figsize=(8.6, 4.8))
     fig.subplots_adjust(left=0.30, right=0.96, top=0.74, bottom=0.25)
-    S.sentenceTitle(fig, "Is the meter stable for the same player? Not yet: a review aid, not a diagnosis.",
+    S.sentenceTitle(fig, "Are the calls stable for the same player? Not yet: a review aid, not a diagnosis.",
                     f"Same {n} players, odd weeks against even weeks: the estimates clear the bar, but the ranges are wide.")
     ys = np.arange(len(rows))[::-1]
     for y, (k, lab, mk, col) in zip(ys, rows):
@@ -127,13 +127,13 @@ def figF6() -> list[Path]:
     ax.text(-0.01, len(rows) - 0.45, "no agreement", color=S.REFERENCE, fontsize=9.5, ha="right", va="bottom")
     ax.set_ylim(-0.7, len(rows) - 0.3)
     ax.set_xlim(-0.3, 1.0)
-    ax.set_xlabel("Agreement between a player's odd-week and even-week meter\n"
+    ax.set_xlabel("Agreement between a player's odd-week and even-week calls\n"
                   "(0 = none, 1 = identical; dot = estimate, line = 95% interval from resampling players)")
     ax.grid(axis="x", color=S.RULE, lw=0.6, zorder=0)
     ax.set_axisbelow(True)
     fig.text(0.02, 0.025,
-             "The card's version needs its whole range above zero to pass: it does not (line crosses 0). "
-             "Scored against the room only, the range clears 0.\nSource: results/queue-validity.json. "
+             "The film-clip version needs its whole range above zero to pass: it does not (line crosses 0). "
+             "Scored against his position group only, the range clears 0.\nSource: results/queue-validity.json. "
              "Agreement = how closely the odd-week and even-week shares match, stepped up to a full season.",
              ha="left", va="bottom", fontsize=8.2, color=S.REFERENCE)
     return save(fig, "f6_stability")

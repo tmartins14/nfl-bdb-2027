@@ -25,7 +25,7 @@ STATES: dict[str, tuple[str, str, str]] = {
     "on_pace": (ON_PACE, "●", "on pace"),
     "ahead": (AHEAD, "▲", "ahead of pace"),
     "none": (PAPER, "–", "not scored"),
-    "excused": (REFERENCE, "–", "excused"),
+    "excused": (REFERENCE, "–", "skipped"),
 }
 PHASES: tuple[str, ...] = ("release", "stem", "finish")
 PHASE_LETTER: dict[str, str] = {"release": "R", "stem": "S", "finish": "F"}
