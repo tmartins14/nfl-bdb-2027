@@ -1,0 +1,130 @@
+---
+title: Revision A — a football consequence on verticals where top speed had time to matter
+status: in-progress
+started: 2026-11-21
+completed: ongoing
+repo: nfl-bdb-2027
+area: notebooks, results
+related_prs: [24]
+related_docs: [docs/task-history/2026-11-20-phase-e-build.md, writeup/final/judge.md, docs/task-history/2026-11-11-phase-c-feasibility.md]
+tags: [revision, post-lock, exploratory, football-consequence]
+---
+
+# Revision A — a football consequence on verticals where top speed had time to matter
+
+## Summary
+
+The revision round's first item. An outside review found no football consequence in the entry: "Combine speed predicts game speed" can read as speed predicting speed. **The question:** on vertical reps where the throw came late enough for top speed to matter, does Combine top speed relate to a football outcome? It is post-lock and exploratory, and the rule below is written before any join. **Status:** the gates have run, outcome-blind. No between-player design reaches the power bar, so Tyler decides which estimate (if any) runs. Nothing has joined a Combine feature, or Speed Carry, to a football outcome.
+
+## Context
+
+- Tyler's brief (2026-11-21): use the 1,721 vertical reps where the runway was there. Candidate outcomes: target rate, air yards, EPA. The scout picks one that measures performance, not usage. If the result is null, report it in one sentence, and don't go looking for a second outcome.
+- **Count check.** 1,721 = 9,536 thrown verticals − 7,815 thrown before his own forty reached 95% of its peak + 0.3 s (`results/writeup-numbers.json` `runway_margin.time_hist`). The 7,803 in the writeup excludes 12 no-pass excuses from that 7,815. The gate code reproduces 1,721 exactly.
+- **Earlier tests on these data** (each disclosed):
+  - **Q-E2:** yards per vertical route. Stopped at its gate (reliability 0.27). The rule also ruled out switching to vertical target rate after the gate.
+  - **Q-E4:** late-throw speed carry on Q-E4's T_pos set. Stopped at its power gate (0.41 at ρ 0.3).
+  - **VSP (Phase C):** Combine top speed against separation on deep verticals. Null, 0.02 [−0.21, 0.27], n 46.
+
+## What was done
+
+### 2026-11-21 — Outcome choice (scout)
+- **Primary outcome: separation at the throw (`separation_at_pass_forward`), on every rep in the set, targeted or not.** It is the only candidate produced against a defender, and it exists whether or not he was targeted.
+- **Rejected:**
+  - **Target rate:** the QB's read plus play design, and Q-E2's decomposition outcome.
+  - **Air yards:** depth, which is speed again.
+  - **Catch rate and EPA per target:** the QB plus coverage, from about two targets per player.
+  - **EPA per route:** Q-E2's yards-per-route outcome again.
+- **Disclosure:** on this subset, separation re-tests the VSP null. The subset was chosen after that null was seen.
+- Football objections, recorded for the critic:
+  - **stacking:** on top at under 1 yd of separation is open;
+  - **zone voids** at late throws;
+  - **broken plays:** late throws over-represent scrambles and progressions that went elsewhere;
+  - **clear-out roles.**
+
+### 2026-11-21 — Gates, outcome-blind (design-statistician; `notebooks/qeA_gates.py` → `results/football-consequence-gates.json`)
+Game-only reliability, plus a power simulation using real Combine feature values and simulated outcomes. No join.
+
+**Rep sets:**
+- **Own-curve set, 1,721 reps.** Its threshold depends on the feature by construction: Combine top speed tracks the time to 95% of peak (Combine-only partial r 0.46).
+- **T_pos set (Q-E4's committed thresholds, WR 3.65 s, TE 3.60 s; all thrown reps), 1,534 reps.**
+  - Its threshold is fixed per position, so it removes that dependence.
+  - 1,518 reps have a separation value; 214 are targeted.
+  - 78 players have at least one rep; 59 have at least 8 and 41 have at least 12.
+
+**Reliability on the T_pos set:**
+- Separation, single rep: ICC 0.026.
+- Separation, player mean (odd/even, Spearman-Brown): 0.50 [0.11, 0.70]. **Passes the 0.3 gate.**
+- Target: 0.17. Fails.
+- Air yards and catch rate: only about 14 players have 2 or more targets in each half. **Not testable.**
+
+**Power, P(lower95 > 0) at ρ 0.3 (bar 0.5):**
+
+| Design | Separation |
+|---|---|
+| (a) player-level partial r, ≥ 8 reps | 0.28 |
+| (b) rep-level, all players | 0.34 |
+
+- **No outcome or design clears the bar.**
+- Even a perfectly reliable outcome reaches only 0.78 at these player counts.
+- The effective n is about 22, because most players have few reps.
+
+**Design (c) clears the bar, but asks a different question.**
+- **Question:** within a player, do the reps where he reaches more of his Combine top speed before the throw come with more separation?
+- **Model:** player fixed effects, player-clustered standard errors.
+- **Power:** 0.51 at a within-player correlation of 0.05, and 0.96 at 0.10. The false-positive rate is about 0.03.
+- **Caveat:** within a player his Combine peak is a constant. So (c) asks whether faster reps come with more separation, using his Combine top speed as the yardstick. It is not a between-player Combine link.
+
+## Pre-written rule (draft, 2026-11-21, before any join; awaiting critic and Tyler)
+
+Shared by both options:
+- **Rep set:** T_pos, all thrown verticals of the 79 (GO, POST, CORNER, WHEEL; not nullified), with `t_forward` ≥ T_pos[position]. **The no-pass excuse is not applied:** its "≥ 3.5 s and untargeted" arm selects on target.
+- **Outcome:** `separation_at_pass_forward` (yd), per rep, targeted or not. Missing values are dropped and counted.
+- **Reported always:**
+  - the own-curve (1,721) version;
+  - a WR-only version;
+  - Q-E4's two selection checks (Combine top speed against his share of qualifying reps, and against his mean throw time).
+- **Inference:** player bootstrap, 2,000 draws, seed 20261118, 95% interval.
+- **Label and family:** post-lock and exploratory. Outside the BH family (m stays 11), and disclosed as an added look.
+- **Output:** `results/football-consequence.json`. Code: `notebooks/qeA_consequence.py`.
+
+### Option 1 — between players (the question Tyler asked; power 0.28)
+- **Estimate:** `speed_carry_stage2.estimateCarry` with position and class fixed effects. The regressor is mean Combine top speed; the outcome is his mean separation on the set. Players need ≥ 8 reps (n 59).
+- **Wording:**
+
+| Condition | Sentence |
+|---|---|
+| lower95 > 0 | "On verticals thrown late enough for top speed to matter, receivers with faster Combine clips also had more separation at the throw: r X (L to U), n players. Exploratory; it re-tests a null we found on all deep verticals." |
+| covers 0, upper95 ≥ 0.3 | "Whether Combine top speed buys separation on those reps isn't settled at n players (r X, L to U)." |
+| covers 0, upper95 < 0.3 | "On those reps Combine top speed is not shown to buy separation: r X (L to U), upper bound under 0.3." |
+| upper95 < 0 | "Unexpected sign: faster Combine clips came with less separation on those reps (r X, L to U). Check clear-out roles first." |
+
+### Option 2 — within player (powered; a different question)
+- **Feature per rep:** the share of his Combine top speed reached before the throw. That is the maximum of his game speed from the snap to `t_forward`, divided by the peak of his mean Combine forty curve (`qeA_gates` `share_peak_pre_throw`).
+- **Model:** separation on that share (within-player z) with player fixed effects, plus route-type fixed effects, `t_forward` and man vs zone (`team_coverage_man_zone`). Player-clustered standard errors and a player-bootstrap interval. Players need ≥ 5 reps.
+- **Reported:** the standardised within-player slope (yd of separation per within-player SD of share), and the within-player correlation.
+- **Wording:**
+
+| Condition | Sentence |
+|---|---|
+| lower95 > 0 | "On verticals thrown late enough for top speed to matter, a receiver had more separation at the throw on the reps where he got closer to his Combine top speed: X yd per SD (L to U), within the same player. Exploratory; it can't separate speed from coverage he was given." |
+| covers 0 | "On those reps, getting closer to his Combine top speed was not shown to come with more separation (X yd per SD, L to U)." |
+| upper95 < 0 | "Unexpected sign: on reps where he got closer to his Combine top speed, separation at the throw was lower (X, L to U)." |
+
+- **Always added under Option 2:** "Within a player, his Combine speed is fixed, so this links game speed to separation, with the Combine as the yardstick."
+- **Never say:** that speed causes separation; "effort"; that games compress speed; that this upgrades the locked 0.42.
+
+### Where the result goes
+- **One paragraph in the re-spined writeup,** after the carry finding. A chart only if it earns the slot freed by dropping the Monday page.
+- **If the result doesn't resolve:** one sentence, and no second outcome is tried.
+
+## Key decisions
+- **Separation, not target rate:** performance against a defender, not the QB's choice. Target rate also failed reliability on this set (0.17).
+- **T_pos set over the own-curve set:** the own-curve threshold depends on the feature.
+
+## Outcome
+In progress. Next: the critic's read, then Tyler picks Option 1, Option 2 or stop.
+
+## Where to look for more
+- `notebooks/qeA_gates.py`
+- `results/football-consequence-gates.json`
+- `docs/task-history/2026-11-20-phase-e-build.md` (Q-E2, Q-E4)
