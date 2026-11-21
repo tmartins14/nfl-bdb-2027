@@ -64,7 +64,7 @@ The rookie in Figures 1, 6 and 7 is **Rome Odunze**, picked by rule: of 52 rooki
 
 **Speed Carry across the league** is how much higher (or lower) a receiver's vertical peaks run than his position, class and Combine speed predict (Table 1). Speed Carry sorts receivers into ends, not ranks (reliability 0.78, player-resampled range 0.64 to 0.87). Not adjusted for draft slot, athleticism, role or targets: a low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.
 
-**The gut check reads like football.** The top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat even their fast forties, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. At both extremes of forty speed, fast and slow, our ranges are least trustworthy. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
+**The gut check reads like football.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat even their fast forties, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. At both extremes of forty speed, fast and slow, our ranges are least trustworthy. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
 
 | Player | Speed Carry (range) | Rank range | Verticals |
 |---|---|---|---|
@@ -74,24 +74,14 @@ The rookie in Figures 1, 6 and 7 is **Rome Odunze**, picked by rule: of 52 rooki
 | Devontez Walker (WR) | +0.59 (+0.30 to +0.90) | 1–12 | 42 |
 | Dallin Holker (TE) | +0.44 (-0.03 to +0.79) | 1–44 | 17 |
 | Ben Sinnott (TE) | +0.43 (+0.22 to +0.63) | 3–18 | 47 |
-| Jermaine Burton (WR) | +0.43 (+0.25 to +0.69) | 2–16 | 73 |
-| Terrance Ferguson (TE) | +0.43 (+0.14 to +0.68) | 2–25 | 72 |
-| Derius Davis (WR) | +0.40 (+0.16 to +0.73) | 2–24 | 62 |
-| Arian Smith (WR) | +0.34 (+0.16 to +0.60) | 3–24 | 109 |
-| Jalen Brooks (WR) | +0.31 (+0.14 to +0.54) | 4–26 | 114 |
 | **Bottom end** | | | |
-| Xavier Legette (WR) | -0.33 (-0.43 to -0.20) | 62–73 | 321 |
-| Jamari Thrash (WR) | -0.34 (-0.55 to -0.03) | 44–76 | 98 |
-| Grant DuBose (WR) | -0.39 (-0.53 to -0.08) | 47–76 | 10 |
-| Harold Fannin (TE) | -0.39 (-0.73 to -0.09) | 53–79 | 89 |
-| Mitchell Evans (TE) | -0.41 (-0.82 to +0.12) | 28–79 | 17 |
 | Malik Washington (WR) | -0.46 (-0.63 to -0.28) | 67–78 | 159 |
 | Elijah Higgins (WR) | -0.51 (-0.68 to -0.32) | 68–79 | 153 |
 | Elic Ayomanor (WR) | -0.55 (-0.72 to -0.36) | 70–79 | 177 |
 | Rashee Rice (WR) | -0.59 (-0.74 to -0.43) | 72–79 | 121 |
 | Darnell Washington (TE) | -0.71 (-0.92 to -0.48) | 74–79 | 100 |
 
-**Table 1.** The league's two ends, not a ranking: the top and bottom 10 of 79 receivers by Speed Carry, with rank ranges. Ranges cover game-to-game noise only, not model-fit error, so they are too narrow, most for extreme forties.
+**Table 1.** The league's two ends, not a ranking: the top and bottom 5 of 79 receivers by Speed Carry, with rank ranges (full top and bottom 10 in the notebook). Ranges cover game-to-game noise only, not model-fit error, so they are too narrow, most for extreme forties.
 
 ![One rookie receiver review log by week](../../results/figures/f7_season_strip.png)
 
