@@ -1,0 +1,207 @@
+{
+  "disclosure_clause": "Picked by a fixed rule written after Table 1 and every receiving result had been seen; it illustrates the metric and is not evidence for it.",
+  "fallback_triggered": true,
+  "implementation_choices": [
+    "rec_yards from player_play.csv; reps come from film_meter.buildReps (non-nullified, vertical, id-set hash checked); non-excused = film_queue.excuseReason is None, asserted to be 1,349.",
+    "Runway time = film_queue.ghostTimeToTop(meanGhost) + STANCE_ALLOW_S; qualifies when t_forward >= runway (excuse rule 2 uses strict <).",
+    "'Tracking runs through arrival' = t_arrived is not None (the trace ends at pass_arrived).",
+    "Phase pattern: film_meter.phaseGaps binned with film_meter.binGap on peer scores (gap minus position x phase median over all non-excused reps), as the cards do.",
+    "Runway margin rounded to 6 dp in the sort key so float noise cannot break a tie; Speed Carry and its interval are leaderboard.json's."
+  ],
+  "label": "post-lock, exploratory; outcome-based pick made after results were seen",
+  "n_other_reps_tied_with_pick_on_yards_and_margin": 0,
+  "n_qualifying_reps_by_pool_player": {
+    "Arian Smith": 0,
+    "Ben Sinnott": 0,
+    "Derius Davis": 0,
+    "Devontez Walker": 0,
+    "Jalen Brooks": 0,
+    "Jermaine Burton": 0,
+    "Jimmy Horn": 0,
+    "Ronnie Bell": 0,
+    "Terrance Ferguson": 2
+  },
+  "n_qualifying_reps_total": 2,
+  "next_five": [
+    {
+      "game_id": 2025122900,
+      "name": "Terrance Ferguson",
+      "nfl_id": 58251,
+      "pass_length": 27.0,
+      "phase_gap_yps": {
+        "finish": -2.6045,
+        "release": -1.1595
+      },
+      "phase_pattern": {
+        "finish": "ahead",
+        "release": "on_pace"
+      },
+      "phase_peer_score_yps": {
+        "finish": 1.7125,
+        "release": -0.132
+      },
+      "play_id": 2446,
+      "position": "TE",
+      "rec_yards": 27.0,
+      "route": "CORNER",
+      "runway_margin_s": 0.6,
+      "runway_s": 3.8,
+      "season": 2025,
+      "speed_carry": 0.4252,
+      "speed_carry_ci95_game_bootstrap": [
+        0.1418,
+        0.6803
+      ],
+      "t_forward": 4.4,
+      "week": 17
+    }
+  ],
+  "pick": {
+    "display_name": "Terrance Ferguson",
+    "draft_overall_pick": 46,
+    "game_id": 2025110909,
+    "name": "Terrance Ferguson",
+    "nfl_id": 58251,
+    "pass_length": 21.0,
+    "phase_gap_yps": {
+      "finish": -3.308,
+      "release": -2.0334,
+      "stem": -3.317
+    },
+    "phase_pattern": {
+      "finish": "ahead",
+      "release": "behind",
+      "stem": "on_pace"
+    },
+    "phase_peer_score_yps": {
+      "finish": 1.009,
+      "release": -1.0059,
+      "stem": -0.9359
+    },
+    "play_id": 3224,
+    "position": "TE",
+    "rec_yards": 32.0,
+    "route": "GO",
+    "runway_margin_s": 0.0,
+    "runway_s": 3.8,
+    "season": 2025,
+    "speed_carry": 0.4252,
+    "speed_carry_ci95_game_bootstrap": [
+      0.1418,
+      0.6803
+    ],
+    "t_forward": 3.8,
+    "week": 10
+  },
+  "pool_after_interval_filter": [
+    {
+      "name": "Jimmy Horn",
+      "nfl_id": 58413,
+      "rank": 1,
+      "speed_carry": 0.7201,
+      "speed_carry_ci95_game_bootstrap": [
+        0.4532,
+        0.977
+      ]
+    },
+    {
+      "name": "Ronnie Bell",
+      "nfl_id": 56118,
+      "rank": 2,
+      "speed_carry": 0.6525,
+      "speed_carry_ci95_game_bootstrap": [
+        0.4208,
+        0.8514
+      ]
+    },
+    {
+      "name": "Devontez Walker",
+      "nfl_id": 57234,
+      "rank": 3,
+      "speed_carry": 0.588,
+      "speed_carry_ci95_game_bootstrap": [
+        0.3039,
+        0.895
+      ]
+    },
+    {
+      "name": "Ben Sinnott",
+      "nfl_id": 57174,
+      "rank": 5,
+      "speed_carry": 0.4327,
+      "speed_carry_ci95_game_bootstrap": [
+        0.2186,
+        0.6251
+      ]
+    },
+    {
+      "name": "Jermaine Burton",
+      "nfl_id": 57201,
+      "rank": 6,
+      "speed_carry": 0.4259,
+      "speed_carry_ci95_game_bootstrap": [
+        0.2494,
+        0.6893
+      ]
+    },
+    {
+      "name": "Terrance Ferguson",
+      "nfl_id": 58251,
+      "rank": 7,
+      "speed_carry": 0.4252,
+      "speed_carry_ci95_game_bootstrap": [
+        0.1418,
+        0.6803
+      ]
+    },
+    {
+      "name": "Derius Davis",
+      "nfl_id": 55990,
+      "rank": 8,
+      "speed_carry": 0.4033,
+      "speed_carry_ci95_game_bootstrap": [
+        0.1583,
+        0.7253
+      ]
+    },
+    {
+      "name": "Arian Smith",
+      "nfl_id": 58315,
+      "rank": 9,
+      "speed_carry": 0.3412,
+      "speed_carry_ci95_game_bootstrap": [
+        0.1645,
+        0.5965
+      ]
+    },
+    {
+      "name": "Jalen Brooks",
+      "nfl_id": 56109,
+      "rank": 10,
+      "speed_carry": 0.312,
+      "speed_carry_ci95_game_bootstrap": [
+        0.1351,
+        0.5352
+      ]
+    }
+  ],
+  "pool_dropped_by_interval": [
+    "Dallin Holker"
+  ],
+  "prologue_attempt": {
+    "chosen_index": 0,
+    "chosen_top_speed_yps": 10.5931,
+    "how_to_load": "fq.usableForty({nfl_id})[nfl_id][chosen_index] (film_queue.usableForty; same order as results/anchor.json)",
+    "mean_top_speed_yps": 10.6265,
+    "n_usable_attempts": 2,
+    "nfl_id": 58251,
+    "rule": "his usable forty attempt whose top speed is closest to his mean top speed over usable attempts; ties (two attempts are always equally close) go to the earlier attempt.",
+    "tie_two_attempts": true,
+    "usable_top_speeds_yps": [
+      10.5931,
+      10.6598
+    ]
+  },
+  "question": "Figure 1 anchor v2: new rep picked by the written rule",
+  "rule_text": "Pool: Table 1's printed top end (first 5 rows of leaderboard.json table.top), keeping players whose game-bootstrap Speed Carry interval excludes 0. Reps: vertical routes (GO, POST, CORNER, WHEEL; not nullified) with target = 1 and pass_result = C, t_forward >= his own runway time (his mean Combine forty film_queue.meanGhost reaches 95% of its peak, + 0.3 s), one of the 1,349 non-excused scored reps, tracking through arrival. Pick: highest rec_yards. Tie-breaks in order: larger runway margin (t_forward minus runway time), higher player Speed Carry, earliest season then week, lowest game_id then play_id. Next five: the next five reps in that order across the pool. Fallback: if fewer than six reps qualify, extend the pool to the top 10 in Table 1 rank order, keeping the interval-excludes-0 filter. Phase pattern is reported, never used to pick."
+}
