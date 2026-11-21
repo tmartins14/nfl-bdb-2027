@@ -246,7 +246,7 @@ Two receivers ran about the same stopwatch forty, but their tracking clips show 
 - **Option B:** it replaces F2 (runway). Not recommended: §1 rests on F2.
 - The figure and table count stays at 9.
 
-## Draft rule for Q-E4: the carry on late-throw verticals (2026-11-21; DRAFT v2 after critic, not approved, nothing run)
+## Rule for Q-E4: the carry on late-throw verticals (2026-11-21; v2 after critic, approved by Tyler 2026-11-21: "Run the gates")
 
 **Why:** the final judge's read flags a tension. §1 says most verticals grade the quarterback's clock, but the #11 outcome averages all verticals. This is post-lock, exploratory and descriptive. **It never replaces or re-words the locked #11 result**: it is reported beside it, and §2's existing clause is kept.
 
