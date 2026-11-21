@@ -788,5 +788,85 @@
   ],
   "question": "Same forty, different clip: pair picked from Combine data only. No game value read, joined or stored.",
   "rule": "docs/task-history/2026-11-20-phase-e-build.md, 'Picking the pair (Combine data only)'",
-  "stage": "pick"
+  "show": {
+    "always_added": "One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.",
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 20261118,
+      "unit": "games, resampled with replacement per player; one generator, faster-clip player first",
+      "ybar_units": "z within season x position (#11 per-player outcome)"
+    },
+    "caption_flag": {
+      "caption_must_say_chosen_attempt_may_not_have_set_official_time": true,
+      "clip_ends_short": {
+        "faster_clip": false,
+        "slower_clip": false
+      },
+      "difference_s": 0.3857,
+      "threshold_s": 0.05,
+      "tracked_time_to_40yd_s": {
+        "faster_clip": 4.6424,
+        "slower_clip": 5.0281
+      }
+    },
+    "context_line": "Across all 79, the beyond-stopwatch link is r 0.32 [0.07, 0.52] (Figure 4).",
+    "difference_faster_minus_slower": {
+      "ci95_game_bootstrap": [
+        0.1146,
+        0.668
+      ],
+      "point_z": 0.4304,
+      "wording_branch": "above_0"
+    },
+    "disclosure": {
+      "leaderboard_membership": {
+        "faster_clip": {
+          "in_leaderboard_ends": "neither",
+          "name": "Jalen McMillan",
+          "rank": null
+        },
+        "slower_clip": {
+          "in_leaderboard_ends": "bottom",
+          "name": "Jamari Thrash",
+          "rank": 71
+        }
+      },
+      "note": "Both players' game outcomes already fed results/leaderboard.json before the pick; the rule was fixed before the pick."
+    },
+    "game_data_joined_for": [
+      57213,
+      57277
+    ],
+    "players": {
+      "faster_clip": {
+        "draft_overall_pick": 92,
+        "games": 17,
+        "matches_speed_carry_json": true,
+        "name": "Jalen McMillan",
+        "nfl_id": 57213,
+        "vertical_peak_outcome_ybar_z": 0.0462,
+        "vertical_routes": 147,
+        "ybar_ci95_game_bootstrap": [
+          -0.0715,
+          0.1612
+        ]
+      },
+      "slower_clip": {
+        "draft_overall_pick": 156,
+        "games": 18,
+        "matches_speed_carry_json": true,
+        "name": "Jamari Thrash",
+        "nfl_id": 57277,
+        "vertical_peak_outcome_ybar_z": -0.3842,
+        "vertical_routes": 98,
+        "ybar_ci95_game_bootstrap": [
+          -0.5922,
+          -0.0978
+        ]
+      }
+    },
+    "sentence": "Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but Jalen McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average.",
+    "wording_branch_rule": "above_0 if lower > 0; same_direction_spans_0 if point > 0 and lower <= 0; else other_direction"
+  },
+  "stage": "pick_and_show"
 }

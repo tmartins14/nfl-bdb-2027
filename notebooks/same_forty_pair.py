@@ -252,13 +252,139 @@ def pickStage() -> None:
     path = writeResults(RESULT_NAME, r4(payload))  # pick block is already rounded, so its hash stays valid
     print("wrote", path.name)
 
+# ---------------------------------------------------------------------------------------------
+# Stage 2: show (after the pick is committed). Game data joined ONLY for the two picked players.
+# ---------------------------------------------------------------------------------------------
+ALWAYS_ADDED = ("One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before "
+                "the pair was drawn.")
+FORTY_GAP_CAPTION_S = 0.05
+
+
+def bootstrapGames(z: np.ndarray, games: np.ndarray, nboot: int, rng: np.random.Generator) -> np.ndarray:
+    """Game-block bootstrap of a player's mean route z: resample his games with replacement, pool their routes."""
+    ug, inv = np.unique(games, return_inverse=True)
+    sums = np.bincount(inv, weights=z, minlength=len(ug))
+    cnts = np.bincount(inv, minlength=len(ug)).astype(float)
+    out = np.empty(nboot)
+    for b in range(nboot):
+        ix = rng.integers(0, len(ug), len(ug))
+        out[b] = sums[ix].sum() / cnts[ix].sum()
+    return out
+
+
+def percentileInterval(x: np.ndarray) -> list[float]:
+    return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
+
+
+def wordingBranch(point: float, lo: float, hi: float) -> str:
+    """Rule branch for the difference (faster-clip minus slower-clip): above_0, same_direction_spans_0, other_direction."""
+    if lo > 0:
+        return "above_0"
+    if point > 0:
+        return "same_direction_spans_0"
+    return "other_direction"
+
+
+def fillSentence(branch: str, fastName: str, slowName: str, fastForty: float, slowForty: float, gap: float) -> str:
+    """The fixed wording for the branch. A = faster-clip player, B = slower-clip player."""
+    head = (f"Same stopwatch, different clip: {fastName} ran {fastForty:.2f} and {slowName} {slowForty:.2f}, "
+            f"but {fastName} averaged {gap:.2f} yd/s higher top speed across his forty attempts")
+    if branch == "above_0":
+        return head + ", and on Sunday he reached higher peak speeds on vertical routes, on average."
+    if branch == "same_direction_spans_0":
+        return head + ", and on Sunday he reached higher peak speeds on vertical routes, on average, though not clearly at this many routes."
+    return head + f", yet {slowName} reached higher peak speeds on vertical routes, on average."
+
+
+def committedPick() -> dict[str, Any]:
+    """The pick file as committed at HEAD (git show), so a working-tree edit cannot pass the check."""
+    import subprocess
+
+    root = Path(__file__).resolve().parents[1]
+    out = subprocess.run(["git", "-C", str(root), "show", f"HEAD:results/{RESULT_NAME}.json"], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def showStage() -> None:
+    from bowl.paths import resultsDir
+
+    path = resultsDir() / f"{RESULT_NAME}.json"
+    onDisk = json.loads(path.read_text())
+    committed = committedPick()
+    for nm, d in (("committed", committed), ("working file", onDisk)):
+        if sha256Block(d["pick"]) != d["pick_sha256"]:
+            raise SystemExit(f"refusing show: the {nm} pick block does not hash to its pick_sha256")
+    if onDisk["pick_sha256"] != committed["pick_sha256"] or onDisk["pick"] != committed["pick"]:
+        raise SystemExit("refusing show: the working pick block differs from the committed one")
+    pick = committed["pick"]
+    fast, slow = pick["faster_clip"], pick["slower_clip"]
+    ids = [fast["nfl_id"], slow["nfl_id"]]
+
+    z = sc.zRoutes().filter(pl.col("nfl_id").is_in(ids))  # game side, the two picked players only
+    outcomes = sc.routeOutcomes().filter(pl.col("nfl_id").is_in(ids))
+    stored = {r["nfl_id"]: r for r in json.loads((resultsDir() / "speed-carry.json").read_text())["results"]["speed_carry_metric"]["players"]}
+    rng = np.random.default_rng(sc.SEED)  # faster-clip player first, then slower: independent resamples
+    players: dict[str, Any] = {}
+    draws: dict[int, np.ndarray] = {}
+    for tag, p in (("faster_clip", fast), ("slower_clip", slow)):
+        zi = z.filter(pl.col("nfl_id") == p["nfl_id"])
+        o = outcomes.filter(pl.col("nfl_id") == p["nfl_id"])
+        ybar, n = float(o["ybar"][0]), int(o["n"][0])
+        assert abs(ybar - stored[p["nfl_id"]]["ybar"]) < 1e-5, f"ybar for {p['name']} differs from speed-carry.json"
+        assert zi.height == n and abs(float(zi["z"].mean()) - ybar) < 1e-9
+        d = bootstrapGames(zi["z"].to_numpy(), zi["game_id"].to_numpy(), sc.NBOOT, rng)
+        draws[p["nfl_id"]] = d
+        players[tag] = {"nfl_id": p["nfl_id"], "name": p["name"], "draft_overall_pick": p["draft_overall_pick"],
+                        "vertical_routes": n, "games": int(zi["game_id"].n_unique()),
+                        "vertical_peak_outcome_ybar_z": ybar, "ybar_ci95_game_bootstrap": percentileInterval(d),
+                        "matches_speed_carry_json": True}
+    diff = draws[fast["nfl_id"]] - draws[slow["nfl_id"]]
+    point = players["faster_clip"]["vertical_peak_outcome_ybar_z"] - players["slower_clip"]["vertical_peak_outcome_ybar_z"]
+    lo, hi = percentileInterval(diff)
+    branch = wordingBranch(point, lo, hi)
+    gap = pick["top_speed_gap_ydps"]
+    t40 = {k: pick[k]["chosen_attempt"]["tracked_time_to_40yd_s"] for k in ("faster_clip", "slower_clip")}
+    short = {k: pick[k]["chosen_attempt"]["clip_ends_short"] for k in ("faster_clip", "slower_clip")}
+    t40Diff = abs(t40["faster_clip"] - t40["slower_clip"])
+    flag = t40Diff > FORTY_GAP_CAPTION_S or any(short.values())
+    sc0 = json.loads((resultsDir() / "speed-carry.json").read_text())["results"]["sensitivities"]["stopwatch_gap_partial_pick_ngs_forty_ten"]
+    lb = json.loads((resultsDir() / "leaderboard.json").read_text())["table"]
+    lbInfo = {}
+    for tag, p in (("faster_clip", fast), ("slower_clip", slow)):
+        where = [side for side in ("top", "bottom") if any(r["nfl_id"] == p["nfl_id"] for r in lb[side])]
+        lbInfo[tag] = {"name": p["name"], "in_leaderboard_ends": where[0] if where else "neither",
+                       "rank": next((r["rank"] for side in ("top", "bottom") for r in lb[side] if r["nfl_id"] == p["nfl_id"]), None)}
+    show = {
+        "game_data_joined_for": ids,
+        "bootstrap": {"draws": sc.NBOOT, "seed": sc.SEED, "unit": "games, resampled with replacement per player; one generator, faster-clip player first",
+                      "ybar_units": "z within season x position (#11 per-player outcome)"},
+        "players": players,
+        "difference_faster_minus_slower": {"point_z": point, "ci95_game_bootstrap": [lo, hi], "wording_branch": branch},
+        "wording_branch_rule": "above_0 if lower > 0; same_direction_spans_0 if point > 0 and lower <= 0; else other_direction",
+        "sentence": fillSentence(branch, fast["name"], slow["name"], fast["official_forty_s"], slow["official_forty_s"], gap),
+        "always_added": ALWAYS_ADDED,
+        "context_line": (f"Across all {sc0['n']}, the beyond-stopwatch link is r {sc0['r']:.2f} [{sc0['r_lo95']:.2f}, {sc0['r_hi95']:.2f}] (Figure 4)."),
+        "caption_flag": {"tracked_time_to_40yd_s": t40, "difference_s": t40Diff, "clip_ends_short": short, "caption_must_say_chosen_attempt_may_not_have_set_official_time": flag,
+                         "threshold_s": FORTY_GAP_CAPTION_S},
+        "disclosure": {"leaderboard_membership": lbInfo,
+                       "note": "Both players' game outcomes already fed results/leaderboard.json before the pick; the rule was fixed before the pick."},
+    }
+    out = dict(onDisk)  # pick block, pick_sha256, counts, pre-join check carried over untouched
+    out["stage"] = "pick_and_show"
+    out["show"] = r4(show)
+    writeResults(RESULT_NAME, out)
+    print("branch", branch, "| diff", round(point, 4), [round(lo, 4), round(hi, 4)])
+    print(out["show"]["sentence"])
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["pick"], required=True)
+    ap.add_argument("--stage", choices=["pick", "show"], required=True)
     a = ap.parse_args()
     if a.stage == "pick":
         pickStage()
+    else:
+        showStage()
 
 
 if __name__ == "__main__":

@@ -82,3 +82,27 @@ def test_runStartIndexMatchesTrimConvention():
 def test_sha256BlockIsOrderIndependentAndSensitive():
     assert sf.sha256Block({"a": 1, "b": [1, 2]}) == sf.sha256Block({"b": [1, 2], "a": 1})
     assert sf.sha256Block({"a": 1}) != sf.sha256Block({"a": 2})
+
+
+def test_wordingBranchCoversThreeCases():
+    assert sf.wordingBranch(0.2, 0.01, 0.4) == "above_0"
+    assert sf.wordingBranch(0.2, -0.1, 0.5) == "same_direction_spans_0"
+    assert sf.wordingBranch(-0.2, -0.5, 0.1) == "other_direction"
+    assert sf.wordingBranch(-0.2, -0.5, -0.1) == "other_direction"
+
+
+def test_fillSentenceMatchesFixedWording():
+    a = sf.fillSentence("above_0", "A", "B", 4.47, 4.46, 0.2003)
+    assert a == ("Same stopwatch, different clip: A ran 4.47 and B 4.46, but A averaged 0.20 yd/s higher top speed across his "
+                 "forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average.")
+    assert sf.fillSentence("same_direction_spans_0", "A", "B", 4.4, 4.4, 0.2).endswith("on average, though not clearly at this many routes.")
+    assert sf.fillSentence("other_direction", "A", "B", 4.4, 4.4, 0.2).endswith("yet B reached higher peak speeds on vertical routes, on average.")
+
+
+def test_bootstrapGamesResamplesGameBlocks():
+    z = np.array([1.0, 1.0, 3.0, 5.0])
+    games = np.array([1, 1, 2, 3])
+    d = sf.bootstrapGames(z, games, 500, np.random.default_rng(0))
+    assert d.min() >= 1.0 and d.max() <= 5.0 and abs(d.mean() - z.mean()) < 0.5
+    lo, hi = sf.percentileInterval(d)
+    assert lo <= hi

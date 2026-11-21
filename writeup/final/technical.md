@@ -26,7 +26,8 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 | F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
 | F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
 | F4 comparison | Tracked top speed vs stopwatch, ten split, pick, NGS | `writeup_figures.py f4` | Mixed (marked on the figure) |
-| F6 stability | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
+| F6 same forty, different clip | A rule-picked pair with near-identical stopwatch forties, their Combine clips and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` | Post-lock, exploratory, rule written first, pick committed before the join |
+| Notebook only: meter stability (`f6_stability.png`) | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
 | F7 season strip | One rookie's meter by week | `writeup_figures.py f7 --player 57130` | Post-lock, exploratory |
 | T1 Wednesday | Meter pattern → film question → drill → lever | Football reasoning, no numbers | — |
 
@@ -129,6 +130,35 @@ f = meter["F_forty_alone"]
 for k in ("forty_alone", "ten_split_alone"):
     print(k, round(f[k]["r"], 2), [round(f[k]["r_lo95"], 2), round(f[k]["r_hi95"], 2)])
 ```
+
+## 5b. Same forty, different clip (post-lock; rule written and approved first)
+
+The rule is in `docs/task-history/2026-11-20-phase-e-build.md`.
+
+**How the pair was picked:**
+1. **Pool:** the 79 #11 players.
+2. **Eligible pairs:** same position and class, with official forties within 0.02 s (97 pairs).
+3. **Clean clips:** every attempt `ok`, and every attempt of the faster-clip player beats every attempt of the slower one (30 pairs).
+4. **The pick:** the pair whose top-speed gap is closest to the median gap (0.20 yd/s).
+
+**The pick was committed before any game value was joined** (commit `ee6f47d`, `pick_sha256` in the file).
+
+**The pre-join check:** 6 of the 10 largest raw gaps were not clean, mostly `peak_at_end` clips. That is why the rule picks at the median gap, not the largest.
+
+```python
+sf = J("same-forty-pair.json")
+print(json.dumps(sf["pick"], indent=1)[:1200])
+print(json.dumps(sf["show"], indent=1)[:1500])
+```
+
+**Result:**
+- **The pair:** Jalen McMillan (forty 4.47, mean tracked top speed 11.04 yd/s) and Jamari Thrash (4.46, 10.84 yd/s), both 2024 WRs.
+- **On Sunday verticals,** McMillan's peak outcome is higher by 0.43 [0.11, 0.67] position-group units (game bootstrap). The rule's "difference interval above 0" wording applies.
+
+**Disclosures:**
+- The chosen clips' tracked times to 40 yd differ (4.64 s vs 5.03 s), so the attempt shown may not be the one that set the official time.
+- Thrash is in Table 1's bottom end. Both players' outcomes fed the leaderboard before the pick, but the rule was fixed first.
+- One pair is an illustration, not evidence. Across all 79 the beyond-stopwatch link is r 0.32 [0.07, 0.52].
 
 ## 6. The Combine reference and alignment
 
