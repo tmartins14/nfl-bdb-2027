@@ -84,3 +84,28 @@ Ideator on Opus, reading the draft with Q-E3, the named anchor (Rome Odunze), th
 **Judge's top remaining gains** (not done; each needs a rule written first):
 1. **A rule-picked "same forty, different clip" pair as the Day-2 visual** (about Football +0.4, Viz +0.2). It could replace F2 or F6 and would add a second animation slot.
 2. **Make the scouting finding the spine:** retitle around reading the clip, not the stopwatch, and move F4 ahead of the runway section (about Writeup +0.3).
+
+# Judge's read of the final draft (2026-11-21)
+
+Ideator on Opus, after the same-forty pair (Figure 5), the Table 1 trim to the top and bottom 5, and the critic's fixes.
+
+| Criterion | Previous | Now |
+|---|---|---|
+| Football | 6.5 | 6.75 |
+| Data Science | 7.0 | 7.0 |
+| Writeup | 7.5 | 7.25 (before the fixes below) |
+| Visualization | 7.75 | 7.75 |
+
+**Weighted: 7.13.** Likely placement is top 10–25.
+
+**Fixed after this read:**
+- the Fig 5 caption and technical §5b said Thrash is in Table 1's bottom end; they now say "bottom 10 (notebook)";
+- "beat even their fast forties" now reads "beat what their fast Combine speed predicts";
+- the reliability sentence now says the range doesn't clear the 0.7 bar;
+- the technical figure map's F5/F6 labels are fixed;
+- §2 now says the outcome includes the quick-clock reps the card skips;
+- the Fig 5 caption is shorter.
+
+**Not done** (each needs a rule written first, or more figure work):
+1. **The carry test on the 1,721 reps where the runway was there,** to reconcile §1 and §2. Post-lock and exploratory, about +0.25 on DS and Football.
+2. **Re-sync the Fig 5 race** on matched starts or on distance, and annotate the top-speed gap. About +0.3 on Viz.

@@ -20,7 +20,7 @@ A receiver runs the forty's straight line only on a vertical route (go, post, co
 
 ## 2. On vertical routes, Combine top speed carries
 
-Before joining any Combine number to a game number, we wrote down the test and six possible verdicts, then locked the code. **Combine side:** tracked top speed in his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on verticals, snap to arrival (0.84).
+Before joining any Combine number to a game number, we wrote down the test and six possible verdicts, then locked the code. **Combine side:** tracked top speed in his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on all verticals, snap to arrival, including the quick-clock reps the card skips (0.84).
 
 **Result:** within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**. Corrected for measurement noise, 0.47 (0.27 to 0.64). The verdict we had written in advance: *it carries, at least 0.24; how strongly is not settled.* All four checks that could have downgraded the verdict keep it (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
 
@@ -36,7 +36,7 @@ Before joining any Combine number to a game number, we wrote down the test and s
 
 ![Two receivers with near-identical stopwatch forties race their Combine clips; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
 
-**Figure 5.** Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average (difference 0.43 position-group units, range 0.11 to 0.67). Peaks are raw; Table 1 subtracts what each forty predicts. The chosen clips reach 40 yd at 4.64 s and 5.03 s, so the attempt shown may not be the one that set the official time. Thrash is in Table 1's bottom end; both players' outcomes fed the leaderboard before the rule was applied. One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.
+**Figure 5.** Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average (difference 0.43 position-group units, range 0.11 to 0.67; raw peaks, unlike Table 1). The clips shown reach 40 yd at 4.64 s and 5.03 s, so they may not be the attempts that set the official times. Thrash is in the leaderboard's bottom 10 (notebook). One pair is an illustration, not evidence, picked from Combine data by a rule committed before the join.
 
 ## 3. The pacer card: a prototype for Monday
 
@@ -62,9 +62,9 @@ The card's version misses the bar, so by our own rule **the meter is a review ai
 
 The rookie in Figures 1, 6 and 7 is **Rome Odunze**, picked by rule: of 52 rookie receivers, he had the most vertical reps that survived the excuses, and the rule picks on that volume and the league's most common meter pattern, never on his outcome. His Speed Carry is +0.00, about what his Combine speed predicts. Figure 7 is his review log: runs of orange tell a coach which weeks to pull up together, not who he is.
 
-**Speed Carry across the league** is how much higher (or lower) a receiver's vertical peaks run than his position, class and Combine speed predict (Table 1). Speed Carry sorts receivers into ends, not ranks (reliability 0.78, player-resampled range 0.64 to 0.87). Not adjusted for draft slot, athleticism, role or targets: a low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.
+**Speed Carry across the league** is how much higher (or lower) a receiver's vertical peaks run than his position, class and Combine speed predict (Table 1). Speed Carry sorts receivers into ends, not ranks: reliability 0.78 clears our 0.7 bar, but its range (0.64 to 0.87) doesn't. Not adjusted for draft slot, athleticism, role or targets: a low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.
 
-**The gut check reads like football.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat even their fast forties, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. At both extremes of forty speed, fast and slow, our ranges are least trustworthy. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
+**The gut check reads like football.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, both known for straight-line speed, who beat what their fast Combine speed predicts, plus three tight ends (Dallin Holker, Ben Sinnott, Terrance Ferguson). Two of the bottom fit known roles: Darnell Washington, an in-line blocking tight end, and Rashee Rice, known for a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with slow forties, make the top end. At both extremes of forty speed, fast and slow, our ranges are least trustworthy. Xavier Legette, a first-round pick with a fast forty, sits in the bottom end; role, QB timing or his clip could explain it.
 
 | Player | Speed Carry (range) | Rank range | Verticals |
 |---|---|---|---|
