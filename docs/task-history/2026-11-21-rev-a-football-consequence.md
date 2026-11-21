@@ -136,6 +136,36 @@ Shared by both options:
 
 **Outcome definition:** zone safeties and stacking both distort separation. Write down the column's source, and check it against tracking on a sample.
 
+### 2026-11-21 — Tyler: run Option 1 with the critic's fixes. Final rule, locked before any join
+Option 2 is not run. Everything in "Pre-written rule" above stands except the following, which supersede it.
+- **Estimate:** `speed_carry_stage2.estimateCarry` on the T_pos set. Players with ≥ 8 reps (n 59).
+  - The regressor is mean Combine forty top speed.
+  - The outcome is his mean `separation_at_pass_forward` over the set, targeted or not.
+  - Position and class fixed effects.
+  - Bootstrap: players, 2,000 draws, seed 20261118 (the project's analysis seed; the gates used 20261121 for simulation only).
+  - **Printed:** r [L, U], and the disattenuated ρ [ρL, ρU].
+- **Verdict keys:** **P1** on r's lower bound. **P2, P3 and P4** on ρ's upper bound, as the locked stage-2 code does.
+
+| Row | Condition | Sentence |
+|---|---|---|
+| P1 | r lower95 > 0 | "On verticals thrown late enough for top speed to matter, receivers with faster Combine clips also had more separation at the throw: r X (L to U), n players. Exploratory; it re-tests a null we found on all deep verticals." |
+| P2 | covers 0, ρ upper95 ≥ 0.3 | "Whether Combine top speed buys separation on those reps isn't settled at n players (r X, L to U)." |
+| P3 | covers 0, ρ upper95 < 0.3 | "On those reps Combine top speed is not shown to buy separation: r X (L to U); even corrected for noise, the upper bound is under 0.3." |
+| P4 | ρ upper95 < 0 | "Unexpected sign: faster Combine clips came with less separation on those reps (r X, L to U). Check clear-out roles first." |
+
+- **Sensitivities, reported only; they never change the row:**
+  - the own-curve set (1,721);
+  - WR only;
+  - log pick (undrafted flag) and the NGS score added;
+  - separation winsorised at each position's 5th and 95th percentile of reps;
+  - Q-E4's two selection checks.
+- **Outcome check, before the join:**
+  - Record the column's source (`player_play.csv` `separation_at_pass_forward`).
+  - On 20 random reps from the set, compare it with the distance to the nearest defender at `pass_forward`, computed from tracking (game-only).
+  - Report the median absolute difference.
+- **Family:** it is a 12th test. The writeup reports #11's adjusted p at m = 12 (0.012, `results/bh-family.json`).
+- **Where it goes:** whatever it shows, one sentence in the re-spined writeup (two if P1), and no second outcome. No new figure unless P1.
+
 ## Key decisions
 - **Separation, not target rate:** performance against a defender, not the QB's choice. Target rate also failed reliability on this set (0.17).
 - **T_pos set over the own-curve set:** the own-curve threshold depends on the feature.
