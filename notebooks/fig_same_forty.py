@@ -1,15 +1,17 @@
-"""Figure 6: "Same stopwatch, different clip" (GIF + final-frame PNG). Post-lock, exploratory, descriptive.
+"""Figure 5 (file f6_same_forty): "Same forty time, different top speed" (GIF + final-frame PNG).
+Post-lock, exploratory, descriptive; Combine data only for the clips.
 
-Every number is read from results/same-forty-pair.json (the `pick` and `show` blocks) or from the two chosen Combine
-clips (combine_tracking.csv, through bowl.paths.rawDataDir()). Nothing is computed that the JSON already holds; the
-clips' tracked time to 40 yd is checked against the JSON, not re-derived into a new number.
+Numbers come from results/same-forty-pair.json (`pick` and `show` blocks) and from the two Combine clips
+(combine_tracking.csv through bowl.paths.rawDataDir()). The clip choice (which attempt is drawn) is recomputed from the
+Combine files and written to results/same-forty-clips.json (block `clip_choice`); same-forty-pair.json is not edited.
+
+The race is on distance: x = yards run from a matched start (first frame at >= viability_combine.RUN_S yd/s), y = speed.
 
 CLI:  python notebooks/fig_same_forty.py
 """
 
 import io
 import json
-import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -26,142 +28,167 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import polars as pl
 import same_forty_pair as sfp
+import viability_combine as vc
+import viability_sg_check as vs
 from matplotlib.figure import Figure
-from matplotlib.patches import Rectangle
 from PIL import Image
 
 from bowl import style as S
 from bowl.paths import rawDataDir, resultsDir
+from bowl.results import writeResults
 
 FIGS = resultsDir() / "figures"
 DT = sfp.DT
-FIELD = "#F4F5F2"
-W, H, DPI = 12.0, 6.75, 80  # 960 x 540
-FAST_COL, SLOW_COL = S.GAME, S.REFERENCE  # neutral grey: orange means "behind pace" in the house style
+W, H, DPI = 7.0, 7.4, 100  # 700 x 680 px: text sizes below are the sizes at 700 px wide
+FAST_COL, SLOW_COL = S.GAME, S.REFERENCE  # orange is reserved for "behind pace" in the house style
+STYLE = {"faster_clip": (FAST_COL, "o", "-"), "slower_clip": (SLOW_COL, "s", (0, (4, 2)))}
 FORTY = 40.0
-TITLE = "Same stopwatch, different clip"
+MATCH_TOL_S = 0.05
+TITLE = "Same forty time, different top speed"
+LABEL = "post-lock, exploratory, descriptive; Combine data only"
 
 
 def loadJson() -> dict[str, Any]:
     return json.loads((resultsDir() / "same-forty-pair.json").read_text())
 
 
-def loadClip(p: dict[str, Any]) -> dict[str, np.ndarray]:
-    """The chosen attempt: frames from the run start to the first frame at >= 40 yd. d = yards along x, s = speed (yd/s)."""
-    ch = p["chosen_attempt"]
+def attemptFrames(nflId: int, eventId: str, attempt: int) -> tuple[np.ndarray, np.ndarray]:
     g = (pl.read_csv(rawDataDir() / "combine_tracking.csv", null_values=["NA"],
                      columns=["nfl_id", "entity_type", "event_id", "attempt", "time", "s", "x"])
-         .filter((pl.col("nfl_id") == p["nfl_id"]) & (pl.col("entity_type") == "PLAYER")
-                 & (pl.col("event_id") == ch["event_id"]) & (pl.col("attempt") == ch["attempt"])).sort("time"))
-    s, x = g["s"].to_numpy().astype(float), g["x"].to_numpy().astype(float)
-    i0 = sfp.runStartIndex(s)
-    assert i0 is not None
-    t40, short = sfp.timeToForty(x, i0)
-    assert not short and abs(t40 - ch["tracked_time_to_40yd_s"]) < 5e-4, "clip does not match the pick file"
+         .filter((pl.col("nfl_id") == nflId) & (pl.col("entity_type") == "PLAYER")
+                 & (pl.col("event_id") == eventId) & (pl.col("attempt") == attempt)).sort("time"))
+    return g["s"].to_numpy().astype(float), g["x"].to_numpy().astype(float)
+
+
+def clipChoice(J: dict[str, Any]) -> dict[str, Any]:
+    """Each usable forty attempt's tracked time to 40 yd (sfp helpers); use the attempt within 0.05 s of the official forty
+    (closest, then earlier), else keep the pick-file attempt."""
+    _, _, _, af = vs.loadCombine()
+    out: dict[str, Any] = {}
+    for role in ("faster_clip", "slower_clip"):
+        p = J["pick"][role]
+        a = af.filter(pl.col("nfl_id") == p["nfl_id"]).sort(["t0", "attempt", "event_id"])
+        rows = []
+        for idx, r in enumerate(a.iter_rows(named=True)):
+            s, x = attemptFrames(p["nfl_id"], r["event_id"], int(r["attempt"]))
+            i0 = sfp.runStartIndex(s)
+            t = None if i0 is None else sfp.timeToForty(x, i0)[0]
+            run = np.where(s >= vc.RUN_S)[0]
+            t1 = sfp.timeToForty(x, int(run[0]))[0] if len(run) else None
+            rows.append({"attempt_index": idx, "attempt": int(r["attempt"]), "event_id": r["event_id"], "status": r["status"],
+                         "top_speed_ydps": float(r["top"]),
+                         "tracked_time_to_40yd_s": None if t is None else round(t, 4),
+                         "tracked_time_from_first_frame_at_1ydps_s": None if t1 is None else round(t1, 4)})
+        use = [q for q in rows if q["status"] in sfp.sc.USABLE and q["tracked_time_to_40yd_s"] is not None]
+        off = p["official_forty_s"]
+        near = [q for q in use if abs(q["tracked_time_to_40yd_s"] - off) <= MATCH_TOL_S]
+        near.sort(key=lambda q: (round(abs(q["tracked_time_to_40yd_s"] - off), 9), q["attempt_index"]))
+        keep = p["chosen_attempt"]
+        chosen = near[0] if near else next(q for q in rows if q["event_id"] == keep["event_id"] and q["attempt"] == keep["attempt"])
+        out[role] = {"name": p["name"], "nfl_id": p["nfl_id"], "official_forty_s": off, "attempts": rows,
+                     "matched_official_time": bool(near), "chosen_event_id": chosen["event_id"],
+                     "chosen_attempt": chosen["attempt"], "chosen_tracked_time_to_40yd_s": chosen["tracked_time_to_40yd_s"]}
+    return {"clip_choice": {"label": LABEL, "rule": f"use the usable attempt whose tracked time to 40 yd (sfp.runStartIndex/timeToForty) is within "
+                            f"{MATCH_TOL_S} s of the official forty (closest, then earlier); else keep the pick-file attempt",
+                            "players": out, "both_matched": all(v["matched_official_time"] for v in out.values())}}
+
+
+def loadClip(c: dict[str, Any]) -> dict[str, np.ndarray]:
+    """Frames from the first frame at >= RUN_S yd/s to the first frame at >= 40 yd. d = yards along x, s = speed (yd/s)."""
+    s, x = attemptFrames(c["nfl_id"], c["chosen_event_id"], c["chosen_attempt"])
+    sm = vc.movingMean5(s)  # the same 5-frame mean the JSON's top speeds use
+    i0 = int(np.where(s >= vc.RUN_S)[0][0])
     d = np.abs(x[i0:] - x[i0])
     n = int(np.argmax(d >= FORTY)) + 1
-    return {"d": np.minimum(d[:n], FORTY), "s": s[i0:][:n]}
+    return {"d": np.minimum(d[:n], FORTY), "s": sm[i0:][:n], "top": float(sm[i0:].max())}
 
 
-def laneAxes(fig: Figure, rect: tuple[float, float, float, float]) -> Any:
-    ax = fig.add_axes(rect)
-    ax.set_facecolor(FIELD)
-    ax.set_xlim(-1.5, 42)
-    ax.set_ylim(-1, 1)
-    for yd in range(0, 41, 10):
-        ax.axvline(yd, color="white", lw=1.4, zorder=0)
-    ax.axvline(FORTY, color=S.INK, lw=1.6)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    return ax
+def ax_(fig: Figure, l: float, b: float, w: float, h: float) -> Any:
+    """Axes from inches (left, bottom, width, height)."""
+    return fig.add_axes((l / W, b / H, w / W, h / H))
 
 
-def drawFrame(k: int | None, J: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], final: bool) -> Figure:
-    """k = frame index of the race (None = after the race, both finished). final adds the Sunday panel and sentence."""
+def drawFrame(k: int | None, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], final: bool) -> Figure:
+    """k = frame index of the race (None = finished). final adds the Sunday strip and the gap label."""
     P, SH = J["pick"], J["show"]
     fig = plt.figure(figsize=(W, H))
-    S.sentenceTitle(fig, TITLE, "Two receivers, nearly the same official forty, one chosen Combine clip each, raced in real time "
-                                "(10 frames a second). Top-down, 40 yd.")
-    roles = [("faster_clip", FAST_COL, "o", "-"), ("slower_clip", SLOW_COL, "s", (0, (5, 2)))]
-    lanesY = [0.700, 0.545]
-    LW, LX = 0.60, 0.04
-    sp_ = fig.add_axes((LX + 0.035, 0.215, LW - 0.035, 0.235))
-    sp_.set_xlim(-1.5, 42)
-    sp_.set_ylim(0, 13.5)
-    sp_.axvline(FORTY, color=S.INK, lw=1.0, zorder=0)
-    sp_.set_xlabel("yards run", fontsize=9, labelpad=3)
-    sp_.set_ylabel("speed (yd/s)", fontsize=9)
-    sp_.tick_params(labelsize=8)
-    for (role, col, mk, ls), y in zip(roles, lanesY, strict=True):
-        p, c = P[role], clips[role]
+    pk = {r: c["top"] for r, c in clips.items()}
+    fig.text(0.02, (H - 0.08) / H, f"{TITLE}: in these clips Jalen McMillan\npeaks {pk['faster_clip'] - pk['slower_clip']:.2f} yd/s higher than Jamari Thrash", ha="left", va="top",
+             fontsize=13, fontweight="bold", color=S.INK, linespacing=1.15)
+    fig.text(0.02, (H - 0.75) / H, f"Official forties {P['faster_clip']['official_forty_s']:.2f} s and {P['slower_clip']['official_forty_s']:.2f} s. "
+             "One Combine clip each,\nspeed against yards run (10 frames a second).", ha="left", va="top", fontsize=11, color=S.REFERENCE,
+             linespacing=1.15)
+    zoom = ax_(fig, 0.75, 4.75, 6.0, 1.10)
+    main = ax_(fig, 0.75, 3.00, 6.0, 1.65)
+    for a in (zoom, main):
+        a.set_xlim(0, 41)
+        a.axvline(FORTY, color=S.INK, lw=1.0, zorder=0)
+        a.tick_params(labelsize=11)
+        a.grid(axis="y", color=S.RULE, lw=0.6, zorder=0)
+    main.set_ylim(0, 12.5)
+    main.set_yticks([0, 4, 8, 12])
+    main.set_xticks([0, 10, 20, 30, 40])
+    main.set_xlabel("yards run from a matched start (first frame at 1 yd/s)", fontsize=11, labelpad=2)
+    main.set_ylabel("speed (yd/s)", fontsize=11)
+    zoom.set_ylim(10.3, 11.35)
+    zoom.set_yticks([10.5, 11.0])
+    zoom.set_xticks([0, 10, 20, 30, 40])
+    zoom.tick_params(labelbottom=False)
+    zoom.set_ylabel("speed (yd/s)", fontsize=11)
+    zoom.set_title("Zoom on the top of the curve", fontsize=11, loc="left", color=S.INK, pad=2)
+
+    peaks = {}
+    for role, y in (("faster_clip", None), ("slower_clip", None)):
+        col, mk, ls = STYLE[role]
+        c = clips[role]
         n = len(c["d"])
         kk = n - 1 if k is None else min(k, n - 1)
-        lane = laneAxes(fig, (LX, y, LW, 0.115))
-        lane.plot(c["d"][: kk + 1], np.zeros(kk + 1), color=col, lw=2.4, zorder=2, ls=ls)
-        lane.plot([c["d"][kk]], [0], marker=mk, ms=12, color=col, mec="white", mew=1.2, zorder=5)
-        lane.text(-1.2, 0.85, p["name"], ha="left", va="top", fontsize=10, fontweight="bold", color=S.INK)
-        done = kk >= n - 1
-        sp_.plot(c["d"][: kk + 1], c["s"][: kk + 1], color=col, lw=2.4, ls=ls, zorder=3)
-        sp_.plot([c["d"][kk]], [c["s"][kk]], marker=mk, ms=7, color=col, mec="white", mew=0.8, zorder=5)
-        if done:
-            t40 = p["chosen_attempt"]["tracked_time_to_40yd_s"]
-            lane.text(39.4, 0.85, f"40 yd at {t40:.2f} s", ha="right", va="top", fontsize=9.5, fontweight="bold", color=S.INK)
-        # right column: labels
-        yy = y + 0.115
-        fig.text(0.665, yy, p["name"], ha="left", va="top", fontsize=11, fontweight="bold", color=S.INK)
-        fig.text(0.665, yy - 0.030, f"official forty {p['official_forty_s']:.2f} s", ha="left", va="top", fontsize=9.5, color=S.INK)
-        fig.text(0.665, yy - 0.055, f"mean tracked top speed {p['mean_tracked_top_speed_ydps']:.2f} yd/s", ha="left", va="top",
-                 fontsize=9.5, color=S.INK)
-        fig.text(0.665, yy - 0.080, f"draft pick {p['draft_overall_pick']} (class of {p['class']})", ha="left", va="top",
-                 fontsize=9.5, color=S.INK)
-        fig.patches.append(Rectangle((0.655, y + 0.005), 0.005, 0.105, transform=fig.transFigure, fc=col, ec="none"))
-    for yd, nm in [(0, "start"), (10, "10 yd"), (20, "20 yd"), (30, "30 yd"), (40, "40 yd")]:
-        fig.text(LX + LW * (yd + 1.5) / 43.5, 0.525, nm, ha="center", va="top", fontsize=8, color=S.REFERENCE)
-    clock = "" if k is None else f"clip time {k * DT:.1f} s"
-    if clock:
-        fig.text(LX, 0.832, clock, ha="left", va="bottom", fontsize=10, fontweight="bold", color=S.INK)
-    fig.text(0.98, 0.012, "real time", ha="right", va="bottom", fontsize=8, color=S.REFERENCE)
+        peaks[role] = c["top"]
+        assert abs(c["top"] - P[role]["chosen_attempt"]["top_speed_ydps"]) < 5e-4 and abs(c["s"].max() - c["top"]) < 0.05
+        for a, ms in ((main, 7), (zoom, 7)):
+            a.plot(c["d"][: kk + 1], c["s"][: kk + 1], color=col, lw=2.8, ls=ls, zorder=3, clip_on=True)
+            a.plot([c["d"][kk]], [c["s"][kk]], marker=mk, ms=ms, color=col, mec="white", mew=0.8, zorder=5, clip_on=True)
+        tr = C["clip_choice"]["players"][role]
+        main.plot([], [], color=col, lw=2.8, ls=ls, marker=mk, ms=6,
+                  label=f"{tr['name']}\nofficial {tr['official_forty_s']:.2f} s, clip {tr['chosen_tracked_time_to_40yd_s']:.2f} s")
+    main.legend(loc="lower right", fontsize=11, frameon=True, framealpha=1, edgecolor=S.RULE, labelspacing=0.6, handlelength=2.6)
 
-    # Sunday panel (final frame only)
     if final:
-        ax = fig.add_axes((0.775, 0.262, 0.195, 0.185))
-        pl_ = SH["players"]
-        ax.set_xlim(-0.8, 0.5)
-        ax.set_ylim(-0.4, 2.75)
-        ax.axvline(0, color=S.REFERENCE, lw=1.0, ls=(0, (3, 2)))
-        for role, col, mk, _ in roles:
-            q = pl_[role]
-            yv = 1.5 if role == "faster_clip" else 0.0
-            lo, hi = q["ybar_ci95_game_bootstrap"]
-            ax.plot([lo, hi], [yv, yv], color=col, lw=3.0, solid_capstyle="butt", zorder=2)
-            ax.plot([q["vertical_peak_outcome_ybar_z"]], [yv], marker=mk, ms=9, color=col, mec="white", mew=1.0, zorder=3)
-            ax.text(0.5, yv + 0.25, f"{q['name']}: {q['vertical_peak_outcome_ybar_z']:+.2f}  [{lo:+.2f}, {hi:+.2f}]\n"
-                    f"{q['vertical_routes']} vertical routes", ha="right", va="bottom", fontsize=7.6, color=S.INK,
-                    linespacing=1.2, bbox={"fc": "white", "ec": "none", "pad": 1})
-        ax.set_yticks([])
-        ax.tick_params(labelsize=7.5)
-        ax.spines["left"].set_visible(False)
-        ax.set_xlabel("0 = average for his position group (units of spread)", fontsize=7.6, labelpad=2)
-        fig.text(0.775, 0.472, "Sunday: peak speed on vertical routes\nvs his position group", ha="left", va="bottom",
-                 fontsize=9.5, fontweight="bold", color=S.INK, linespacing=1.15)
+        hi, lo = peaks["faster_clip"], peaks["slower_clip"]
+        gap = hi - lo
+        for role, v in peaks.items():
+            zoom.axhline(v, color=STYLE[role][0], lw=1.2, ls=":", zorder=2)
+        zoom.fill_between([0, 24], lo, hi, color=S.ON_PACE, alpha=0.7, zorder=1, lw=0)
+        zoom.annotate("", xy=(10, hi), xytext=(10, lo), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
+        zoom.text(11.3, (hi + lo) / 2, f"peak gap, these clips:\n{gap:.2f} yd/s", ha="left", va="center", fontsize=11, fontweight="bold",
+                  color=S.INK, linespacing=1.1)
+
+    # Sunday strip (final frame only)
+    if final:
+        fig.text(0.02, 2.20 / H, "On Sunday: vertical-route peak speed (0 = position-group average)", ha="left", va="center",
+                 fontsize=11, fontweight="bold", color=S.INK)
+        sa = ax_(fig, 2.45, 1.30, 4.3, 0.72)
+        sa.set_xlim(-0.8, 0.5)
+        sa.set_ylim(-0.6, 1.6)
+        sa.axvline(0, color=S.REFERENCE, lw=1.0, ls=(0, (3, 2)))
+        sa.set_yticks([])
+        sa.spines["left"].set_visible(False)
+        sa.tick_params(labelsize=11)
+        sa.set_xlabel("position-group units", fontsize=11, labelpad=2)
+        for role, yv in (("faster_clip", 1.0), ("slower_clip", 0.0)):
+            q = SH["players"][role]
+            col, mk, _ = STYLE[role]
+            lo_, hi_ = q["ybar_ci95_game_bootstrap"]
+            sa.plot([lo_, hi_], [yv, yv], color=col, lw=3.0, solid_capstyle="butt", zorder=2)
+            sa.plot([q["vertical_peak_outcome_ybar_z"]], [yv], marker=mk, ms=9, color=col, mec="white", mew=1.0, zorder=3)
+            fig.text(2.38 / W, (1.30 + 0.72 * (yv + 0.6) / 2.2) / H, q["name"], ha="right", va="center", fontsize=11, color=S.INK)
         dd = SH["difference_faster_minus_slower"]
-        fig.text(0.775, 0.178, f"difference (McMillan minus Thrash): {dd['point_z']:+.2f}  [{dd['ci95_game_bootstrap'][0]:+.2f}, "
-                               f"{dd['ci95_game_bootstrap'][1]:+.2f}]", ha="left", va="top", fontsize=7.6, color=S.INK)
-        fig.text(0.775, 0.154, f"95% intervals: bootstrap over games ({SH['bootstrap']['draws']:,} draws)", ha="left", va="top",
-                 fontsize=7.6, color=S.REFERENCE)
-
-    # caption block
-    cf = SH["caption_flag"]
-    t = cf["tracked_time_to_40yd_s"]
-    flag = (f"The chosen attempts' tracked times to 40 yd differ ({t['faster_clip']:.2f} s vs {t['slower_clip']:.2f} s), so "
-            "the attempt shown may not be the one that set his official time.")
-    y0 = 0.115
-    if final:
-        fig.text(0.02, y0, SH["sentence"], ha="left", va="top", fontsize=8.0, fontweight="bold", color=S.INK)
-    fig.text(0.02, y0 - 0.032, flag, ha="left", va="top", fontsize=8.4, color=S.INK)
-    fig.text(0.02, y0 - 0.060, SH["always_added"], ha="left", va="top", fontsize=8.4, color=S.REFERENCE)
+        fig.text(0.02, 0.60 / H, f"Difference (McMillan minus Thrash): {dd['point_z']:+.2f} "
+                 f"[{dd['ci95_game_bootstrap'][0]:+.2f}, {dd['ci95_game_bootstrap'][1]:+.2f}], 95% interval over games.",
+                 ha="left", va="center", fontsize=11, color=S.INK)
+        fig.text(0.02, 0.22 / H, "Each clip is the attempt nearest that player's mean top speed; its 40 yd time is not the official one.\n"
+                 f"Mean top-speed gap over all forty attempts: {J['pick']['top_speed_gap_ydps']:.2f} yd/s.",
+                 ha="left", va="center", fontsize=11, color=S.REFERENCE, linespacing=1.15)
     return fig
 
 
@@ -175,18 +202,19 @@ def grab(f: Figure) -> Image.Image:
 def main() -> None:
     S.applyClipboardStyle()
     J = loadJson()
-    clips = {r: loadClip(J["pick"][r]) for r in ("faster_clip", "slower_clip")}
+    C = clipChoice(J)
+    C["clip_choice"]["inputs"] = "results/same-forty-pair.json (pick block, unchanged); combine_tracking.csv"
+    writeResults("same-forty-clips", C)
+    clips = {r: loadClip(C["clip_choice"]["players"][r]) for r in ("faster_clip", "slower_clip")}
     nRace = max(len(c["d"]) for c in clips.values())
     FIGS.mkdir(parents=True, exist_ok=True)
-
-    final = drawFrame(None, J, clips, True)
-    final.savefig(FIGS / "f6_same_forty.png", dpi=150)
+    final = drawFrame(None, J, C, clips, True)
+    final.savefig(FIGS / "f6_same_forty.png", dpi=200)
     final.savefig(FIGS / "f6_same_forty.svg")
     plt.close(final)
-
-    race = [grab(drawFrame(k, J, clips, False)) for k in range(nRace)]
-    hold = grab(drawFrame(None, J, clips, False))
-    last = grab(drawFrame(None, J, clips, True))
+    race = [grab(drawFrame(k, J, C, clips, False)) for k in range(nRace)]
+    hold = grab(drawFrame(None, J, C, clips, False))
+    last = grab(drawFrame(None, J, C, clips, True))
     pal = last.quantize(colors=48, method=Image.Quantize.MEDIANCUT)
     frames = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in race + [hold, last]]
     durs = [int(DT * 1000)] * nRace + [1200, 5000]
@@ -194,11 +222,8 @@ def main() -> None:
     p = FIGS / "f6_same_forty.gif"
     frames[0].save(p, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=True, disposal=1)
     print(f"{p} {p.stat().st_size / 1e6:.2f} MB, {len(frames)} frames, {Image.open(p).size}")
-    print(f"{FIGS / 'f6_same_forty.png'} {(FIGS / 'f6_same_forty.png').stat().st_size / 1e3:.0f} kB")
-    mid = nRace // 2
-    scratch = os.environ.get("F6_SCRATCH")
-    if scratch:
-        race[mid].save(Path(scratch) / "mid.png")
+    print({r: (v["matched_official_time"], v["chosen_tracked_time_to_40yd_s"]) for r, v in C["clip_choice"]["players"].items()})
+    last.save("/private/tmp/claude-501/-Users-tylermartins-Documents-portfolio-nfl-bdb-2027--claude-worktrees-revision-round-f8c8c2/38bfadad-e9b8-451e-840d-7f82461ff23d/scratchpad/f5_preview_700.png")
 
 
 if __name__ == "__main__":

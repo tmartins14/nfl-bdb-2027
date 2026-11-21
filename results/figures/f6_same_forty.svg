@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="486pt" viewBox="0 0 864 486" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="504pt" height="532.8pt" viewBox="0 0 504 532.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-21T04:50:48.135826</dc:date>
+    <dc:date>2026-11-21T12:26:06.968738</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,328 +21,255 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 486 
-L 864 486 
-L 864 0 
+   <path d="M 0 532.8 
+L 504 532.8 
+L 504 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 64.8 381.51 
-L 552.96 381.51 
-L 552.96 267.3 
-L 64.8 267.3 
+    <path d="M 54 190.8 
+L 486 190.8 
+L 486 111.6 
+L 54 111.6 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="line2d_1">
-    <path d="M 530.515862 381.51 
-L 530.515862 267.3 
-" clip-path="url(#pd18ba2e018)" style="fill: none; stroke: #1b1f24; stroke-linecap: square"/>
+    <path d="M 475.463415 190.8 
+L 475.463415 111.6 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #1b1f24; stroke-linecap: square"/>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="mac433ba827" d="M 54 -399.325714 
+L 54 -380.619429 
+L 306.878049 -380.619429 
+L 306.878049 -399.325714 
+L 306.878049 -399.325714 
+L 54 -399.325714 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p28927097b4)">
+     <use xlink:href="#mac433ba827" x="0" y="532.8" style="fill: #c9d0d8; fill-opacity: 0.7"/>
+    </g>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_2">
       <defs>
-       <path id="md40e5f05dd" d="M 0 0 
+       <path id="m338346a8bf" d="M 0 0 
 L 0 3.5 
 " style="stroke: #1b1f24; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#md40e5f05dd" x="81.633103" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="54" y="190.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="81.633103" y="396.51" transform="rotate(-0 81.633103 396.51)">0</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#md40e5f05dd" x="137.743448" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="159.365854" y="190.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="137.743448" y="396.51" transform="rotate(-0 137.743448 396.51)">5</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#md40e5f05dd" x="193.853793" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="264.731707" y="190.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="193.853793" y="396.51" transform="rotate(-0 193.853793 396.51)">10</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#md40e5f05dd" x="249.964138" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="370.097561" y="190.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="249.964138" y="396.51" transform="rotate(-0 249.964138 396.51)">15</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#md40e5f05dd" x="306.074483" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="475.463415" y="190.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_5">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="306.074483" y="396.51" transform="rotate(-0 306.074483 396.51)">20</text>
-     </g>
-    </g>
-    <g id="xtick_6">
-     <g id="line2d_7">
-      <g>
-       <use xlink:href="#md40e5f05dd" x="362.184828" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="362.184828" y="396.51" transform="rotate(-0 362.184828 396.51)">25</text>
-     </g>
-    </g>
-    <g id="xtick_7">
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#md40e5f05dd" x="418.295172" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="418.295172" y="396.51" transform="rotate(-0 418.295172 396.51)">30</text>
-     </g>
-    </g>
-    <g id="xtick_8">
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#md40e5f05dd" x="474.405517" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="474.405517" y="396.51" transform="rotate(-0 474.405517 396.51)">35</text>
-     </g>
-    </g>
-    <g id="xtick_9">
-     <g id="line2d_10">
-      <g>
-       <use xlink:href="#md40e5f05dd" x="530.515862" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="530.515862" y="396.51" transform="rotate(-0 530.515862 396.51)">40</text>
-     </g>
-    </g>
-    <g id="text_10">
-     <text style="font-size: 9px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="308.88" y="411.438" transform="rotate(-0 308.88 411.438)">yards run</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_11">
+     <g id="line2d_7">
+      <path d="M 54 175.714286 
+L 486 175.714286 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
       <defs>
-       <path id="ma757cfaa16" d="M 0 0 
+       <path id="m8fd5dfa6ca" d="M 0 0 
 L -3.5 0 
 " style="stroke: #1b1f24; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="381.51" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="175.714286" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_11">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="385.51" transform="rotate(-0 57.8 385.51)">0</text>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="181.214286" transform="rotate(-0 47 181.214286)">10.5</text>
      </g>
     </g>
     <g id="ytick_2">
-     <g id="line2d_12">
+     <g id="line2d_9">
+      <path d="M 54 138 
+L 486 138 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
       <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="364.59" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="138" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_12">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="368.59" transform="rotate(-0 57.8 368.59)">2</text>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="143.5" transform="rotate(-0 47 143.5)">11.0</text>
      </g>
     </g>
-    <g id="ytick_3">
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="347.67" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_13">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="351.67" transform="rotate(-0 57.8 351.67)">4</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="330.75" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_14">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="334.75" transform="rotate(-0 57.8 334.75)">6</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="313.83" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_15">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="317.83" transform="rotate(-0 57.8 317.83)">8</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="296.91" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_16">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="300.91" transform="rotate(-0 57.8 300.91)">10</text>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#ma757cfaa16" x="64.8" y="279.99" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_17">
-      <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="57.8" y="283.99" transform="rotate(-0 57.8 283.99)">12</text>
-     </g>
-    </g>
-    <g id="text_18">
-     <text style="font-size: 9px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="42.986" y="324.405" transform="rotate(-90 42.986 324.405)">speed (yd/s)</text>
+    <g id="text_3">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="21.076656" y="151.2" transform="rotate(-90 21.076656 151.2)">speed (yd/s)</text>
     </g>
    </g>
+   <g id="line2d_11">
+    <path d="M 54 133.474286 
+L 486 133.474286 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #1450b0; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 54 152.180571 
+L 486 152.180571 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 1.2"/>
+   </g>
    <g id="patch_3">
-    <path d="M 64.8 381.51 
-L 64.8 267.3 
+    <path d="M 54 190.8 
+L 54 111.6 
 " style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 64.8 381.51 
-L 552.96 381.51 
+    <path d="M 54 190.8 
+L 486 190.8 
 " style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_18">
-    <path d="M 81.633103 376.9698 
-L 82.381241 374.4882 
-L 83.877517 369.1584 
-L 85.747862 365.3514 
-L 89.114483 358.7808 
-L 92.481103 352.8306 
-L 97.344 345.7806 
-L 102.580966 339.1536 
-L 108.566069 333.147 
-L 115.29931 328.3812 
-L 122.78069 322.6002 
-L 130.636138 318.3138 
-L 139.613793 315.1554 
-L 148.591448 311.7432 
-L 157.943172 309.882 
-L 167.668966 307.5696 
-L 177.394759 306.3006 
-L 187.494621 304.5804 
-L 197.968552 303.4806 
-L 208.068414 302.6346 
-L 218.916414 301.6758 
-L 229.390345 300.9426 
-L 240.238345 299.8992 
-L 251.086345 298.9968 
-L 261.934345 298.038 
-L 273.156414 297.333 
-L 284.378483 296.3178 
-L 295.600552 295.5282 
-L 307.19669 294.7668 
-L 318.792828 294.1464 
-L 330.388966 293.4978 
-L 341.985103 292.962 
-L 353.95531 292.3134 
-L 365.551448 291.693 
-L 377.521655 291.1008 
-L 389.865931 290.706 
-L 401.836138 290.142 
-L 413.806345 289.8318 
-L 426.150621 289.437 
-L 438.494897 289.0422 
-L 450.839172 288.5346 
-L 463.183448 288.2526 
-L 475.527724 288.027 
-L 487.872 287.8296 
-L 500.216276 287.8578 
-L 512.934621 287.886 
-L 525.278897 288.1116 
-L 530.515862 288.6474 
-" clip-path="url(#pd18ba2e018)" style="fill: none; stroke: #1450b0; stroke-width: 2.4; stroke-linecap: square"/>
+   <g id="line2d_13">
+    <path d="M 78.296742 533.8 
+L 83.502439 493.469714 
+L 90.526829 450.676571 
+L 97.902439 412.509714 
+L 106.331707 379.522286 
+L 114.760976 352.72 
+L 123.541463 331.298286 
+L 132.673171 312.441143 
+L 141.804878 297.707429 
+L 151.287805 284.784 
+L 161.121951 274.274286 
+L 170.604878 264.72 
+L 180.790244 256.372571 
+L 190.62439 248.377143 
+L 200.809756 240.180571 
+L 210.995122 232.436571 
+L 221.180488 224.189714 
+L 231.717073 216.395429 
+L 242.253659 208.852572 
+L 252.790244 201.913143 
+L 263.678049 195.074286 
+L 274.565854 189.090286 
+L 285.453659 183.357714 
+L 296.341463 177.876571 
+L 307.580488 172.445714 
+L 318.468293 167.467429 
+L 329.707317 162.438857 
+L 341.297561 158.013714 
+L 352.536585 153.990857 
+L 363.77561 150.32 
+L 375.365854 146.448 
+L 386.956098 143.078857 
+L 398.546341 139.860572 
+L 410.136585 136.994286 
+L 421.726829 134.882286 
+L 433.317073 133.725714 
+L 444.907317 133.474286 
+L 456.84878 134.580571 
+L 468.439024 135.108571 
+L 475.463415 135.904762 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #1450b0; stroke-width: 2.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_19">
-    <path d="M 81.633103 377.2518 
-L 81.633103 375.87 
-L 82.381241 373.9524 
-L 83.503448 371.5554 
-L 84.999724 369.0174 
-L 86.870069 365.8872 
-L 89.114483 361.8828 
-L 92.107034 357.822 
-L 95.473655 352.605 
-L 99.962483 348.1776 
-L 104.825379 342.594 
-L 110.436414 337.5744 
-L 116.421517 332.7804 
-L 123.528828 328.1838 
-L 130.636138 324.0948 
-L 138.491586 320.4852 
-L 147.095172 317.0166 
-L 155.698759 314.112 
-L 164.676414 311.9406 
-L 174.028138 309.9102 
-L 183.753931 308.049 
-L 193.479724 306.4698 
-L 203.579586 304.9752 
-L 214.053517 304.0164 
-L 224.153379 302.6346 
-L 235.001379 301.5912 
-L 245.47531 300.4632 
-L 256.32331 299.4762 
-L 267.545379 298.0944 
-L 278.393379 297.1638 
-L 289.615448 296.346 
-L 301.211586 295.6692 
-L 312.433655 295.077 
-L 324.029793 294.4848 
-L 335.625931 293.8644 
-L 347.222069 293.5542 
-L 358.818207 293.3286 
-L 370.414345 292.8774 
-L 382.384552 292.4544 
-L 394.354759 291.834 
-L 406.324965 291.4956 
-L 418.295172 291.2136 
-L 430.265379 290.8752 
-L 442.235586 290.6496 
-L 454.205793 290.424 
-L 466.550069 290.2548 
-L 478.520276 290.0856 
-L 490.864552 289.86 
-L 502.834759 289.8882 
-L 515.179034 290.1138 
-L 527.149241 290.5368 
-L 530.515862 291.0444 
-" clip-path="url(#pd18ba2e018)" style="fill: none; stroke-dasharray: 12,4.8; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 2.4"/>
+   <g id="line2d_14">
+    <path d="M 85.213545 533.8 
+L 91.580488 496.185143 
+L 98.253659 459.526857 
+L 105.629268 426.237714 
+L 113.707317 397.273143 
+L 121.785366 371.979429 
+L 130.214634 349.803429 
+L 138.995122 330.996571 
+L 148.126829 314.704 
+L 157.258537 300.573714 
+L 166.741463 287.6 
+L 176.57561 276.084571 
+L 186.058537 265.373714 
+L 196.243902 255.568 
+L 206.078049 245.008 
+L 216.263415 235.252571 
+L 226.8 225.899429 
+L 236.985366 217.350857 
+L 247.521951 209.506286 
+L 258.409756 203.069714 
+L 268.946341 197.186286 
+L 279.834146 192.208 
+L 290.721951 188.034286 
+L 301.609756 184.112 
+L 312.497561 180.491428 
+L 323.385366 176.870857 
+L 334.62439 173.2 
+L 345.863415 169.428571 
+L 357.102439 165.858286 
+L 368.341463 162.64 
+L 379.580488 160.125714 
+L 390.819512 157.913143 
+L 402.058537 155.901714 
+L 413.648781 154.091428 
+L 424.887805 152.733714 
+L 436.478049 152.180571 
+L 447.717073 152.683429 
+L 459.307317 154.393143 
+L 470.546342 155.348572 
+L 475.463415 156.857143 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke-dasharray: 11.2,5.6; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 2.8"/>
    </g>
-   <g id="line2d_20">
-    <path d="M 530.515862 288.6474 
-" clip-path="url(#pd18ba2e018)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
+   <g id="patch_5">
+    <path d="M 159.365854 150.391717 
+Q 159.365854 142.827429 159.365854 135.26314 
+" style="fill: none; stroke: #1b1f24; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 161.465854 146.191717 
+L 159.365854 150.391717 
+L 157.265854 146.191717 
+" style="fill: none; stroke: #1b1f24; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 157.265854 139.46314 
+L 159.365854 135.26314 
+L 161.465854 139.46314 
+" style="fill: none; stroke: #1b1f24; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(173.063415 137.4068)">peak gap, these clips:</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(173.063415 153.940557)">0.25 yd/s</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="54" y="107.574" transform="rotate(-0 54 107.574)">Zoom on the top of the curve</text>
+   </g>
+   <g id="line2d_15">
+    <path d="M 475.463415 135.904762 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m749a212800" d="M 0 3.5 
+     <path id="m9c1972b657" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
 C 3.131218 1.81853 3.5 0.928211 3.5 0 
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
@@ -354,373 +281,460 @@ C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
-    <g clip-path="url(#pd18ba2e018)">
-     <use xlink:href="#m749a212800" x="530.515862" y="288.6474" style="fill: #1450b0; stroke: #ffffff; stroke-width: 0.8"/>
+    <g clip-path="url(#p28927097b4)">
+     <use xlink:href="#m9c1972b657" x="475.463415" y="135.904762" style="fill: #1450b0; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="line2d_21">
-    <path d="M 530.515862 291.0444 
-" clip-path="url(#pd18ba2e018)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
+   <g id="line2d_16">
+    <path d="M 475.463415 156.857143 
+" clip-path="url(#p28927097b4)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m3c9b912b36" d="M -3.5 3.5 
+     <path id="md9bd8e9106" d="M -3.5 3.5 
 L 3.5 3.5 
 L 3.5 -3.5 
 L -3.5 -3.5 
 z
 " style="stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#pd18ba2e018)">
-     <use xlink:href="#m3c9b912b36" x="530.515862" y="291.0444" style="fill: #7a8490; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+    <g clip-path="url(#p28927097b4)">
+     <use xlink:href="#md9bd8e9106" x="475.463415" y="156.857143" style="fill: #7a8490; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
     </g>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_5">
-    <path d="M 34.56 145.8 
-L 552.96 145.8 
-L 552.96 89.91 
-L 34.56 89.91 
+   <g id="patch_6">
+    <path d="M 54 316.8 
+L 486 316.8 
+L 486 198 
+L 54 198 
 z
-" style="fill: #f4f5f2"/>
+" style="fill: #ffffff"/>
    </g>
-   <g id="line2d_22">
-    <path d="M 52.435862 145.8 
-L 52.435862 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
+   <g id="line2d_17">
+    <path d="M 475.463415 316.8 
+L 475.463415 198 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #1b1f24; stroke-linecap: square"/>
    </g>
-   <g id="line2d_23">
-    <path d="M 171.608276 145.8 
-L 171.608276 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m338346a8bf" x="54" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="54" y="334.8" transform="rotate(-0 54 334.8)">0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m338346a8bf" x="159.365854" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="159.365854" y="334.8" transform="rotate(-0 159.365854 334.8)">10</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m338346a8bf" x="264.731707" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="264.731707" y="334.8" transform="rotate(-0 264.731707 334.8)">20</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m338346a8bf" x="370.097561" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="370.097561" y="334.8" transform="rotate(-0 370.097561 334.8)">30</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m338346a8bf" x="475.463415" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="475.463415" y="334.8" transform="rotate(-0 475.463415 334.8)">40</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="270" y="351.826" transform="rotate(-0 270 351.826)">yards run from a matched start (first frame at 1 yd/s)</text>
+    </g>
    </g>
-   <g id="line2d_24">
-    <path d="M 290.78069 145.8 
-L 290.78069 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="line2d_23">
+      <path d="M 54 316.8 
+L 486 316.8 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="316.8" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="322.3" transform="rotate(-0 47 322.3)">0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_25">
+      <path d="M 54 278.784 
+L 486 278.784 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="278.784" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="284.284" transform="rotate(-0 47 284.284)">4</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_27">
+      <path d="M 54 240.768 
+L 486 240.768 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="240.768" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="246.268" transform="rotate(-0 47 246.268)">8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_29">
+      <path d="M 54 202.752 
+L 486 202.752 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #d5d9de; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m8fd5dfa6ca" x="54" y="202.752" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="47" y="208.252" transform="rotate(-0 47 208.252)">12</text>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="28.634" y="257.4" transform="rotate(-90 28.634 257.4)">speed (yd/s)</text>
+    </g>
    </g>
-   <g id="line2d_25">
-    <path d="M 409.953103 145.8 
-L 409.953103 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
+   <g id="line2d_31"/>
+   <g id="line2d_32"/>
+   <g id="patch_7">
+    <path d="M 54 316.8 
+L 54 198 
+" style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_26">
-    <path d="M 529.125517 145.8 
-L 529.125517 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
+   <g id="patch_8">
+    <path d="M 54 316.8 
+L 486 316.8 
+" style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="matplotlib.axis_3"/>
-   <g id="matplotlib.axis_4"/>
-   <g id="line2d_27">
-    <path d="M 529.125517 145.8 
-L 529.125517 89.91 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #1b1f24; stroke-width: 1.6; stroke-linecap: square"/>
+   <g id="line2d_33">
+    <path d="M 54 302.689728 
+L 55.756098 297.266112 
+L 58.917073 290.816064 
+L 62.078049 284.07456 
+L 66.643902 276.838848 
+L 71.560976 270.00864 
+L 77.180488 263.216448 
+L 83.502439 257.045184 
+L 90.526829 251.653248 
+L 97.902439 246.844224 
+L 106.331707 242.687808 
+L 114.760976 239.31072 
+L 123.541463 236.611584 
+L 132.673171 234.235584 
+L 141.804878 232.379136 
+L 151.287805 230.750784 
+L 161.121951 229.42656 
+L 170.604878 228.22272 
+L 180.790244 227.170944 
+L 190.62439 226.16352 
+L 200.809756 225.130752 
+L 210.995122 224.155008 
+L 221.180488 223.115904 
+L 231.717073 222.133824 
+L 242.253659 221.183424 
+L 252.790244 220.309056 
+L 263.678049 219.44736 
+L 274.565854 218.693376 
+L 285.453659 217.971072 
+L 296.341463 217.280448 
+L 307.580488 216.59616 
+L 318.468293 215.968896 
+L 329.707317 215.335296 
+L 341.297561 214.777728 
+L 352.536585 214.270848 
+L 363.77561 213.80832 
+L 375.365854 213.320448 
+L 386.956098 212.895936 
+L 398.546341 212.490432 
+L 410.136585 212.12928 
+L 421.726829 211.863168 
+L 433.317073 211.71744 
+L 444.907317 211.68576 
+L 456.84878 211.825152 
+L 468.439024 211.89168 
+L 475.463415 211.992 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #1450b0; stroke-width: 2.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_28">
-    <path d="M 52.435862 117.855 
-L 53.230345 117.855 
-L 54.81931 117.855 
-L 56.805517 117.855 
-L 60.38069 117.855 
-L 63.955862 117.855 
-L 69.12 117.855 
-L 74.681379 117.855 
-L 81.037241 117.855 
-L 88.187586 117.855 
-L 96.132414 117.855 
-L 104.474483 117.855 
-L 114.008276 117.855 
-L 123.542069 117.855 
-L 133.473103 117.855 
-L 143.801379 117.855 
-L 154.129655 117.855 
-L 164.855172 117.855 
-L 175.977931 117.855 
-L 186.703448 117.855 
-L 198.223448 117.855 
-L 209.346207 117.855 
-L 220.866207 117.855 
-L 232.386207 117.855 
-L 243.906207 117.855 
-L 255.823448 117.855 
-L 267.74069 117.855 
-L 279.657931 117.855 
-L 291.972414 117.855 
-L 304.286897 117.855 
-L 316.601379 117.855 
-L 328.915862 117.855 
-L 341.627586 117.855 
-L 353.942069 117.855 
-L 366.653793 117.855 
-L 379.762759 117.855 
-L 392.474483 117.855 
-L 405.186207 117.855 
-L 418.295172 117.855 
-L 431.404138 117.855 
-L 444.513103 117.855 
-L 457.622069 117.855 
-L 470.731034 117.855 
-L 483.84 117.855 
-L 496.948966 117.855 
-L 510.455172 117.855 
-L 523.564138 117.855 
-L 529.125517 117.855 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #1450b0; stroke-width: 2.4; stroke-linecap: square"/>
+   <g id="line2d_34">
+    <path d="M 54 305.281152 
+L 55.404878 302.138496 
+L 57.160976 298.514304 
+L 59.268293 294.256512 
+L 62.078049 289.574208 
+L 65.239024 284.340672 
+L 69.453659 278.87904 
+L 74.019512 273.252672 
+L 79.287805 267.765696 
+L 84.907317 262.354752 
+L 91.580488 257.387328 
+L 98.253659 252.768384 
+L 105.629268 248.573952 
+L 113.707317 244.924416 
+L 121.785366 241.737408 
+L 130.214634 238.943232 
+L 138.995122 236.573568 
+L 148.126829 234.520704 
+L 157.258537 232.740288 
+L 166.741463 231.1056 
+L 176.57561 229.654656 
+L 186.058537 228.305088 
+L 196.243902 227.069568 
+L 206.078049 225.739008 
+L 216.263415 224.509824 
+L 226.8 223.331328 
+L 236.985366 222.254208 
+L 247.521951 221.265792 
+L 258.409756 220.454784 
+L 268.946341 219.713472 
+L 279.834146 219.086208 
+L 290.721951 218.56032 
+L 301.609756 218.066112 
+L 312.497561 217.60992 
+L 323.385366 217.153728 
+L 334.62439 216.6912 
+L 345.863415 216.216 
+L 357.102439 215.766144 
+L 368.341463 215.36064 
+L 379.580488 215.04384 
+L 390.819512 214.765056 
+L 402.058537 214.511616 
+L 413.648781 214.28352 
+L 424.887805 214.112448 
+L 436.478049 214.042752 
+L 447.717073 214.106112 
+L 459.307317 214.321536 
+L 470.546342 214.44192 
+L 475.463415 214.632 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke-dasharray: 11.2,5.6; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 2.8"/>
    </g>
-   <g id="text_19">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="38.135172" y="104.10175" transform="rotate(-0 38.135172 104.10175)">Jalen McMillan</text>
+   <g id="line2d_35">
+    <path d="M 475.463415 211.992 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p4124fef573)">
+     <use xlink:href="#m9c1972b657" x="475.463415" y="211.992" style="fill: #1450b0; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
    </g>
-   <g id="text_20">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="521.975172" y="103.60175" transform="rotate(-0 521.975172 103.60175)">40 yd at 4.64 s</text>
+   <g id="line2d_36">
+    <path d="M 475.463415 214.632 
+" clip-path="url(#p4124fef573)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
+    <g clip-path="url(#p4124fef573)">
+     <use xlink:href="#md9bd8e9106" x="475.463415" y="214.632" style="fill: #7a8490; stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
    </g>
-   <g id="line2d_29">
-    <path d="M 529.125517 117.855 
-" clip-path="url(#p60f5935aee)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="m1b5893e251" d="M 0 6 
-C 1.591219 6 3.117479 5.367802 4.242641 4.242641 
-C 5.367802 3.117479 6 1.591219 6 0 
-C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641 
-C 3.117479 -5.367802 1.591219 -6 0 -6 
-C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641 
-C -5.367802 -3.117479 -6 -1.591219 -6 0 
-C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641 
-C -3.117479 5.367802 -1.591219 6 0 6 
+   <g id="legend_1">
+    <g id="patch_9">
+     <path d="M 342.01 311.3 
+L 478.3 311.3 
+Q 480.5 311.3 480.5 309.1 
+L 480.5 237.996 
+Q 480.5 235.796 478.3 235.796 
+L 342.01 235.796 
+Q 339.81 235.796 339.81 237.996 
+L 339.81 309.1 
+Q 339.81 311.3 342.01 311.3 
 z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#p60f5935aee)">
-     <use xlink:href="#m1b5893e251" x="529.125517" y="117.855" style="fill: #1450b0; stroke: #ffffff; stroke-width: 1.2"/>
+" style="fill: #ffffff; stroke: #d5d9de; stroke-linejoin: miter"/>
+    </g>
+    <g id="line2d_37">
+     <path d="M 344.21 255.529656 
+L 358.51 255.529656 
+L 372.81 255.529656 
+" style="fill: none; stroke: #1450b0; stroke-width: 2.8; stroke-linecap: square"/>
+     <defs>
+      <path id="m53a910e162" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #1450b0"/>
+     </defs>
+     <g>
+      <use xlink:href="#m53a910e162" x="358.51" y="255.529656" style="fill: #1450b0; stroke: #1450b0"/>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(381.61 251.196)">Jalen McMillan</text>
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(381.61 266.222)">official 4.47 s, clip 4.64 s</text>
+    </g>
+    <g id="line2d_38">
+     <path d="M 344.21 292.181656 
+L 358.51 292.181656 
+L 372.81 292.181656 
+" style="fill: none; stroke-dasharray: 11.2,5.6; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 2.8"/>
+     <defs>
+      <path id="m0eb3f5f556" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #7a8490; stroke-linejoin: miter"/>
+     </defs>
+     <g>
+      <use xlink:href="#m0eb3f5f556" x="358.51" y="292.181656" style="fill: #7a8490; stroke: #7a8490; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(381.61 287.848)">Jamari Thrash</text>
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(381.61 302.874)">official 4.46 s, clip 5.03 s</text>
     </g>
    </g>
   </g>
   <g id="axes_3">
-   <g id="patch_6">
-    <path d="M 34.56 221.13 
-L 552.96 221.13 
-L 552.96 165.24 
-L 34.56 165.24 
-z
-" style="fill: #f4f5f2"/>
-   </g>
-   <g id="line2d_30">
-    <path d="M 52.435862 221.13 
-L 52.435862 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_31">
-    <path d="M 171.608276 221.13 
-L 171.608276 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_32">
-    <path d="M 290.78069 221.13 
-L 290.78069 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_33">
-    <path d="M 409.953103 221.13 
-L 409.953103 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_34">
-    <path d="M 529.125517 221.13 
-L 529.125517 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: square"/>
-   </g>
-   <g id="matplotlib.axis_5"/>
-   <g id="matplotlib.axis_6"/>
-   <g id="line2d_35">
-    <path d="M 529.125517 221.13 
-L 529.125517 165.24 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #1b1f24; stroke-width: 1.6; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_36">
-    <path d="M 52.435862 193.185 
-L 52.435862 193.185 
-L 53.230345 193.185 
-L 54.422069 193.185 
-L 56.011034 193.185 
-L 57.997241 193.185 
-L 60.38069 193.185 
-L 63.558621 193.185 
-L 67.133793 193.185 
-L 71.90069 193.185 
-L 77.064828 193.185 
-L 83.023448 193.185 
-L 89.37931 193.185 
-L 96.926897 193.185 
-L 104.474483 193.185 
-L 112.816552 193.185 
-L 121.953103 193.185 
-L 131.089655 193.185 
-L 140.623448 193.185 
-L 150.554483 193.185 
-L 160.882759 193.185 
-L 171.211034 193.185 
-L 181.936552 193.185 
-L 193.05931 193.185 
-L 203.784828 193.185 
-L 215.304828 193.185 
-L 226.427586 193.185 
-L 237.947586 193.185 
-L 249.864828 193.185 
-L 261.384828 193.185 
-L 273.302069 193.185 
-L 285.616552 193.185 
-L 297.533793 193.185 
-L 309.848276 193.185 
-L 322.162759 193.185 
-L 334.477241 193.185 
-L 346.791724 193.185 
-L 359.106207 193.185 
-L 371.817931 193.185 
-L 384.529655 193.185 
-L 397.241379 193.185 
-L 409.953103 193.185 
-L 422.664828 193.185 
-L 435.376552 193.185 
-L 448.088276 193.185 
-L 461.197241 193.185 
-L 473.908965 193.185 
-L 487.017931 193.185 
-L 499.729655 193.185 
-L 512.838621 193.185 
-L 525.550345 193.185 
-L 529.125517 193.185 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke-dasharray: 12,4.8; stroke-dashoffset: 0; stroke: #7a8490; stroke-width: 2.4"/>
-   </g>
-   <g id="text_21">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="38.135172" y="179.43175" transform="rotate(-0 38.135172 179.43175)">Jamari Thrash</text>
-   </g>
-   <g id="text_22">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="521.975172" y="178.93175" transform="rotate(-0 521.975172 178.93175)">40 yd at 5.03 s</text>
-   </g>
-   <g id="line2d_37">
-    <path d="M 529.125517 193.185 
-" clip-path="url(#pbb30957f72)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
-    <defs>
-     <path id="mf641d9766c" d="M -6 6 
-L 6 6 
-L 6 -6 
-L -6 -6 
-z
-" style="stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
-    </defs>
-    <g clip-path="url(#pbb30957f72)">
-     <use xlink:href="#mf641d9766c" x="529.125517" y="193.185" style="fill: #7a8490; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
-    </g>
-   </g>
-  </g>
-  <g id="axes_4">
-   <g id="patch_7">
-    <path d="M 669.6 358.668 
-L 838.08 358.668 
-L 838.08 268.758 
-L 669.6 268.758 
+   <g id="patch_10">
+    <path d="M 176.4 439.2 
+L 486 439.2 
+L 486 387.36 
+L 176.4 387.36 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="matplotlib.axis_7">
-    <g id="xtick_10">
-     <g id="line2d_38">
-      <g>
-       <use xlink:href="#md40e5f05dd" x="669.6" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_23">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="669.6" y="373.168" transform="rotate(-0 669.6 373.168)">−0.8</text>
-     </g>
-    </g>
+   <g id="matplotlib.axis_5">
     <g id="xtick_11">
      <g id="line2d_39">
       <g>
-       <use xlink:href="#md40e5f05dd" x="695.52" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="176.4" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="695.52" y="373.168" transform="rotate(-0 695.52 373.168)">−0.6</text>
+     <g id="text_19">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="176.4" y="457.2" transform="rotate(-0 176.4 457.2)">−0.8</text>
      </g>
     </g>
     <g id="xtick_12">
      <g id="line2d_40">
       <g>
-       <use xlink:href="#md40e5f05dd" x="721.44" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="224.030769" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_25">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="721.44" y="373.168" transform="rotate(-0 721.44 373.168)">−0.4</text>
+     <g id="text_20">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="224.030769" y="457.2" transform="rotate(-0 224.030769 457.2)">−0.6</text>
      </g>
     </g>
     <g id="xtick_13">
      <g id="line2d_41">
       <g>
-       <use xlink:href="#md40e5f05dd" x="747.36" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="271.661538" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="747.36" y="373.168" transform="rotate(-0 747.36 373.168)">−0.2</text>
+     <g id="text_21">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="271.661538" y="457.2" transform="rotate(-0 271.661538 457.2)">−0.4</text>
      </g>
     </g>
     <g id="xtick_14">
      <g id="line2d_42">
       <g>
-       <use xlink:href="#md40e5f05dd" x="773.28" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="319.292308" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="773.28" y="373.168" transform="rotate(-0 773.28 373.168)">0.0</text>
+     <g id="text_22">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="319.292308" y="457.2" transform="rotate(-0 319.292308 457.2)">−0.2</text>
      </g>
     </g>
     <g id="xtick_15">
      <g id="line2d_43">
       <g>
-       <use xlink:href="#md40e5f05dd" x="799.2" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="366.923077" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="799.2" y="373.168" transform="rotate(-0 799.2 373.168)">0.2</text>
+     <g id="text_23">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="366.923077" y="457.2" transform="rotate(-0 366.923077 457.2)">0.0</text>
      </g>
     </g>
     <g id="xtick_16">
      <g id="line2d_44">
       <g>
-       <use xlink:href="#md40e5f05dd" x="825.12" y="358.668" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+       <use xlink:href="#m338346a8bf" x="414.553846" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
-      <text style="font-size: 7.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="825.12" y="373.168" transform="rotate(-0 825.12 373.168)">0.4</text>
+     <g id="text_24">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="414.553846" y="457.2" transform="rotate(-0 414.553846 457.2)">0.2</text>
      </g>
     </g>
-    <g id="text_30">
-     <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="753.84" y="385.513" transform="rotate(-0 753.84 385.513)">0 = average for his position group (units of spread)</text>
+    <g id="xtick_17">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m338346a8bf" x="462.184615" y="439.2" style="fill: #1b1f24; stroke: #1b1f24; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="462.184615" y="457.2" transform="rotate(-0 462.184615 457.2)">0.4</text>
+     </g>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #1b1f24" x="331.2" y="474.226" transform="rotate(-0 331.2 474.226)">position-group units</text>
     </g>
    </g>
-   <g id="matplotlib.axis_8"/>
-   <g id="line2d_45">
-    <path d="M 773.28 358.668 
-L 773.28 268.758 
-" clip-path="url(#p645f6017fd)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #7a8490"/>
-   </g>
+   <g id="matplotlib.axis_6"/>
    <g id="line2d_46">
-    <path d="M 764.0136 304.436571 
-L 794.17152 304.436571 
-" clip-path="url(#p645f6017fd)" style="fill: none; stroke: #1450b0; stroke-width: 3"/>
+    <path d="M 366.923077 439.2 
+L 366.923077 387.36 
+" clip-path="url(#p5807efdc88)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #7a8490"/>
    </g>
    <g id="line2d_47">
-    <path d="M 696.53088 347.250857 
-L 760.60512 347.250857 
-" clip-path="url(#p645f6017fd)" style="fill: none; stroke: #7a8490; stroke-width: 3"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 669.6 358.668 
-L 838.08 358.668 
-" style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 349.895077 401.498182 
+L 405.313477 401.498182 
+" clip-path="url(#p5807efdc88)" style="fill: none; stroke: #1450b0; stroke-width: 3"/>
    </g>
    <g id="line2d_48">
-    <path d="M 779.26752 304.436571 
-" clip-path="url(#p645f6017fd)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
+    <path d="M 225.888369 425.061818 
+L 343.631631 425.061818 
+" clip-path="url(#p5807efdc88)" style="fill: none; stroke: #7a8490; stroke-width: 3"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 176.4 439.2 
+L 486 439.2 
+" style="fill: none; stroke: #7a8490; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_49">
+    <path d="M 377.925785 401.498182 
+" clip-path="url(#p5807efdc88)" style="fill: none; stroke: #1450b0; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m4f909e1083" d="M 0 4.5 
+     <path id="mc636a452ab" d="M 0 4.5 
 C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
 C 4.025852 2.338109 4.5 1.193414 4.5 0 
 C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
@@ -732,146 +746,60 @@ C -2.338109 4.025852 -1.193414 4.5 0 4.5
 z
 " style="stroke: #ffffff"/>
     </defs>
-    <g clip-path="url(#p645f6017fd)">
-     <use xlink:href="#m4f909e1083" x="779.26752" y="304.436571" style="fill: #1450b0; stroke: #ffffff"/>
+    <g clip-path="url(#p5807efdc88)">
+     <use xlink:href="#mc636a452ab" x="377.925785" y="401.498182" style="fill: #1450b0; stroke: #ffffff"/>
     </g>
    </g>
-   <g id="text_31">
-    <g id="patch_9">
-     <path d="M 734.497937 298.288857 
-L 839.068 298.288857 
-L 839.068 271.397017 
-L 734.497937 271.397017 
-z
-" style="fill: #ffffff"/>
-    </g>
-    <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(735.485937 280.893977)">Jalen McMillan: +0.05  [-0.07, +0.16]</text>
-    <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(788.88425 293.883897)">147 vertical routes</text>
-   </g>
-   <g id="line2d_49">
-    <path d="M 723.48768 347.250857 
-" clip-path="url(#p645f6017fd)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
+   <g id="line2d_50">
+    <path d="M 275.424369 425.061818 
+" clip-path="url(#p5807efdc88)" style="fill: none; stroke: #7a8490; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m874be76be3" d="M -4.5 4.5 
+     <path id="m33b3c5426d" d="M -4.5 4.5 
 L 4.5 4.5 
 L 4.5 -4.5 
 L -4.5 -4.5 
 z
 " style="stroke: #ffffff; stroke-linejoin: miter"/>
     </defs>
-    <g clip-path="url(#p645f6017fd)">
-     <use xlink:href="#m874be76be3" x="723.48768" y="347.250857" style="fill: #7a8490; stroke: #ffffff; stroke-linejoin: miter"/>
+    <g clip-path="url(#p5807efdc88)">
+     <use xlink:href="#m33b3c5426d" x="275.424369" y="425.061818" style="fill: #7a8490; stroke: #ffffff; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="text_32">
-    <g id="patch_10">
-     <path d="M 745.303 341.103143 
-L 839.068 341.103143 
-L 839.068 314.211303 
-L 745.303 314.211303 
-z
-" style="fill: #ffffff"/>
-    </g>
-    <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(746.291 323.708263)">Jamari Thrash: -0.38  [-0.59, -0.10]</text>
-    <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(792.45625 336.698183)">98 vertical routes</text>
-   </g>
   </g>
-  <g id="patch_11">
-   <path d="M 565.92 143.37 
-L 570.24 143.37 
-L 570.24 92.34 
-L 565.92 92.34 
-z
-" style="fill: #1450b0"/>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(10.08 19.486944)">Same forty time, different top speed: in these clips Jalen McMillan</text>
+   <text style="font-weight: 700; font-size: 13px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(10.08 39.759347)">peaks 0.25 yd/s higher than Jamari Thrash</text>
   </g>
-  <g id="patch_12">
-   <path d="M 565.92 218.7 
-L 570.24 218.7 
-L 570.24 167.67 
-L 565.92 167.67 
-z
-" style="fill: #7a8490"/>
+  <g id="text_28">
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #7a8490" transform="translate(10.08 65.566122)">Official forties 4.47 s and 4.46 s. One Combine clip each,</text>
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #7a8490" transform="translate(10.08 82.846022)">speed against yards run (10 frames a second).</text>
+  </g>
+  <g id="text_29">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="10.08" y="377.887" transform="rotate(-0 10.08 377.887)">On Sunday: vertical-route peak speed (0 = position-group average)</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="171.36" y="404.985182" transform="rotate(-0 171.36 404.985182)">Jalen McMillan</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #1b1f24" x="171.36" y="428.548818" transform="rotate(-0 171.36 428.548818)">Jamari Thrash</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="10.08" y="493.087" transform="rotate(-0 10.08 493.087)">Difference (McMillan minus Thrash): +0.43 [+0.11, +0.67], 95% interval over games.</text>
   </g>
   <g id="text_33">
-   <text style="font-weight: 700; font-size: 15px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="17.28" y="22.29" transform="rotate(-0 17.28 22.29)">Same stopwatch, different clip</text>
-  </g>
-  <g id="text_34">
-   <text style="font-size: 10px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="17.28" y="46.09" transform="rotate(-0 17.28 46.09)">Two receivers, nearly the same official forty, one chosen Combine clip each, raced in real time (10 frames a second). Top-down, 40 yd.</text>
-  </g>
-  <g id="text_35">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="100.91" transform="rotate(-0 574.56 100.91)">Jalen McMillan</text>
-  </g>
-  <g id="text_36">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="113.99" transform="rotate(-0 574.56 113.99)">official forty 4.47 s</text>
-  </g>
-  <g id="text_37">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="126.14" transform="rotate(-0 574.56 126.14)">mean tracked top speed 11.04 yd/s</text>
-  </g>
-  <g id="text_38">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="138.29" transform="rotate(-0 574.56 138.29)">draft pick 92 (class of 2024)</text>
-  </g>
-  <g id="text_39">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="176.24" transform="rotate(-0 574.56 176.24)">Jamari Thrash</text>
-  </g>
-  <g id="text_40">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="189.32" transform="rotate(-0 574.56 189.32)">official forty 4.46 s</text>
-  </g>
-  <g id="text_41">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="201.47" transform="rotate(-0 574.56 201.47)">mean tracked top speed 10.84 yd/s</text>
-  </g>
-  <g id="text_42">
-   <text style="font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="574.56" y="213.62" transform="rotate(-0 574.56 213.62)">draft pick 156 (class of 2024)</text>
-  </g>
-  <g id="text_43">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #7a8490" x="52.435862" y="238.85" transform="rotate(-0 52.435862 238.85)">start</text>
-  </g>
-  <g id="text_44">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #7a8490" x="171.608276" y="238.85" transform="rotate(-0 171.608276 238.85)">10 yd</text>
-  </g>
-  <g id="text_45">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #7a8490" x="290.78069" y="238.85" transform="rotate(-0 290.78069 238.85)">20 yd</text>
-  </g>
-  <g id="text_46">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #7a8490" x="409.953103" y="238.85" transform="rotate(-0 409.953103 238.85)">30 yd</text>
-  </g>
-  <g id="text_47">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: middle; fill: #7a8490" x="529.125517" y="238.85" transform="rotate(-0 529.125517 238.85)">40 yd</text>
-  </g>
-  <g id="text_48">
-   <text style="font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: end; fill: #7a8490" x="846.72" y="477.24" transform="rotate(-0 846.72 477.24)">real time</text>
-  </g>
-  <g id="text_49">
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(669.6 236.678573)">Sunday: peak speed on vertical routes</text>
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #1b1f24" transform="translate(669.6 251.602123)">vs his position group</text>
-  </g>
-  <g id="text_50">
-   <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="669.6" y="407.092" transform="rotate(-0 669.6 407.092)">difference (McMillan minus Thrash): +0.43  [+0.11, +0.67]</text>
-  </g>
-  <g id="text_51">
-   <text style="font-size: 7.6px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="669.6" y="418.756" transform="rotate(-0 669.6 418.756)">95% intervals: bootstrap over games (2,000 draws)</text>
-  </g>
-  <g id="text_52">
-   <text style="font-weight: 700; font-size: 8px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="17.28" y="438.11" transform="rotate(-0 17.28 438.11)">Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but Jalen McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average.</text>
-  </g>
-  <g id="text_53">
-   <text style="font-size: 8.4px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #1b1f24" x="17.28" y="454.062" transform="rotate(-0 17.28 454.062)">The chosen attempts' tracked times to 40 yd differ (4.64 s vs 5.03 s), so the attempt shown may not be the one that set his official time.</text>
-  </g>
-  <g id="text_54">
-   <text style="font-size: 8.4px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; text-anchor: start; fill: #7a8490" x="17.28" y="467.67" transform="rotate(-0 17.28 467.67)">One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.</text>
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #7a8490" transform="translate(10.08 511.246222)">Each clip is the attempt nearest that player's mean top speed; its 40 yd time is not the official one.</text>
+   <text style="font-size: 11px; font-family: 'Avenir Next Condensed', 'Avenir Next', 'DejaVu Sans'; fill: #7a8490" transform="translate(10.08 528.526122)">Mean top-speed gap over all forty attempts: 0.20 yd/s.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pd18ba2e018">
-   <rect x="64.8" y="267.3" width="488.16" height="114.21"/>
+  <clipPath id="p28927097b4">
+   <rect x="54" y="111.6" width="432" height="79.2"/>
   </clipPath>
-  <clipPath id="p60f5935aee">
-   <rect x="34.56" y="89.91" width="518.4" height="55.89"/>
+  <clipPath id="p4124fef573">
+   <rect x="54" y="198" width="432" height="118.8"/>
   </clipPath>
-  <clipPath id="pbb30957f72">
-   <rect x="34.56" y="165.24" width="518.4" height="55.89"/>
-  </clipPath>
-  <clipPath id="p645f6017fd">
-   <rect x="669.6" y="268.758" width="168.48" height="89.91"/>
+  <clipPath id="p5807efdc88">
+   <rect x="176.4" y="387.36" width="309.6" height="51.84"/>
   </clipPath>
  </defs>
 </svg>
