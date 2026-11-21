@@ -117,6 +117,25 @@ Shared by both options:
 - **One paragraph in the re-spined writeup,** after the carry finding. A chart only if it earns the slot freed by dropping the Monday page.
 - **If the result doesn't resolve:** one sentence, and no second outcome is tried.
 
+### 2026-11-21 — Critic's read of the draft
+**Verdict:** stop. If Tyler wants a sentence anyway, run Option 1 only, with the fixes below. Don't run Option 2 as written.
+
+**Option 2:**
+- **Its power is mostly power to detect bias.** Press vs off cushion, contact at the line, the coverage shell and blown coverages raise both his speed and his separation within a player, and r 0.05 is enough.
+- **`t_forward` responds to separation** on targeted reps, so adjusting for it, and the T_pos filter itself, conditions on something the outcome affects.
+- **The Combine drops out of the estimate:** the share's denominator is constant within a player.
+- **It changes the question after the gate** (the Q-E2 forking path), and it doesn't link Combine tracking to games.
+
+**Option 1:**
+- **P3 must key on the disattenuated upper bound** (`rho_hi95`, as the locked stage-2 code does), not on r. The mean r̂ at ρ 0.3 is 0.18, so an r-based P3 repeats the Q-E2 trap. Print both r and ρ.
+- **Add sensitivities, reported only:**
+  - log pick and the NGS score;
+  - a winsorised or rank version, since separation is heavy-tailed (within-player SD about 2.3 yd).
+- **Family size:** if it runs, it is a 12th test. Disclose #11's adjusted p at m = 12 (0.012).
+- **Value:** power 0.28 on a subset of a null already seen. Stopping is consistent with Q-E4, which stopped at 0.41.
+
+**Outcome definition:** zone safeties and stacking both distort separation. Write down the column's source, and check it against tracking on a sample.
+
 ## Key decisions
 - **Separation, not target rate:** performance against a defender, not the QB's choice. Target rate also failed reliability on this set (0.17).
 - **T_pos set over the own-curve set:** the own-curve threshold depends on the feature.
