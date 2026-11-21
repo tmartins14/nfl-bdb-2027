@@ -304,6 +304,28 @@ No version reaches 0.5. Q-E2 stops here: the "speed is not production" limit sta
 - **Accepted DPIs never reach the route set:** those plays are nullified.
 - **The venv's `bowl` package resolves to the main checkout.** Scripts in this worktree must put the worktree's `src/` first on the path (`PYTHONPATH=<worktree>/src`).
 
+### 2026-11-20/21 — Finalist-themes round
+Each rule below was written first, checked by the critic and approved by Tyler before it ran.
+
+**Q-E3** (`results/qe3-disagreement.json`):
+- The pacer and the room disagree on 9.1% [7.6, 10.6] of scored parts. That is the "< 15%" branch, so the card is described everywhere as room-relative, with his Combine forty as the reference line.
+- The scaled band is a sensitivity only.
+
+**Anchor** (`results/anchor.json`): Rome Odunze, named. Speed Carry +0.002. The Figure 1 GIF now opens on his Combine forty.
+
+**Leaderboard** (`results/leaderboard.json`):
+- The gate passed on the point estimate (reliability 0.78).
+- A player-bootstrap range of [0.64, 0.87] was added after the critic's final read.
+- **Tyler's call:** Table 1 shows the top and bottom 10 as unranked ends with rank ranges.
+- The scout wrote the gut check.
+
+**The same-forty pair** (`results/same-forty-pair.json`):
+- The pick was made from Combine data only and committed (`ee6f47d`) before the join.
+- Jalen McMillan (4.47) vs Jamari Thrash (4.46): McMillan's vertical peaks are higher by 0.43 [0.11, 0.67].
+- It is now Figure 5. The meter-stability chart moved to the notebook (Tyler: Option A).
+
+**Final judge's read before the pair:** 7.10.
+
 ### 2026-11-20 — Reviews
 - **Judge (ideator, Opus):** 7.05, recorded in `writeup/final/judge.md`.
 - **Scout:** signed off with changes, all applied.
