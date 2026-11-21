@@ -3,6 +3,8 @@
 The ten earlier tests come from results/pull-burst.json `bh`. #11 is results/speed-carry.json primary
 p_boot_two_sided. The family is m = 11 (Tyler, 2026-11-19: #12 demoted to descriptive). m = 12 with #12's
 descriptive p (results/h2h-stage2.json primary.p_two_sided_t) is shown alongside, as the Stage 2 doc asks.
+m = 13 adds revision item A (results/football-consequence.json primary p_boot_two_sided), a post-lock exploratory look,
+also alongside (docs/task-history/2026-11-21-rev-a-football-consequence.md).
 Reads results only; writes results/bh-family.json.
 """
 
@@ -42,15 +44,19 @@ def main() -> None:
     h2h = float(json.loads((r / "h2h-stage2.json").read_text())["primary"]["p_two_sided_t"])
     m11 = family(prior + [("Speed Carry #11", carry)])
     m12 = family(prior + [("Speed Carry #11", carry), ("Speed Exchange Rate #12 (descriptive)", h2h)])
+    sepP = float(json.loads((r / "football-consequence.json").read_text())["primary"]["p_boot_two_sided"])
+    m13 = family(prior + [("Speed Carry #11", carry), ("Speed Exchange Rate #12 (descriptive)", h2h),
+                          ("Separation on late-throw verticals #13 (revision A, exploratory)", sepP)])
     out = {
         "question": "BH-adjusted p for the pre-registered family including Speed Carry",
         "primary_family": m11,
         "alongside_m12": m12,
+        "alongside_m13": m13,
         "note": "#11's bootstrap p is at the 2,000-draw floor (0.001); the adjusted p is reported, not required (WORKFLOW rule 6).",
     }
     path = writeResults("bh-family", out)
     get = lambda f: next(t["bh_adjusted_p"] for t in f["tests"] if t["test"].startswith("Speed Carry"))  # noqa: E731
-    print(f"wrote {path.name}: #11 BH-adjusted p = {get(m11)} (m = 11), {get(m12)} (m = 12)")
+    print(f"wrote {path.name}: #11 BH-adjusted p = {get(m11)} (m = 11), {get(m12)} (m = 12), {get(m13)} (m = 13)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,315 @@
+{
+  "counts": {
+    "by_position": {
+      "TE": 11,
+      "WR": 48
+    },
+    "dropped_missing_separation": 16,
+    "n_players_ge8_reps": 59,
+    "tpos_thrown_reps": 1534,
+    "with_separation": 1518
+  },
+  "family": "12th test, outside the BH family (m stays 11); disclose #11 adjusted p at m = 12 (0.012, results/bh-family.json)",
+  "label": "post-lock, exploratory",
+  "method": "Item A, Option 1: Combine top speed vs separation at the throw on T_pos verticals. POST-LOCK, EXPLORATORY.\n\nRule: docs/task-history/2026-11-21-rev-a-football-consequence.md, \"Tyler: run Option 1 with the critic's fixes. Final rule,\nlocked before any join\" (rule commit f98c59c). Option 2 is not run; no other outcome or rep set is tried.\n\nORDER (inside run())\n1. Outcome check (game-only, before any Combine join): source of the column, and a 20-rep comparison of\n   player_play.separation_at_pass_forward with the nearest-defender distance at the pass_forward frame from tracking.\n2. T_pos rep set (qeA_gates cache: thrown and t_forward >= T_pos[position]); separation non-null; players with >= 8 reps.\n3. Primary: speed_carry_stage2.runOne -> estimateCarry (mean Combine forty top speed 'cbar' vs the player's mean separation,\n   position + class FE, 2,000 player-bootstrap draws, seed 20261118). Verdict table applied mechanically:\n   P1 on r lower95; P2-P4 on rho upper95.\n4. Sensitivities, reported only (never change the row).\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/qeA_gates.py --stage build   (once, writes the cache)\n     BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/qeA_consequence.py\n",
+  "nboot": 2000,
+  "option": "Option 1 (between players); Option 2 not run",
+  "outcome_check": {
+    "computable": false,
+    "median_abs_diff_yd_vs_tracked_upper_bound": 12.069051,
+    "n_reps_with_a_tracked_other_side_player": 14,
+    "n_sampled": 20,
+    "n_tracked_dist_ge_column_minus_0p05": 14,
+    "reason": "game_tracking holds only the Combine-matched player(s) per play, so the nearest defender cannot be computed from tracking. Where another tracked player on the other side of the ball exists (a matched DB), its distance is only an upper bound on the nearest-defender distance; the difference below is NOT a validation.",
+    "reps": [
+      {
+        "column": 14.190987,
+        "status": "tracked_defender_only",
+        "tracking": 14.190987
+      },
+      {
+        "column": 0.693542,
+        "status": "tracked_defender_only",
+        "tracking": 0.693542
+      },
+      {
+        "column": 3.331141,
+        "status": "tracked_defender_only",
+        "tracking": 15.504864
+      },
+      {
+        "column": 2.552802,
+        "status": "tracked_defender_only",
+        "tracking": 2.552802
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      },
+      {
+        "column": 1.840109,
+        "status": "tracked_defender_only",
+        "tracking": 6.16456
+      },
+      {
+        "column": 5.824174,
+        "status": "tracked_defender_only",
+        "tracking": 35.693732
+      },
+      {
+        "column": 5.365901,
+        "status": "tracked_defender_only",
+        "tracking": 32.555652
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      },
+      {
+        "column": 1.671915,
+        "status": "tracked_defender_only",
+        "tracking": 13.636293
+      },
+      {
+        "column": 2.913846,
+        "status": "tracked_defender_only",
+        "tracking": 35.290591
+      },
+      {
+        "column": 2.069396,
+        "status": "tracked_defender_only",
+        "tracking": 26.858945
+      },
+      {
+        "column": 2.236806,
+        "status": "tracked_defender_only",
+        "tracking": 2.236806
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      },
+      {
+        "column": 1.911073,
+        "status": "tracked_defender_only",
+        "tracking": 38.078725
+      },
+      {
+        "column": 6.572245,
+        "status": "tracked_defender_only",
+        "tracking": 6.572245
+      },
+      {
+        "column": 1.59154,
+        "status": "tracked_defender_only",
+        "tracking": 34.774504
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      },
+      {
+        "status": "receiver_or_defenders_missing"
+      }
+    ],
+    "sample_seed": 20261118,
+    "source": "player_play.csv column separation_at_pass_forward (yd), the receiver's separation from the nearest defender at the pass_forward event, as supplied by the competition data; not recomputed. Missing for reps with no throw or no value; those reps are dropped and counted."
+  },
+  "primary": {
+    "by_position": {
+      "TE": 11,
+      "WR": 48
+    },
+    "n": 59,
+    "p_boot_two_sided": 0.577711,
+    "r": 0.054409,
+    "r_hi95": 0.251496,
+    "r_hi995": 0.371058,
+    "r_lo95": -0.146955,
+    "r_lo995": -0.22736,
+    "rel_x": 0.958202,
+    "rel_y": 0.245707,
+    "rho": 0.112134,
+    "rho_hi95": 0.658467,
+    "rho_lo95": -0.388212,
+    "verdict_row": "P2"
+  },
+  "question": "On T_pos verticals, does mean Combine forty top speed relate to mean separation at the throw?",
+  "rule_commit": "f98c59c",
+  "seed": 20261118,
+  "sensitivities": {
+    "own_curve_set": {
+      "by_position": {
+        "TE": 10,
+        "WR": 47
+      },
+      "n": 57,
+      "n_reps": 1721,
+      "p_boot_two_sided": 0.941529,
+      "r": 0.002521,
+      "r_hi95": 0.213571,
+      "r_hi995": 0.295862,
+      "r_lo95": -0.202887,
+      "r_lo995": -0.284269,
+      "rel_x": 0.954052,
+      "rel_y": 0.370846,
+      "rho": 0.004239,
+      "rho_hi95": 0.459509,
+      "rho_lo95": -0.416979,
+      "verdict_row": "P2"
+    },
+    "plus_log_pick_undrafted_and_ngs": {
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.256872,
+      "r": 0.125012,
+      "r_hi95": 0.335325,
+      "r_hi995": 0.431922,
+      "r_lo95": -0.094385,
+      "r_lo995": -0.18262,
+      "rel_x": 0.942103,
+      "rel_y": 0.238634,
+      "rho": 0.263656,
+      "rho_hi95": 0.986459,
+      "rho_lo95": -0.280152,
+      "verdict_row": "P2"
+    },
+    "rule1_log_pick_given_undrafted": {
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.127936,
+      "r": -0.160151,
+      "r_hi95": 0.056119,
+      "r_hi995": 0.147867,
+      "r_lo95": -0.397737,
+      "r_lo995": -0.530413,
+      "rel_x": 1.0,
+      "rel_y": 0.231951,
+      "rho": -0.332531,
+      "rho_hi95": 0.141911,
+      "rho_lo95": -1.068923,
+      "verdict_row": "P3"
+    },
+    "rule1_ngs_athleticism_score": {
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.662669,
+      "r": -0.049755,
+      "r_hi95": 0.187823,
+      "r_hi995": 0.274455,
+      "r_lo95": -0.287722,
+      "r_lo995": -0.375209,
+      "rel_x": 1.0,
+      "rel_y": 0.245707,
+      "rho": -0.100375,
+      "rho_hi95": 0.487489,
+      "rho_lo95": -0.725797,
+      "verdict_row": "P2"
+    },
+    "selection_check_mean_t_forward": {
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.76062,
+      "r": -0.040414,
+      "r_hi95": 0.227154,
+      "r_hi995": 0.321108,
+      "r_lo95": -0.331068,
+      "r_lo995": -0.437328,
+      "rel_x": 0.958202,
+      "rel_y": 0.148243,
+      "rho": -0.10723,
+      "rho_hi95": 0.625912,
+      "rho_lo95": -1.042968,
+      "verdict_row": "P2"
+    },
+    "selection_check_share_of_thrown_reps_qualifying": {
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.302849,
+      "r": 0.113414,
+      "r_hi95": 0.338551,
+      "r_hi995": 0.436987,
+      "r_lo95": -0.100524,
+      "r_lo995": -0.189644,
+      "rel_x": 0.958202,
+      "rel_y": 0.336721,
+      "rho": 0.199665,
+      "rho_hi95": 0.850868,
+      "rho_lo95": -0.212489,
+      "verdict_row": "P2"
+    },
+    "winsorised_pos_p5_p95": {
+      "bounds_yd_by_position": {
+        "TE": [
+          0.778054,
+          7.563634
+        ],
+        "WR": [
+          0.730667,
+          7.575689
+        ]
+      },
+      "by_position": {
+        "TE": 11,
+        "WR": 48
+      },
+      "n": 59,
+      "p_boot_two_sided": 0.577711,
+      "r": 0.054364,
+      "r_hi95": 0.250704,
+      "r_hi995": 0.345786,
+      "r_lo95": -0.142399,
+      "r_lo995": -0.200986,
+      "rel_x": 0.958202,
+      "rel_y": 0.288707,
+      "rho": 0.103361,
+      "rho_hi95": 0.608034,
+      "rho_lo95": -0.377359,
+      "verdict_row": "P2"
+    },
+    "wr_only": {
+      "by_position": {
+        "WR": 48
+      },
+      "n": 48,
+      "p_boot_two_sided": 0.73963,
+      "r": 0.039173,
+      "r_hi95": 0.269783,
+      "r_hi995": 0.356189,
+      "r_lo95": -0.202262,
+      "r_lo995": -0.329673,
+      "rel_x": 0.951923,
+      "rel_y": 0.344188,
+      "rho": 0.068437,
+      "rho_hi95": 0.591647,
+      "rho_lo95": -0.487573,
+      "verdict_row": "P2"
+    }
+  },
+  "sensitivities_note": "reported only; they never change the verdict row",
+  "verdict": {
+    "keys": "P1 on r_lo95; P2-P4 on rho_hi95",
+    "row": "P2",
+    "sentence": "Whether Combine top speed buys separation on those reps isn't settled at 59 players (r 0.05, -0.15 to 0.25).",
+    "table": {
+      "P1": "On verticals thrown late enough for top speed to matter, receivers with faster Combine clips also had more separation at the throw: r {r} ({lo} to {hi}), {n} players. Exploratory; it re-tests a null we found on all deep verticals.",
+      "P2": "Whether Combine top speed buys separation on those reps isn't settled at {n} players (r {r}, {lo} to {hi}).",
+      "P3": "On those reps Combine top speed is not shown to buy separation: r {r} ({lo} to {hi}); even corrected for noise, the upper bound is under 0.3.",
+      "P4": "Unexpected sign: faster Combine clips came with less separation on those reps (r {r}, {lo} to {hi}). Check clear-out roles first."
+    }
+  }
+}
