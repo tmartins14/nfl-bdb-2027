@@ -1,6 +1,6 @@
-# The Pacer: technical packet
+# Read the Clip: technical packet
 
-*Companion notebook to the Kaggle Writeup "The Pacer". It is for a club's analytics staff: how every number was made, what was fixed in advance, what came after, and what the data can't support.*
+*Companion notebook to the Kaggle Writeup "Read the Clip, Not Just the Stopwatch". It is for a club's analytics staff: how every number was made, what was fixed in advance, what came after, and what the data can't support.*
 
 **How to read the labels.** Every result is tagged one of two ways:
 - **Pre-registered:** fixed before any Combine measure was joined to a game outcome, and run once under a code lock.
@@ -22,14 +22,16 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 
 | Writeup figure | What it shows | Produced by | Status |
 |---|---|---|---|
-| F1 hero GIF, F6 Monday page | Film card(s) on real reps | `notebooks/film_card.py f1 f5` | Post-lock, exploratory |
+| F1 hero GIF | Terrance Ferguson's 32-yard go catch beside the pacer (`results/anchor-v2.json`) | `notebooks/film_card.py f1 --anchor v2` | Post-lock, exploratory; outcome-based pick made after results were seen |
+| Notebook and coaching PDF only: Monday page, Odunze hero (`f5_monday_page.png`, `f1_hero_odunze.gif`) | Film clips on real reps | `notebooks/film_card.py f5`, `f1 --anchor v1` | Post-lock, exploratory |
 | F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
 | F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
 | F4 comparison | Tracked top speed vs stopwatch, ten split, pick, NGS | `writeup_figures.py f4` | Mixed (marked on the figure) |
-| F5 same forty, different clip | A rule-picked pair with near-identical stopwatch forties, their Combine clips and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` | Post-lock, exploratory, rule written first, pick committed before the join |
+| F5 same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
 | Notebook only: meter stability (`f6_stability.png`) | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
-| F7 review log | One rookie's meter by week | `writeup_figures.py f7 --player 57130` | Post-lock, exploratory |
-| T1 Wednesday | Meter pattern → film question → drill → lever | Football reasoning, no numbers | — |
+| F6 review log | One rookie's calls by week (Odunze) | `writeup_figures.py f7 --player 57130` | Post-lock, exploratory |
+| T1 Speed as he's used | Top and bottom 5 by Speed Carry | `notebooks/leaderboard.py` | Post-lock, exploratory |
+| T2 Wednesday | Call pattern → film question → drill → lever | Football reasoning, no numbers | — |
 
 ## 2. Data and who is in it
 
@@ -68,10 +70,10 @@ print(carry["results"]["wording"])
 ```
 
 ### Disclosure: this is the eleventh test
-None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family and at m = 12 with the descriptive #12 shown alongside (`notebooks/bh_family.py`). The adjusted p is reported, not required.
+None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family, at m = 12 with the descriptive #12 shown alongside, and at m = 13 adding the revision's separation check (§4, `notebooks/bh_family.py`). The adjusted p is reported, not required.
 
 ```python
-for f in ("primary_family", "alongside_m12"):
+for f in ("primary_family", "alongside_m12", "alongside_m13"):
     fam = bh[f]
     print(f, "m =", fam["m"])
     for t in fam["tests"]:
@@ -99,7 +101,7 @@ for k, s in carry["results"]["sensitivities"].items():
 **What this does not say:**
 - An absolute share of Combine speed is not identified.
 - The slope is not interpreted (a slope below 1 is regression to the mean).
-- Nothing is said about separation or production.
+- Nothing is said about separation or production. (The revision's post-lock separation check, test 13, is in its own subsection below.)
 - The descriptive game-to-Combine SD ratio is reported in the JSON but carries no claim.
 
 ### Draft pick and NGS
@@ -123,6 +125,19 @@ Both figures (now reported here only, cut from the Writeup for space) are WR onl
 - The outcome repeats: odd vs even weeks 0.79 [0.50, 0.91], n 39 (gate 0.3).
 - Outcome-blind power at 41 players was too low: P(lower95 > 0) is 0.16 / 0.41 / 0.77 at ρ 0.15 / 0.3 / 0.45, under the 0.5 bar at ρ 0.3. **Tyler stopped it there; no Combine feature was joined to a late-throw outcome** (`results/qe4-gates.json`, `notebooks/qe4_late_throw.py`).
 - Even a clear result would have described late throws only: which reps qualify depends on throw timing, which a receiver's speed can affect.
+
+### Separation on late-throw verticals (revision A, post-lock; rule written and approved first; test 13)
+Does Combine top speed go with a football outcome on verticals thrown late enough for top speed to matter? The scout picked separation at the throw (`player_play.csv` `separation_at_pass_forward`, all reps, targeted or not) as the one outcome a defender produces; it re-tests the Phase C VSP null on a subset chosen after that null.
+- **Gates, outcome-blind** (`results/football-consequence-gates.json`): separation repeats at 0.50 [0.11, 0.70]; target rate fails (0.17); air yards and catch rate are untestable (about 14 players with 2+ targets per half). Power at ρ 0.3 was 0.28 (player level) to 0.34 (rep level), under the 0.5 bar. The own-curve rep set (1,721) depends on the feature, so the fixed T_pos set (1,534) is primary.
+- **Tyler chose to run the pre-written estimate anyway**, with the critic's fixes (P2–P4 keyed on the disattenuated upper bound; rule locked at `f98c59c`).
+- **Result, row P2:** r 0.05 [−0.15, 0.25], n 59 — not settled. Every sensitivity (own-curve set, WR only, pick and NGS, winsorised) and both selection checks cover 0.
+- **Not done:** the planned check of the separation column against tracking. Game tracking holds only Combine-matched players, so there are no defenders to measure.
+
+```python
+fc = J("football-consequence.json")
+print(fc["verdict"]["row"], fc["verdict"]["sentence"])
+print({k: round(fc["primary"][k], 3) for k in ("r", "r_lo95", "r_hi95", "rho", "rho_lo95", "rho_hi95", "n")})
+```
 
 ## 5. Comparators, post-lock
 
@@ -271,7 +286,9 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
 
 ## 10b. The anchor and the leaderboard (post-lock; rules written and approved first)
 
-**The anchor** (`results/anchor.json`) is Rome Odunze, the Figure 1 rep.
+**The new anchor** (`results/anchor-v2.json`, revision F) is Terrance Ferguson's 32-yard go catch, the Figure 1 rep. The rule (his longest completed vertical thrown after he could reach top speed, from the Speed Carry top end with an interval excluding 0) was written after every result had been seen, so the pick illustrates and is not evidence. Its top-5 pool had no qualifying rep, so the fallback extended it to the top 10, which gave two reps, both Ferguson's.
+
+**The earlier anchor** (`results/anchor.json`) is Rome Odunze, now kept for the review log and the coaching packet.
 - His Speed Carry is +0.002.
 - The prologue shows his first usable forty attempt. Both attempts are equally close to his mean, so the earlier one is shown. The card's pacer is built from the mean of his attempts.
 

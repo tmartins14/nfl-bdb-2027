@@ -109,3 +109,47 @@ Ideator on Opus, after the same-forty pair (Figure 5), the Table 1 trim to the t
 **Not done** (each needs a rule written first, or more figure work):
 1. **The carry test on the 1,721 reps where the runway was there,** to reconcile §1 and §2. Post-lock and exploratory, about +0.25 on DS and Football.
 2. **Re-sync the Fig 5 race** on matched starts or on distance, and annotate the top-speed gap. About +0.3 on Viz.
+
+# Judge's read after the revision round (2026-11-21)
+
+Ideator acting as the judging panel, run on Opus (Fable needed usage credits). It read `writeup/final/writeup.md` with all six embedded figures (F1 and F5 as final frames), and skimmed the coaching copy and technical packet. Branch `claude/rev-g-table-reframe`, after the critic's and scout's final-read fixes.
+
+| Criterion | Previous (7.13 read) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 6.75 | 7.0 | The Day-2 spine ("tracked top speed adds to the stopwatch; pick and NGS don't") is now the claim. Test 13 came back null, so the outcome is still speed, not winning. |
+| Data Science (30%) | 7.0 | 7.25 | Test 13's rule was written first, its null is reported, and the 13-test adjustment is clean. In Fig 5, Thrash's clip runs 5.03 s against his official 4.46. The pacer's Combine part changes only 9% of calls. |
+| Writeup (20%) | 7.25 | 7.5 | Tighter, with the finding up front and the honesty in one paragraph. §5 still spends about a quarter of the words on a tool the text says is unvalidated. |
+| Visualization (20%) | 7.75 | 7.75 | F2, F3 and F4 are clean, and F5 is a strong idea. But the hero is still the pacer, which doesn't match the title. F1's footnote collides with the legend. F7 is busy and doesn't name Odunze. |
+
+**Weighted:** 0.3 × 7.0 + 0.3 × 7.25 + 0.2 × 7.5 + 0.2 × 7.75 = 2.10 + 2.175 + 1.50 + 1.55 = **7.33**.
+- Likely placement is about top 10–20, and a finalist slot is unlikely.
+- This panel scores lower than the outside reviewer did, so compare the change (+0.2), not the level.
+
+## The outside review's weaknesses
+1. **Built around its weakest finding:** partly. The title, §2 and F4 lead with the carry, but Figure 1, §5, Table 2, F7 and the whole coaching packet are still the pacer.
+2. **No football consequence:** not fixed. It was tested honestly (r 0.05, −0.15 to 0.25) but came back null, so the claim still ends at "faster".
+3. **Flat anchor:** partly. The McMillan–Thrash pair works. Odunze's log in F7 is still mostly grey and has no story.
+4. **Too many coined terms:** fixed. Only Speed Carry and the pacer remain.
+5. **Defensive tone:** partly. §6 is compressed, but nearly every caption still ends in a disclaimer ("not evidence", "never a verdict", "argued, not measured").
+6. **Hard-to-read figures:** partly. F2, F3 and F4 are fixed. F1 is dense: the pacer line jumps at 10 yd and at the throw. F7 needs a key to read.
+7. **Leaderboard partly measures role:** partly. "Speed as he's used" names the problem but doesn't remove it, so a scout still can't act on Table 1.
+8. **No headroom** (added by the orchestrator; the judge's brief listed seven): fixed. 1,819 words (from 1,964) and 8 figures plus tables (from 9).
+
+## Top remaining changes, by expected gain
+1. **Re-spine the visuals (about +0.15 weighted; no new rule).**
+   - Make F5, the same-forty race, the hero. Move the Ferguson pacer clip into §5.
+   - Put Odunze's name in F7's title.
+   - Separately, a judge will catch Thrash's 5.03 s clip. Either show top speed across all of his attempts in the race, or pick the clip nearest the official time. Picking a different clip needs a rule written first.
+2. **A second football link, from game speed to the result (about +0.1 to +0.2; rule first, post-lock).**
+   - On late throws, test within players whether reps at or above pace at the throw go with completion or EPA on targeted verticals.
+   - That gives the chain Combine → peak → outcome without needing defenders.
+   - Write the power gate first and report the result even if it's null.
+3. **Cut §5 to one paragraph plus F7, and spend the freed ~300 words on the carry (about +0.1; partly rule first).**
+   - Add the reconciliation test on the 1,721 late-throw reps (rule first).
+   - Add a plain draft-day conversion: what 0.2 yd/s of Combine top speed means for Sunday peaks, in position-group units (Fig 5's own units).
+
+**Honest ceiling:** even with all three changes, I'd put this at about 7.6–7.8. "Faster Combine receivers run faster on Sunday" is a modest insight. Finalists usually show a mechanism that changes a decision. 8.5+ needs change 2 to come back positive, and that isn't in our control.
+
+**Orchestrator's notes on the read:**
+- The critic and the scout both read this final version and signed off once their fixes were applied (task records `docs/task-history/2026-11-21-rev-*.md`).
+- Change 2 is a within-player design. Item A's critic warned that within-player designs on these reps mostly detect confounding, such as coverage and the throw going to the open man. Any rule for it should answer that first.

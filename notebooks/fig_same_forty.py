@@ -150,7 +150,7 @@ def drawFrame(k: int | None, J: dict[str, Any], C: dict[str, Any], clips: dict[s
             a.plot([c["d"][kk]], [c["s"][kk]], marker=mk, ms=ms, color=col, mec="white", mew=0.8, zorder=5, clip_on=True)
         tr = C["clip_choice"]["players"][role]
         main.plot([], [], color=col, lw=2.8, ls=ls, marker=mk, ms=6,
-                  label=f"{tr['name']}\nofficial {tr['official_forty_s']:.2f} s, clip {tr['chosen_tracked_time_to_40yd_s']:.2f} s")
+                  label=f"{tr['name']}\nofficial {tr['official_forty_s']:.2f} s")
     main.legend(loc="lower right", fontsize=11, frameon=True, framealpha=1, edgecolor=S.RULE, labelspacing=0.6, handlelength=2.6)
 
     if final:
@@ -160,7 +160,7 @@ def drawFrame(k: int | None, J: dict[str, Any], C: dict[str, Any], clips: dict[s
             zoom.axhline(v, color=STYLE[role][0], lw=1.2, ls=":", zorder=2)
         zoom.fill_between([0, 24], lo, hi, color=S.ON_PACE, alpha=0.7, zorder=1, lw=0)
         zoom.annotate("", xy=(10, hi), xytext=(10, lo), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
-        zoom.text(11.3, (hi + lo) / 2, f"peak gap, these clips:\n{gap:.2f} yd/s", ha="left", va="center", fontsize=11, fontweight="bold",
+        zoom.text(11.3, lo - 0.04, f"peak gap, these clips: {gap:.2f} yd/s", ha="left", va="top", fontsize=11, fontweight="bold",
                   color=S.INK, linespacing=1.1)
 
     # Sunday strip (final frame only)
