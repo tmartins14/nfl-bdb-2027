@@ -73,21 +73,21 @@ Two honest limits on it. The forty adds little to the call: scored against his p
 
 **Figure 6.** A review log for a rookie, Rome Odunze (picked by an earlier volume rule): each week's scored reps by part of the route, with skipped reps below the line. It shows where to look, not a grade.
 
-| The meter shows | Watch for | Practice, once the tape confirms it | Game plan |
+| The calls show | Watch for | Practice, once the tape confirms it | Game plan |
 |---|---|---|---|
 | Release behind, often against press or man | Jammed, a planned hesitation, or squeezed to the sideline? | Releases vs. press | Free him: motion, stack, bunch, off the ball |
 | Stem behind | Selling something, reading the safety, or a hand-fight? | Stem at full tempo, eat the cushion | Simplify his reads |
 | Finish behind with the ball in the air | Came back for an underthrow, or slowed to find the ball? Check the throw first. | Ball-tracking at speed | Timing throws over shots |
 
-**Table 2.** The meter points to a film question first; drills and game-plan levers follow only once the tape confirms it.
+**Table 2.** Each call points to a film question first; drills and game-plan levers follow only once the tape confirms it.
 
 ## 6. How we kept ourselves honest
 
-**Does the meter describe the player? Not yet.** We wrote a strict rule first: score every rep a second way, against the room only, split each player's weeks into odd and even, and call the meter a description of the player only if both versions repeat at 0.3 or more with the low end above zero. Over 35 players, the room-only version repeats at 0.60 (0.02 to 0.81) and the card's at 0.62 (−0.06 to 0.82). The card's version misses the bar, so the meter is a review aid, not a diagnosis.
+**Do the calls describe the player? Not yet.** We wrote a strict rule first: score every rep a second way, against his position group only, split each player's weeks into odd and even, and call it a description of the player only if both versions repeat at 0.3 or more with the low end above zero. Over 35 players, the position-only version repeats at 0.60 (0.02 to 0.81) and the pacer's at 0.62 (−0.06 to 0.82). The pacer's version misses the bar, so the calls are a review aid, not a diagnosis.
 
 - **Verdicts written first, code locked.** Simulations showed "carries weakly" was out of reach at 79 receivers, so we never claim it.
 - **Every earlier test is disclosed.** The carry test was our eleventh pre-registered test on these data; none of the first ten reached its verdict or survived correction.
-- **Our locked film rule failed as a filter:** it flagged 1,343 of the 1,349 reps it didn't excuse. The meter replaced it. Everything after the lock is labelled exploratory, and each check had its rule written before it ran.
+- **Our locked film rule failed as a filter:** it flagged 1,343 of the 1,349 reps it didn't skip. The pacer's calls replaced it. Everything after the lock is labelled exploratory, and each check had its rule written before it ran.
 
 ## 7. Limits
 

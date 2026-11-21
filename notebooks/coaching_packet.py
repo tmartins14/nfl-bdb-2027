@@ -94,7 +94,7 @@ def pageFrame(title: str, n: int) -> Figure:
     fig = plt.figure(figsize=(W, H))
     fig.text(0.05, 0.94, title, fontsize=22, fontweight="bold", va="top", color=S.INK)
     fig.lines.append(plt.Line2D([0.05, 0.95], [0.875, 0.875], transform=fig.transFigure, color=S.INK, lw=1.2))
-    fig.text(0.05, 0.03, "Pacer cards · a Monday film aid for rookie receivers · prototype", fontsize=8.5, color=S.REFERENCE)
+    fig.text(0.05, 0.03, "Pacer film clips · a Monday film aid for rookie receivers · prototype", fontsize=8.5, color=S.REFERENCE)
     fig.text(0.95, 0.03, f"{n}", fontsize=9, ha="right", color=S.REFERENCE)
     return fig
 
@@ -160,7 +160,7 @@ def build() -> Path:
                 fig.savefig(PREVIEW / f"page{i}.png", dpi=60)
             plt.close(fig)
         meta = pdf.infodict()
-        meta["Title"] = "Pacer cards: a Monday film aid for rookie receivers"
+        meta["Title"] = "Pacer film clips: a Monday film aid for rookie receivers"
     return OUT
 
 
