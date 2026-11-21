@@ -20,7 +20,7 @@ A receiver runs the forty's straight line only on a vertical route (go, post, co
 
 ## 2. On vertical routes, Combine top speed carries
 
-Before joining any Combine number to a game number, we wrote down the test and six possible verdicts, then locked the code. **Combine side:** top speed in the 10 Hz tracking of his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on verticals, snap to the ball's arrival (0.84).
+Before joining any Combine number to a game number, we wrote down the test and six possible verdicts, then locked the code. **Combine side:** tracked top speed in his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on verticals, snap to arrival (0.84).
 
 **Result:** within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**. Corrected for measurement noise, 0.47 (0.27 to 0.64). The verdict we had written in advance: *it carries, at least 0.24; how strongly is not settled.* All four checks that could have downgraded the verdict keep it (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
 
@@ -28,39 +28,39 @@ Before joining any Combine number to a game number, we wrote down the test and s
 
 **Figure 3.** Receivers who were faster at the Combine reach higher peaks on Sunday verticals (correlation 0.42, range 0.24 to 0.57). Both axes compare him with his position group.
 
-**What a front office does with 0.42:** read a different number. Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four, a check we had little power for. A team buying a deep threat should read the clip's top speed alongside the time (Figure 6); the 0.42-vs-0.30 gap itself isn't settled at 79 players.
-
-![Two receivers with near-identical stopwatch forties race their Combine clips; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
-
-**Figure 6.** Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average (difference 0.43 position-group units, range 0.11 to 0.67). One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.
+**What a front office does with 0.42:** read a different number. Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four, a check we had little power for. A team buying a deep threat should read the clip's top speed alongside the time (Figure 5); the 0.42-vs-0.30 gap itself isn't settled at 79 players.
 
 ![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
 **Figure 4.** Tracked top speed carries; the stopwatch time carries less (the gap isn't settled), and draft slot and NGS show no detectable link. Hollow marks were added after the lock.
 
+![Two receivers with near-identical stopwatch forties race their Combine clips; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
+
+**Figure 5.** Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average (difference 0.43 position-group units, range 0.11 to 0.67). Peaks are raw; Table 1 subtracts what each forty predicts. The chosen clips reach 40 yd at 4.64 s and 5.03 s, so the attempt shown may not be the one that set the official time. Thrash is in Table 1's bottom end; both players' outcomes fed the leaderboard before the rule was applied. One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.
+
 ## 3. The pacer card: a prototype for Monday
 
 In rookie weeks 1–4, 107 of 178 player-weeks have no earlier game history to compare against; the card needs none.
 
-**The card** (Figures 1 and 5). **The pacer** is his forty minus what receivers at his position typically lose in each part of a route. The meter reads release (2–10 yd), stem (10 yd to the throw) and finish (throw to arrival) against a ±1 yd/s ribbon around that line: inside is **on pace**, below **behind**, above **ahead**.
+**The card** (Figures 1 and 6). **The pacer** is his forty minus what receivers at his position typically lose in each part of a route. The meter reads release (2–10 yd), stem (10 yd to the throw) and finish (throw to arrival) against a ±1 yd/s ribbon around that line: inside is **on pace**, below **behind**, above **ahead**.
 
-**What the forty adds to the call: little.** Scored against the room alone, with no Combine curve, the pacer and the room rarely disagree (9% [8%, 11%]). The card is effectively scored against the room, with his forty drawn for reference: room-relative, with his Combine forty as the reference line.
+**What the forty adds to the call: little.** Scored against the room alone, with no Combine curve, the pacer and the room rarely disagree (9% [8%, 11%]). The card is effectively room-relative, with his Combine forty as the reference line.
 
-**Excused reps.** Reps where speed wasn't the point are skipped before any card is built: ball out before the runway, back-shoulder or timing throws, the play over elsewhere, no pass, or a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, so the Monday list stays short. Each card carries one "Watch:" question, never a grade.
+**Excused reps.** Reps where speed wasn't the point are skipped before any card is built: ball out before the runway, back-shoulder or timing throws, the play over elsewhere, no pass, or a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, so the Monday list stays short. Each card asks one film question, never grades.
 
 ![A Monday page of film cards for one rookie week](../../results/figures/f5_monday_page.png)
 
-**Figure 5.** A Monday page stays short: in Odunze's busiest rookie week (picked by rule), most verticals are skipped, each with its reason, and every scored rep gets a card.
+**Figure 6.** A Monday page stays short: in Odunze's busiest rookie week (picked by rule), most verticals are skipped, each with its reason, and every scored rep gets a card.
 
 ## 4. Does the meter describe the player? Not yet.
 
-A card is worth a coach's time only if what it points at is still there next week. Our first check used each player's fixed Combine curve, so any error in it would repeat and look like a trait. **So we wrote a stricter rule first.** Score every rep a second way, against the room only, with no Combine curve. Split each player's weeks into odd and even. Call the meter a description of the player only if both versions repeat at 0.3 or more, with the low end of the range above zero. Over 35 players, the room-only version repeats at 0.60 (0.02 to 0.81) and the card's at 0.62 (−0.06 to 0.82).
+A card matters only if what it points at is still there next week. **So we wrote a strict rule first.** Score every rep a second way, against the room only, with no Combine curve. Split each player's weeks into odd and even. Call the meter a description of the player only if both versions repeat at 0.3 or more, with the low end of the range above zero. Over 35 players, the room-only version repeats at 0.60 (0.02 to 0.81) and the card's at 0.62 (−0.06 to 0.82).
 
-The card's version misses the bar, so by our own rule **the meter is a review aid, not a diagnosis**. It points a coach at tape; it doesn't say who the player is. Whether the Combine curve adds stability is unresolved (difference 0.02, range −0.19 to 0.17); the stability chart, the clip-start check and every split are in notebook §9.
+The card's version misses the bar, so by our own rule **the meter is a review aid, not a diagnosis**. It points at tape; it doesn't say who the player is. Whether the Combine curve adds stability is unresolved (difference 0.02, range −0.19 to 0.17); the stability chart, the clip-start check and every split are in notebook §9.
 
 ## 5. One rookie, and the league's ends
 
-The rookie in Figures 1, 5 and 7 is **Rome Odunze**, picked by rule: of 52 rookie receivers, he had the most vertical reps that survived the excuses, and the rule picks on that volume and the league's most common meter pattern, never on his outcome. His Speed Carry is +0.00, about what his Combine speed predicts. Figure 7 is his review log: runs of orange tell a coach which weeks to pull up together, not who he is.
+The rookie in Figures 1, 6 and 7 is **Rome Odunze**, picked by rule: of 52 rookie receivers, he had the most vertical reps that survived the excuses, and the rule picks on that volume and the league's most common meter pattern, never on his outcome. His Speed Carry is +0.00, about what his Combine speed predicts. Figure 7 is his review log: runs of orange tell a coach which weeks to pull up together, not who he is.
 
 **Speed Carry across the league** is how much higher (or lower) a receiver's vertical peaks run than his position, class and Combine speed predict (Table 1). Speed Carry sorts receivers into ends, not ranks (reliability 0.78, player-resampled range 0.64 to 0.87). Not adjusted for draft slot, athleticism, role or targets: a low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.
 
@@ -112,7 +112,6 @@ The rookie in Figures 1, 5 and 7 is **Rome Odunze**, picked by rule: of 52 rooki
 - **Verdicts written first, code locked.** Simulations showed "carries weakly" was out of reach at 79 receivers, so we never claim it.
 - **Every earlier test is disclosed.** This is our eleventh pre-registered test on these data; none of the first ten reached its verdict or survived correction. Adjusted across all eleven, the carry test's p is 0.011.
 - **Our locked film rule failed as a filter:** it flagged 1,343 of the 1,349 reps it didn't excuse. The meter replaced it. Everything after the lock (meter, comparisons, §3's pacer-vs-room check, §4, Table 1) is labelled exploratory, and each check had its rule written before it ran.
-- **Deployment, both ways** (WR, 61 players): it explains 2–5% of vertical-peak differences, or 73–98% counting route depth, which speed partly causes.
 
 ## 8. Limits
 

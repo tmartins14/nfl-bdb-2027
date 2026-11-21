@@ -156,7 +156,7 @@ def drawFrame(k: int | None, J: dict[str, Any], clips: dict[str, dict[str, np.nd
     cf = SH["caption_flag"]
     t = cf["tracked_time_to_40yd_s"]
     flag = (f"The chosen attempts' tracked times to 40 yd differ ({t['faster_clip']:.2f} s vs {t['slower_clip']:.2f} s), so "
-            "\"the attempt shown may not be the one that set his official time\".")
+            "the attempt shown may not be the one that set his official time.")
     y0 = 0.115
     if final:
         fig.text(0.02, y0, SH["sentence"], ha="left", va="top", fontsize=8.0, fontweight="bold", color=S.INK)

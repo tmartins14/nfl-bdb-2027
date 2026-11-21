@@ -115,7 +115,7 @@ The deployment-adjusted sensitivity uses a compact covariate set (route mix, ali
 - Adding route depth reached raises this to **73–98%**.
 - Depth was excluded in advance as a mediator: speed causes depth by the time the ball arrives (`results/reframe-deployment-check.json`).
 
-Both figures are WR only (n 61), from a game-only check run before the lock. The compact set was fixed after a first full-set pass saturated the model (full set: player-level share 0.43). Both figures are shown so the reader can judge.
+Both figures (now reported here only, cut from the Writeup for space) are WR only (n 61), from a game-only check run before the lock. The compact set was fixed after a first full-set pass saturated the model (full set: player-level share 0.43). Both figures are shown so the reader can judge.
 
 ## 5. Comparators, post-lock
 
