@@ -203,6 +203,49 @@ From `docs/presentation-themes.md`. Both are descriptive. They use the #11 outco
 6. **Gut check:** the scout writes one paragraph after seeing the list. Surprises are shown, never hidden.
 7. **Never say:** "effort", "plays harder", "underrated", "sleeper", "undervalued", or "doesn't play to his speed".
 
+## Draft rule for the "same forty, different clip" pair (2026-11-20; DRAFT v2 after critic, not approved, nothing run)
+
+The judge's top remaining gain (`writeup/final/judge.md`): make the Day-2 finding concrete with names, and add a second animation. Post-lock, exploratory and descriptive.
+- **The pair is picked from Combine data by a fixed rule,** and the pick file is committed before any game value is joined.
+- **Disclosure:** every pool player's game outcome is already in `results/speed-carry.json` and fed the leaderboard. So the rule is mechanical, but its author had access to game data.
+
+### Question
+Two receivers ran about the same stopwatch forty, but their tracking clips show different top speeds. What did each do on Sunday verticals?
+
+### Picking the pair (Combine data only)
+- **Pool:** the 79 players of #11 with an official forty (`combine_results.csv` `forty`, recorded to 0.01 s) and the #11 feature (mean tracked top speed over usable attempts).
+- **Eligible pairs:** same `combine_position`, same draft class, and `round(forty*100)` within 2 of each other.
+- **Clean-clip filter:** every usable attempt of both players has status `ok` (no `peak_at_end`), and every attempt of the faster-clip player beats every attempt of the slower one.
+- **The pick:** among the eligible clean pairs, the pair whose top-speed gap is closest to the median gap of those pairs. Ties go to the smaller forty gap, then the lowest pair of nfl_ids.
+- **The next five pairs** by distance to that median are listed, so the pick visibly isn't chosen by hand.
+- **The pre-join check,** written to the same file: the attempt statuses and attempt range of the top 10 pairs by raw gap. It shows whether the largest gaps are clip artifacts.
+- **If no pair qualifies, none is shown.** That is recorded, and §2 keeps its current text.
+- **The pick file** is `results/same-forty-pair.json` (`stage: "pick"`), with a hash. It is **committed before any game value is joined.**
+
+### What is then shown (after the pick is committed)
+- **The animation (Combine):**
+  - **Clips:** both players' chosen forty attempts (each the attempt closest to his mean top speed, earlier on ties), racing in parallel lanes at real 10 Hz, with speed-vs-distance traces drawing in.
+  - **Labels:** each player's official forty, mean tracked top speed, draft pick and vertical-route count.
+  - **Each clip's tracked time to 40 yd** is shown. If the two differ by more than 0.05 s, or a clip ends short, the caption says so, because the chosen attempt may not be the one that set the official time.
+- **The Sunday panel (game):** each player's vertical-route peak outcome (the #11 per-player value), with game-bootstrap intervals and **a game-bootstrap interval for the difference** between the two.
+- **Context line:** "Across all 79, the beyond-stopwatch link is r 0.32 [0.07, 0.52] (Figure 4)." This is the Stopwatch Gap sensitivity, 0.317 [0.072, 0.521] in `speed-carry.json`.
+
+### Wording (fixed now)
+- **Difference interval above 0 (the faster-clip player is higher):** "Same stopwatch, different clip: <A> ran <fA> and <B> <fB>, but <A> averaged <x> yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average."
+- **Point estimate in that direction, but the interval spans 0:** the same sentence, ending "…on average, though not clearly at this many routes."
+- **The other direction:** "…yet <B> reached higher peak speeds on vertical routes, on average."
+- **Always added:** "One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn."
+
+**Never say:**
+- that the clip "predicts" the player;
+- that one player is better;
+- "both ran" the same time, unless the forties are identical.
+
+### Where it goes (Tyler decides before the run)
+- **Option A (recommended, and the critic agrees):** it replaces F6 (meter stability) as Figure 6. §2's Day-2 paragraph points to it. F6 moves to the notebook, and its numbers stay in §4's text.
+- **Option B:** it replaces F2 (runway). Not recommended: §1 rests on F2.
+- The figure and table count stays at 9.
+
 ## What was done
 
 ### 2026-11-20 — Setup and concept pass
