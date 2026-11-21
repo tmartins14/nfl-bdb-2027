@@ -174,6 +174,7 @@ def run() -> None:
         d.filter(pl.col("combine_position") == "WR").select("nfl_id"), on="nfl_id")
     sens["wr_only"] = carry(dW, oW, pooled)
     sens["plus_log_pick_undrafted_and_ngs"] = carry(d, out, pooled, ["log_pick", "undrafted", "ngs_athleticism_score"])
+    # UNPLANNED (not in the locked rule): the two comparators alone, rule-1 style. Reported in the JSON only, never in prose.
     sens["rule1_log_pick_given_undrafted"] = carry(d, out, pooled, ["undrafted"], "log_pick")
     sens["rule1_ngs_athleticism_score"] = carry(d, out, pooled, None, "ngs_athleticism_score")
     ws = tpos.filter(pl.col("sep").is_not_null())
@@ -194,7 +195,7 @@ def run() -> None:
     share = share.with_columns(pl.Series("ys2", pShare * (1 - pShare) * n_t / np.maximum(n_t - 1, 1)),
                                pl.Series("n", n_t.astype(int)))
     dS = pl0.join(share.select("nfl_id"), on="nfl_id").sort("nfl_id")
-    tOut = out.select("nfl_id", "n", pl.col("tbar").alias("ybar"), "ys2")  # ys2 here: separation var; replace with t_forward var
+    tOut = out.select("nfl_id", "n", pl.col("tbar").alias("ybar"), "ys2")  # ys2 replaced below by the t_forward variance
     tVar = tpos.filter(pl.col("sep").is_not_null()).group_by("nfl_id").agg(pl.col("t_forward").var(ddof=1).alias("ys2"))
     tOut = tOut.drop("ys2").join(tVar, on="nfl_id").sort("nfl_id")
     sens["selection_check_share_of_thrown_reps_qualifying"] = carry(dS, share.sort("nfl_id"), pooled)

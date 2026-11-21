@@ -1,8 +1,8 @@
 ---
 title: Revision A — a football consequence on verticals where top speed had time to matter
-status: in-progress
+status: done
 started: 2026-11-21
-completed: ongoing
+completed: 2026-11-21
 repo: nfl-bdb-2027
 area: notebooks, results
 related_prs: [24]
@@ -14,7 +14,7 @@ tags: [revision, post-lock, exploratory, football-consequence]
 
 ## Summary
 
-The revision round's first item. An outside review found no football consequence in the entry: "Combine speed predicts game speed" can read as speed predicting speed. **The question:** on vertical reps where the throw came late enough for top speed to matter, does Combine top speed relate to a football outcome? It is post-lock and exploratory, and the rule below is written before any join. **Status:** the gates have run, outcome-blind. No between-player design reaches the power bar, so Tyler decides which estimate (if any) runs. Nothing has joined a Combine feature, or Speed Carry, to a football outcome.
+The revision round's first item. An outside review found no football consequence in the entry: "Combine speed predicts game speed" can read as speed predicting speed. **The question:** on vertical reps where the throw came late enough for top speed to matter, does Combine top speed relate to a football outcome? It is post-lock and exploratory, and the rule below is written before any join. **Outcome:** the gates showed no between-player design reaches the power bar (0.28 at ρ 0.3). Tyler chose to run the pre-written between-player estimate anyway, with the critic's fixes. It came back **P2, not settled: r 0.05 [−0.15, 0.25], n 59.** The writeup carries it in one sentence, and no second outcome is tried.
 
 ## Context
 
@@ -166,12 +166,55 @@ Option 2 is not run. Everything in "Pre-written rule" above stands except the fo
 - **Family:** it is a 12th test. The writeup reports #11's adjusted p at m = 12 (0.012, `results/bh-family.json`).
 - **Where it goes:** whatever it shows, one sentence in the re-spined writeup (two if P1), and no second outcome. No new figure unless P1.
 
+### 2026-11-21 — Run (analyst; `notebooks/qeA_consequence.py` → `results/football-consequence.json`)
+Implemented as locked at `f98c59c`.
+
+**Sample:** T_pos set, 1,534 thrown reps; 1,518 have separation (16 dropped). n 59 players with at least 8 reps (48 WR, 11 TE).
+
+**Primary:** r 0.054 [−0.147, 0.251].
+- The disattenuated ρ is 0.11 [−0.39, 0.66]. The row is keyed on its upper bound.
+- **Row P2.** Coded sentence: "Whether Combine top speed buys separation on those reps isn't settled at 59 players (r 0.05, -0.15 to 0.25)."
+
+**Sensitivities (reported only), r [95%]:**
+
+| Version | r [95%] |
+|---|---|
+| Own-curve set (n 57) | 0.003 [−0.20, 0.21] |
+| WR only (n 48) | 0.04 [−0.20, 0.27] |
+| + log pick and NGS | 0.13 [−0.09, 0.34] |
+| Winsorised | 0.05 [−0.14, 0.25] |
+| Selection check: share of his thrown verticals that qualify | 0.11 [−0.10, 0.34] |
+| Selection check: mean `t_forward` | −0.04 [−0.33, 0.23] |
+
+- Neither selection check clears 0.
+- Two unplanned comparator-only runs are in the JSON only, labelled unplanned.
+
+**Outcome check: not run as specified.**
+- Game tracking holds only Combine-matched players, so there are no defenders to measure.
+- On the 14 of 20 sampled reps with a matched defender tracked, the column was never larger than that defender's distance, and it matched exactly in 5.
+- So the column comes from full tracking, but it is unvalidated here.
+- Disclosed in technical §4; the median difference is never quoted.
+
+### 2026-11-21 — Critic's read of the result
+**Verdict:** the code matches the locked rule, and P2 follows mechanically.
+- **ρ is not trustworthy as a size.** The outcome's estimator reliability is 0.25 (method of moments with class FE), against the gate's Spearman-Brown 0.50 [0.11, 0.70]. Different estimators, consistent, but ρ roughly doubles r, so ρ stays out of prose.
+- **The added pick and NGS sensitivity** (r 0.13) partly controls away the feature, because NGS includes the forty. Notebook only.
+
+**Fix applied:**
+- Speed Exchange Rate is already test 12 (`results/bh-family.json`), so this is a 13th look.
+- `notebooks/bh_family.py` now writes `alongside_m13`. Speed Carry's adjusted p is 0.013 at m = 13 (0.011 at m = 11, 0.012 at m = 12).
+
+**Sentence for the writeup (critic, from results):** "As an added exploratory look (test 13), on deep routes thrown late enough for top speed to matter, whether Combine top speed buys separation at the throw isn't settled at 59 players (r 0.05, −0.15 to 0.25). Counting it, Speed Carry's adjusted p is 0.013 at m = 13."
+
 ## Key decisions
 - **Separation, not target rate:** performance against a defender, not the QB's choice. Target rate also failed reliability on this set (0.17).
 - **T_pos set over the own-curve set:** the own-curve threshold depends on the feature.
 
 ## Outcome
-In progress. Next: the critic's read, then Tyler picks Option 1, Option 2 or stop.
+**Done.** The pre-written estimate is reported: not settled, r 0.05 [−0.15, 0.25], n 59.
+- The re-spined writeup (item B) carries it in one sentence, where the football consequence would have gone.
+- The freed words go to the carry finding and the Monday prototype, not to another outcome.
+- **Open:** whether separation captures stacking and zone voids. Untested; named in the limits.
 
 ## Where to look for more
 - `notebooks/qeA_gates.py`
