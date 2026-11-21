@@ -378,6 +378,13 @@ Each rule below was written first, checked by the critic and approved by Tyler b
 
 **Final judge's read before the pair:** 7.10.
 
+### 2026-11-21 — Q-E4 Step 1 gates (`notebooks/qe4_late_throw.py` → `results/qe4-tpos.json`, `results/qe4-gates.json`)
+- **T_pos, Combine-only, committed first (`b9ae2df`):** WR 3.65 s, TE 3.60 s.
+- **Rep set:** 1,517 of 10,908 verticals qualify (16% of the 9,506 with a throw and no no-pass excuse). 41 of the 79 have at least 12 (34 WR, 7 TE); median 13 per player.
+- **Gate 1, outcome reliability:** 0.79 [0.50, 0.91], n 39. Passes the 0.3 bar.
+- **Gate 2, outcome-blind power** (41 players, 400 sims × 400 boot draws): P(lower95 > 0) is 0.16 / **0.41** / 0.77 at ρ 0.15 / 0.3 / 0.45; half-width about 0.29.
+- **Below the 0.5 bar at ρ 0.3, so by the rule Tyler decides.** Nothing joined a Combine feature to a late-throw outcome.
+
 ### 2026-11-20 — Reviews
 - **Judge (ideator, Opus):** 7.05, recorded in `writeup/final/judge.md`.
 - **Scout:** signed off with changes, all applied.

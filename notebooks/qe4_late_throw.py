@@ -168,7 +168,9 @@ def stageGates() -> None:
         ex = fq.excuseReason(r)
         rows.append((r.play[0], r.play[1], r.nfl_id, r.week, r.position, r.t_forward,
                      qualifies(r.t_forward, ex, th[r.position]["T_pos_s"]), ex == "no_pass"))
-    rep = pl.DataFrame(rows, schema=["game_id", "play_id", "nfl_id", "week", "pos", "t_forward", "qual", "no_pass"], orient="row")
+    rep = pl.DataFrame(rows, orient="row", schema={
+        "game_id": pl.Int64, "play_id": pl.Int64, "nfl_id": pl.Int64, "week": pl.Int64, "pos": pl.Utf8,
+        "t_forward": pl.Float64, "qual": pl.Boolean, "no_pass": pl.Boolean})
     z = sc.zRoutes().select("game_id", "play_id", "nfl_id", "z")
     q = rep.filter(pl.col("qual")).join(z, on=["game_id", "play_id", "nfl_id"], how="inner")
     assert q.height == rep["qual"].sum(), "every qualifying rep must have a #11 route z"

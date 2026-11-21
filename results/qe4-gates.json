@@ -1,0 +1,61 @@
+{
+  "T_pos": {
+    "TE": 3.6,
+    "WR": 3.6500000000000004
+  },
+  "counts": {
+    "n_no_pass": 1402,
+    "n_players_in_population_79": 79,
+    "n_players_min_qual": 41,
+    "n_players_with_any": 78,
+    "n_qualifying": 1517,
+    "n_vertical_reps": 10908,
+    "players_min_qual_by_position": {
+      "TE": 7,
+      "WR": 34
+    },
+    "pooled_within_player_var_z": 0.8097445331818509,
+    "qualifying_reps_per_player_median": 13.0,
+    "share_qualifying_of_thrown_not_no_pass": 0.15958342099726489
+  },
+  "decision": "power below bar: Tyler decides",
+  "gate1_outcome_reliability": {
+    "bar": 0.3,
+    "ci95_SB": [
+      0.4985600641478594,
+      0.9074973446683803
+    ],
+    "n_players": 39,
+    "passes": true,
+    "r_half": 0.6473835511773852,
+    "reliability_SB": 0.7859536423253711
+  },
+  "gate2_power": {
+    "bar_p_lower_gt0_at_rho_0.3": 0.5,
+    "by_rho": {
+      "rho=0.15": {
+        "ci95_halfwidth": 0.311518205358319,
+        "mean_r_hat": 0.13451313437054727,
+        "p_lower95_gt0": 0.1625
+      },
+      "rho=0.3": {
+        "ci95_halfwidth": 0.2891488805104676,
+        "mean_r_hat": 0.2696819352245082,
+        "p_lower95_gt0": 0.4075
+      },
+      "rho=0.45": {
+        "ci95_halfwidth": 0.25990731581906173,
+        "mean_r_hat": 0.40644663818249005,
+        "p_lower95_gt0": 0.7725
+      }
+    },
+    "n_boot_per_sim": 400,
+    "n_players": 41,
+    "n_sim": 400,
+    "passes": false,
+    "signal_var": 0.121283666192884
+  },
+  "label": "post-lock, exploratory",
+  "method": "Q-E4 Step 1 (gates only): the carry on late-throw verticals. POST-LOCK, EXPLORATORY.\n\nImplements \"Rule for Q-E4\" in docs/task-history/2026-11-20-phase-e-build.md (approved by Tyler 2026-11-21).\nNo Combine feature meets a real game outcome in this file.\n\nSTAGES\n- `--stage tpos` (COMBINE-ONLY): T_pos = median, over all usable forty attempts of that position within the 79, of the time to\n  fq.TOP_SPEED_FRAC (95%) of the attempt's own peak, + fq.STANCE_ALLOW_S (0.3 s). Population ids come from route COUNTS only\n  (speed_carry_stage2.population). Writes results/qe4-tpos.json; it is committed before the gates run and never tuned.\n- `--stage gates` (GAME-ONLY outcome, outcome-blind simulation):\n  * Qualifying rep: a #11 pinned vertical rep of the 79 whose excuse is not no_pass and whose t_forward >= T_pos[position].\n  * Population: players with >= MIN_QUAL (12) qualifying reps; counts by position reported.\n  * Outcome: the #11 per-route z (speed_carry_stage2.zRoutes), averaged over his qualifying reps.\n  * Gate 1, outcome reliability: odd vs even week means (players with >= fq.MIN_REPS_PER_HALF qualifying reps in each half),\n    residualised on position FE (game-only), Pearson r, Spearman-Brown, 95% percentile player bootstrap. Below 0.3: not run.\n  * Gate 2, outcome-blind power: real Combine feature (cbar, k) and class for the surviving players; latent Combine capacity by\n    per-position regression calibration; true outcome with latent partial correlation rho given position + class FE; signal\n    variance set so the mean player-level reliability equals the measured Spearman-Brown value; noise N(0, sigmaW2 / n_i) with\n    sigmaW2 the pooled within-player variance of qualifying route z (one scalar). Estimator: speed_carry_stage2.estimateCarry.\n    Reported: mean r-hat, 95% half-width and P(lower95 > 0) at rho 0.15 / 0.3 / 0.45. If P(lower > 0 | rho 0.3) < 0.5, Tyler decides.\nRun: BDB_DATA_DIR=<raw dir> PYTHONPATH=src:notebooks python notebooks/qe4_late_throw.py --stage tpos|gates\n",
+  "question": "Q-E4 Step 1 gates (game-only outcome, outcome-blind power)"
+}
