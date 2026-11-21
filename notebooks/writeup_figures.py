@@ -63,7 +63,7 @@ def figF3() -> list[Path]:
     if ai:
         i = ai[0]
         ax.scatter([x[i]], [y[i]], s=210, fc="none", ec=S.INK, lw=1.8, zorder=5)
-        ax.annotate(f"{anchor['display_name']} (Figure 1)", (x[i], y[i]), xytext=(-34, -78), textcoords="offset points",
+        ax.annotate(f"{anchor['display_name']} (Figure 6)", (x[i], y[i]), xytext=(-34, -78), textcoords="offset points",
                     fontsize=9.5, fontweight="bold", color=S.INK, ha="right", va="top",
                     arrowprops=dict(arrowstyle="-", color=S.INK, lw=1), zorder=7)
     xd, yd = x.copy(), y.copy()  # within-position fit, same centring as the model
@@ -129,7 +129,7 @@ def figF4() -> list[Path]:
     ax.set_ylim(-1.2, 5.6); ax.set_xlim(-0.35, 0.8)
     ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
     ax.set_xlabel("Correlation with peak speed on vertical routes  (0 = no link)")
-    ax.text(0.8, 0.12, "robustness check (below)", fontsize=8.5, color=S.REFERENCE, va="bottom", ha="right", style="italic")
+    ax.text(0.8, 0.40, "robustness check (below)", fontsize=8.5, color=S.REFERENCE, va="bottom", ha="right", style="italic")
     ax.legend(handles=[
         Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="set before the data was opened"),
         Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added after the lock")],
@@ -153,11 +153,13 @@ def defaultPlayer(strip: dict[str, Any]) -> str:
     return best
 
 
-def figF7(nflId: Optional[str] = None) -> list[Path]:
+def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Path]:
     strip = loadJson("film-meter.json")["A_meter"]["player_weekly_strip"]
     pid = str(nflId) if nflId else defaultPlayer(strip)
     info = {str(p["nfl_id"]): p for p in loadJson("speed-carry.json")["results"]["speed_carry_metric"]["players"]}[pid]
     weeks = strip[pid]
+    if season:
+        weeks = {k: w for k, w in weeks.items() if k[:4] == str(season)}
     keys = sorted(weeks)
     seasons = sorted({k[:4] for k in keys})
     xs, x, prev = {}, 0.0, None  # one slot per week, a gap between seasons
@@ -182,9 +184,9 @@ def figF7(nflId: Optional[str] = None) -> list[Path]:
     worst = max(S.PHASES, key=lambda p: behindBy[p] / graded[p] if graded[p] else 0)
     title = (f"{info['combine_position']}, {info['draft_year']} class, review log: look first at "
              f"weeks with runs of orange")
-    sub = (f"{nGraded} scored vertical-route reps over {len(seasons)} seasons; behind pace in {tot['behind'] / nCells:.0%} of scored "
+    sub = (f"{nGraded} scored vertical-route reps {"in " + seasons[0] if len(seasons) == 1 else f"over {len(seasons)} seasons"}; behind pace in {tot['behind'] / nCells:.0%} of scored "
            f"parts of the route, most often the {S.PHASE_WORD[worst]}. "
-           f"{nExcused} more reps were skipped because speed was not the point (reasons on the Monday page).")
+           f"{nExcused} more reps were skipped because speed was not the point" + (" (reasons on the Monday page)." if COACH else "."))
     fig, ax = plt.subplots(figsize=(14, 6.4))
     fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.20)
     S.sentenceTitle(fig, title, sub)
@@ -224,13 +226,14 @@ def figF7(nflId: Optional[str] = None) -> list[Path]:
     return save(fig, "f7_season_strip" + ("_coach" if COACH else ""))
 
 
-FIGS = {"f3": lambda a: figF3(), "f4": lambda a: figF4(), "f7": lambda a: figF7(a.player)}
+FIGS = {"f3": lambda a: figF3(), "f4": lambda a: figF4(), "f7": lambda a: figF7(a.player, a.season)}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("figs", nargs="+", choices=sorted(FIGS))
     ap.add_argument("--player", default=None, help="NFL id for f7")
+    ap.add_argument("--season", default=None, help="f7: keep only this season, e.g. 2024")
     a = ap.parse_args()
     S.applyClipboardStyle()
     for f in a.figs:

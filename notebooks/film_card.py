@@ -610,6 +610,8 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
             st.text(i + 0.5, 0.5, f"{ph}: {word}", ha="center", va="center", fontsize=HFS, color=S.PAPER if s_ == "ahead" else S.INK)
 
     # the one legend line
+    fig.text(0.01, 0.066, "Each call scores the part's average gap to the pacer, net of the typical receiver's gap in that part; within 1 yd/s is on pace.",
+             ha="left", va="bottom", fontsize=HFS, color=S.REFERENCE)
     fig.legend(handles=[Line2D([], [], color=S.GAME, lw=2.6, label="him"),
                         Line2D([], [], color=S.REFERENCE, lw=1.8, ls=(0, (4, 2)), label="the pacer"),
                         Rectangle((0, 0), 1, 1, fc=RIBBON, label="on pace: within 1 yd/s")],

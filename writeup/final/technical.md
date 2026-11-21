@@ -101,7 +101,7 @@ for k, s in carry["results"]["sensitivities"].items():
 **What this does not say:**
 - An absolute share of Combine speed is not identified.
 - The slope is not interpreted (a slope below 1 is regression to the mean).
-- Nothing is said about separation or production.
+- Nothing is said about separation or production. (The revision's post-lock separation check, test 13, is in its own subsection below.)
 - The descriptive game-to-Combine SD ratio is reported in the JSON but carries no claim.
 
 ### Draft pick and NGS
