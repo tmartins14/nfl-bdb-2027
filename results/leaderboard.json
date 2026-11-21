@@ -1,0 +1,1555 @@
+{
+  "gate": {
+    "branch_fired": "ranked_table",
+    "computed_from": "nfl_ids and numbers only; names were not read until after this block was fixed",
+    "decision": {
+      "n_top10_with_P_top10_at_least_half": 9,
+      "ranked_table_allowed": true,
+      "reliability_fails_bar": false,
+      "rule": "no ranked table if reliability < 0.7 or fewer than half of the top 10 have P(top 10) >= 0.5",
+      "top10_P_fails": false
+    },
+    "n_players": 79,
+    "n_with_interval_excluding_0": {
+      "high_end": 17,
+      "low_end": 15
+    },
+    "players_by_nfl_id": {
+      "55887": {
+        "ci95": [
+          -0.132,
+          0.1033
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          29.0,
+          56.0
+        ],
+        "speed_carry": -0.0194
+      },
+      "55900": {
+        "ci95": [
+          -0.1967,
+          0.078
+        ],
+        "p_bottom10": 0.0005,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          32.0,
+          63.0
+        ],
+        "speed_carry": -0.0582
+      },
+      "55904": {
+        "ci95": [
+          -0.247,
+          -0.0013
+        ],
+        "p_bottom10": 0.004,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          40.975,
+          66.0
+        ],
+        "speed_carry": -0.1298
+      },
+      "55915": {
+        "ci95": [
+          0.1284,
+          0.4022
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.152,
+        "rank_ci95": [
+          8.0,
+          27.0
+        ],
+        "speed_carry": 0.257
+      },
+      "55920": {
+        "ci95": [
+          -0.7419,
+          -0.433
+        ],
+        "p_bottom10": 0.999,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          72.0,
+          79.0
+        ],
+        "speed_carry": -0.59
+      },
+      "55938": {
+        "ci95": [
+          -0.0614,
+          0.2488
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0025,
+        "rank_ci95": [
+          15.0,
+          48.0
+        ],
+        "speed_carry": 0.0886
+      },
+      "55939": {
+        "ci95": [
+          -0.1659,
+          0.0789
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          32.0,
+          60.0
+        ],
+        "speed_carry": -0.046
+      },
+      "55943": {
+        "ci95": [
+          0.0554,
+          0.3948
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.09,
+        "rank_ci95": [
+          8.0,
+          35.0
+        ],
+        "speed_carry": 0.2132
+      },
+      "55958": {
+        "ci95": [
+          -0.9245,
+          -0.4764
+        ],
+        "p_bottom10": 0.9995,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          74.0,
+          79.0
+        ],
+        "speed_carry": -0.7061
+      },
+      "55959": {
+        "ci95": [
+          -0.0843,
+          0.0706
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          32.0,
+          52.0
+        ],
+        "speed_carry": -0.0109
+      },
+      "55965": {
+        "ci95": [
+          0.0885,
+          0.289
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0085,
+        "rank_ci95": [
+          12.0,
+          32.0
+        ],
+        "speed_carry": 0.1837
+      },
+      "55990": {
+        "ci95": [
+          0.1583,
+          0.7253
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.7115,
+        "rank_ci95": [
+          2.0,
+          24.0
+        ],
+        "speed_carry": 0.4033
+      },
+      "56012": {
+        "ci95": [
+          -0.0774,
+          0.4988
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.189,
+        "rank_ci95": [
+          5.0,
+          49.025
+        ],
+        "speed_carry": 0.2142
+      },
+      "56027": {
+        "ci95": [
+          -0.1208,
+          0.3811
+        ],
+        "p_bottom10": 0.0005,
+        "p_top10": 0.0545,
+        "rank_ci95": [
+          8.0,
+          55.0
+        ],
+        "speed_carry": 0.1161
+      },
+      "56036": {
+        "ci95": [
+          0.0707,
+          0.5912
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.394,
+        "rank_ci95": [
+          3.0,
+          32.0
+        ],
+        "speed_carry": 0.2936
+      },
+      "56040": {
+        "ci95": [
+          -0.0732,
+          0.2389
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0035,
+        "rank_ci95": [
+          16.0,
+          49.0
+        ],
+        "speed_carry": 0.0805
+      },
+      "56052": {
+        "ci95": [
+          -0.2055,
+          0.0078
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          39.0,
+          64.0
+        ],
+        "speed_carry": -0.0976
+      },
+      "56056": {
+        "ci95": [
+          -0.0873,
+          0.2674
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0045,
+        "rank_ci95": [
+          14.0,
+          51.0
+        ],
+        "speed_carry": 0.0854
+      },
+      "56060": {
+        "ci95": [
+          -0.0667,
+          0.421
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.086,
+        "rank_ci95": [
+          7.0,
+          49.0
+        ],
+        "speed_carry": 0.1582
+      },
+      "56062": {
+        "ci95": [
+          -0.6816,
+          -0.3152
+        ],
+        "p_bottom10": 0.952,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          68.0,
+          79.0
+        ],
+        "speed_carry": -0.5137
+      },
+      "56070": {
+        "ci95": [
+          0.0681,
+          0.2714
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.003,
+        "rank_ci95": [
+          13.0,
+          34.0
+        ],
+        "speed_carry": 0.1655
+      },
+      "56071": {
+        "ci95": [
+          -0.2424,
+          -0.0495
+        ],
+        "p_bottom10": 0.002,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          46.0,
+          66.0
+        ],
+        "speed_carry": -0.1484
+      },
+      "56075": {
+        "ci95": [
+          -0.2565,
+          0.0225
+        ],
+        "p_bottom10": 0.0025,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          38.0,
+          66.0
+        ],
+        "speed_carry": -0.1188
+      },
+      "56084": {
+        "ci95": [
+          -0.7732,
+          0.2266
+        ],
+        "p_bottom10": 0.239,
+        "p_top10": 0.0115,
+        "rank_ci95": [
+          17.0,
+          79.0
+        ],
+        "speed_carry": -0.1892
+      },
+      "56109": {
+        "ci95": [
+          0.1351,
+          0.5352
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.417,
+        "rank_ci95": [
+          4.0,
+          26.0
+        ],
+        "speed_carry": 0.312
+      },
+      "56118": {
+        "ci95": [
+          0.4208,
+          0.8514
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.996,
+        "rank_ci95": [
+          1.0,
+          7.0
+        ],
+        "speed_carry": 0.6525
+      },
+      "56121": {
+        "ci95": [
+          -0.5276,
+          -0.0756
+        ],
+        "p_bottom10": 0.7045,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          47.0,
+          76.025
+        ],
+        "speed_carry": -0.392
+      },
+      "56220": {
+        "ci95": [
+          -0.0092,
+          0.3188
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0185,
+        "rank_ci95": [
+          11.0,
+          42.0
+        ],
+        "speed_carry": 0.1503
+      },
+      "56248": {
+        "ci95": [
+          -0.2242,
+          0.1601
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          23.0,
+          65.0
+        ],
+        "speed_carry": -0.0589
+      },
+      "56400": {
+        "ci95": [
+          -0.3569,
+          0.1067
+        ],
+        "p_bottom10": 0.0435,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          30.0,
+          71.0
+        ],
+        "speed_carry": -0.1356
+      },
+      "56541": {
+        "ci95": [
+          -0.5052,
+          0.0364
+        ],
+        "p_bottom10": 0.2465,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          36.0,
+          75.0
+        ],
+        "speed_carry": -0.2495
+      },
+      "56559": {
+        "ci95": [
+          -0.1009,
+          0.2418
+        ],
+        "p_bottom10": 0.0005,
+        "p_top10": 0.001,
+        "rank_ci95": [
+          16.0,
+          53.0
+        ],
+        "speed_carry": 0.0898
+      },
+      "57130": {
+        "ci95": [
+          -0.086,
+          0.1015
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          29.0,
+          52.0
+        ],
+        "speed_carry": 0.002
+      },
+      "57152": {
+        "ci95": [
+          -0.3943,
+          -0.036
+        ],
+        "p_bottom10": 0.106,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          45.0,
+          72.0
+        ],
+        "speed_carry": -0.2193
+      },
+      "57153": {
+        "ci95": [
+          -0.4346,
+          -0.2036
+        ],
+        "p_bottom10": 0.4355,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          62.0,
+          73.0
+        ],
+        "speed_carry": -0.3273
+      },
+      "57155": {
+        "ci95": [
+          -0.3569,
+          -0.0611
+        ],
+        "p_bottom10": 0.061,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          48.0,
+          71.0
+        ],
+        "speed_carry": -0.2124
+      },
+      "57174": {
+        "ci95": [
+          0.2186,
+          0.6251
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.835,
+        "rank_ci95": [
+          3.0,
+          18.0
+        ],
+        "speed_carry": 0.4327
+      },
+      "57201": {
+        "ci95": [
+          0.2494,
+          0.6893
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.8365,
+        "rank_ci95": [
+          2.0,
+          16.0
+        ],
+        "speed_carry": 0.4259
+      },
+      "57203": {
+        "ci95": [
+          -0.6616,
+          0.3047
+        ],
+        "p_bottom10": 0.2205,
+        "p_top10": 0.02,
+        "rank_ci95": [
+          12.0,
+          78.0
+        ],
+        "speed_carry": -0.1494
+      },
+      "57205": {
+        "ci95": [
+          -0.1254,
+          0.5161
+        ],
+        "p_bottom10": 0.0005,
+        "p_top10": 0.189,
+        "rank_ci95": [
+          5.0,
+          56.0
+        ],
+        "speed_carry": 0.1839
+      },
+      "57213": {
+        "ci95": [
+          -0.1322,
+          0.1182
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          27.0,
+          56.0
+        ],
+        "speed_carry": 0.0013
+      },
+      "57221": {
+        "ci95": [
+          -0.0335,
+          0.304
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.009,
+        "rank_ci95": [
+          11.975,
+          45.025
+        ],
+        "speed_carry": 0.1441
+      },
+      "57222": {
+        "ci95": [
+          -0.2478,
+          0.1276
+        ],
+        "p_bottom10": 0.001,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          27.0,
+          66.0
+        ],
+        "speed_carry": -0.0749
+      },
+      "57228": {
+        "ci95": [
+          -0.4712,
+          -0.0587
+        ],
+        "p_bottom10": 0.248,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          47.0,
+          74.0
+        ],
+        "speed_carry": -0.2667
+      },
+      "57231": {
+        "ci95": [
+          -0.3206,
+          0.4046
+        ],
+        "p_bottom10": 0.0175,
+        "p_top10": 0.043,
+        "rank_ci95": [
+          8.0,
+          68.0
+        ],
+        "speed_carry": 0.0062
+      },
+      "57234": {
+        "ci95": [
+          0.3039,
+          0.895
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.96,
+        "rank_ci95": [
+          1.0,
+          12.0
+        ],
+        "speed_carry": 0.588
+      },
+      "57252": {
+        "ci95": [
+          -1.0601,
+          0.6084
+        ],
+        "p_bottom10": 0.4305,
+        "p_top10": 0.1085,
+        "rank_ci95": [
+          3.0,
+          79.0
+        ],
+        "speed_carry": -0.2755
+      },
+      "57256": {
+        "ci95": [
+          -0.2885,
+          0.4231
+        ],
+        "p_bottom10": 0.0085,
+        "p_top10": 0.074,
+        "rank_ci95": [
+          7.0,
+          67.0
+        ],
+        "speed_carry": 0.014
+      },
+      "57277": {
+        "ci95": [
+          -0.5541,
+          -0.0319
+        ],
+        "p_bottom10": 0.4955,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          44.0,
+          76.0
+        ],
+        "speed_carry": -0.3397
+      },
+      "57291": {
+        "ci95": [
+          0.1204,
+          0.4009
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.094,
+        "rank_ci95": [
+          7.0,
+          29.0
+        ],
+        "speed_carry": 0.1868
+      },
+      "57304": {
+        "ci95": [
+          -0.6332,
+          -0.28
+        ],
+        "p_bottom10": 0.908,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          67.0,
+          78.0
+        ],
+        "speed_carry": -0.4619
+      },
+      "57305": {
+        "ci95": [
+          -0.3866,
+          0.26
+        ],
+        "p_bottom10": 0.069,
+        "p_top10": 0.008,
+        "rank_ci95": [
+          15.0,
+          71.0
+        ],
+        "speed_carry": -0.1279
+      },
+      "57351": {
+        "ci95": [
+          -0.1705,
+          0.4651
+        ],
+        "p_bottom10": 0.0045,
+        "p_top10": 0.0875,
+        "rank_ci95": [
+          6.0,
+          60.0
+        ],
+        "speed_carry": 0.1281
+      },
+      "57355": {
+        "ci95": [
+          -0.2533,
+          0.0177
+        ],
+        "p_bottom10": 0.0055,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          38.0,
+          66.0
+        ],
+        "speed_carry": -0.1189
+      },
+      "57565": {
+        "ci95": [
+          -0.1316,
+          0.1966
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0015,
+        "rank_ci95": [
+          19.0,
+          56.0
+        ],
+        "speed_carry": 0.0339
+      },
+      "57649": {
+        "ci95": [
+          -0.2065,
+          0.1629
+        ],
+        "p_bottom10": 0.001,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          23.0,
+          64.0
+        ],
+        "speed_carry": -0.0152
+      },
+      "57741": {
+        "ci95": [
+          -0.027,
+          0.7896
+        ],
+        "p_bottom10": 0.002,
+        "p_top10": 0.7045,
+        "rank_ci95": [
+          1.0,
+          44.0
+        ],
+        "speed_carry": 0.442
+      },
+      "58239": {
+        "ci95": [
+          -0.3378,
+          0.0105
+        ],
+        "p_bottom10": 0.045,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          39.0,
+          71.0
+        ],
+        "speed_carry": -0.1707
+      },
+      "58251": {
+        "ci95": [
+          0.1418,
+          0.6803
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.77,
+        "rank_ci95": [
+          2.0,
+          25.0
+        ],
+        "speed_carry": 0.4252
+      },
+      "58272": {
+        "ci95": [
+          -0.729,
+          -0.0916
+        ],
+        "p_bottom10": 0.6375,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          53.0,
+          79.0
+        ],
+        "speed_carry": -0.3946
+      },
+      "58274": {
+        "ci95": [
+          0.001,
+          0.3995
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0855,
+        "rank_ci95": [
+          7.0,
+          41.0
+        ],
+        "speed_carry": 0.1682
+      },
+      "58275": {
+        "ci95": [
+          -0.3335,
+          0.023
+        ],
+        "p_bottom10": 0.03,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          38.0,
+          70.0
+        ],
+        "speed_carry": -0.1511
+      },
+      "58279": {
+        "ci95": [
+          -0.0392,
+          0.3609
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.05,
+        "rank_ci95": [
+          9.0,
+          45.0
+        ],
+        "speed_carry": 0.1575
+      },
+      "58284": {
+        "ci95": [
+          -0.0957,
+          0.2659
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0085,
+        "rank_ci95": [
+          14.975,
+          52.0
+        ],
+        "speed_carry": 0.0695
+      },
+      "58308": {
+        "ci95": [
+          -0.2942,
+          0.0845
+        ],
+        "p_bottom10": 0.0105,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          31.0,
+          68.0
+        ],
+        "speed_carry": -0.1093
+      },
+      "58313": {
+        "ci95": [
+          -0.3439,
+          -0.0037
+        ],
+        "p_bottom10": 0.0385,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          41.0,
+          70.0
+        ],
+        "speed_carry": -0.1747
+      },
+      "58315": {
+        "ci95": [
+          0.1645,
+          0.5965
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.5635,
+        "rank_ci95": [
+          3.0,
+          24.0
+        ],
+        "speed_carry": 0.3412
+      },
+      "58325": {
+        "ci95": [
+          -0.1871,
+          0.2234
+        ],
+        "p_bottom10": 0.002,
+        "p_top10": 0.004,
+        "rank_ci95": [
+          17.0,
+          62.0
+        ],
+        "speed_carry": 0.0225
+      },
+      "58333": {
+        "ci95": [
+          -0.3648,
+          0.1415
+        ],
+        "p_bottom10": 0.037,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          25.0,
+          70.0
+        ],
+        "speed_carry": -0.0907
+      },
+      "58338": {
+        "ci95": [
+          -0.1459,
+          0.3084
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0655,
+        "rank_ci95": [
+          9.0,
+          61.0
+        ],
+        "speed_carry": -0.1156
+      },
+      "58341": {
+        "ci95": [
+          -0.7231,
+          -0.3602
+        ],
+        "p_bottom10": 0.985,
+        "p_top10": 0.0,
+        "rank_ci95": [
+          70.0,
+          79.0
+        ],
+        "speed_carry": -0.5485
+      },
+      "58363": {
+        "ci95": [
+          -0.0374,
+          0.4398
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.1125,
+        "rank_ci95": [
+          6.0,
+          45.0
+        ],
+        "speed_carry": 0.1833
+      },
+      "58368": {
+        "ci95": [
+          -0.8177,
+          0.117
+        ],
+        "p_bottom10": 0.607,
+        "p_top10": 0.002,
+        "rank_ci95": [
+          28.0,
+          79.0
+        ],
+        "speed_carry": -0.4105
+      },
+      "58378": {
+        "ci95": [
+          -0.0842,
+          0.4165
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.0675,
+        "rank_ci95": [
+          7.0,
+          51.0
+        ],
+        "speed_carry": 0.1183
+      },
+      "58408": {
+        "ci95": [
+          -0.7464,
+          0.4436
+        ],
+        "p_bottom10": 0.3725,
+        "p_top10": 0.047,
+        "rank_ci95": [
+          7.0,
+          79.0
+        ],
+        "speed_carry": -0.2491
+      },
+      "58413": {
+        "ci95": [
+          0.4532,
+          0.977
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.9975,
+        "rank_ci95": [
+          1.0,
+          6.0
+        ],
+        "speed_carry": 0.7201
+      },
+      "58440": {
+        "ci95": [
+          0.0269,
+          0.4032
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.1,
+        "rank_ci95": [
+          7.0,
+          38.0
+        ],
+        "speed_carry": 0.2093
+      },
+      "58447": {
+        "ci95": [
+          -0.1292,
+          0.2775
+        ],
+        "p_bottom10": 0.0,
+        "p_top10": 0.009,
+        "rank_ci95": [
+          14.0,
+          56.0
+        ],
+        "speed_carry": 0.0594
+      },
+      "59278": {
+        "ci95": [
+          -0.3305,
+          0.2141
+        ],
+        "p_bottom10": 0.0265,
+        "p_top10": 0.004,
+        "rank_ci95": [
+          18.0,
+          70.0
+        ],
+        "speed_carry": -0.0599
+      }
+    },
+    "reliability_odd_even_SB": {
+      "boot_mean": 0.657,
+      "boot_median": 0.6659,
+      "ci95": [
+        0.4886,
+        0.7759
+      ],
+      "ci95_player_bootstrap": [
+        0.639,
+        0.8678
+      ],
+      "min_routes_per_half": 5,
+      "n_boot_used": 2000,
+      "n_players": 73,
+      "note": "players are fixed and only their games are resampled, so every draw adds resampling noise to each half and the draws sit below the point estimate; the interval can fail to cover the point",
+      "odd_even_SB": 0.7796
+    },
+    "top10_by_point_estimate": {
+      "P_top10_of_each_by_point_rank": [
+        0.9975,
+        0.996,
+        0.96,
+        0.7045,
+        0.835,
+        0.8365,
+        0.77,
+        0.7115,
+        0.5635,
+        0.417
+      ],
+      "n_with_P_top10_at_least_half": 9
+    }
+  },
+  "gut_check": "left for the scout: one paragraph written after seeing the list; surprises are shown, never hidden",
+  "implementation_choices": [
+    "Universe = the 79 players of results/speed-carry.json speed_carry_metric (primary population); per-route z (speed_carry_stage2.zRoutes) reproduces each player's Stage 2 mean outcome (asserted).",
+    "Speed Carry per draw = (mean z over the routes of his resampled games) - his full-sample fitted value (fitted part held fixed). A player's games are resampled with replacement; all players share the draw index.",
+    "Game = game_id; a player's routes in one game move together. Odd/even = week parity from games.csv, as Q-E1.",
+    "Reliability = Spearman-Brown of the Pearson correlation between (odd-week mean - fit) and (even-week mean - fit) over players with >= fq.MIN_REPS_PER_HALF (5) routes in each half; 95% percentile interval from the same game-block draws. The bar (< 0.7) is applied to the point estimate.",
+    "Top 10 = the ten highest full-sample Speed Carry values (ties broken by order); P(top 10) = share of draws in which he ranks 1-10 among all players; bottom 10 likewise. 'Fewer than half' = fewer than 5 of the top 10 have P(top 10) >= 0.5.",
+    "Rank 1 = highest Speed Carry. Rank intervals are 2.5-97.5 percentiles of the draw ranks.",
+    "Branch if the gate fails: unranked ends = players whose 95% game-bootstrap interval (2.5-97.5 percentile of Speed Carry draws) excludes 0 on either side; listed alphabetically by name within each end, with no rank column and no rank interval; dropped if none.",
+    "Draft slot = players.csv draft_overall_pick (null = undrafted); class = draft_year; Combine top speed = mean over usable attempts (cbar, yd/s) and its z within position (Speed Carry's zc).",
+    "Names (display_name) are attached after the gate is fixed; the console prints no names."
+  ],
+  "label": "post-lock, exploratory",
+  "nboot": 2000,
+  "question": "Table 2, the Speed Carry leaderboard (pre-written rule, 2026-11-20; nothing tuned)",
+  "required_text": {
+    "interval_note": "Intervals cover game-to-game noise only, not model-fit error, so they are too narrow, most for extreme forties.",
+    "never_say": [
+      "effort",
+      "plays harder",
+      "underrated",
+      "sleeper",
+      "undervalued",
+      "doesn't play to his speed"
+    ],
+    "not_adjusted": "Not adjusted for draft slot, athleticism, role or targets. A low value can reflect role (decoy and quick-game routes run shorter windows), QB timing or his Combine clip, and is not a judgement of the player.",
+    "reliability_sentence": "Speed Carry sorts receivers into ends, not ranks (reliability 0.78 [0.49, 0.78])."
+  },
+  "seed": 20261118,
+  "table": {
+    "bottom": [
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 11.43,
+        "combine_top_speed_z_within_position": 1.2615,
+        "draft_slot": 32,
+        "name": "Xavier Legette",
+        "nfl_id": 57153,
+        "p_bottom10": 0.4355,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 70,
+        "rank_ci95": [
+          62.0,
+          73.0
+        ],
+        "speed_carry": -0.3273,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.4346,
+          -0.2036
+        ],
+        "vertical_routes": 321
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 10.843,
+        "combine_top_speed_z_within_position": -0.7689,
+        "draft_slot": 156,
+        "name": "Jamari Thrash",
+        "nfl_id": 57277,
+        "p_bottom10": 0.4955,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 71,
+        "rank_ci95": [
+          44.0,
+          76.0
+        ],
+        "speed_carry": -0.3397,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.5541,
+          -0.0319
+        ],
+        "vertical_routes": 98
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.9297,
+        "combine_top_speed_z_within_position": -0.4691,
+        "draft_slot": 256,
+        "name": "Grant DuBose",
+        "nfl_id": 56121,
+        "p_bottom10": 0.7045,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 72,
+        "rank_ci95": [
+          47.0,
+          76.025
+        ],
+        "speed_carry": -0.392,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.5276,
+          -0.0756
+        ],
+        "vertical_routes": 10
+      },
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 10.4356,
+        "combine_top_speed_z_within_position": 0.0097,
+        "draft_slot": 67,
+        "name": "Harold Fannin",
+        "nfl_id": 58272,
+        "p_bottom10": 0.6375,
+        "p_top10": 0.0,
+        "position": "TE",
+        "rank": 73,
+        "rank_ci95": [
+          53.0,
+          79.0
+        ],
+        "speed_carry": -0.3946,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.729,
+          -0.0916
+        ],
+        "vertical_routes": 89
+      },
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 10.3961,
+        "combine_top_speed_z_within_position": -0.1237,
+        "draft_slot": 163,
+        "name": "Mitchell Evans",
+        "nfl_id": 58368,
+        "p_bottom10": 0.607,
+        "p_top10": 0.002,
+        "position": "TE",
+        "rank": 74,
+        "rank_ci95": [
+          28.0,
+          79.0
+        ],
+        "speed_carry": -0.4105,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.8177,
+          0.117
+        ],
+        "vertical_routes": 17
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 10.9542,
+        "combine_top_speed_z_within_position": -0.3843,
+        "draft_slot": 184,
+        "name": "Malik Washington",
+        "nfl_id": 57304,
+        "p_bottom10": 0.908,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 75,
+        "rank_ci95": [
+          67.0,
+          78.0
+        ],
+        "speed_carry": -0.4619,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.6332,
+          -0.28
+        ],
+        "vertical_routes": 159
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.9153,
+        "combine_top_speed_z_within_position": -0.5187,
+        "draft_slot": 197,
+        "name": "Elijah Higgins",
+        "nfl_id": 56062,
+        "p_bottom10": 0.952,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 76,
+        "rank_ci95": [
+          68.0,
+          79.0
+        ],
+        "speed_carry": -0.5137,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.6816,
+          -0.3152
+        ],
+        "vertical_routes": 153
+      },
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 11.1031,
+        "combine_top_speed_z_within_position": 0.1309,
+        "draft_slot": 136,
+        "name": "Elic Ayomanor",
+        "nfl_id": 58341,
+        "p_bottom10": 0.985,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 77,
+        "rank_ci95": [
+          70.0,
+          79.0
+        ],
+        "speed_carry": -0.5485,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.7231,
+          -0.3602
+        ],
+        "vertical_routes": 177
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.9153,
+        "combine_top_speed_z_within_position": -0.5187,
+        "draft_slot": 55,
+        "name": "Rashee Rice",
+        "nfl_id": 55920,
+        "p_bottom10": 0.999,
+        "p_top10": 0.0,
+        "position": "WR",
+        "rank": 78,
+        "rank_ci95": [
+          72.0,
+          79.0
+        ],
+        "speed_carry": -0.59,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.7419,
+          -0.433
+        ],
+        "vertical_routes": 121
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.75,
+        "combine_top_speed_z_within_position": 1.0725,
+        "draft_slot": 93,
+        "name": "Darnell Washington",
+        "nfl_id": 55958,
+        "p_bottom10": 0.9995,
+        "p_top10": 0.0,
+        "position": "TE",
+        "rank": 79,
+        "rank_ci95": [
+          74.0,
+          79.0
+        ],
+        "speed_carry": -0.7061,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.9245,
+          -0.4764
+        ],
+        "vertical_routes": 100
+      }
+    ],
+    "kind": "ranked top and bottom 10",
+    "top": [
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 11.2756,
+        "combine_top_speed_z_within_position": 0.7276,
+        "draft_slot": 208,
+        "name": "Jimmy Horn",
+        "nfl_id": 58413,
+        "p_bottom10": 0.0,
+        "p_top10": 0.9975,
+        "position": "WR",
+        "rank": 1,
+        "rank_ci95": [
+          1.0,
+          6.0
+        ],
+        "speed_carry": 0.7201,
+        "speed_carry_ci95_game_bootstrap": [
+          0.4532,
+          0.977
+        ],
+        "vertical_routes": 36
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.6784,
+        "combine_top_speed_z_within_position": -1.338,
+        "draft_slot": 253,
+        "name": "Ronnie Bell",
+        "nfl_id": 56118,
+        "p_bottom10": 0.0,
+        "p_top10": 0.996,
+        "position": "WR",
+        "rank": 2,
+        "rank_ci95": [
+          1.0,
+          7.0
+        ],
+        "speed_carry": 0.6525,
+        "speed_carry_ci95_game_bootstrap": [
+          0.4208,
+          0.8514
+        ],
+        "vertical_routes": 73
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 11.275,
+        "combine_top_speed_z_within_position": 0.7254,
+        "draft_slot": 113,
+        "name": "Devontez Walker",
+        "nfl_id": 57234,
+        "p_bottom10": 0.0,
+        "p_top10": 0.96,
+        "position": "WR",
+        "rank": 3,
+        "rank_ci95": [
+          1.0,
+          12.0
+        ],
+        "speed_carry": 0.588,
+        "speed_carry_ci95_game_bootstrap": [
+          0.3039,
+          0.895
+        ],
+        "vertical_routes": 42
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 10.4817,
+        "combine_top_speed_z_within_position": 0.1654,
+        "draft_slot": null,
+        "name": "Dallin Holker",
+        "nfl_id": 57741,
+        "p_bottom10": 0.002,
+        "p_top10": 0.7045,
+        "position": "TE",
+        "rank": 4,
+        "rank_ci95": [
+          1.0,
+          44.0
+        ],
+        "speed_carry": 0.442,
+        "speed_carry_ci95_game_bootstrap": [
+          -0.027,
+          0.7896
+        ],
+        "vertical_routes": 17
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 10.488,
+        "combine_top_speed_z_within_position": 0.1869,
+        "draft_slot": 53,
+        "name": "Ben Sinnott",
+        "nfl_id": 57174,
+        "p_bottom10": 0.0,
+        "p_top10": 0.835,
+        "position": "TE",
+        "rank": 5,
+        "rank_ci95": [
+          3.0,
+          18.0
+        ],
+        "speed_carry": 0.4327,
+        "speed_carry_ci95_game_bootstrap": [
+          0.2186,
+          0.6251
+        ],
+        "vertical_routes": 47
+      },
+      {
+        "class": 2024,
+        "combine_top_speed_yps": 11.2913,
+        "combine_top_speed_z_within_position": 0.7819,
+        "draft_slot": 80,
+        "name": "Jermaine Burton",
+        "nfl_id": 57201,
+        "p_bottom10": 0.0,
+        "p_top10": 0.8365,
+        "position": "WR",
+        "rank": 6,
+        "rank_ci95": [
+          2.0,
+          16.0
+        ],
+        "speed_carry": 0.4259,
+        "speed_carry_ci95_game_bootstrap": [
+          0.2494,
+          0.6893
+        ],
+        "vertical_routes": 73
+      },
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 10.6265,
+        "combine_top_speed_z_within_position": 0.655,
+        "draft_slot": 46,
+        "name": "Terrance Ferguson",
+        "nfl_id": 58251,
+        "p_bottom10": 0.0,
+        "p_top10": 0.77,
+        "position": "TE",
+        "rank": 7,
+        "rank_ci95": [
+          2.0,
+          25.0
+        ],
+        "speed_carry": 0.4252,
+        "speed_carry_ci95_game_bootstrap": [
+          0.1418,
+          0.6803
+        ],
+        "vertical_routes": 72
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 11.6037,
+        "combine_top_speed_z_within_position": 1.8625,
+        "draft_slot": 125,
+        "name": "Derius Davis",
+        "nfl_id": 55990,
+        "p_bottom10": 0.0,
+        "p_top10": 0.7115,
+        "position": "WR",
+        "rank": 8,
+        "rank_ci95": [
+          2.0,
+          24.0
+        ],
+        "speed_carry": 0.4033,
+        "speed_carry_ci95_game_bootstrap": [
+          0.1583,
+          0.7253
+        ],
+        "vertical_routes": 62
+      },
+      {
+        "class": 2025,
+        "combine_top_speed_yps": 11.423,
+        "combine_top_speed_z_within_position": 1.2372,
+        "draft_slot": 110,
+        "name": "Arian Smith",
+        "nfl_id": 58315,
+        "p_bottom10": 0.0,
+        "p_top10": 0.5635,
+        "position": "WR",
+        "rank": 9,
+        "rank_ci95": [
+          3.0,
+          24.0
+        ],
+        "speed_carry": 0.3412,
+        "speed_carry_ci95_game_bootstrap": [
+          0.1645,
+          0.5965
+        ],
+        "vertical_routes": 109
+      },
+      {
+        "class": 2023,
+        "combine_top_speed_yps": 10.6872,
+        "combine_top_speed_z_within_position": -1.3077,
+        "draft_slot": 244,
+        "name": "Jalen Brooks",
+        "nfl_id": 56109,
+        "p_bottom10": 0.0,
+        "p_top10": 0.417,
+        "position": "WR",
+        "rank": 10,
+        "rank_ci95": [
+          4.0,
+          26.0
+        ],
+        "speed_carry": 0.312,
+        "speed_carry_ci95_game_bootstrap": [
+          0.1351,
+          0.5352
+        ],
+        "vertical_routes": 114
+      }
+    ]
+  }
+}

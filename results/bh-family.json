@@ -1,0 +1,129 @@
+{
+  "alongside_m12": {
+    "m": 12,
+    "tests": [
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A2"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "B"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Kick-Slide"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Get-Off"
+      },
+      {
+        "bh_adjusted_p": 0.2936,
+        "p": 0.0734,
+        "test": "C-prime"
+      },
+      {
+        "bh_adjusted_p": 0.25983,
+        "p": 0.043305,
+        "test": "VSP"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Z1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.520714,
+        "test": "R1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.537012,
+        "test": "Pull Burst"
+      },
+      {
+        "bh_adjusted_p": 0.012,
+        "p": 0.001,
+        "test": "Speed Carry #11"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.336242,
+        "test": "Speed Exchange Rate #12 (descriptive)"
+      }
+    ]
+  },
+  "note": "#11's bootstrap p is at the 2,000-draw floor (0.001); the adjusted p is reported, not required (WORKFLOW rule 6).",
+  "primary_family": {
+    "m": 11,
+    "tests": [
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "A2"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "B"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Kick-Slide"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Get-Off"
+      },
+      {
+        "bh_adjusted_p": 0.269133,
+        "p": 0.0734,
+        "test": "C-prime"
+      },
+      {
+        "bh_adjusted_p": 0.238178,
+        "p": 0.043305,
+        "test": "VSP"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 1.0,
+        "test": "Z1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.520714,
+        "test": "R1"
+      },
+      {
+        "bh_adjusted_p": 1.0,
+        "p": 0.537012,
+        "test": "Pull Burst"
+      },
+      {
+        "bh_adjusted_p": 0.011,
+        "p": 0.001,
+        "test": "Speed Carry #11"
+      }
+    ]
+  },
+  "question": "BH-adjusted p for the pre-registered family including Speed Carry"
+}

@@ -1,0 +1,70 @@
+{
+  "figure1_rep": {
+    "game_id": 2024092902,
+    "nfl_id": 57130,
+    "pattern": [
+      "on_pace",
+      "on_pace",
+      "behind"
+    ],
+    "play_id": 621,
+    "rep_key": "2024092902-621-57130",
+    "season": 2024,
+    "source": "results/writeup-numbers.json hero.pick",
+    "week": 4
+  },
+  "forty_attempts": {
+    "chosen": {
+      "attempt": 1,
+      "distance_to_mean_yps": 0.0237,
+      "event_id": 202403021008001709420229449000,
+      "index": 0,
+      "n_frames_trimmed": 49,
+      "status": "ok",
+      "top_speed_yps": 10.8253
+    },
+    "how_to_load": "fq.usableForty({nfl_id})[nfl_id][index]  (film_queue.usableForty; Combine-only; each array is the trimmed 10 Hz speed trace in yd/s, trimmed at the first frame >= viability_combine.RUN_S). The same attempt in the raw file: combine_tracking.csv rows with entity_type PLAYER, nfl_id, event_id and attempt as given, drill (after the phase-b-counts drill_merge_map) = viability_combine.FORTY, sorted by time, column s.",
+    "mean_top_speed_yps": 10.849,
+    "n_attempts_in_forty_drill": 2,
+    "n_usable": 2,
+    "tie": true,
+    "usable": [
+      {
+        "attempt": 1,
+        "event_id": 202403021008001709420229449000,
+        "index": 0,
+        "n_frames_trimmed": 49,
+        "status": "ok",
+        "top_speed_yps": 10.8253
+      },
+      {
+        "attempt": 3,
+        "event_id": 202403021008001709420973821000,
+        "index": 1,
+        "n_frames_trimmed": 50,
+        "status": "ok",
+        "top_speed_yps": 10.8727
+      }
+    ]
+  },
+  "implementation_choices": [
+    "Attempt order is film_queue.usableForty's: sorted by (event_id, attempt); index 0 is the first usable attempt. Asserted equal to usableForty's arrays.",
+    "Top speed per attempt is film_queue.attemptTop (peak of the centred 5-frame moving mean, the Combine feature's definition) on the trimmed attempt; his mean is the mean of those.",
+    "Distances are rounded to 9 decimals before comparing so equal distances (two attempts) fall to the earlier index.",
+    "Speed Carry is speed_carry_stage2.speedCarry on the primary population joined to routeOutcomes (same as results/speed-carry.json; asserted equal)."
+  ],
+  "label": "post-lock, exploratory",
+  "player": {
+    "combine_top_speed_z_within_position": -0.7481,
+    "display_name": "Rome Odunze",
+    "draft_overall_pick": 9,
+    "draft_year": 2024,
+    "nfl_id": 57130,
+    "position": "WR",
+    "speed_carry": 0.002,
+    "speed_carry_game_outcome_mean_z": -0.0398
+  },
+  "prologue_states": "It shows one real attempt; the card's pacer is built from the mean of his usable attempts (film_queue.meanGhost).",
+  "question": "the anchor: Figure 1 player and the GIF-prologue forty attempt",
+  "rule_text": "Anchor = the Figure 1 rep and player (writeup-numbers.json hero.pick: rookie WR with the most non-excused vertical reps; his GO rep with the league's most common meter pattern closest to that pattern's median peer scores; ties earliest week). Prologue attempt = his usable forty attempt whose top speed is closest to his mean top speed over usable attempts; ties (two attempts are always equally close) go to the earlier attempt. Never chosen for his outcome: the rule picks on non-excused volume and the league's most common meter pattern only."
+}

@@ -1,0 +1,872 @@
+{
+  "counts": {
+    "clean_pairs": 30,
+    "eligible_pairs": 97,
+    "median_gap_clean_pairs_ydps": 0.2003
+  },
+  "method": "Same forty, different clip: STAGE 1, picking the pair (Combine data only).\n\nRule: docs/task-history/2026-11-20-phase-e-build.md, section 'Rule for the \"same forty, different clip\" pair',\nsubsection \"Picking the pair (Combine data only)\". Implemented as written.\n\nHARD STOP: `--stage pick` reads no game-side quantity. The #11 population (79 players) comes from\nspeed_carry_stage2.population, which uses vertical-route COUNTS only for the >= 10 routes filter; no route\noutcome, game speed, player_play value beyond what that function reads, or results/speed-carry.json value\nis read, joined or stored. Everything else comes from Combine files (combine_results, combine_tracking,\nplayers.csv names and draft slot).\n\nDefinitions (where the rule leaves a detail open, the choice made here):\n- Pool: the 79-player #11 primary set (id-set hash checked against the lock file as film_meter.buildReps does),\n  restricted to players with an official forty (not null) and a feature (mean top speed over usable attempts).\n- Usable attempt: status ok or peak_at_end (viability_sg_check.fortyAttempt). Feature = mean of their tops.\n- Eligible pair: same combine_position, same draft_year, |round(forty*100) differences| <= 2.\n- Clean pair: every usable attempt of both players has status ok, and min top of the faster-clip player\n  (higher mean) > max top of the slower-clip player.\n- Gap: mean top of faster-clip player minus mean top of slower-clip player (yd/s, > 0).\n- Pick: the clean pair whose gap is closest to the median gap of clean pairs; ties go to the smaller forty gap\n  (in hundredths), then the lowest (min nfl_id, max nfl_id).\n- Chosen attempt per player: the usable attempt whose top is closest to his mean top, earlier (by clip start\n  time, then attempt, then event_id; index = position among ALL his forty attempts in that order) on ties.\n- Tracked time to 40 yd: from the run-start frame (last frame at or under START_S before the first frame at or\n  over RUN_S, as trimForty) to the first frame whose distance along x from the start frame is >= 40 yd (linear\n  interpolation between frames). A clip 'ends short' if it never reaches 40 yd.\n",
+  "next_five": [
+    {
+      "distance_to_median_gap_ydps": 0.0003,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2833,
+          10.9967
+        ],
+        "class": 2023,
+        "draft_overall_pick": 50,
+        "mean_tracked_top_speed_ydps": 11.14,
+        "name": "Jayden Reed",
+        "nfl_id": 55915,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.9967,
+          11.2833
+        ]
+      },
+      "forty_gap_hundredths": 2,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.982,
+          10.8967
+        ],
+        "class": 2023,
+        "draft_overall_pick": 195,
+        "mean_tracked_top_speed_ydps": 10.9393,
+        "name": "A.T. Perry",
+        "nfl_id": 56060,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8967,
+          10.982
+        ]
+      },
+      "top_speed_gap_ydps": 0.2007
+    },
+    {
+      "distance_to_median_gap_ydps": 0.0023,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.1853,
+          11.132
+        ],
+        "class": 2024,
+        "draft_overall_pick": 84,
+        "mean_tracked_top_speed_ydps": 11.1587,
+        "name": "Roman Wilson",
+        "nfl_id": 57205,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.132,
+          11.1853
+        ]
+      },
+      "forty_gap_hundredths": 0,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.8627,
+          11.0493
+        ],
+        "class": 2024,
+        "draft_overall_pick": 34,
+        "mean_tracked_top_speed_ydps": 10.956,
+        "name": "Ladd McConkey",
+        "nfl_id": 57155,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8627,
+          11.0493
+        ]
+      },
+      "top_speed_gap_ydps": 0.2027
+    },
+    {
+      "distance_to_median_gap_ydps": 0.0063,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.06,
+          11.026
+        ],
+        "class": 2024,
+        "draft_overall_pick": 92,
+        "mean_tracked_top_speed_ydps": 11.043,
+        "name": "Jalen McMillan",
+        "nfl_id": 57213,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.026,
+          11.06
+        ]
+      },
+      "forty_gap_hundredths": 2,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.8253,
+          10.8727
+        ],
+        "class": 2024,
+        "draft_overall_pick": 9,
+        "mean_tracked_top_speed_ydps": 10.849,
+        "name": "Rome Odunze",
+        "nfl_id": 57130,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8253,
+          10.8727
+        ]
+      },
+      "top_speed_gap_ydps": 0.194
+    },
+    {
+      "distance_to_median_gap_ydps": 0.0092,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2078,
+          11.1624
+        ],
+        "class": 2025,
+        "draft_overall_pick": 70,
+        "mean_tracked_top_speed_ydps": 11.1851,
+        "name": "Isaac TeSlaa",
+        "nfl_id": 58275,
+        "official_forty_s": 4.43,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.1624,
+          11.2078
+        ]
+      },
+      "forty_gap_hundredths": 1,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.0076,
+          10.9435
+        ],
+        "class": 2025,
+        "draft_overall_pick": 133,
+        "mean_tracked_top_speed_ydps": 10.9755,
+        "name": "Jalen Royals",
+        "nfl_id": 58338,
+        "official_forty_s": 4.42,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.9435,
+          11.0076
+        ]
+      },
+      "top_speed_gap_ydps": 0.2096
+    },
+    {
+      "distance_to_median_gap_ydps": 0.0123,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.06,
+          11.026
+        ],
+        "class": 2024,
+        "draft_overall_pick": 92,
+        "mean_tracked_top_speed_ydps": 11.043,
+        "name": "Jalen McMillan",
+        "nfl_id": 57213,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.026,
+          11.06
+        ]
+      },
+      "forty_gap_hundredths": 0,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.6873,
+          10.9733
+        ],
+        "class": 2024,
+        "draft_overall_pick": 235,
+        "mean_tracked_top_speed_ydps": 10.8303,
+        "name": "Devaughn Vele",
+        "nfl_id": 57355,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.6873,
+          10.9733
+        ]
+      },
+      "top_speed_gap_ydps": 0.2127
+    }
+  ],
+  "pick": {
+    "faster_clip": {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "attempt_top_speeds_ydps": [
+        11.06,
+        11.026
+      ],
+      "chosen_attempt": {
+        "attempt": 1,
+        "attempt_index": 0,
+        "clip_ends_short": false,
+        "event_id": "20240302100700_1709411240935_000",
+        "frames": 48,
+        "status": "ok",
+        "top_speed_ydps": 11.06,
+        "tracked_time_to_40yd_s": 4.6424
+      },
+      "class": 2024,
+      "draft_overall_pick": 92,
+      "mean_tracked_top_speed_ydps": 11.043,
+      "name": "Jalen McMillan",
+      "nfl_id": 57213,
+      "official_forty_s": 4.47,
+      "position": "WR",
+      "usable_top_range_ydps": [
+        11.026,
+        11.06
+      ]
+    },
+    "forty_gap_hundredths": 1,
+    "slower_clip": {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "attempt_top_speeds_ydps": [
+        10.812,
+        10.874
+      ],
+      "chosen_attempt": {
+        "attempt": 1,
+        "attempt_index": 0,
+        "clip_ends_short": false,
+        "event_id": "20240302100800_1709420476503_000",
+        "frames": 52,
+        "status": "ok",
+        "top_speed_ydps": 10.812,
+        "tracked_time_to_40yd_s": 5.0281
+      },
+      "class": 2024,
+      "draft_overall_pick": 156,
+      "mean_tracked_top_speed_ydps": 10.843,
+      "name": "Jamari Thrash",
+      "nfl_id": 57277,
+      "official_forty_s": 4.46,
+      "position": "WR",
+      "usable_top_range_ydps": [
+        10.812,
+        10.874
+      ]
+    },
+    "top_speed_gap_ydps": 0.2
+  },
+  "pick_sha256": "b78850c85497688ac8e9987a977f06bc58a1a69fa360c17889271cfd5725fa75",
+  "pool": {
+    "id_set_hash_checked": true,
+    "pool_n": 79,
+    "primary_n": 79
+  },
+  "pre_join_check_top10_by_raw_gap": [
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "peak_at_end",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.8069,
+          11.7556
+        ],
+        "class": 2025,
+        "draft_overall_pick": null,
+        "mean_tracked_top_speed_ydps": 11.7813,
+        "name": "Isaiah Bond",
+        "nfl_id": 59278,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.7556,
+          11.8069
+        ]
+      },
+      "forty_gap_hundredths": 1,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.1344,
+          11.1774
+        ],
+        "class": 2025,
+        "draft_overall_pick": 69,
+        "mean_tracked_top_speed_ydps": 11.1559,
+        "name": "Kyle Williams",
+        "nfl_id": 58274,
+        "official_forty_s": 4.4,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.1344,
+          11.1774
+        ]
+      },
+      "top_speed_gap_ydps": 0.6254
+    },
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "peak_at_end",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.8069,
+          11.7556
+        ],
+        "class": 2025,
+        "draft_overall_pick": null,
+        "mean_tracked_top_speed_ydps": 11.7813,
+        "name": "Isaiah Bond",
+        "nfl_id": 59278,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.7556,
+          11.8069
+        ]
+      },
+      "forty_gap_hundredths": 2,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.1977,
+          11.3346
+        ],
+        "class": 2025,
+        "draft_overall_pick": 158,
+        "mean_tracked_top_speed_ydps": 11.2661,
+        "name": "KeAndre Lambert-Smith",
+        "nfl_id": 58363,
+        "official_forty_s": 4.37,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.1977,
+          11.3346
+        ]
+      },
+      "top_speed_gap_ydps": 0.5152
+    },
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "peak_at_end",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.8069,
+          11.7556
+        ],
+        "class": 2025,
+        "draft_overall_pick": null,
+        "mean_tracked_top_speed_ydps": 11.7813,
+        "name": "Isaiah Bond",
+        "nfl_id": 59278,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.7556,
+          11.8069
+        ]
+      },
+      "forty_gap_hundredths": 0,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.317,
+          11.2284
+        ],
+        "class": 2025,
+        "draft_overall_pick": 79,
+        "mean_tracked_top_speed_ydps": 11.2727,
+        "name": "Jaylin Noel",
+        "nfl_id": 58284,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2284,
+          11.317
+        ]
+      },
+      "top_speed_gap_ydps": 0.5086
+    },
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.3325,
+          11.2188
+        ],
+        "class": 2025,
+        "draft_overall_pick": 208,
+        "mean_tracked_top_speed_ydps": 11.2756,
+        "name": "Jimmy Horn",
+        "nfl_id": 58413,
+        "official_forty_s": 4.46,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2188,
+          11.3325
+        ]
+      },
+      "forty_gap_hundredths": 1,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.8862,
+          10.7105
+        ],
+        "class": 2025,
+        "draft_overall_pick": 34,
+        "mean_tracked_top_speed_ydps": 10.7984,
+        "name": "Jayden Higgins",
+        "nfl_id": 58239,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.7105,
+          10.8862
+        ]
+      },
+      "top_speed_gap_ydps": 0.4773
+    },
+    {
+      "clean": true,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.4267,
+          11.4333
+        ],
+        "class": 2024,
+        "draft_overall_pick": 32,
+        "mean_tracked_top_speed_ydps": 11.43,
+        "name": "Xavier Legette",
+        "nfl_id": 57153,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.4267,
+          11.4333
+        ]
+      },
+      "forty_gap_hundredths": 0,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.8627,
+          11.0493
+        ],
+        "class": 2024,
+        "draft_overall_pick": 34,
+        "mean_tracked_top_speed_ydps": 10.956,
+        "name": "Ladd McConkey",
+        "nfl_id": 57155,
+        "official_forty_s": 4.39,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8627,
+          11.0493
+        ]
+      },
+      "top_speed_gap_ydps": 0.474
+    },
+    {
+      "clean": true,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2467,
+          11.336
+        ],
+        "class": 2024,
+        "draft_overall_pick": 80,
+        "mean_tracked_top_speed_ydps": 11.2913,
+        "name": "Jermaine Burton",
+        "nfl_id": 57201,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2467,
+          11.336
+        ]
+      },
+      "forty_gap_hundredths": 2,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.6873,
+          10.9733
+        ],
+        "class": 2024,
+        "draft_overall_pick": 235,
+        "mean_tracked_top_speed_ydps": 10.8303,
+        "name": "Devaughn Vele",
+        "nfl_id": 57355,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.6873,
+          10.9733
+        ]
+      },
+      "top_speed_gap_ydps": 0.461
+    },
+    {
+      "clean": true,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2467,
+          11.336
+        ],
+        "class": 2024,
+        "draft_overall_pick": 80,
+        "mean_tracked_top_speed_ydps": 11.2913,
+        "name": "Jermaine Burton",
+        "nfl_id": 57201,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2467,
+          11.336
+        ]
+      },
+      "forty_gap_hundredths": 1,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.812,
+          10.874
+        ],
+        "class": 2024,
+        "draft_overall_pick": 156,
+        "mean_tracked_top_speed_ydps": 10.843,
+        "name": "Jamari Thrash",
+        "nfl_id": 57277,
+        "official_forty_s": 4.46,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.812,
+          10.874
+        ]
+      },
+      "top_speed_gap_ydps": 0.4483
+    },
+    {
+      "clean": true,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2467,
+          11.336
+        ],
+        "class": 2024,
+        "draft_overall_pick": 80,
+        "mean_tracked_top_speed_ydps": 11.2913,
+        "name": "Jermaine Burton",
+        "nfl_id": 57201,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2467,
+          11.336
+        ]
+      },
+      "forty_gap_hundredths": 0,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.8253,
+          10.8727
+        ],
+        "class": 2024,
+        "draft_overall_pick": 9,
+        "mean_tracked_top_speed_ydps": 10.849,
+        "name": "Rome Odunze",
+        "nfl_id": 57130,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8253,
+          10.8727
+        ]
+      },
+      "top_speed_gap_ydps": 0.4423
+    },
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "peak_at_end",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.27,
+          11.3167
+        ],
+        "class": 2023,
+        "draft_overall_pick": 39,
+        "mean_tracked_top_speed_ydps": 11.2933,
+        "name": "Jonathan Mingo",
+        "nfl_id": 55904,
+        "official_forty_s": 4.46,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.27,
+          11.3167
+        ]
+      },
+      "forty_gap_hundredths": 1,
+      "slower_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          10.982,
+          10.8967
+        ],
+        "class": 2023,
+        "draft_overall_pick": 195,
+        "mean_tracked_top_speed_ydps": 10.9393,
+        "name": "A.T. Perry",
+        "nfl_id": 56060,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.8967,
+          10.982
+        ]
+      },
+      "top_speed_gap_ydps": 0.354
+    },
+    {
+      "clean": false,
+      "faster_clip": {
+        "attempt_statuses": [
+          "ok",
+          "ok"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.2467,
+          11.336
+        ],
+        "class": 2024,
+        "draft_overall_pick": 80,
+        "mean_tracked_top_speed_ydps": 11.2913,
+        "name": "Jermaine Burton",
+        "nfl_id": 57201,
+        "official_forty_s": 4.45,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          11.2467,
+          11.336
+        ]
+      },
+      "forty_gap_hundredths": 2,
+      "slower_clip": {
+        "attempt_statuses": [
+          "peak_at_end",
+          "peak_at_end"
+        ],
+        "attempt_top_speeds_ydps": [
+          11.005,
+          10.9033
+        ],
+        "class": 2024,
+        "draft_overall_pick": 184,
+        "mean_tracked_top_speed_ydps": 10.9542,
+        "name": "Malik Washington",
+        "nfl_id": 57304,
+        "official_forty_s": 4.47,
+        "position": "WR",
+        "usable_top_range_ydps": [
+          10.9033,
+          11.005
+        ]
+      },
+      "top_speed_gap_ydps": 0.3372
+    }
+  ],
+  "question": "Same forty, different clip: pair picked from Combine data only. No game value read, joined or stored.",
+  "rule": "docs/task-history/2026-11-20-phase-e-build.md, 'Picking the pair (Combine data only)'",
+  "show": {
+    "always_added": "One pair is an illustration, not evidence: picked from Combine data by a fixed rule committed before the pair was drawn.",
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 20261118,
+      "unit": "games, resampled with replacement per player; one generator, faster-clip player first",
+      "ybar_units": "z within season x position (#11 per-player outcome)"
+    },
+    "caption_flag": {
+      "caption_must_say_chosen_attempt_may_not_have_set_official_time": true,
+      "clip_ends_short": {
+        "faster_clip": false,
+        "slower_clip": false
+      },
+      "difference_s": 0.3857,
+      "threshold_s": 0.05,
+      "tracked_time_to_40yd_s": {
+        "faster_clip": 4.6424,
+        "slower_clip": 5.0281
+      }
+    },
+    "context_line": "Across all 79, the beyond-stopwatch link is r 0.32 [0.07, 0.52] (Figure 4).",
+    "difference_faster_minus_slower": {
+      "ci95_game_bootstrap": [
+        0.1146,
+        0.668
+      ],
+      "point_z": 0.4304,
+      "wording_branch": "above_0"
+    },
+    "disclosure": {
+      "leaderboard_membership": {
+        "faster_clip": {
+          "in_leaderboard_ends": "neither",
+          "name": "Jalen McMillan",
+          "rank": null
+        },
+        "slower_clip": {
+          "in_leaderboard_ends": "bottom",
+          "name": "Jamari Thrash",
+          "rank": 71
+        }
+      },
+      "note": "Both players' game outcomes already fed results/leaderboard.json before the pick; the rule was fixed before the pick."
+    },
+    "game_data_joined_for": [
+      57213,
+      57277
+    ],
+    "players": {
+      "faster_clip": {
+        "draft_overall_pick": 92,
+        "games": 17,
+        "matches_speed_carry_json": true,
+        "name": "Jalen McMillan",
+        "nfl_id": 57213,
+        "vertical_peak_outcome_ybar_z": 0.0462,
+        "vertical_routes": 147,
+        "ybar_ci95_game_bootstrap": [
+          -0.0715,
+          0.1612
+        ]
+      },
+      "slower_clip": {
+        "draft_overall_pick": 156,
+        "games": 18,
+        "matches_speed_carry_json": true,
+        "name": "Jamari Thrash",
+        "nfl_id": 57277,
+        "vertical_peak_outcome_ybar_z": -0.3842,
+        "vertical_routes": 98,
+        "ybar_ci95_game_bootstrap": [
+          -0.5922,
+          -0.0978
+        ]
+      }
+    },
+    "sentence": "Same stopwatch, different clip: Jalen McMillan ran 4.47 and Jamari Thrash 4.46, but Jalen McMillan averaged 0.20 yd/s higher top speed across his forty attempts, and on Sunday he reached higher peak speeds on vertical routes, on average.",
+    "wording_branch_rule": "above_0 if lower > 0; same_direction_spans_0 if point > 0 and lower <= 0; else other_direction"
+  },
+  "stage": "pick_and_show"
+}

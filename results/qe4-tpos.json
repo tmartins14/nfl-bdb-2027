@@ -1,0 +1,18 @@
+{
+  "label": "post-lock, exploratory",
+  "method": "T_pos per position: median time to 95% of peak over all attempts of that position, plus the reaction allowance.",
+  "n_players": 79,
+  "question": "Q-E4 T_pos (Combine-only, written before any game join)",
+  "thresholds": {
+    "TE": {
+      "T_pos_s": 3.6,
+      "median_time_to_95_s": 3.3000000000000003,
+      "n_attempts": 42
+    },
+    "WR": {
+      "T_pos_s": 3.6500000000000004,
+      "median_time_to_95_s": 3.3500000000000005,
+      "n_attempts": 116
+    }
+  }
+}
