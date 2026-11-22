@@ -1,6 +1,6 @@
 ---
 title: Round 2.4 — Figure 1: the forty race, then each player's sample go route
-status: done
+status: in-progress
 started: 2026-11-22
 completed: 2026-11-22
 repo: nfl-bdb-2027
@@ -58,6 +58,14 @@ Agreed in chat and recorded here before any pick script ran.
   - `notebooks/hero_routes.py` (`peakDots`) → `results/hero-routes.json`. The route picks and curves are kept but marked not used.
   - `notebooks/fig_race_routes.py` → `results/figures/f1_race_routes.gif` (700 × 800, 38 frames, 14.9 s). Figure 1's old `f6_same_forty` output is unchanged.
 - **Writeup:** the Figure 1 caption adds the dots. 1,975 words, still 8 of 9.
+
+### 2026-11-22 — Tyler: not the dots; a typical route each, side by side
+**Typical-route rule** (approved by Tyler on 2026-11-22, written before it ran). It replaces the longest-catch rule.
+1. **Reps:** the player's GO routes in the Speed Carry outcome set (the #11 vertical reps). Each is not nullified, the ball came out at or after his own top-speed time (his mean Combine forty reaching top speed, + 0.3 s, as in `anchor_v2.runwayS`), and tracking runs through arrival. Caught or not does not matter.
+2. **Pick:** the rep whose peak speed (`vmax_route`) is closest to the player's own median vertical peak (all his verticals in the set). Ties go to the earliest game_id, then play_id.
+3. **Same rule for both players.**
+4. **Fallback:** if a player has no qualifying rep, drop the throw-timing condition.
+5. **Display:** the tracked path, then speed by yards run against the average WR go route. Beat 2 replaces the peak dots.
 
 ## Outcome
 
