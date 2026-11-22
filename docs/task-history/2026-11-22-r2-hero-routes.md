@@ -67,6 +67,11 @@ Agreed in chat and recorded here before any pick script ran.
 4. **Fallback:** if a player has no qualifying rep, drop the throw-timing condition.
 5. **Display:** the tracked path, then speed by yards run against the average WR go route. Beat 2 replaces the peak dots.
 
+### 2026-11-22 — Amendment (Tyler, written before the re-run)
+- **Why:** under the rule above, only 3 of Thrash's 52 go routes qualified. His pick peaked at 6.6 yd/s against a median of 7.4, while McMillan's sat at his median of 7.9. That overstated the gap: 1.3 yd/s shown, against a mean gap of about 0.45.
+- **Change:** step 1 now takes all his vertical routes (GO, POST, CORNER, WHEEL), not only GO. Everything else is unchanged: ball out at or after his top-speed time, tracking through arrival, peak nearest his median, the same ties and fallback, and the same rule for both players.
+- **Display:** the route type is labelled. The comparison line is the average WR route of the same type.
+
 ## Outcome
 
 **Done.** The route rule committed at `bb4364c` ran, but its picks are not shown. The single-route view was dropped for the reasons above.
