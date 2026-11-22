@@ -82,6 +82,25 @@ Agreed in chat and recorded here before any script ran.
   - `mcmillan-pick.json` keeps the generated caption clause.
   - The "film-meter.json" source line still shows in small print.
 
+### 2026-11-22 — Tyler: drop the pairs figure; Figure 5 becomes a forty vs clip scatter (design written before it ran)
+- **Question:** at a given official forty, how much does tracked Combine top speed differ? This is the premise of the title, shown with Combine data only. No Sunday value is read or drawn, so no pick rule is needed.
+- **Pool:** Figure 1's pool (`same_forty_pair.buildPool`), meaning the 79 players with an official forty and a usable clip.
+- **Display:**
+  - x = official forty, y = mean tracked top speed over usable attempts.
+  - WR filled, TE open, as in Figure 3. One within-position fitted line each.
+  - McMillan and Thrash are ringed and named (Figure 1).
+- **Numbers (descriptive):**
+  - per position, the correlation between forty and top speed, and the residual SD from the line;
+  - over the 97 same-forty pairs, the median and the largest top-speed gap in yd/s.
+- **The pairs test stays in `technical.md` §10b** and in `results/same-forty-pairs.json`. Its figure leaves the writeup, and the main text no longer cites the 62 of 97.
+
+### 2026-11-22 — Forty vs clip built (`notebooks/forty_vs_clip.py` → `results/forty-vs-clip.json`; `fig_forty_vs_clip.py` → `f5_forty_vs_clip.png`)
+- The forty explains most of top speed: r −0.83 (WR, 58), −0.88 (TE, 21). Residual SD 0.16 yd/s (WR), 0.15 (TE).
+- Same-forty pairs: 97, median gap 0.15 yd/s, max 0.63.
+- The 4.39 column alone runs from about 10.95 to 11.78 yd/s; Isaiah Bond is the top dot (Tyler asked who is farthest right in Figure 3: Bond, +2.5 SD).
+- Writeup: Figure 5 swapped, caption says Combine data only and ties the leftover to Figure 4's 0.32. 1,956 words, still 8 of 9.
+- Tests: `tests/test_forty_vs_clip.py`.
+
 ## Where to look for more
 
 - `results/same-forty-pair.json`, `results/speed-carry.json`

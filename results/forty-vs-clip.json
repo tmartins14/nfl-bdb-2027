@@ -1,0 +1,668 @@
+{
+  "by_position": {
+    "TE": {
+      "intercept_ydps": 23.8585,
+      "n": 21,
+      "r": -0.8766,
+      "residual_sd_ydps": 0.1461,
+      "slope_ydps_per_s": -2.8545
+    },
+    "WR": {
+      "intercept_ydps": 23.6287,
+      "n": 58,
+      "r": -0.8328,
+      "residual_sd_ydps": 0.1615,
+      "slope_ydps_per_s": -2.8143
+    }
+  },
+  "label": "post-lock, descriptive; Combine data only",
+  "marked_pair": {
+    "faster_clip": 57213,
+    "slower_clip": 57277
+  },
+  "players": [
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.1439,
+      "name": "Jordan Addison",
+      "nfl_id": 55887,
+      "official_forty_s": 4.49,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.2083,
+      "name": "Michael Mayer",
+      "nfl_id": 55900,
+      "official_forty_s": 4.7,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.2933,
+      "name": "Jonathan Mingo",
+      "nfl_id": 55904,
+      "official_forty_s": 4.46,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.14,
+      "name": "Jayden Reed",
+      "nfl_id": 55915,
+      "official_forty_s": 4.45,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.9153,
+      "name": "Rashee Rice",
+      "nfl_id": 55920,
+      "official_forty_s": 4.51,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.5817,
+      "name": "Jalin Hyatt",
+      "nfl_id": 55938,
+      "official_forty_s": 4.4,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.8173,
+      "name": "Cedric Tillman",
+      "nfl_id": 55939,
+      "official_forty_s": 4.54,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.4097,
+      "name": "Tucker Kraft",
+      "nfl_id": 55943,
+      "official_forty_s": 4.69,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.75,
+      "name": "Darnell Washington",
+      "nfl_id": 55958,
+      "official_forty_s": 4.64,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.7327,
+      "name": "Michael Wilson",
+      "nfl_id": 55959,
+      "official_forty_s": 4.58,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.445,
+      "name": "Tre Tucker",
+      "nfl_id": 55965,
+      "official_forty_s": 4.4,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.6037,
+      "name": "Derius Davis",
+      "nfl_id": 55990,
+      "official_forty_s": 4.36,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.325,
+      "name": "Josh Whyle",
+      "nfl_id": 56012,
+      "official_forty_s": 4.69,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.1996,
+      "name": "Will Mallory",
+      "nfl_id": 56027,
+      "official_forty_s": 4.54,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.039,
+      "name": "Payne Durham",
+      "nfl_id": 56036,
+      "official_forty_s": 4.87,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 9.929,
+      "name": "Davis Allen",
+      "nfl_id": 56040,
+      "official_forty_s": 4.84,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.0972,
+      "name": "Kayshon Boutte",
+      "nfl_id": 56052,
+      "official_forty_s": 4.5,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.4577,
+      "name": "Trey Palmer",
+      "nfl_id": 56056,
+      "official_forty_s": 4.33,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.9393,
+      "name": "A.T. Perry",
+      "nfl_id": 56060,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.9153,
+      "name": "Elijah Higgins",
+      "nfl_id": 56062,
+      "official_forty_s": 4.54,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.8662,
+      "name": "Xavier Hutchinson",
+      "nfl_id": 56070,
+      "official_forty_s": 4.53,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.265,
+      "name": "Andrei Iosivas",
+      "nfl_id": 56071,
+      "official_forty_s": 4.43,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.294,
+      "name": "Demario Douglas",
+      "nfl_id": 56075,
+      "official_forty_s": 4.44,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.038,
+      "name": "Antoine Green",
+      "nfl_id": 56084,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.6872,
+      "name": "Jalen Brooks",
+      "nfl_id": 56109,
+      "official_forty_s": 4.69,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.6784,
+      "name": "Ronnie Bell",
+      "nfl_id": 56118,
+      "official_forty_s": 4.54,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.9297,
+      "name": "Grant DuBose",
+      "nfl_id": 56121,
+      "official_forty_s": 4.57,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.5843,
+      "name": "Malik Heath",
+      "nfl_id": 56220,
+      "official_forty_s": 4.64,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.7937,
+      "name": "Jason Brownlee",
+      "nfl_id": 56248,
+      "official_forty_s": 4.59,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.5037,
+      "name": "Blake Whiteheart",
+      "nfl_id": 56400,
+      "official_forty_s": 4.7,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 11.2503,
+      "name": "Rakim Jarrett",
+      "nfl_id": 56541,
+      "official_forty_s": 4.44,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2023,
+      "mean_tracked_top_ydps": 10.7021,
+      "name": "Mitch Tinsley",
+      "nfl_id": 56559,
+      "official_forty_s": 4.6,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.849,
+      "name": "Rome Odunze",
+      "nfl_id": 57130,
+      "official_forty_s": 4.45,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.114,
+      "name": "Ricky Pearsall",
+      "nfl_id": 57152,
+      "official_forty_s": 4.41,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.43,
+      "name": "Xavier Legette",
+      "nfl_id": 57153,
+      "official_forty_s": 4.39,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.956,
+      "name": "Ladd McConkey",
+      "nfl_id": 57155,
+      "official_forty_s": 4.39,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.488,
+      "name": "Ben Sinnott",
+      "nfl_id": 57174,
+      "official_forty_s": 4.68,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.2913,
+      "name": "Jermaine Burton",
+      "nfl_id": 57201,
+      "official_forty_s": 4.45,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.5527,
+      "name": "Tip Reiman",
+      "nfl_id": 57203,
+      "official_forty_s": 4.64,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.1587,
+      "name": "Roman Wilson",
+      "nfl_id": 57205,
+      "official_forty_s": 4.39,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.043,
+      "name": "Jalen McMillan",
+      "nfl_id": 57213,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.0167,
+      "name": "Luke McCaffrey",
+      "nfl_id": 57221,
+      "official_forty_s": 4.46,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.4503,
+      "name": "Ja'Tavion Sanders",
+      "nfl_id": 57222,
+      "official_forty_s": 4.69,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.863,
+      "name": "Theo Johnson",
+      "nfl_id": 57228,
+      "official_forty_s": 4.57,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.935,
+      "name": "Javon Baker",
+      "nfl_id": 57231,
+      "official_forty_s": 4.54,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.275,
+      "name": "Devontez Walker",
+      "nfl_id": 57234,
+      "official_forty_s": 4.36,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.3723,
+      "name": "Jared Wiley",
+      "nfl_id": 57252,
+      "official_forty_s": 4.62,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.1374,
+      "name": "Jacob Cowing",
+      "nfl_id": 57256,
+      "official_forty_s": 4.38,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.843,
+      "name": "Jamari Thrash",
+      "nfl_id": 57277,
+      "official_forty_s": 4.46,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 11.062,
+      "name": "Bub Means",
+      "nfl_id": 57291,
+      "official_forty_s": 4.43,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.9542,
+      "name": "Malik Washington",
+      "nfl_id": 57304,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.8377,
+      "name": "Johnny Wilson",
+      "nfl_id": 57305,
+      "official_forty_s": 4.52,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.631,
+      "name": "Jaheim Bell",
+      "nfl_id": 57351,
+      "official_forty_s": 4.61,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.8303,
+      "name": "Devaughn Vele",
+      "nfl_id": 57355,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.4517,
+      "name": "Isaiah Williams",
+      "nfl_id": 57565,
+      "official_forty_s": 4.63,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.3049,
+      "name": "Brevyn Spann-Ford",
+      "nfl_id": 57649,
+      "official_forty_s": 4.77,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2024,
+      "mean_tracked_top_ydps": 10.4817,
+      "name": "Dallin Holker",
+      "nfl_id": 57741,
+      "official_forty_s": 4.78,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.7984,
+      "name": "Jayden Higgins",
+      "nfl_id": 58239,
+      "official_forty_s": 4.47,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.6265,
+      "name": "Terrance Ferguson",
+      "nfl_id": 58251,
+      "official_forty_s": 4.63,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.4356,
+      "name": "Harold Fannin",
+      "nfl_id": 58272,
+      "official_forty_s": 4.71,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.1559,
+      "name": "Kyle Williams",
+      "nfl_id": 58274,
+      "official_forty_s": 4.4,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.1851,
+      "name": "Isaac TeSlaa",
+      "nfl_id": 58275,
+      "official_forty_s": 4.43,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.6371,
+      "name": "Pat Bryant",
+      "nfl_id": 58279,
+      "official_forty_s": 4.61,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.2727,
+      "name": "Jaylin Noel",
+      "nfl_id": 58284,
+      "official_forty_s": 4.39,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.3515,
+      "name": "Chimere Dike",
+      "nfl_id": 58308,
+      "official_forty_s": 4.34,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.5246,
+      "name": "Dont'e Thornton",
+      "nfl_id": 58313,
+      "official_forty_s": 4.3,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.423,
+      "name": "Arian Smith",
+      "nfl_id": 58315,
+      "official_forty_s": 4.36,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.1083,
+      "name": "Gunnar Helm",
+      "nfl_id": 58325,
+      "official_forty_s": 4.84,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.3092,
+      "name": "Jaylin Lane",
+      "nfl_id": 58333,
+      "official_forty_s": 4.34,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.9755,
+      "name": "Jalen Royals",
+      "nfl_id": 58338,
+      "official_forty_s": 4.42,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.1031,
+      "name": "Elic Ayomanor",
+      "nfl_id": 58341,
+      "official_forty_s": 4.44,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.2661,
+      "name": "KeAndre Lambert-Smith",
+      "nfl_id": 58363,
+      "official_forty_s": 4.37,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.3961,
+      "name": "Mitchell Evans",
+      "nfl_id": 58368,
+      "official_forty_s": 4.74,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.0125,
+      "name": "Jackson Hawes",
+      "nfl_id": 58378,
+      "official_forty_s": 4.82,
+      "position": "TE"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.0239,
+      "name": "LaJohntay Wester",
+      "nfl_id": 58408,
+      "official_forty_s": 4.46,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.2756,
+      "name": "Jimmy Horn",
+      "nfl_id": 58413,
+      "official_forty_s": 4.46,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.9109,
+      "name": "Tez Johnson",
+      "nfl_id": 58440,
+      "official_forty_s": 4.51,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 10.436,
+      "name": "Konata Mumpfield",
+      "nfl_id": 58447,
+      "official_forty_s": 4.59,
+      "position": "WR"
+    },
+    {
+      "draft_year": 2025,
+      "mean_tracked_top_ydps": 11.7813,
+      "name": "Isaiah Bond",
+      "nfl_id": 59278,
+      "official_forty_s": 4.39,
+      "position": "WR"
+    }
+  ],
+  "pool": {
+    "id_set_hash_checked": true,
+    "pool_n": 79,
+    "primary_n": 79
+  },
+  "same_forty_pairs": {
+    "max_gap_ydps": 0.6254,
+    "median_gap_ydps": 0.1533,
+    "n": 97,
+    "n_gap_at_least_0p3": 11
+  }
+}

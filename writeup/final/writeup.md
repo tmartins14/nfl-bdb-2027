@@ -32,9 +32,9 @@ Before joining any Combine number to a game number, I wrote down the test and si
 
 **Figure 4.** Tracked top speed carries; the stopwatch time's estimate is lower (the gap isn't settled), and draft slot and NGS show no detectable link. Hollow marks were added after the lock.
 
-![Every same-forty pair: in 62 of 97 the faster clip peaked higher on Sunday](../../results/figures/f5_same_forty_pairs.png)
+![Official forty against tracked Combine top speed for 79 receivers, with McMillan and Thrash ringed](../../results/figures/f5_forty_vs_clip.png)
 
-**Figure 5.** Every same-forty pair (same position and class, official forties within 0.02 s): in 62 of 97 the faster clip peaked higher on Sunday (64%, range 47% to 80%). It points the same way, but the range includes 50% and the pairs reuse the same players, so it isn't separate evidence; Figure 4's 0.32 beyond the stopwatch is the test.
+**Figure 5.** The stopwatch gets most of top speed, not all: a typical receiver sits 0.16 yd/s off his position's line, and same-forty pairs differ by up to 0.63 yd/s. That leftover is what Figure 4's 0.32 credits. Combine data only.
 
 ## 3. Does the speed win anything?
 
