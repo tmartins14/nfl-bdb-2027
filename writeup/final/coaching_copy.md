@@ -26,9 +26,9 @@ Read it in ten seconds, top to bottom.
 - **On pace (light grey, ●).** Inside the band. He ran that part the way receivers usually run it relative to their forty.
 - **Behind pace (orange, ▼).** Under the band. Slower there than receivers usually run that part, given his forty.
 - **Ahead of pace (navy, ▲).** Over the band. Faster there than receivers usually run it, given his forty. Worth showing the room.
-- **Not scored (hatched, –).** We don't score that part on this route. On posts and corners the break falls in the stem, so we leave it out: the speed line can't tell a slow stem from setting up the break. Wheels aren't scored.
+- **Not scored (hatched, –).** I don't score that part on this route. On posts and corners the break falls in the stem, so I leave it out: the speed line can't tell a slow stem from setting up the break. Wheels aren't scored.
 
-**What "pace" means.** No receiver runs a route at Combine speed. Pace is his forty, slowed by what receivers at his position typically give up in that part of a route. So each call compares him with how receivers usually run that part, starting from his own forty. Nine times in ten, the colour would be the same if we compared him only with other receivers. His forty mostly sets where his line sits on the chart.
+**What "pace" means.** No receiver runs a route at Combine speed. Pace is his forty, slowed by what receivers at his position typically give up in that part of a route. So each call compares him with how receivers usually run that part, starting from his own forty. Nine times in ten, the colour would be the same if I compared him only with other receivers. His forty mostly sets where his line sits on the chart.
 
 ## Page 4 — Why most verticals are skipped
 A rep is skipped before you see it when speed wasn't the point:
@@ -49,7 +49,7 @@ One rookie's week: every scored rep as a clip, plus the skipped reps by reason. 
 
 ## Page 6 — Review log
 His vertical reps week by week. Each column is one week's scored reps. The hatched ticks under the line are reps that were skipped.
-Use it to find tape, not to label the player. A run of orange means "go look at these weeks together". It doesn't mean "this is who he is". We checked whether the colours hold steady from week to week for the same player, and the answer isn't settled yet.
+Use it to find tape, not to label the player. A run of orange means "go look at these weeks together". It doesn't mean "this is who he is". I checked whether the colours hold steady from week to week for the same player, and the answer isn't settled yet.
 
 [FIG: F7 review log]
 
@@ -75,5 +75,5 @@ Only after the tape confirms it, and never off one clip. These are starting poin
 - **Most defenders aren't tracked.** Coverage comes from the play label, not from where the defender was.
 - **The throw.** A behind finish is often the ball, not the receiver: coming back for an underthrow looks orange. Check the ball first.
 - **Why he slowed.** The pacer shows where he slowed, never why. The assignment, the call and the technique are for the tape and the room.
-- **Tight ends.** The clips work for TEs, but we have fewer of them, so read theirs with extra care.
+- **Tight ends.** The clips work for TEs, but I have fewer of them, so read theirs with extra care.
 - **What it's worth.** It's a prototype. Whether it saves time in a real building hasn't been measured.

@@ -54,7 +54,7 @@ print("n =", p["n"], p["by_position"])
   3. A shuffled-outcome dry run.
   4. A lock file (`docs/prereg/speed-carry.lock`) pinning code commit `8ebddd1` and the hash of the player-id set.
 - **The lock.** The Stage 2 scripts refuse to run unless `notebooks/` and `src/` match the locked commit byte for byte. Stage 2 ran at `1b9e0a7`, whose code is identical to `8ebddd1`.
-- **What the simulations told us before the data.**
+- **What the simulations told me before the data.**
   - At n = 79, the 95% interval is about ±0.21.
   - "Carries weakly" (detectable and bounded below 0.3) was unreachable, so it was never a possible claim.
 - **The six verdicts, in plain words.**
