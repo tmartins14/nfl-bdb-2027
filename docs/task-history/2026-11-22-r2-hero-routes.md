@@ -72,6 +72,11 @@ Agreed in chat and recorded here before any pick script ran.
 - **Change:** step 1 now takes all his vertical routes (GO, POST, CORNER, WHEEL), not only GO. Everything else is unchanged: ball out at or after his top-speed time, tracking through arrival, peak nearest his median, the same ties and fallback, and the same rule for both players.
 - **Display:** the route type is labelled. The comparison line is the average WR route of the same type.
 
+### 2026-11-22 — Second amendment (Tyler, written before the re-run)
+- **Why:** under the all-vertical rule, only 6 of Thrash's 98 verticals qualified. His pick was a post peaking at 8.14 yd/s, 0.73 above his median and above McMillan's 7.88. No rep under the late-throw filter sits near his median.
+- **Change:** drop the late-throw condition for both players. The rule is now: all his verticals in the set with tracking through arrival, peak nearest his median, ties to the earliest game then play. No fallback is needed.
+- **Display:** a route that ends early because the ball came out before he could reach top speed is labelled as such.
+
 ## Outcome
 
 **Done.** The route rule committed at `bb4364c` ran, but its picks are not shown. The single-route view was dropped for the reasons above.
