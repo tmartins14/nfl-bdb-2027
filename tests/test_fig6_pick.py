@@ -28,3 +28,10 @@ def testChooseFiltersTargetAndArrival() -> None:
     noArrival = rep({"finish": "behind"}, {"finish": -2.0}, arrived=False)
     assert fp.choose([noTarget, noArrival], "finish", needTarget=True) == []
     assert fp.choose([noTarget, noArrival], "finish", needTarget=False) == [noTarget]
+
+
+def testRuleTextAndCaptionFollowPlayerAndSeason() -> None:
+    assert fp.captionClause("Xavier Legette") == "Legette and this rep were chosen after his results were seen."
+    assert fp.captionClause("Jalen McMillan").startswith("McMillan and this rep")
+    t = fp.ruleText("Jalen McMillan", 2024)
+    assert "Jalen McMillan's 2024 scored vertical reps" in t and "scored 2024 parts" in t

@@ -1,0 +1,58 @@
+{
+  "caption_clause": "McMillan and this rep were chosen after his results were seen.",
+  "display_name": "Jalen McMillan",
+  "fallback_triggered": true,
+  "label": "post-lock, exploratory; outcome-based pick made after results were seen",
+  "n_qualifying": 5,
+  "n_scored_reps_2024": 19,
+  "nfl_id": 57213,
+  "pick": {
+    "arrived": true,
+    "bins": {
+      "finish": "behind",
+      "release": "on_pace",
+      "stem": "behind"
+    },
+    "game_id": 2024102706,
+    "gap": {
+      "finish": -5.6864,
+      "release": -1.4893,
+      "stem": -3.8977
+    },
+    "pass_result": "C",
+    "peer": {
+      "finish": -1.2917,
+      "release": -0.6593,
+      "stem": -1.5993
+    },
+    "play_id": 3539,
+    "route": "GO",
+    "target": false,
+    "week": 8
+  },
+  "rule_commit": "ca89b7b",
+  "rule_text": "Reps: Jalen McMillan's 2024 scored vertical reps (non-excused, of the 1,349) with target = 1 and tracking through arrival. Phase: the part of the route with the highest share of his scored 2024 parts binned behind (peer-relative bins, as film-meter.json and figF7); phase ties go to release, stem, finish. Keep reps behind in that phase. Pick: most parts behind; then the more negative peer score in that phase; then earliest game_id, then play_id. Fallback: if none qualify, drop target = 1 and re-apply.",
+  "runner_up": {
+    "arrived": true,
+    "bins": {
+      "finish": "behind",
+      "release": "on_pace"
+    },
+    "game_id": 2024120805,
+    "gap": {
+      "finish": -7.8923,
+      "release": -0.9853
+    },
+    "pass_result": "I",
+    "peer": {
+      "finish": -3.4976,
+      "release": -0.1553
+    },
+    "play_id": 1524,
+    "route": "CORNER",
+    "target": false,
+    "week": 14
+  },
+  "season": 2024,
+  "worst_phase": "finish"
+}
