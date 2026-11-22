@@ -22,14 +22,14 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 
 | Writeup figure | What it shows | Produced by | Status |
 |---|---|---|---|
-| F1 hero GIF | Terrance Ferguson's 32-yard go catch beside the pacer (`results/anchor-v2.json`) | `notebooks/film_card.py f1 --anchor v2` | Post-lock, exploratory; outcome-based pick made after results were seen |
-| Notebook and coaching PDF only: Monday page, Odunze hero (`f5_monday_page.png`, `f1_hero_odunze.gif`) | Film clips on real reps | `notebooks/film_card.py f5`, `f1 --anchor v1` | Post-lock, exploratory |
+| F1 hero GIF: same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
+| Notebook and coaching PDF only: Monday page, Odunze hero and review log (`f5_monday_page.png`, `f1_hero_odunze.gif`) | Film clips on real reps | `notebooks/film_card.py f5`, `f1 --anchor v1` | Post-lock, exploratory |
 | F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
 | F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
 | F4 comparison | Tracked top speed vs stopwatch, ten split, pick, NGS | `writeup_figures.py f4` | Mixed (marked on the figure) |
-| F5 same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
+| Notebook and coaching PDF only: Ferguson pacer clip (`f1_hero.gif`, `results/anchor-v2.json`) | Terrance Ferguson's 32-yard go catch beside the pacer | `notebooks/film_card.py f1 --anchor v2` | Post-lock, exploratory; outcome-based pick made after results were seen |
 | Notebook only: meter stability (`f6_stability.png`) | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
-| F6 review log | One rookie's calls by week (Odunze) | `writeup_figures.py f7 --player 57130` | Post-lock, exploratory |
+| F5 review log GIF | Xavier Legette's 2024 review log, one rep highlighted, then that rep with the pacer (`results/fig6-pick.json`) | `notebooks/fig7_legette_gif.py`, rep from `notebooks/fig6_pick.py` | Post-lock, exploratory; outcome-based pick made after results were seen |
 | T1 Speed as he's used | Top and bottom 5 by Speed Carry | `notebooks/leaderboard.py` | Post-lock, exploratory |
 | T2 Wednesday | Call pattern → film question → drill → lever | Football reasoning, no numbers | — |
 
@@ -286,9 +286,11 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
 
 ## 10b. The anchor and the leaderboard (post-lock; rules written and approved first)
 
-**The new anchor** (`results/anchor-v2.json`, revision F) is Terrance Ferguson's 32-yard go catch, the Figure 1 rep. The rule (his longest completed vertical thrown after he could reach top speed, from the Speed Carry top end with an interval excluding 0) was written after every result had been seen, so the pick illustrates and is not evidence. Its top-5 pool had no qualifying rep, so the fallback extended it to the top 10, which gave two reps, both Ferguson's.
+**The new anchor** (`results/anchor-v2.json`, revision F) is Terrance Ferguson's 32-yard go catch. It was the Figure 1 rep until round 2, when the same-forty race became the hero; the clip now lives here and in the coaching packet. The rule (his longest completed vertical thrown after he could reach top speed, from the Speed Carry top end with an interval excluding 0) was written after every result had been seen, so the pick illustrates and is not evidence. Its top-5 pool had no qualifying rep, so the fallback extended it to the top 10, which gave two reps, both Ferguson's.
 
-**The earlier anchor** (`results/anchor.json`) is Rome Odunze, now kept for the review log and the coaching packet.
+**The Figure 5 rep** (`results/fig6-pick.json`, round 2) comes from Xavier Legette's 2024 review log. Tyler chose Legette (a first-round pick with a fast Combine top speed and a Speed Carry of −0.33) after his results were seen. The rep rule was written and committed (`1a75496`) before `notebooks/fig6_pick.py` ran: in his worst part of the route (the finish), the rep behind in the most parts. None of his 16 scored 2024 reps was thrown to him, so the fallback dropped that condition. The pick is his week-14 go route: on pace off the line, behind in the stem and at the finish, with the pass going elsewhere.
+
+**The earlier anchor** (`results/anchor.json`) is Rome Odunze, now kept for the coaching packet.
 - His Speed Carry is +0.002.
 - The prologue shows his first usable forty attempt. Both attempts are equally close to his mean, so the earlier one is shown. The card's pacer is built from the mean of his attempts.
 
@@ -332,7 +334,7 @@ for end in ("top", "bottom"):
   3. `notebooks/queue_validity.py`
   4. `notebooks/writeup_numbers.py`
   5. `notebooks/bh_family.py`
-  6. `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
+  6. `notebooks/fig6_pick.py`, `notebooks/fig7_legette_gif.py`, `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
   7. `notebooks/coaching_packet.py`
   8. Gate-only checks: `notebooks/qe2_gates.py`, `notebooks/qe4_late_throw.py --stage tpos` then `--stage gates`
 - **Hashes:** the lock file pins the player-id set (`carry_idset_sha256`), and every post-lock script re-checks it before reading reps.

@@ -58,12 +58,12 @@ def figF3() -> list[Path]:
         m = g == pos
         ax.scatter(x[m], y[m], marker=mk, s=46, fc=S.GAME if filled else S.PAPER, ec=S.GAME,
                    lw=1.5, alpha=0.9, zorder=3)
-    anchor = loadJson("anchor.json")["player"]  # the Figure 1 player: ring and name, no new numbers
+    anchor = loadJson("fig6-pick.json")  # the Figure 5 player (review log): ring and name, no new numbers
     ai = [i for i, p in enumerate(pl) if p["nfl_id"] == anchor["nfl_id"]]
     if ai:
         i = ai[0]
         ax.scatter([x[i]], [y[i]], s=210, fc="none", ec=S.INK, lw=1.8, zorder=5)
-        ax.annotate(f"{anchor['display_name']} (Figure 6)", (x[i], y[i]), xytext=(-34, -78), textcoords="offset points",
+        ax.annotate(f"{anchor['display_name']} (Figure 5)", (x[i], y[i]), xytext=(-34, -78), textcoords="offset points",
                     fontsize=9.5, fontweight="bold", color=S.INK, ha="right", va="top",
                     arrowprops=dict(arrowstyle="-", color=S.INK, lw=1), zorder=7)
     xd, yd = x.copy(), y.copy()  # within-position fit, same centring as the model
@@ -153,6 +153,20 @@ def defaultPlayer(strip: dict[str, Any]) -> str:
     return best
 
 
+def drawWeekBlocks(ax: plt.Axes, w: dict[str, Any], x0: float, maxExc: int, colW: float = 1.0 / 3, gap: float = 0.06) -> None:
+    """One week's column of the review log: a block per scored rep per phase (behind on the baseline), hatched skipped reps below."""
+    for i, ph in enumerate(S.PHASES):
+        c = w["cells"][ph]; yb = 0
+        for st in ("behind", "on_pace", "ahead"):  # behind sits on the baseline
+            for _ in range(c[st]):
+                ax.add_patch(Rectangle((x0 + i * colW + gap / 2, yb + 0.04), colW - gap, 0.92,
+                                       fc=S.STATES[st][0], ec=S.PAPER, lw=0.4))
+                yb += 1
+    if w["n_excused"]:
+        h = w["n_excused"] / maxExc * 3.0
+        S.hatchedRect(ax, x0 + 0.1, -0.3 - h, 0.8, h)
+
+
 def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Path]:
     strip = loadJson("film-meter.json")["A_meter"]["player_weekly_strip"]
     pid = str(nflId) if nflId else defaultPlayer(strip)
@@ -192,17 +206,7 @@ def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Pat
     S.sentenceTitle(fig, title, sub)
     colW, gap = 1.0 / 3, 0.06  # one column per phase inside a week slot
     for k, w in weeks.items():
-        x0 = xs[k]
-        for i, ph in enumerate(S.PHASES):
-            c = w["cells"][ph]; yb = 0
-            for st in ("behind", "on_pace", "ahead"):  # behind sits on the baseline
-                for _ in range(c[st]):
-                    ax.add_patch(Rectangle((x0 + i * colW + gap / 2, yb + 0.04), colW - gap, 0.92,
-                                           fc=S.STATES[st][0], ec=S.PAPER, lw=0.4))
-                    yb += 1
-        if w["n_excused"]:
-            h = w["n_excused"] / maxExc * 3.0
-            S.hatchedRect(ax, x0 + 0.1, -0.3 - h, 0.8, h)
+        drawWeekBlocks(ax, w, xs[k], maxExc, colW, gap)
     ax.axhline(0, color=S.INK, lw=1)
     top = maxStack + 1.4
     for s in seasons:

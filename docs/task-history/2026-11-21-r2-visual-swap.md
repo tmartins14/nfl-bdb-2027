@@ -1,11 +1,11 @@
 ---
 title: Round 2.3 — visual swap: same-forty race as hero, Figure 6 as a GIF
-status: in-progress
+status: done
 started: 2026-11-21
-completed: ongoing
+completed: 2026-11-21
 repo: nfl-bdb-2027
 area: results/figures, writeup/final
-related_prs: [33]
+related_prs: [33, 34]
 related_docs: [docs/task-history/2026-11-21-rev-f-anchor.md, docs/task-history/2026-11-21-rev-e-figures.md]
 tags: [revision, visualization]
 ---
@@ -14,7 +14,7 @@ tags: [revision, visualization]
 
 ## Summary
 
-The judge's top change after the revision round: the hero should match the title. So the same-forty race becomes Figure 1, and Figure 6 becomes a GIF in which the review log highlights one rep and that rep then plays with its pacer (Tyler's idea, 2026-11-21). Ferguson's pacer clip leaves the writeup, and the total stays at 8.
+The judge's top change after the revision round: the hero should match the title. So the same-forty race becomes Figure 1, and Figure 6 becomes a GIF in which the review log highlights one rep and that rep then plays with its pacer (Tyler's idea, 2026-11-21). Ferguson's pacer clip leaves the writeup. **Done:** 1,887 words, 5 figures and 2 tables (7 of 9).
 
 ## Context
 
@@ -37,10 +37,31 @@ The judge's top change after the revision round: the hero should match the title
 ### 2026-11-21 — Rule (orchestrator, Tyler approved)
 The player and the rule were agreed in chat and recorded here before the pick script ran.
 
+### 2026-11-21 — Pick (`notebooks/fig6_pick.py` → `results/fig6-pick.json`)
+- The worst phase is the finish.
+- None of his 16 scored 2024 reps was thrown to him, so the fallback fired as written.
+- The pick is game 2024120803, play 1333, week 14: a go route, on pace off the line, behind in the stem and the finish, the ball thrown elsewhere (incomplete). Three reps qualified.
+- Week 14 has two scored reps with identical calls, so the log outlines the week ("one of these 2").
+- Tests: `tests/test_fig6_pick.py`.
+
+### 2026-11-21 — Figures (viz)
+- **Figure 5:** `notebooks/fig7_legette_gif.py` → `results/figures/f7_legette_log.gif` (700 × 536, 69 frames, 121 KB). The log runs for 3 s, then the rep plays with the pacer and holds.
+- **`film_card.py`:** `prepBundleV2` and `heroFrameV2` gained optional arguments. The f1 output is byte-identical.
+- **`writeup_figures.py`:** `figF7`'s week drawing is split out as `drawWeekBlocks`. F3's ring now marks Legette ("Figure 5") from `fig6-pick.json`.
+- **Fixes after review:** the footnote and legend no longer overlap; the throw labels read "ball thrown (elsewhere)".
+
+### 2026-11-21 — Writeup and packet (orchestrator, scout read)
+- **Moves:** the race is Figure 1, under the opener. The review log is Figure 5. The technical packet's figure map, §10b and the run order are updated, and the notebook is rebuilt.
+- **Scout:** the rep is a fair film question only if the caption names the innocent reasons for slowing, because he slows before the throw. The caption now asks "what told him to slow (his job on the play, the coverage, the quarterback's eyes)?" Figure 1 now says "averaged over all their attempts" and "0.43 of a position group's spread".
+- **Left open:**
+  - Thrash's clip time (5.03 s against an official 4.46 s) has no confirmed cause, so no clause was added.
+  - The source line "results/film-meter.json" shows the word "meter" in small print, as the old F7 did.
+
 ## Outcome
 
-In progress.
+**Done.** The coaching packet still uses Ferguson's clip and Odunze's log, which is fine for a separate deliverable.
 
 ## Where to look for more
 
-- `notebooks/fig6_pick.py` (to come)
+- `notebooks/fig6_pick.py`, `notebooks/fig7_legette_gif.py`
+- `results/fig6-pick.json`
