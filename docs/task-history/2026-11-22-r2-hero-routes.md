@@ -1,8 +1,8 @@
 ---
 title: Round 2.4 — Figure 1: the forty race, then each player's sample go route
-status: in-progress
+status: done
 started: 2026-11-22
-completed: ongoing
+completed: 2026-11-22
 repo: nfl-bdb-2027
 area: results/figures, writeup/final
 related_prs: [34]
@@ -34,10 +34,36 @@ Tyler (2026-11-22): the race alone felt out of place as the hero. Figure 1 shoul
 ### 2026-11-22 — Rule (orchestrator, Tyler approved)
 Agreed in chat and recorded here before any pick script ran.
 
+### 2026-11-22 — First build: single routes (viz)
+- **The picks:**
+  - McMillan: his longest go catch, 33 yd, 2025 week 17.
+  - Thrash: no catch on any vertical in the set, so fallback 2 fired. His go route nearest his median peak was used, and the ball came out at about 8 yd.
+- **Problems:**
+  - The picks were asymmetric: a best catch against a typical rep.
+  - Thrash's rep ended before top speed.
+  - One rep each was too noisy: peaks of 7.6 and 7.4 against an average of about 7.5.
+
+### 2026-11-22 — Second build: average go curves (Tyler's pick)
+- The curves overlap through 20 yd. The gap after that is mostly route length.
+- Averaging curves smooths away the peaks, because peaks fall at different yards.
+- The figure came out 700 × 1140. Not used.
+
+### 2026-11-22 — Final: race, then peak dots (Tyler's pick)
+- **Dots:** one per vertical route in the Speed Carry outcome set, at `vmax_route` (raw peak from snap to arrival). These are the values whose within-position-and-season z scores give the pair's 0.43.
+  - McMillan: 147 routes, mean 7.89 yd/s (7.77 to 8.01).
+  - Thrash: 98 routes, mean 7.45 (7.24 to 7.74).
+  - WR average: 7.86 over 13,456 routes.
+  - Game bootstrap: Figure 1's seed and draws.
+- **Files:**
+  - `notebooks/hero_routes.py` (`peakDots`) → `results/hero-routes.json`. The route picks and curves are kept but marked not used.
+  - `notebooks/fig_race_routes.py` → `results/figures/f1_race_routes.gif` (700 × 800, 38 frames, 14.9 s). Figure 1's old `f6_same_forty` output is unchanged.
+- **Writeup:** the Figure 1 caption adds the dots. 1,975 words, still 8 of 9.
+
 ## Outcome
 
-In progress.
+**Done.** The route rule committed at `bb4364c` ran, but its picks are not shown. The single-route view was dropped for the reasons above.
 
 ## Where to look for more
 
-- `results/same-forty-pair.json`
+- `notebooks/hero_routes.py`, `notebooks/fig_race_routes.py`
+- `results/hero-routes.json`

@@ -22,7 +22,7 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 
 | Writeup figure | What it shows | Produced by | Status |
 |---|---|---|---|
-| F1 hero GIF: same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, and their Sunday vertical peaks | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
+| F1 hero GIF: same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, then one dot per Sunday vertical route at its peak speed (`results/hero-routes.json` `peak_dots`; built by `notebooks/fig_race_routes.py`) | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
 | Notebook and coaching PDF only: Monday page, Odunze hero and review log (`f5_monday_page.png`, `f1_hero_odunze.gif`) | Film clips on real reps | `notebooks/film_card.py f5`, `f1 --anchor v1` | Post-lock, exploratory |
 | F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
 | F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
