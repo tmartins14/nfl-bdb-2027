@@ -1,14 +1,14 @@
 # Read the Clip, Not Just the Stopwatch: Speed That Carries Deep
 
+**The question.** Two receivers run the same forty. Does the Combine's tracking data say anything the stopwatch doesn't about how fast each will play on Sunday? **The answer:** on deep routes, yes. The top speed in a receiver's Combine tracking clip goes with his peak speed on regular-season verticals (correlation 0.42, against 0.30 for the stopwatch time), and it still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score. Draft slot and the NGS score show no detectable link on their own. For a team looking for a deep threat in rounds 2 and 3, the clip is worth reading alongside the time. Below: why top speed decides only a minority of deep routes (§1), the carry (§2), whether it gets him open (§3, not settled), who carries it (§4), and a film-room prototype (§5).
+
 ![A real deep catch, his Combine forty running beside him as the pacer, filling in by part of the route.](../../results/figures/f1_hero.gif)
 
-**Figure 1.** Terrance Ferguson's Combine forty, then his 32-yard go catch with **the pacer** (that forty, slowed by what tight ends typically lose in each part of a route) beside him: behind off the line, on pace, ahead at the finish. Picked from the Speed Carry top 10 by a fixed rule written after every receiving result had been seen; it illustrates the metric and is not evidence for it.
-
-**The finding, for Day 2 of the draft.** Two receivers share a forty time. Read the top speed in their Combine tracking clips: it carries to his peak speed on Sunday deep routes and adds to what the stopwatch says, while draft slot and the NGS score show no detectable link.
+**Figure 1.** Terrance Ferguson's Combine forty, then his 32-yard go catch with **the pacer** (that forty, slowed by what tight ends typically lose in each part of a route) beside him: behind off the line, on pace, ahead at the finish. I chose him from the Speed Carry top 10 after seeing the results, so he shows what the metric looks like, not that it works.
 
 ## 1. The ball rarely waits
 
-A receiver runs the forty's straight line only on a vertical route (go, post, corner or wheel). We used all 10,908 regular-season verticals from 2023–25 by the 79 Combine-tracked receivers and tight ends with at least 10 (58 WR, 21 TE), comparing when the ball came out with when his own forty reached top speed, plus 0.3 s to react.
+A receiver runs the forty's straight line only on a vertical route (go, post, corner or wheel). I used all 10,908 regular-season verticals from 2023–25 by the 79 Combine-tracked receivers and tight ends with at least 10 (58 WR, 21 TE), comparing when the ball came out with when his own forty reached top speed, plus 0.3 s to react.
 
 **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, so where it shows up, and whether the Combine sees it, is the question.
 
@@ -18,9 +18,9 @@ A receiver runs the forty's straight line only on a vertical route (go, post, co
 
 ## 2. Combine top speed carries to Sunday
 
-Before joining any Combine number to a game number, we wrote down the test and six possible verdicts, then locked the code. **Combine side:** tracked top speed in his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on all verticals, snap to arrival (0.84).
+Before joining any Combine number to a game number, I wrote down the test and six possible verdicts, then locked the code. **Combine side:** tracked top speed in his forty, averaged over attempts (reliability 0.95). **Game side:** his peak speed on all verticals, snap to arrival (0.84).
 
-**Result:** within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64). That lands on the verdict we had written in advance: it carries, and how strongly is not settled. All four checks that could have downgraded it keep it (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
+**Result:** within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64). That lands on the verdict I had written in advance: it carries, and how strongly is not settled. All four checks that could have downgraded it keep it (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
 
 ![Scatter of Combine top speed against vertical-route peak speed, 79 players](../../results/figures/f3_combine_speed_carries.png)
 
@@ -34,15 +34,15 @@ Before joining any Combine number to a game number, we wrote down the test and s
 
 ![Two receivers with the same official forty race their Combine clips over 40 yards; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
 
-**Figure 5.** Same stopwatch, different clip. Jalen McMillan (4.47) and Jamari Thrash (4.46), raced over 40 yd: in these clips McMillan's top speed is 0.25 yd/s higher (0.20 across all his attempts), and on Sunday verticals his peaks run higher (difference 0.43 position-group units, range 0.11 to 0.67). The clips are each player's attempt nearest his mean top speed; their 40-yd times (4.64 s, 5.03 s) are not the official ones. One pair, picked from Combine data by a rule committed before the join: an illustration, not evidence.
+**Figure 5.** Same stopwatch, different clip. Jalen McMillan (4.47) and Jamari Thrash (4.46), raced over 40 yd: in these clips McMillan's top speed is 0.25 yd/s higher (0.20 across all his attempts), and on Sunday verticals his peaks run higher (difference 0.43 position-group units, range 0.11 to 0.67). The clips are each player's attempt nearest his mean top speed; their 40-yd times (4.64 s, 5.03 s) are not the official ones. I picked the pair from Combine data alone, before looking at their Sunday numbers. One pair illustrates; it doesn't prove.
 
 ## 3. Does the speed win anything?
 
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So we wrote one more test before running it; it re-tests, on these late throws, a separation null we had already seen on all deep verticals. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome settled between him and his defender, not by the quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** We report it and tried no second outcome.
+Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So I wrote down one more test before running it. It re-tests, on these late throws, a separation null I had already seen on all deep verticals. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome settled between him and his defender, not by the quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** I report it as is and tried no second outcome.
 
 ## 4. Speed as he's used
 
-**Speed Carry** is how much higher or lower a receiver's vertical peaks run than his position, class and Combine speed predict, as his team uses him (Table 1). It sorts receivers into ends, not ranks: reliability 0.78 clears our 0.7 bar, but its range (0.64 to 0.87) doesn't. Role and QB timing sit inside it, and it ignores draft slot and targets: a low value can mean decoy or quick-game routes, or his Combine clip, never a verdict on the player.
+**Speed Carry** is how much higher or lower a receiver's vertical peaks run than his position, class and Combine speed predict, as his team uses him (Table 1). It sorts receivers into ends, not ranks: reliability 0.78 clears my 0.7 bar, but its range (0.64 to 0.87) doesn't. Role and QB timing sit inside it, and it ignores draft slot and targets: a low value can mean decoy or quick-game routes, or his Combine clip, never a verdict on the player.
 
 **The gut check.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, known for straight-line speed, and three tight ends. The bottom fits known roles: Darnell Washington, an in-line tight end, and Rashee Rice, on a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with low Combine top speeds, at the top; Xavier Legette, a first-round pick with a high Combine top speed and 321 verticals, at the bottom. Film: Bell's verticals thrown after he could reach top speed (still gaining at 20 yards?); Rice's, split by throws before and after that point (low only on early throws points to role).
 
@@ -71,7 +71,7 @@ The forty adds little to the call: scored against his position group alone, the 
 
 ![One rookie receiver review log by week](../../results/figures/f7_season_strip.png)
 
-**Figure 6.** A review log for a rookie, Rome Odunze (picked by an earlier volume rule): each week's scored reps by part of the route, with skipped reps below the line.
+**Figure 6.** A review log for a rookie, Rome Odunze (chosen earlier for his vertical volume): each week's scored reps by part of the route, with skipped reps below the line.
 
 | The calls show | Watch for | Practice, once the tape confirms it | Game plan |
 |---|---|---|---|
@@ -81,9 +81,9 @@ The forty adds little to the call: scored against his position group alone, the 
 
 **Table 2.** Each call points to a film question first; drills and game-plan levers follow only once the tape confirms it.
 
-## 6. How we kept ourselves honest
+## 6. How I kept myself honest
 
-We wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was our eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). Our locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figure 5, Table 1 and §5, is labelled exploratory and had its rule written before it ran. The calls missed our pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
+I wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was my eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figure 5, Table 1 and §5, is labelled exploratory, and each was written down before it ran. The calls missed my pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
 
 ## 7. Limits
 
