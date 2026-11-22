@@ -1,6 +1,6 @@
 ---
 title: Round 2.4 — Figure 1: the forty race, then each player's sample go route
-status: in-progress
+status: done
 started: 2026-11-22
 completed: 2026-11-22
 repo: nfl-bdb-2027
@@ -82,9 +82,18 @@ Agreed in chat and recorded here before any pick script ran.
 - **Change:** add a standing-start condition for both players: speed under 1 yd/s at the snap frame. The rest of the second amendment is unchanged: all verticals, tracking through arrival, peak nearest his median, the same ties, the same rule for both.
 - **Fallback:** if a player has no standing-start rep, drop the condition for that player and say so.
 
+### 2026-11-22 — Final: typical routes, standing start (third amendment, `eb028dc`)
+- **The picks:**
+  - McMillan: a go route, 2025 week 16 vs CAR. Peak 7.96 against his median of 7.94. Snap speed 0.32 yd/s.
+  - Thrash: a post route, 2025 week 10 vs NYJ. Peak 7.40 against his median of 7.41. Snap speed 0.12 yd/s.
+  - Both were thrown elsewhere, with the ball out before he could reach top speed. No fallback fired.
+- **Figure:** `f1_race_routes.gif` (700 × 840, 41 frames, 14.3 s). Each column is the route path, then his speed against the average WR route of the same type.
+- **Writeup:** the Figure 1 caption names the typical routes and keeps the 0.43 for all verticals.
+- **Superseded:** the longest-catch picks, the peak dots, the average curves and the earlier typical-route picks are kept in `hero-routes.json`, marked superseded or not used.
+
 ## Outcome
 
-**Done.** The route rule committed at `bb4364c` ran, but its picks are not shown. The single-route view was dropped for the reasons above.
+**Done.** Figure 1 is the forty race, then one typical route each.
 
 ## Where to look for more
 

@@ -80,3 +80,38 @@ def test_peakDotsMeansAndWrLine() -> None:
     assert out["wr_average_peak"]["n_routes"] == 5 and abs(out["wr_average_peak"]["mean_peak_ydps"] - 7.6) < 1e-9
     lo, hi = out["players"]["slower_clip"]["ci95_game_bootstrap"]
     assert 6.0 <= lo <= 7.0 <= hi <= 8.0
+
+
+def tc(game: int, play: int, peak: float, arrival: bool = True, after: bool = True) -> hr.TCand:
+    return hr.TCand(game, play, peak, arrival, after)
+
+
+def test_selectTypicalClosestToMedianThenIds() -> None:
+    rows = [tc(5, 1, 9.0), tc(3, 2, 7.5), tc(3, 1, 7.5), tc(4, 1, 8.0), tc(1, 1, 7.5, after=False), tc(2, 1, 7.5, arrival=False)]
+    pick, fb = hr.selectTypical(rows, 7.55)
+    assert (pick.game_id, pick.play_id) == (3, 1) and not fb  # 7.5 ties go to the earliest game_id then play_id; the early-throw and no-arrival reps are out
+
+
+def test_selectTypicalFallbackDropsThrowTiming() -> None:
+    rows = [tc(5, 1, 9.0, after=False), tc(3, 2, 7.6, after=False), tc(4, 1, 7.5, arrival=False, after=False)]
+    pick, fb = hr.selectTypical(rows, 7.5)
+    assert (pick.game_id, pick.play_id) == (3, 2) and fb
+    assert hr.selectTypical([tc(1, 1, 7.0, arrival=False)], 7.0) == (None, True)
+
+
+def test_selectTypicalWithoutThrowTiming() -> None:
+    rows = [tc(5, 1, 9.0), tc(3, 2, 7.5, after=False), tc(2, 1, 7.5, after=False), tc(4, 1, 7.6, arrival=False, after=True)]
+    pick, fb = hr.selectTypical(rows, 7.5, requireThrowTiming=False)
+    assert (pick.game_id, pick.play_id) == (2, 1) and not fb  # early throws allowed; no-arrival still out; ties to the earliest game_id
+    pick2, fb2 = hr.selectTypical(rows, 7.5)  # the timed rule is unchanged
+    assert (pick2.game_id, pick2.play_id) == (5, 1) and not fb2
+    assert hr.selectTypical([tc(1, 1, 7.0, arrival=False)], 7.0, requireThrowTiming=False) == (None, False)
+
+
+def test_selectTypicalStandingStart() -> None:
+    rows = [hr.TCand(1, 1, 7.5, True, False, snap_speed=5.0), hr.TCand(2, 1, 7.9, True, False, snap_speed=0.4), hr.TCand(3, 1, 7.6, True, False, snap_speed=0.99),
+            hr.TCand(4, 1, 7.5, False, False, snap_speed=0.1), hr.TCand(5, 1, 7.5, True, False, snap_speed=1.0)]
+    pick, fb = hr.selectTypical(rows, 7.5, requireThrowTiming=False, standingMax=1.0)
+    assert (pick.game_id, pick.play_id) == (3, 1) and not fb  # nearest peak among arrival reps with snap speed < 1 (1.0 is not under 1)
+    pick2, fb2 = hr.selectTypical([hr.TCand(1, 1, 7.5, True, False, snap_speed=3.0), hr.TCand(2, 1, 7.6, True, False, snap_speed=2.0)], 7.5, False, 1.0)
+    assert (pick2.game_id, pick2.play_id) == (1, 1) and fb2  # no standing-start rep: drop the condition and flag it

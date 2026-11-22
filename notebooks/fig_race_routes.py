@@ -1,10 +1,10 @@
-"""Figure 1 (file f1_race_routes): the same-forty race, then one dot per vertical route at its peak speed (GIF + final-frame PNG).
-Post-lock, exploratory. Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `peak_dots`, speed-carry.json).
-Reuses the clip loaders of fig_same_forty.py (which is not modified).
+"""Figure 1 (file f1_race_routes): the same-forty race, then one TYPICAL go route per player side by side (GIF + final-frame PNG).
+Post-lock, exploratory. Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `typical_routes` and
+`wr_go_average`, speed-carry.json). Reuses the clip loaders of fig_same_forty.py (which is not modified).
 
 Beat 1: the race (real time, same clips as f6_same_forty), ending on the labelled peak gap.
-Beat 2: a McMillan row and a Thrash row of dots (peak raw speed of each vertical route in the Speed Carry set, the per-route values behind the Sunday
-outcome), each mean with its 95% game-bootstrap interval, and the average WR peak as a reference line. Close: the Sunday difference and the Speed Carry r.
+Beat 2: two columns (McMillan | Thrash): the tracked path draws in (lane, throw marker), with his speed by yards run against the dotted average WR go
+route; peak marked, his median vertical peak noted. Each route is the one picked by hero_routes.selectTypical. Close: the Sunday difference and the Speed Carry r.
 
 CLI: python notebooks/fig_race_routes.py   (writes results/figures/f1_race_routes.gif / .png)
 """
@@ -27,6 +27,8 @@ import matplotlib
 matplotlib.use("Agg")
 import film_queue as fq
 import fig_same_forty as fsf
+import film_card as fc
+import film_meter as fm
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 from PIL import Image
@@ -36,14 +38,15 @@ from bowl.paths import resultsDir
 
 FIGS = resultsDir() / "figures"
 STEM = "f1_race_routes"
-W, H, DPI = 7.0, 8.0, 100  # 700 x 800 px
+W, H, DPI = 7.0, 8.4, 100  # 700 x 840 px
+FIELD = fc.FIELD
 DT = fq.DT_S
 STRIDE = 2  # every second 10 Hz frame, each shown for 2 x 0.1 s, so playback stays in real time
 ROLES = ("faster_clip", "slower_clip")
 STYLE = fsf.STYLE
 FS = 11
-HOLD_RACE_MS, HOLD_END_MS = 1500, 4500
-DOT_STEPS, DOT_FRAME_MS = 4, 150
+HOLD_RACE_MS, HOLD_ROUTE_MS, HOLD_END_MS = 1500, 1200, 4500
+LANE_STRIDE, LANE_FRAME_MS = 3, 100  # routes play at 3x (a stride-3 frame is 0.3 s of tracking)
 
 
 def lastName(n: str) -> str:
@@ -113,83 +116,129 @@ def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str,
         "Sources: results/same-forty-pair.json, results/same-forty-clips.json. Post-lock, exploratory, descriptive.", color=S.REFERENCE)
 
 
-ROWS = {"faster_clip": 1.0, "slower_clip": 0.0}
+def routeData(R: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Per role: his typical rep's up/lat path (yards from the snap), distance run, speed, throw and peak frames."""
+    allReps = fm.buildReps()[0]
+    out: dict[str, dict[str, Any]] = {}
+    for role in ROLES:
+        t = R["typical_routes"][role]
+        rep = next(r for r in allReps if r.nfl_id == t["nfl_id"] and r.play == (t["game_id"], t["play_id"]))
+        paths, plays = fc.loadTracking([rep])
+        key = fc.repKey(rep)
+        path, play = paths[key], plays[key]
+        own = play["yardline_number"] if play["yardline_side"] == play["possession_team"] else 100 - play["yardline_number"]
+        right = play["play_direction"] == "right"
+        los, sign = (10 + own, 1.0) if right else (110 - own, -1.0)
+        n = len(rep.game_speed)
+        up, lat = sign * (path["x"][:n] - los), -sign * path["y"][:n]
+        lat = lat - lat[0]
+        dg = fq.cumDist(rep.game_speed)
+        s = np.asarray(rep.game_speed, float)
+        assert abs(float(s.max()) - t["peak_game_speed_ydps"]) < 1e-3 and abs(float(dg[-1]) - t["yards_run_to_arrival"]) < 0.01
+        kFwd = min(int(round(rep.t_forward / DT)), n - 1)
+        out[role] = {"n": n, "up": up, "lat": lat, "d": dg, "s": s, "kFwd": kFwd, "kPeak": int(np.argmax(s))}
+    return out
 
 
-def dotsData(R: dict[str, Any]) -> dict[str, Any]:
-    return R["peak_dots"]
+NEAR_MEDIAN_YDPS = 0.3  # a pick whose peak is farther than this from his median is said to be (title and header)
 
 
-def titleText(P: dict[str, Any]) -> str:
-    d = P["difference_faster_minus_slower_ydps"]
-    wr = P["wr_average_peak"]["mean_peak_ydps"]
-    lo = P["players"]["slower_clip"]["mean_peak_ydps"] < wr
-    assert d["ci95_game_bootstrap"][0] > 0 and lo, "title text assumes the raw-peak difference excludes 0 and Thrash sits below the WR average"
-    return (f"Same forty, different top speed. On Sunday vertical routes, the faster clip's player\n"
-            f"peaks {d['point']:.1f} yd/s higher on average, and the slower clip's sits below the average WR")
+def offMedian(t: dict[str, Any]) -> str:
+    d = t["peak_minus_median_ydps"]
+    return "" if abs(d) <= NEAR_MEDIAN_YDPS else f", {abs(d):.1f} {'above' if d > 0 else 'below'} his median"
 
 
-def dotsBody(fig: Figure, J: dict[str, Any], P: dict[str, Any], frac: dict[str, float], showMean: dict[str, bool], showWr: bool, final: bool, sc: dict[str, Any]) -> None:
-    """frac[role] = share of that row's dots drawn so far (0..1), in a fixed random order; showMean[role]: its mean and interval."""
-    txt(fig, 0.14, 0.72, "Then Sunday: one dot per vertical route, at its peak speed from the snap to the catch or arrival.\nBar: his mean with a 95% interval over his games.",
-        color=S.REFERENCE)
-    ax = axT(fig, 1.55, 1.75, 5.25, 2.9)
-    ax.set_xlim(5.0, 11.0)
-    ax.set_ylim(-0.75, 1.75)
-    ax.set_yticks([])
-    for sp_ in ("left", "right", "top"):
-        ax.spines[sp_].set_visible(False)
-    ax.tick_params(labelsize=FS)
-    ax.grid(axis="x", color=S.RULE, lw=0.6, zorder=0)
-    ax.set_xlabel("peak speed on a vertical route (yd/s)", fontsize=FS, labelpad=3)
-    wr = P["wr_average_peak"]
-    if showWr:
-        ax.axvline(wr["mean_peak_ydps"], color=S.INK, lw=1.6, ls=(0, (1.2, 2.0)), zorder=2)
-        ax.text(wr["mean_peak_ydps"] + 0.06, 1.72, f"average WR peak\n{wr['mean_peak_ydps']:.1f} yd/s", ha="left", va="top", fontsize=FS, color=S.INK, linespacing=1.1)
-    for role, y in ROWS.items():
-        q = P["players"][role]
-        col, mk, _ = STYLE[role]
-        v = np.array(q["peaks_ydps"])
-        rng = np.random.default_rng(20261118 + (0 if role == "faster_clip" else 1))
-        jit = rng.uniform(-0.30, 0.30, len(v))
-        order = rng.permutation(len(v))
-        nShow = int(round(frac[role] * len(v)))
-        keep = order[:nShow]
-        ax.plot(v[keep], y + jit[keep], ls="none", marker=mk, ms=5.5, mfc=col, mec="white", mew=0.4, alpha=0.55, zorder=3)
-        fig.text(0.02, (top(1.75 + 2.9 * (1.75 - y) / 2.5)) / H, q["name"].replace(" ", "\n", 1), ha="left", va="center", fontsize=FS + 1, fontweight="bold", color=S.INK)
-        fig.text(0.02, (top(1.75 + 2.9 * (1.75 - y) / 2.5) - 0.50) / H, f"{q['n_routes']} routes,\n{q['n_games']} games", ha="left", va="center", fontsize=FS, color=S.REFERENCE)
-        if showMean[role]:
-            lo, hi = q["ci95_game_bootstrap"]
-            ax.plot([lo, hi], [y - 0.42] * 2, color=col, lw=4.0, solid_capstyle="butt", zorder=4)
-            ax.plot([q["mean_peak_ydps"]], [y - 0.42], marker="D", ms=9, mfc=col, mec=S.INK, mew=1.0, zorder=5)
-            ax.text(10.95, y - 0.42, f"mean {q['mean_peak_ydps']:.2f}\n({lo:.2f} to {hi:.2f})", ha="right", va="center", fontsize=FS, color=S.INK, linespacing=1.1)
+def titleText(R: dict[str, Any]) -> str:
+    t = R["typical_routes"]
+    a, b = t["faster_clip"], t["slower_clip"]
+    same = a["route"] == b["route"]
+    second = f"{lastName(b['name'])}'s at {b['peak_vmax_route_ydps']:.1f}" if same else f"{lastName(b['name'])}'s typical {b['route'].lower()} route at {b['peak_vmax_route_ydps']:.1f}"
+    near = all(abs(x["peak_minus_median_ydps"]) <= NEAR_MEDIAN_YDPS for x in (a, b))
+    tail = " (each at his own median)" if near else "".join(f" ({lastName(x['name'])}: {offMedian(x)[2:]})" for x in (a, b) if offMedian(x))
+    return (f"Same forty. On Sunday, {lastName(a['name'])}'s typical {a['route'].lower()} route peaks at {a['peak_vmax_route_ydps']:.1f} yd/s,\n"
+            f"{second}{tail}")
+
+
+def routesBody(fig: Figure, J: dict[str, Any], R: dict[str, Any], D: dict[str, dict[str, Any]], k: int | None, final: bool, sc: dict[str, Any]) -> None:
+    txt(fig, 0.14, 0.72, "Then Sunday: one typical vertical route each. The tracked path, then his speed against the average WR\nroute of the same type at the same yards run.", color=S.REFERENCE)
+    avgs = {r: R["wr_route_average_by_type"][R["typical_routes"][r]["route"]] for r in ROLES}
+    upMax = max(float(D[r]["up"].max()) for r in ROLES) + 3
+    xMax = max(float(D[r]["d"][-1]) for r in ROLES) + 1
+    yMax = max(max(float(D[r]["s"].max()) for r in ROLES), max(float(np.max(np.array(avgs[r]["mean_speed_ydps"])[np.array(avgs[r]["yards_centre"]) <= xMax])) for r in ROLES)) + 2.6
+    colW, colL = 2.95, (0.62, 3.95)
+    for j, role in enumerate(ROLES):
+        d, (col, mk, ls) = D[role], STYLE[role]
+        t = R["typical_routes"][role]
+        avg = avgs[role]
+        ax_, ay = np.array(avg["yards_centre"]), np.array(avg["mean_speed_ydps"])
+        l = colL[j]
+        txt(fig, l - 0.35, 1.2, t["name"], fontweight="bold", fontsize=12)
+        txt(fig, l - 0.35, 1.45, f"{t['route'].lower()} route, {t['season']} week {t['week']} vs {t['opponent']}, thrown " + ("to him" if t["targeted"] else "elsewhere") +
+            f"\ntypical: peak {t['peak_vmax_route_ydps']:.1f} yd/s, his median {t['his_median_vertical_peak_ydps']:.1f}"
+            + ("\nball out before he could reach top speed" if t["ball_out_before_he_could_reach_top_speed"] else ""))
+        kk = d["n"] - 1 if k is None else min(k, d["n"] - 1)
+        lane = axT(fig, l, 2.3, colW, 1.45)
+        lane.set_facecolor(FIELD)
+        half = upMax * colW / 1.5 / 2
+        lane.set_xlim(-half, half)
+        lane.set_ylim(min(-4.5, min(float(D[r]["up"].min()) for r in ROLES) - 1.5), upMax)
+        for yd in range(10, int(upMax), 10):
+            lane.axhline(yd, color="white", lw=1.4, zorder=0)
+            lane.text(half - 0.4, yd + 0.4, f"{yd} yd", ha="right", va="bottom", fontsize=FS, color=S.REFERENCE)
+        lane.axhline(0, color=S.INK, lw=1.6)
+        lane.plot(d["lat"], d["up"], color=S.RULE, lw=1.2, zorder=1)
+        lane.plot(d["lat"][: kk + 1], d["up"][: kk + 1], color=col, lw=2.8, ls=ls, zorder=2)
+        if kk >= d["kFwd"]:
+            lane.plot([d["lat"][d["kFwd"]]], [d["up"][d["kFwd"]]], marker="D", ms=6, color=S.INK, zorder=4)
+            lane.text(d["lat"][d["kFwd"]] + 1.2, d["up"][d["kFwd"]], "throw", fontsize=FS, va="center", ha="left", color=S.INK)
+        lane.plot([d["lat"][kk]], [d["up"][kk]], marker=mk, ms=9, color=col, mec="white", mew=1.2, zorder=5)
+        lane.set_xticks([])
+        lane.set_yticks([])
+        for sp in lane.spines.values():
+            sp.set_visible(False)
+        a = axT(fig, l, 3.95, colW, 1.75)
+        a.set_xlim(0, xMax)
+        a.set_ylim(0, yMax)
+        a.set_xticks(range(0, int(xMax), 10))
+        a.tick_params(labelsize=FS)
+        a.grid(axis="y", color=S.RULE, lw=0.6, zorder=0)
+        a.set_xlabel("yards run since the snap", fontsize=FS, labelpad=2)
+        if j == 0:
+            a.set_ylabel("speed (yd/s)", fontsize=FS)
+        else:
+            a.tick_params(labelleft=False)
+        m = ax_ <= xMax
+        a.plot(ax_[m], ay[m], color=S.INK, lw=1.6, ls=(0, (1.2, 2.0)), zorder=2)
+        a.plot(d["d"][: kk + 1], d["s"][: kk + 1], color=col, lw=2.8, ls=ls, zorder=3)
+        a.plot([d["d"][kk]], [d["s"][kk]], marker=mk, ms=7, color=col, mec="white", mew=0.8, zorder=5)
+        if kk >= d["kPeak"]:
+            pk = float(d["s"][d["kPeak"]])
+            a.plot([d["d"][d["kPeak"]]], [pk], marker="*", ms=14, color=col, mec=S.INK, mew=1.0, zorder=6)
+            a.annotate(f"peak {pk:.1f}", xy=(d["d"][d["kPeak"]], pk), xytext=(d["d"][d["kPeak"]] + 1.0, pk + 1.0), fontsize=FS, color=S.INK, ha="left", va="bottom",
+                       arrowprops={"arrowstyle": "-", "color": S.INK, "lw": 0.8})
+        a.text(xMax - 0.3, 0.3, f"dotted: average WR {t['route'].lower()} route", ha="right", va="bottom", fontsize=FS, color=S.INK)
     if final:
         dd = J["show"]["difference_faster_minus_slower"]
         fn, sn = lastName(J["pick"]["faster_clip"]["name"]), lastName(J["pick"]["slower_clip"]["name"])
-        txt(fig, 0.14, 5.25, f"On Sunday vertical routes, {fn}'s peaks beat {sn}'s by {dd['point_z']:.2f} of a position\n"
+        txt(fig, 0.14, 6.25, f"On Sunday vertical routes, {fn}'s peaks beat {sn}'s by {dd['point_z']:.2f} of a position\n"
             f"group's spread (95% interval over games: {dd['ci95_game_bootstrap'][0]:.2f} to {dd['ci95_game_bootstrap'][1]:.2f}).\n"
             f"Across all {sc['n']} players, faster Combine receivers reach higher Sunday peaks on\n"
             f"verticals: correlation {sc['r']:.2f} ({sc['r_lo95']:.2f} to {sc['r_hi95']:.2f}).", fontweight="bold")
-    body = ("Dots are raw peak speed (yd/s) for every vertical route (go, post, corner, wheel) each player ran in the Speed Carry set; "
-            f"the {wr['n_routes']:,} WR routes of {wr['n_players']} players in that set give the average. The {dd_z(J):.2f} is within position and season, "
-            "so it is not the raw gap between the bars. Jitter is vertical only. Post-lock, exploratory. "
+    na = ", ".join(f"{a['n_routes']:,} {a['route'].lower()}" for a in {avgs[r]["route"]: avgs[r] for r in ROLES}.values())
+    body = ("Each route is the player's vertical route with a peak nearest his median: a typical rep, picked by rule. "
+            f"Dotted: all WR routes of that type in the Speed Carry set ({na}). Routes play at 3x. Post-lock, exploratory. "
             "Sources: results/same-forty-pair.json, hero-routes.json, speed-carry.json.")
-    txt(fig, 0.14, 6.4, "\n".join(textwrap.wrap(body, 108)), color=S.REFERENCE)
+    txt(fig, 0.14, 7.25, "\n".join(textwrap.wrap(body, 108)), color=S.REFERENCE)
 
 
-def dd_z(J: dict[str, Any]) -> float:
-    return float(J["show"]["difference_faster_minus_slower"]["point_z"])
-
-
-def frame(beat: int, k: int | None, J: dict[str, Any], C: dict[str, Any], clips: Any, R: dict[str, Any], sc: dict[str, Any], gap: bool = False,
-          frac: tuple[float, float] = (0.0, 0.0), means: tuple[bool, bool] = (False, False), showWr: bool = False, final: bool = False) -> Figure:
+def frame(beat: int, k: int | None, J: dict[str, Any], C: dict[str, Any], clips: Any, R: dict[str, Any], D: Any, sc: dict[str, Any], gap: bool = False,
+          final: bool = False) -> Figure:
     fig = plt.figure(figsize=(W, H))
-    P = dotsData(R)
-    txt(fig, 0.14, 0.08, titleText(P), fontsize=13, fontweight="bold")
+    txt(fig, 0.14, 0.08, titleText(R), fontsize=13, fontweight="bold")
     if beat == 1:
         raceBody(fig, J, C, clips, k, gap)
     else:
-        dotsBody(fig, J, P, dict(zip(ROLES, frac, strict=True)), dict(zip(ROLES, means, strict=True)), showWr, final, sc)
+        routesBody(fig, J, R, D, k, final, sc)
     return fig
 
 
@@ -207,31 +256,26 @@ def main() -> None:
     clips = {r: fsf.loadClip(C["clip_choice"]["players"][r]) for r in ROLES}
     R = json.loads((resultsDir() / "hero-routes.json").read_text())
     sc = json.loads((resultsDir() / "speed-carry.json").read_text())["results"]["primary"]
-    for r in ROLES:  # the dots are the data behind the stored Sunday outcome
-        assert abs(R["peak_dots"]["players"][r]["mean_z_check"] - J["show"]["players"][r]["vertical_peak_outcome_ybar_z"]) < 1e-4
+    D = routeData(R)
+    assert all(not t["fallback_fired"] and t["snap_speed_ydps"] < 1.0 for t in R["typical_routes"].values()), "footer assumes both picks start from a stance"
     nRace = max(len(c["d"]) for c in clips.values())
+    nRoute = max(d["n"] for d in D.values())
     FIGS.mkdir(parents=True, exist_ok=True)
-    fin = frame(2, None, J, C, clips, R, sc, frac=(1, 1), means=(True, True), showWr=True, final=True)
+    fin = frame(2, None, J, C, clips, R, D, sc, final=True)
     fin.savefig(FIGS / f"{STEM}.png", dpi=200)
     plt.close(fin)
-    last = grab(frame(2, None, J, C, clips, R, sc, frac=(1, 1), means=(True, True), showWr=True, final=True))
+    last = grab(frame(2, None, J, C, clips, R, D, sc, final=True))
     raceK = list(range(0, nRace, STRIDE))
-    imgs = [grab(frame(1, k, J, C, clips, R, sc)) for k in raceK]
-    imgs.append(grab(frame(1, None, J, C, clips, R, sc, gap=True)))
+    laneK = list(range(0, nRoute, LANE_STRIDE))
+    imgs = [grab(frame(1, k, J, C, clips, R, D, sc)) for k in raceK]
+    imgs.append(grab(frame(1, None, J, C, clips, R, D, sc, gap=True)))
     durs = [int(DT * 1000 * STRIDE)] * len(raceK) + [HOLD_RACE_MS]
     durs[0] = 1000
     nPre = len(imgs)
-    imgs.append(grab(frame(2, None, J, C, clips, R, sc, showWr=True)))
-    durs.append(500)
-    for row in range(2):  # one row at a time: dots in chunks, then its mean and interval
-        for i in range(1, DOT_STEPS + 1):
-            fr = [1.0 if row == 1 and j == 0 else 0.0 for j in range(2)]
-            fr[row] = i / DOT_STEPS
-            m = (row == 1, False)
-            imgs.append(grab(frame(2, None, J, C, clips, R, sc, frac=(fr[0], fr[1]), means=m, showWr=True)))
-            durs.append(DOT_FRAME_MS)
-        imgs.append(grab(frame(2, None, J, C, clips, R, sc, frac=(1, 1.0 if row == 1 else 0.0), means=(True, row == 1), showWr=True)))
-        durs.append(700)
+    imgs += [grab(frame(2, k, J, C, clips, R, D, sc)) for k in laneK]
+    durs += [LANE_FRAME_MS] * len(laneK)
+    imgs.append(grab(frame(2, None, J, C, clips, R, D, sc)))
+    durs.append(HOLD_ROUTE_MS)
     imgs.append(last)
     durs.append(HOLD_END_MS)
     sheet = Image.new("RGB", (imgs[0].width, imgs[0].height * 2))
