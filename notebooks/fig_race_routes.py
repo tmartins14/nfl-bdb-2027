@@ -41,7 +41,7 @@ STEM = "f1_race_routes"
 W, H, DPI = 7.0, 8.4, 100  # 700 x 840 px
 FIELD = fc.FIELD
 DT = fq.DT_S
-STRIDE = 2  # every second 10 Hz frame, each shown for 2 x 0.1 s, so playback stays in real time
+RACE_STEP_YD, RACE_FRAME_MS = 2.0, 160  # the race beat advances by distance (no clock): 2 yd per frame
 ROLES = ("faster_clip", "slower_clip")
 STYLE = fsf.STYLE
 FS = 11
@@ -71,16 +71,15 @@ def txt(fig: Figure, x: float, off: float, s: str, **kw: Any) -> None:
     fig.text(x / W, (H - off) / H, s, **kw)
 
 
-def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], k: int | None, gap: bool) -> None:
+def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], xProg: float | None, gap: bool) -> None:
     P = J["pick"]
     pk = {r: c["top"] for r, c in clips.items()}
-    txt(fig, 0.14, 0.72, f"Jalen McMillan ran the forty in {P['faster_clip']['official_forty_s']:.2f} s and Jamari Thrash in "
-        f"{P['slower_clip']['official_forty_s']:.2f} s.\nOne Combine clip each: speed against yards run (10 frames a second).", color=S.REFERENCE)
+    txt(fig, 0.14, 0.72, f"Same official forty: {P['faster_clip']['official_forty_s']:.2f} s and {P['slower_clip']['official_forty_s']:.2f} s. One Combine clip each,\n"
+        "drawn together by distance: speed against yards run (10 frames a second).", color=S.REFERENCE)
     zoom = axT(fig, 0.75, 1.55, 6.0, 1.35)
     main = axT(fig, 0.75, 3.2, 6.0, 2.4)
     for a in (zoom, main):
         a.set_xlim(0, 41)
-        a.axvline(fsf.FORTY, color=S.INK, lw=1.0, zorder=0)
         a.tick_params(labelsize=FS)
         a.grid(axis="y", color=S.RULE, lw=0.6, zorder=0)
     main.set_ylim(0, 12.5)
@@ -97,7 +96,9 @@ def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str,
     for role in ROLES:
         col, mk, ls = STYLE[role]
         c = clips[role]
-        kk = len(c["d"]) - 1 if k is None else min(k, len(c["d"]) - 1)
+        kk = len(c["d"]) - 1 if xProg is None else int(np.searchsorted(c["d"], xProg, side="right")) - 1
+        if kk < 0:
+            continue
         for a in (main, zoom):
             a.plot(c["d"][: kk + 1], c["s"][: kk + 1], color=col, lw=2.8, ls=ls, zorder=3)
             a.plot([c["d"][kk]], [c["s"][kk]], marker=mk, ms=7, color=col, mec="white", mew=0.8, zorder=5)
@@ -111,7 +112,8 @@ def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str,
         zoom.fill_between([0, 24], lo, hi, color=S.ON_PACE, alpha=0.7, zorder=1, lw=0)
         zoom.annotate("", xy=(10, hi), xytext=(10, lo), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
         zoom.text(11.3, lo - 0.04, f"peak gap, these clips: {hi - lo:.2f} yd/s", ha="left", va="top", fontsize=FS, fontweight="bold", color=S.INK)
-    txt(fig, 0.14, 6.55, "Each clip is the attempt nearest that player's mean top speed; its 40 yd time is not the official one.\n"
+    txt(fig, 0.14, 6.55, "Each clip is the attempt nearest that player's mean top speed. Tracked clips are timed differently from the\n"
+        "official forty, so they are drawn by distance, not raced on a clock. "
         f"Mean top-speed gap over all forty attempts: {P['top_speed_gap_ydps']:.2f} yd/s.\n"
         "Sources: results/same-forty-pair.json, results/same-forty-clips.json. Post-lock, exploratory, descriptive.", color=S.REFERENCE)
 
@@ -231,7 +233,7 @@ def routesBody(fig: Figure, J: dict[str, Any], R: dict[str, Any], D: dict[str, d
     txt(fig, 0.14, 7.25, "\n".join(textwrap.wrap(body, 108)), color=S.REFERENCE)
 
 
-def frame(beat: int, k: int | None, J: dict[str, Any], C: dict[str, Any], clips: Any, R: dict[str, Any], D: Any, sc: dict[str, Any], gap: bool = False,
+def frame(beat: int, k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, R: dict[str, Any], D: Any, sc: dict[str, Any], gap: bool = False,
           final: bool = False) -> Figure:
     fig = plt.figure(figsize=(W, H))
     txt(fig, 0.14, 0.08, titleText(R), fontsize=13, fontweight="bold")
@@ -258,18 +260,17 @@ def main() -> None:
     sc = json.loads((resultsDir() / "speed-carry.json").read_text())["results"]["primary"]
     D = routeData(R)
     assert all(not t["fallback_fired"] and t["snap_speed_ydps"] < 1.0 for t in R["typical_routes"].values()), "footer assumes both picks start from a stance"
-    nRace = max(len(c["d"]) for c in clips.values())
     nRoute = max(d["n"] for d in D.values())
     FIGS.mkdir(parents=True, exist_ok=True)
     fin = frame(2, None, J, C, clips, R, D, sc, final=True)
     fin.savefig(FIGS / f"{STEM}.png", dpi=200)
     plt.close(fin)
     last = grab(frame(2, None, J, C, clips, R, D, sc, final=True))
-    raceK = list(range(0, nRace, STRIDE))
+    raceK = [0.0, *[float(x) for x in np.arange(RACE_STEP_YD, fsf.FORTY + 1e-9, RACE_STEP_YD)]]  # drawn together by distance, no clock
     laneK = list(range(0, nRoute, LANE_STRIDE))
     imgs = [grab(frame(1, k, J, C, clips, R, D, sc)) for k in raceK]
     imgs.append(grab(frame(1, None, J, C, clips, R, D, sc, gap=True)))
-    durs = [int(DT * 1000 * STRIDE)] * len(raceK) + [HOLD_RACE_MS]
+    durs = [RACE_FRAME_MS] * len(raceK) + [HOLD_RACE_MS]
     durs[0] = 1000
     nPre = len(imgs)
     imgs += [grab(frame(2, k, J, C, clips, R, D, sc)) for k in laneK]
