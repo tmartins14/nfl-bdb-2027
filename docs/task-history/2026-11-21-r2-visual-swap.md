@@ -32,6 +32,18 @@ The judge's top change after the revision round: the hero should match the title
 4. **Fallback:** if no rep qualifies, drop "thrown to him", then re-apply steps 2 and 3.
 5. **Caption clause:** "Legette and this rep were chosen after his results were seen."
 
+## Legette's same-forty partner rule (approved by Tyler 2026-11-22, written before it ran)
+
+Figure 1's pair rule (`notebooks/same_forty_pair.py`), with Legette fixed. It uses Combine data only and reads no game-side value to pick.
+1. **Partners:** 2024 WRs in the 79 whose official forty is within 0.02 s of his 4.39.
+2. **Clean pairs only:** every usable attempt of both players has status ok, and Legette's slowest clip top speed is above the partner's fastest.
+3. **Pick:** the clean pair with the largest gap in mean top speed. Ties go to the smaller forty gap (in hundredths), then the lower partner nfl_id.
+4. **Fallback:** if no pair is clean, drop the clean condition and re-apply step 3.
+5. **Clip per player:** the usable attempt nearest his mean top speed, as in Figure 1.
+6. **Sunday strip:** shown as it comes out, even if the partner peaks higher. The caption says Legette was picked after his results were seen.
+
+Placement (Tyler): a new figure in §4, next to the gut check. Figure 5 also opens with Legette's own Combine forty clip, chosen by the same nearest-mean rule.
+
 ## What was done
 
 ### 2026-11-21 — Rule (orchestrator, Tyler approved)
