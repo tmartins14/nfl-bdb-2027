@@ -2,9 +2,9 @@
 
 **The question.** Two receivers run the same forty. Does the Combine's tracking data say anything the stopwatch doesn't about how fast each will play on Sunday? **The answer:** on deep routes, yes. The top speed in a receiver's Combine tracking clip goes with his peak speed on regular-season verticals (correlation 0.42, against 0.30 for the stopwatch time), and it still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score. Draft slot and the NGS score show no detectable link on their own. For a team looking for a deep threat in rounds 2 and 3, the clip is worth reading alongside the time. Below: why top speed decides only a minority of deep routes (§1), the carry (§2), whether it gets him open (§3, not settled), who carries it (§4), and a film-room prototype (§5).
 
-![A real deep catch, his Combine forty running beside him as the pacer, filling in by part of the route.](../../results/figures/f1_hero.gif)
+![Two receivers with the same official forty race their Combine clips over 40 yards; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
 
-**Figure 1.** Terrance Ferguson's Combine forty, then his 32-yard go catch with **the pacer** (that forty, slowed by what tight ends typically lose in each part of a route) beside him: behind off the line, on pace, ahead at the finish. I chose him from the Speed Carry top 10 after seeing the results, so he shows what the metric looks like, not that it works.
+**Figure 1.** Same stopwatch, different clip. Jalen McMillan (4.47) and Jamari Thrash (4.46) race their Combine clips over 40 yd. In these clips McMillan's top speed is 0.25 yd/s higher (0.20 averaged over all their attempts), and on Sunday verticals his peaks run higher (by 0.43 of a position group's spread, range 0.11 to 0.67). Each clip is the player's attempt nearest his mean top speed, so their 40-yd times (4.64 s, 5.03 s) aren't the official ones. I picked the pair from Combine data alone, before looking at their Sunday numbers. One pair illustrates; it doesn't prove.
 
 ## 1. The ball rarely waits
 
@@ -31,10 +31,6 @@ Before joining any Combine number to a game number, I wrote down the test and si
 ![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
 **Figure 4.** Tracked top speed carries; the stopwatch time's estimate is lower (the gap isn't settled), and draft slot and NGS show no detectable link. Hollow marks were added after the lock.
-
-![Two receivers with the same official forty race their Combine clips over 40 yards; one reaches a higher top speed, and on Sunday his vertical peaks run higher](../../results/figures/f6_same_forty.gif)
-
-**Figure 5.** Same stopwatch, different clip. Jalen McMillan (4.47) and Jamari Thrash (4.46), raced over 40 yd: in these clips McMillan's top speed is 0.25 yd/s higher (0.20 across all his attempts), and on Sunday verticals his peaks run higher (difference 0.43 position-group units, range 0.11 to 0.67). The clips are each player's attempt nearest his mean top speed; their 40-yd times (4.64 s, 5.03 s) are not the official ones. I picked the pair from Combine data alone, before looking at their Sunday numbers. One pair illustrates; it doesn't prove.
 
 ## 3. Does the speed win anything?
 
@@ -63,15 +59,19 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 **Table 1.** Speed as he's used: the top and bottom 5 of 79 receivers by Speed Carry, with rank ranges (full top and bottom 10 in the notebook). Combine top speed is in standard deviations within position. Ranges cover game-to-game noise only, not model fit, so they run too narrow, most for extreme forties.
 
+![Xavier Legette and Ladd McConkey, both 4.39, race their Combine clips; Legette peaks higher, but his Sunday peaks are not clearly higher](../../results/figures/f8_legette_same_forty.gif)
+
+**Figure 5.** Same 4.39 forty: Xavier Legette's clip peaks 0.56 yd/s above Ladd McConkey's (0.47 over all attempts) but builds speed later, so it reaches 40 yd later. His Sunday peaks are only slightly higher (0.10 of a position group's spread, −0.09 to 0.29), below what his Combine speed predicts: his low Speed Carry. I chose Legette after seeing his results; McConkey came by Figure 1's Combine-only rule.
+
 ## 5. Monday: a prototype for the film room
 
 The same idea can sit beside the tape. **The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; each deep rep gets a call for the release, the stem and the finish (on pace within ±1 yd/s, behind or ahead). Reps where speed wasn't the point are skipped first: the ball out early, back-shoulder or timing throws, the play over elsewhere, no pass, a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, fewer than one a week per player, and it needs no game history (107 of 178 rookie player-weeks have none). Each call asks one film question and never grades.
 
 The forty adds little to the call: scored against his position group alone, the calls differ on only 9% (8% to 11%) of route parts, so his forty works as the reference line more than as the judge. The calls don't yet describe the player (§6), so this is a review aid.
 
-![One rookie receiver review log by week](../../results/figures/f7_season_strip.png)
+![Xavier Legette's 2024 review log; one rep is highlighted, then plays with the pacer beside him](../../results/figures/f7_legette_log.gif)
 
-**Figure 6.** A review log for a rookie, Rome Odunze (chosen earlier for his vertical volume): each week's scored reps by part of the route, with skipped reps below the line.
+**Figure 6.** Legette's Combine forty, which becomes his pacer; his 2024 review log; then one week-14 go route from it with the pacer: on pace off the line, behind in the stem and at the finish. He slows well before the ball goes elsewhere. The film question: what told him to slow (his job on the play, the coverage, the quarterback's eyes)? Legette and this rep were chosen after his results were seen.
 
 | The calls show | Watch for | Practice, once the tape confirms it | Game plan |
 |---|---|---|---|
@@ -83,7 +83,7 @@ The forty adds little to the call: scored against his position group alone, the 
 
 ## 6. How I kept myself honest
 
-I wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was my eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figure 5, Table 1 and §5, is labelled exploratory, and each was written down before it ran. The calls missed my pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
+I wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was my eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figures 1 and 5, Table 1 and §5, is labelled exploratory, and each was written down before it ran. The calls missed my pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
 
 ## 7. Limits
 

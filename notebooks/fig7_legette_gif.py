@@ -1,0 +1,186 @@
+"""Figure 6 GIF: Xavier Legette's 2024 review log, then the one rep it points to. Post-lock, exploratory.
+
+Phase 1 is the season review log (writeup_figures.drawWeekBlocks, from results/film-meter.json) with week 14 outlined;
+phase 2 plays the picked rep (results/fig6-pick.json) with film_card.heroFrameV2, the same frame as Figure 1.
+Run: PYTHONPATH=<worktree>/src:<worktree>/notebooks BDB_DATA_DIR=<raw dir> python notebooks/fig7_legette_gif.py
+Writes results/figures/f7_legette_log.gif and .png.
+"""
+
+import io
+import json
+from typing import Any
+
+import film_card as fc
+import anchor
+import film_queue as fq
+import matplotlib.pyplot as plt
+import numpy as np
+import polars as pl
+import writeup_figures as wf
+from matplotlib.figure import Figure
+from matplotlib.patches import Patch, Rectangle
+from PIL import Image
+
+from bowl import style as S
+from bowl.paths import rawDataDir, resultsDir
+
+PLAYER_ID = 57153
+SEASON = "2024"
+W_PX, H_PX, FOOT_PX, DPI = 700, 480, 56, 100
+FS = 11
+COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking. Post-lock, exploratory."
+BRIDGE = "His forty becomes the pacer in the rep that follows."
+SOURCE = "Source: results/film-meter.json, results/fig6-pick.json. Post-lock, exploratory."
+THROW = ("ball thrown\n(elsewhere)", "thrown\nelsewhere")
+TITLE = "Xavier Legette, 2024: the review log points to a rep; the rep shows where"
+
+
+def loadPick() -> dict[str, Any]:
+    return json.loads((resultsDir() / "fig6-pick.json").read_text())["pick"]
+
+
+def playerName() -> str:
+    df = pl.read_csv(rawDataDir() / "players.csv", null_values=["NA"], columns=["nfl_id", "display_name"]).filter(pl.col("nfl_id") == PLAYER_ID)
+    return str(df["display_name"][0])
+
+
+def headerLine(rep: fq.Rep, pick: dict[str, Any]) -> str:
+    assert pick["target"] is False and pick["pass_result"] == "I", "header text assumes a pass not thrown to him"
+    return f"WR · {rep.season} week {rep.week} · go route · ball thrown elsewhere (pass incomplete)"
+
+
+def logFrame(highlight: bool, pick: dict[str, Any]) -> Figure:
+    """The 2024 review log at 700 x 480 px; week of the picked rep outlined when highlight is on."""
+    strip = wf.loadJson("film-meter.json")["A_meter"]["player_weekly_strip"][str(PLAYER_ID)]
+    weeks = {k: w for k, w in sorted(strip.items()) if k[:4] == SEASON}
+    keys = list(weeks)
+    xs = {k: float(i) for i, k in enumerate(keys)}
+    tot = {s: 0 for s in ("behind", "on_pace", "ahead")}
+    nScored = nSkipped = 0
+    for w in weeks.values():
+        nScored += w["n_reps"] - w["n_excused"]
+        nSkipped += w["n_excused"]
+        for ph in S.PHASES:
+            for s in tot:
+                tot[s] += w["cells"][ph][s]
+    maxStack = max(sum(c.values()) for w in weeks.values() for c in w["cells"].values())
+    maxExc = max(max(w["n_excused"] for w in weeks.values()), 1)
+    fig = plt.figure(figsize=(W_PX / DPI, H_PX / DPI))
+    fig.text(0.02, 0.985, TITLE, ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
+    fig.text(0.02, 0.915, f"Review log: {nScored} scored vertical-route reps; behind pace in {tot['behind'] / sum(tot.values()):.0%} "
+             f"of scored parts.", ha="left", va="top", fontsize=FS, color=S.INK)
+    fig.text(0.02, 0.865, f"{nSkipped} more reps skipped (speed was not the point). Blocks per week: release | stem | finish.",
+             ha="left", va="top", fontsize=FS, color=S.INK)
+    ax = fig.add_axes((0.075, 0.25, 0.915, 0.50))
+    for k, w in weeks.items():
+        wf.drawWeekBlocks(ax, w, xs[k], maxExc)
+    ax.axhline(0, color=S.INK, lw=1)
+    ax.set_xticks([xs[k] + 0.5 for k in keys], [str(int(k[5:])) for k in keys], fontsize=FS)
+    ax.set_xlabel("NFL week, 2024", fontsize=FS)
+    ax.set_xlim(-0.3, len(keys) + 0.3)
+    ax.set_ylim(-3.7, maxStack + 1.0)
+    ax.set_yticks(range(0, maxStack + 1, 2 if maxStack > 8 else 1))
+    ax.tick_params(axis="y", labelsize=FS)
+    ax.set_ylabel("scored reps", fontsize=FS)
+    ax.spines["left"].set_bounds(0, maxStack)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    if highlight:
+        wk = f"{SEASON}-{pick['week']:02d}"
+        n = weeks[wk]["n_reps"] - weeks[wk]["n_excused"]
+        x0 = xs[wk]
+        ax.add_patch(Rectangle((x0 - 0.04, -0.1), 1.08, maxStack + 0.2, fill=False, ec=S.INK, lw=2.2, zorder=6))
+        word = "this rep" if n == 1 else f"one of these {n}"
+        ax.annotate(f"week {pick['week']}: {word}", xy=(x0 + 0.5, maxStack + 0.1), xytext=(x0 - 3.2, maxStack + 0.75),
+                    fontsize=FS, fontweight="bold", color=S.INK, ha="right", va="center",
+                    arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=1.6, shrinkA=2, shrinkB=2), zorder=7)
+    handles = [Patch(fc=S.STATES[s][0], ec=S.REFERENCE, label=S.STATES[s][2]) for s in ("behind", "on_pace", "ahead")]
+    handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="skipped"))
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=FS, handlelength=1.6)
+    return fig
+
+
+def footerStrip(note: bool, source: str = SOURCE) -> Image.Image:
+    fig = plt.figure(figsize=(W_PX / DPI, FOOT_PX / DPI))
+    if note:
+        fig.text(0.02, 0.72, fc.NOTE, ha="left", va="center", fontsize=10, color=S.REFERENCE)
+    fig.text(0.02, 0.28, source, ha="left", va="center", fontsize=FS, color=S.REFERENCE)
+    return grab(fig)
+
+
+def grab(f: Figure) -> Image.Image:
+    buf = io.BytesIO()
+    f.savefig(buf, dpi=DPI, format="png")
+    plt.close(f)
+    return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
+
+
+def withFooter(img: Image.Image, foot: Image.Image) -> Image.Image:
+    out = Image.new("RGB", (W_PX, H_PX + FOOT_PX), (255, 255, 255))
+    out.paste(img, (0, 0))
+    out.paste(foot, (0, H_PX))
+    return out
+
+
+def officialForty() -> float:
+    df = pl.read_csv(rawDataDir() / "combine_results.csv", null_values=["NA"], columns=["nfl_id", "forty"]).filter(pl.col("nfl_id") == PLAYER_ID)
+    return float(df["forty"][0])
+
+
+def prologue(name: str, cls: int, pos: str) -> tuple[list[Image.Image], dict[str, float]]:
+    """His tracked Combine forty: the usable attempt closest to his mean top speed (anchor.closestToMean, the rule behind Figure 1's prologue)."""
+    attempts = [np.asarray(a, dtype=float) for a in fq.usableForty({PLAYER_ID})[PLAYER_ID]]
+    tops = [fq.attemptTop(a) for a in attempts]
+    i = anchor.closestToMean(tops)
+    a, official = attempts[i], officialForty()
+    att = {"chosen_top_speed_yps": tops[i]}
+    pk = {"display_name": name, "position": pos}
+    sub = f"{name} · {pos} · {cls} class · Combine forty, official time {official:.2f} s"
+    foot = footerStrip(False, COMBINE_SOURCE)
+    n = len(a)
+    fr = [withFooter(grab(fc.comboFrameV2(a, k, pk, cls, att, title=TITLE, subtitle=sub, note=BRIDGE if k == n - 1 else None)), foot) for k in range(n)]
+    return fr, {"official_forty_s": official, "tracked_top_yps": tops[i], "attempt_index": float(i), "n_usable": float(len(tops)), "n_frames": float(n)}
+
+
+def build() -> list[str]:
+    S.applyClipboardStyle()
+    pick = loadPick()
+    name = playerName()
+    assert name in TITLE, "title names a different player than nfl_id 57153"
+    bundle = fc.prepBundleV2({"game_id": pick["game_id"], "play_id": pick["play_id"], "nfl_id": PLAYER_ID}, "bundle_fig7_legette.pkl")
+    rep, geo, cell, _ = fc.heroBits(bundle, bundle["heroKey"])
+    assert {p: cell["bin"].get(p) for p in S.PHASES} == pick["bins"], "film-meter bins differ from fig6-pick.json"
+    assert (rep.week, rep.play) == (pick["week"], (pick["game_id"], pick["play_id"]))
+    sub = headerLine(rep, pick)
+    footLog, foot = footerStrip(False), footerStrip(True)
+    pro, pnum = prologue(name, bundle["cls"], "WR")
+    log = [withFooter(grab(logFrame(h, pick)), footLog) for h in (False, True)]
+    play = [withFooter(grab(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], k, title=TITLE, subtitle=sub,
+                                                  throwLabel=THROW, footnote=False)), foot) for k in range(geo["n"])]
+    fin = fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], geo["n"] - 1, title=TITLE, subtitle=sub,
+                                                  throwLabel=THROW, footnote=False)
+    png = withFooter(grab(fin), foot)
+    png.save(fc.FIGS / "f7_legette_log.png", optimize=True)
+    palC = pro[-1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
+    palA = log[1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
+    palB = play[-1].quantize(colors=48, method=Image.Quantize.MEDIANCUT)
+    q = [f.quantize(palette=palC, dither=Image.Dither.NONE) for f in pro] + [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in log] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in play]
+    durs = [int(fc.DT * 1000)] * len(q)
+    nP = len(pro)
+    durs[0], durs[nP - 1] = 400, 1500  # prologue: brief start, hold on the forty and the bridge line
+    durs[nP], durs[nP + 1] = 500, 1500
+    durs[-1] = 2500
+    p = fc.FIGS / "f7_legette_log.gif"
+    q[0].save(p, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
+    assert p.stat().st_size <= 2 * 1024 * 1024, f"GIF {p.stat().st_size} bytes > 2 MB"
+    return [f"{p.name} {p.stat().st_size / 1024:.0f} KB, {len(q)} frames, {q[0].size}, {sum(durs) / 1000:.1f} s",
+            str(pnum)]
+
+
+def main() -> None:
+    for line in build():
+        print(line)
+
+
+if __name__ == "__main__":
+    main()

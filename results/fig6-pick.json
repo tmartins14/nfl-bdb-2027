@@ -1,0 +1,61 @@
+{
+  "caption_clause": "Legette and this rep were chosen after his results were seen.",
+  "display_name": "Xavier Legette",
+  "fallback_triggered": true,
+  "label": "post-lock, exploratory; outcome-based pick made after results were seen",
+  "n_qualifying": 3,
+  "n_scored_reps_2024": 16,
+  "nfl_id": 57153,
+  "pick": {
+    "arrived": true,
+    "bins": {
+      "finish": "behind",
+      "release": "on_pace",
+      "stem": "behind"
+    },
+    "game_id": 2024120803,
+    "gap": {
+      "finish": -8.7871,
+      "release": -0.5964,
+      "stem": -3.9592
+    },
+    "pass_result": "I",
+    "peer": {
+      "finish": -4.3924,
+      "release": 0.2336,
+      "stem": -1.6607
+    },
+    "play_id": 1333,
+    "route": "GO",
+    "target": false,
+    "week": 14
+  },
+  "rule_commit": "1a75496",
+  "rule_text": "Reps: Xavier Legette's 2024 scored vertical reps (non-excused, of the 1,349) with target = 1 and tracking through arrival. Phase: the part of the route with the highest share of his scored 2024 parts binned behind (peer-relative bins, as film-meter.json and figF7); phase ties go to release, stem, finish. Keep reps behind in that phase. Pick: most parts behind; then the more negative peer score in that phase; then earliest game_id, then play_id. Fallback: if none qualify, drop target = 1 and re-apply.",
+  "runner_up": {
+    "arrived": true,
+    "bins": {
+      "finish": "behind",
+      "release": "on_pace",
+      "stem": "on_pace"
+    },
+    "game_id": 2024120107,
+    "gap": {
+      "finish": -6.4536,
+      "release": -0.3922,
+      "stem": -1.8383
+    },
+    "pass_result": "C",
+    "peer": {
+      "finish": -2.0589,
+      "release": 0.4378,
+      "stem": 0.4601
+    },
+    "play_id": 1166,
+    "route": "GO",
+    "target": false,
+    "week": 13
+  },
+  "season": 2024,
+  "worst_phase": "finish"
+}

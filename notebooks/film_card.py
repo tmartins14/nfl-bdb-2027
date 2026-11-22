@@ -313,6 +313,7 @@ def drawCard(fig: Figure, rect: tuple[float, float, float, float], rep: fq.Rep, 
     return {"lane": lane, "speed": sp_, "meter": mt, "trail": trail, "me": me, "pacer": pacer, "line": line}
 
 
+NOTE = "Each call scores the part's average gap to the pacer, net of the typical receiver's gap in that part; within 1 yd/s is on pace."
 S_BAND = 1.0  # the locked +-1.0 yd/s band (film_meter.BIN_YPS)
 
 
@@ -495,11 +496,14 @@ def anchorV2() -> dict[str, Any]:
     return json.loads((resultsDir() / "anchor-v2.json").read_text())
 
 
-def prepBundleV2() -> dict[str, Any]:
-    """The v2 anchor rep (results/anchor-v2.json pick): rep, tracking path, play context, draft class, cached outside the repo."""
-    pick = anchorV2()["pick"]
+def prepBundleV2(pick: dict[str, Any] | None = None, cacheName: str = "bundle_v2.pkl") -> dict[str, Any]:
+    """The v2 anchor rep (results/anchor-v2.json pick): rep, tracking path, play context, draft class, cached outside the repo.
+
+    Another rep can be passed as pick (needs game_id, play_id, nfl_id) with its own cacheName; the default is unchanged.
+    """
+    pick = pick if pick is not None else anchorV2()["pick"]
     key = f"{pick['game_id']}-{pick['play_id']}-{pick['nfl_id']}"
-    f = CACHE / "bundle_v2.pkl"
+    f = CACHE / cacheName
     if f.exists():
         out = pickle.loads(f.read_bytes())
         if out["heroKey"] == key:
@@ -526,13 +530,21 @@ def heroTitle(pick: dict[str, Any]) -> str:
             f"on a {int(pick['rec_yards'])}-yard catch")
 
 
-def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: dict[str, Any], cls: int, k: int) -> Figure:
-    """One Sunday frame: his path with the pacer ring, speed against the pacer, and the three calls as they are earned."""
+def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: dict[str, Any], cls: int, k: int,
+                title: str | None = None, subtitle: str | None = None, throwLabel: tuple[str, str] | None = None,
+                footnote: bool = True) -> Figure:
+    """One Sunday frame: his path with the pacer ring, speed against the pacer, and the three calls as they are earned.
+
+    title / subtitle override the anchor-rep header text; throwLabel = (lane label, speed-panel label) replaces "throw";
+    footnote=False leaves the one-line scoring note to the caller. Defaults keep Figure 1 unchanged."""
+    laneThrow, speedThrow = throwLabel if throwLabel is not None else ("throw", "throw")
     from matplotlib.lines import Line2D
 
     fig = plt.figure(figsize=(HW, HH))
-    fig.text(0.02, 0.985, heroTitle(pick), ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK, wrap=True)
-    fig.text(0.02, 0.855, f"{pick['display_name']} · {pick['position']} · {rep.season} week {rep.week} · go route, {int(pick['rec_yards'])}-yard catch",
+    fig.text(0.02, 0.985, title if title is not None else heroTitle(pick), ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK, wrap=True)
+    sub = subtitle if subtitle is not None else (
+        f"{pick['display_name']} · {pick['position']} · {rep.season} week {rep.week} · go route, {int(pick['rec_yards'])}-yard catch")
+    fig.text(0.02, 0.855, sub,
              ha="left", va="top", fontsize=HFS, color=S.INK)
 
     # lane
@@ -554,7 +566,7 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
     lane.plot(geo["lat"][: k + 1], geo["up"][: k + 1], color=S.GAME, lw=2.6, zorder=2)
     if k >= geo["kFwd"]:
         lane.plot(geo["lat"][geo["kFwd"]], geo["up"][geo["kFwd"]], marker="D", ms=6, color=S.INK, zorder=4)
-        lane.text(geo["lat"][geo["kFwd"]] + 1.0, geo["up"][geo["kFwd"]], "throw", fontsize=HFS, va="center", ha="left", color=S.INK)
+        lane.text(geo["lat"][geo["kFwd"]] + (1.0 if throwLabel is None else 2.2), geo["up"][geo["kFwd"]], laneThrow, fontsize=HFS, va="center", ha="left", color=S.INK)
     lane.plot([geo["px"][k]], [geo["py"][k]], marker="o", ms=12, mfc="none", mec=S.REFERENCE, mew=2.4, zorder=3)
     lane.plot([geo["lat"][k]], [geo["up"][k]], marker="o", ms=10, color=S.GAME, mec="white", mew=1.2, zorder=5)
     lane.set_xticks([])
@@ -585,7 +597,10 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
     sp_.plot(dd, ss, color=S.GAME, lw=2.6, zorder=3)
     for xb in (10.0, geo["dFwd"]):
         sp_.axvline(xb, color=S.RULE, lw=0.9, zorder=0)
-    sp_.text(geo["dFwd"] - 0.4, 0.3, "throw", rotation=90, ha="right", va="bottom", fontsize=HFS, color=S.INK)
+    if throwLabel is None:
+        sp_.text(geo["dFwd"] - 0.4, 0.3, speedThrow, rotation=90, ha="right", va="bottom", fontsize=HFS, color=S.INK)
+    else:  # a longer label sits flat, right of the line and above the pacer, clear of his speed curve
+        sp_.text(geo["dFwd"] + 0.5, float(max(np.max(gs), np.max(pace) + S_BAND)) + 0.6, speedThrow, ha="left", va="top", fontsize=HFS, color=S.INK)
     sp_.set_xlim(0, xmax)
     sp_.set_ylim(0, max(float(np.max(gs)), float(np.max(pace)) + S_BAND) + 0.8)
     sp_.set_ylabel("speed (yd/s)", fontsize=HFS)
@@ -610,8 +625,8 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
             st.text(i + 0.5, 0.5, f"{ph}: {word}", ha="center", va="center", fontsize=HFS, color=S.PAPER if s_ == "ahead" else S.INK)
 
     # the one legend line
-    fig.text(0.01, 0.066, "Each call scores the part's average gap to the pacer, net of the typical receiver's gap in that part; within 1 yd/s is on pace.",
-             ha="left", va="bottom", fontsize=HFS, color=S.REFERENCE)
+    if footnote:
+        fig.text(0.01, 0.066, NOTE, ha="left", va="bottom", fontsize=HFS, color=S.REFERENCE)
     fig.legend(handles=[Line2D([], [], color=S.GAME, lw=2.6, label="him"),
                         Line2D([], [], color=S.REFERENCE, lw=1.8, ls=(0, (4, 2)), label="the pacer"),
                         Rectangle((0, 0), 1, 1, fc=RIBBON, label="on pace: within 1 yd/s")],
@@ -619,12 +634,18 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
     return fig
 
 
-def comboFrameV2(a: np.ndarray, k: int, pick: dict[str, Any], cls: int, att: dict[str, Any]) -> Figure:
-    """The Combine prologue: a dot on a 40-yd lane and speed against yards run, drawing in (his chosen attempt, real time)."""
+def comboFrameV2(a: np.ndarray, k: int, pick: dict[str, Any], cls: int, att: dict[str, Any],
+                 title: str | None = None, subtitle: str | None = None, note: str | None = None) -> Figure:
+    """The Combine prologue: a dot on a 40-yd lane and speed against yards run, drawing in (his chosen attempt, real time).
+
+    title / subtitle override the header, and note is a line drawn between the lane and the speed panel; defaults keep Figure 1 unchanged."""
     d = fq.cumDist(a)
     fig = plt.figure(figsize=(HW, HH))
-    fig.text(0.02, 0.985, "First, his Combine forty", ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
-    fig.text(0.02, 0.905, f"{pick['display_name']} · {pick['position']} · {cls} class · Indianapolis", ha="left", va="top", fontsize=HFS, color=S.INK)
+    fig.text(0.02, 0.985, title if title is not None else "First, his Combine forty", ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
+    fig.text(0.02, 0.905, subtitle if subtitle is not None else f"{pick['display_name']} · {pick['position']} · {cls} class · Indianapolis",
+             ha="left", va="top", fontsize=HFS, color=S.INK)
+    if note:
+        fig.text(0.02, 0.485, note, ha="left", va="center", fontsize=HFS, fontweight="bold", color=S.INK)
     lane = fig.add_axes((0.05, 0.58, 0.90, 0.17))
     lane.set_facecolor(FIELD)
     lane.set_xlim(-1.5, 42)
