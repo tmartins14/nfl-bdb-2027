@@ -77,6 +77,11 @@ Agreed in chat and recorded here before any pick script ran.
 - **Change:** drop the late-throw condition for both players. The rule is now: all his verticals in the set with tracking through arrival, peak nearest his median, ties to the earliest game then play. No fallback is needed.
 - **Display:** a route that ends early because the ball came out before he could reach top speed is labelled as such.
 
+### 2026-11-22 — Third amendment (Tyler, written before the re-run)
+- **Why:** under the second amendment, both picks sat at the player's median (7.94 and 7.42), but both were posts run in motion at the snap. Thrash was at about 7 yd/s at the snap, so neither route looked like a forty from a stance.
+- **Change:** add a standing-start condition for both players: speed under 1 yd/s at the snap frame. The rest of the second amendment is unchanged: all verticals, tracking through arrival, peak nearest his median, the same ties, the same rule for both.
+- **Fallback:** if a player has no standing-start rep, drop the condition for that player and say so.
+
 ## Outcome
 
 **Done.** The route rule committed at `bb4364c` ran, but its picks are not shown. The single-route view was dropped for the reasons above.
