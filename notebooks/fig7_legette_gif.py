@@ -11,6 +11,7 @@ import json
 from typing import Any
 
 import film_card as fc
+import anchor
 import film_queue as fq
 import matplotlib.pyplot as plt
 import numpy as np
@@ -27,6 +28,8 @@ PLAYER_ID = 57153
 SEASON = "2024"
 W_PX, H_PX, FOOT_PX, DPI = 700, 480, 56, 100
 FS = 11
+COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking. Post-lock, exploratory."
+BRIDGE = "His forty becomes the pacer in the rep that follows."
 SOURCE = "Source: results/film-meter.json, results/fig6-pick.json. Post-lock, exploratory."
 THROW = ("ball thrown\n(elsewhere)", "thrown\nelsewhere")
 TITLE = "Xavier Legette, 2024: the review log points to a rep; the rep shows where"
@@ -97,11 +100,11 @@ def logFrame(highlight: bool, pick: dict[str, Any]) -> Figure:
     return fig
 
 
-def footerStrip(note: bool) -> Image.Image:
+def footerStrip(note: bool, source: str = SOURCE) -> Image.Image:
     fig = plt.figure(figsize=(W_PX / DPI, FOOT_PX / DPI))
     if note:
         fig.text(0.02, 0.72, fc.NOTE, ha="left", va="center", fontsize=10, color=S.REFERENCE)
-    fig.text(0.02, 0.28, SOURCE, ha="left", va="center", fontsize=FS, color=S.REFERENCE)
+    fig.text(0.02, 0.28, source, ha="left", va="center", fontsize=FS, color=S.REFERENCE)
     return grab(fig)
 
 
@@ -119,6 +122,26 @@ def withFooter(img: Image.Image, foot: Image.Image) -> Image.Image:
     return out
 
 
+def officialForty() -> float:
+    df = pl.read_csv(rawDataDir() / "combine_results.csv", null_values=["NA"], columns=["nfl_id", "forty"]).filter(pl.col("nfl_id") == PLAYER_ID)
+    return float(df["forty"][0])
+
+
+def prologue(name: str, cls: int, pos: str) -> tuple[list[Image.Image], dict[str, float]]:
+    """His tracked Combine forty: the usable attempt closest to his mean top speed (anchor.closestToMean, the rule behind Figure 1's prologue)."""
+    attempts = [np.asarray(a, dtype=float) for a in fq.usableForty({PLAYER_ID})[PLAYER_ID]]
+    tops = [fq.attemptTop(a) for a in attempts]
+    i = anchor.closestToMean(tops)
+    a, official = attempts[i], officialForty()
+    att = {"chosen_top_speed_yps": tops[i]}
+    pk = {"display_name": name, "position": pos}
+    sub = f"{name} · {pos} · {cls} class · Combine forty, official time {official:.2f} s"
+    foot = footerStrip(False, COMBINE_SOURCE)
+    n = len(a)
+    fr = [withFooter(grab(fc.comboFrameV2(a, k, pk, cls, att, title=TITLE, subtitle=sub, note=BRIDGE if k == n - 1 else None)), foot) for k in range(n)]
+    return fr, {"official_forty_s": official, "tracked_top_yps": tops[i], "attempt_index": float(i), "n_usable": float(len(tops)), "n_frames": float(n)}
+
+
 def build() -> list[str]:
     S.applyClipboardStyle()
     pick = loadPick()
@@ -130,6 +153,7 @@ def build() -> list[str]:
     assert (rep.week, rep.play) == (pick["week"], (pick["game_id"], pick["play_id"]))
     sub = headerLine(rep, pick)
     footLog, foot = footerStrip(False), footerStrip(True)
+    pro, pnum = prologue(name, bundle["cls"], "WR")
     log = [withFooter(grab(logFrame(h, pick)), footLog) for h in (False, True)]
     play = [withFooter(grab(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], k, title=TITLE, subtitle=sub,
                                                   throwLabel=THROW, footnote=False)), foot) for k in range(geo["n"])]
@@ -137,17 +161,20 @@ def build() -> list[str]:
                                                   throwLabel=THROW, footnote=False)
     png = withFooter(grab(fin), foot)
     png.save(fc.FIGS / "f7_legette_log.png", optimize=True)
+    palC = pro[-1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
     palA = log[1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
     palB = play[-1].quantize(colors=48, method=Image.Quantize.MEDIANCUT)
-    q = [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in log] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in play]
+    q = [f.quantize(palette=palC, dither=Image.Dither.NONE) for f in pro] + [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in log] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in play]
     durs = [int(fc.DT * 1000)] * len(q)
-    durs[0], durs[1], durs[2] = 1000, 2000, 700
-    durs[-1] = 4000
+    nP = len(pro)
+    durs[0], durs[nP - 1] = 400, 1500  # prologue: brief start, hold on the forty and the bridge line
+    durs[nP], durs[nP + 1] = 500, 1500
+    durs[-1] = 2500
     p = fc.FIGS / "f7_legette_log.gif"
     q[0].save(p, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
     assert p.stat().st_size <= 2 * 1024 * 1024, f"GIF {p.stat().st_size} bytes > 2 MB"
     return [f"{p.name} {p.stat().st_size / 1024:.0f} KB, {len(q)} frames, {q[0].size}, {sum(durs) / 1000:.1f} s",
-            f"phases R/S/F end frames: n={geo['n']}, log frames=2"]
+            str(pnum)]
 
 
 def main() -> None:

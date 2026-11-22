@@ -14,7 +14,7 @@ tags: [revision, visualization]
 
 ## Summary
 
-The judge's top change after the revision round: the hero should match the title. So the same-forty race becomes Figure 1, and Figure 6 becomes a GIF in which the review log highlights one rep and that rep then plays with its pacer (Tyler's idea, 2026-11-21). Ferguson's pacer clip leaves the writeup. **Done:** 1,887 words, 5 figures and 2 tables (7 of 9).
+The judge's top change after the revision round: the hero should match the title. So the same-forty race becomes Figure 1, and Figure 6 becomes a GIF in which the review log highlights one rep and that rep then plays with its pacer (Tyler's idea, 2026-11-21). Ferguson's pacer clip leaves the writeup. **Done:** 1,963 words, 6 figures and 2 tables (8 of 9). Legette also gets a same-forty race (Figure 5) and his forty opens Figure 6 (Tyler, 2026-11-22).
 
 ## Context
 
@@ -68,6 +68,21 @@ The player and the rule were agreed in chat and recorded here before the pick sc
 - **Left open:**
   - Thrash's clip time (5.03 s against an official 4.46 s) has no confirmed cause, so no clause was added.
   - The source line "results/film-meter.json" shows the word "meter" in small print, as the old F7 did.
+
+### 2026-11-22 — Legette's forty and same-forty race (Tyler's follow-up)
+- **Pair** (`notebooks/legette_pair.py` → `results/legette-pair.json`, `legette-clips.json`). The analyst ran the rule committed at `d2ddd75`; the fallback was not needed.
+  - The partner is Ladd McConkey, with a mean top-speed gap of 0.47 yd/s.
+  - The other candidates: Pearsall (0.32, clean), Wilson (0.27, clean), Cowing (not clean).
+  - Sunday difference: +0.10 [−0.09, +0.29], not settled. Legette −0.11, McConkey −0.21; both are below the group average.
+  - Tracked 40-yd clip times are 4.97 s and 4.52 s, against an official 4.39 s for both.
+- **Race GIF:** `fig_same_forty.py --pair legette` → `f8_legette_same_forty.gif` (700 × 820, 50 frames). Figure 1's output is unchanged.
+- **Figure 6** now opens with his Combine forty: the clip nearest his mean top speed, official 4.39 s, tracked top 11.4 yd/s. 120 frames, 17.9 s.
+- **Writeup:** Figure 5 sits in §4 after Table 1. The review log is now Figure 6, and F3's ring reads "(Figures 5, 6)".
+- **Scout:**
+  - The numbers match.
+  - "That shortfall is his low Speed Carry" overreached, because McConkey is also below prediction (−0.21). It now reads "below what his Combine speed predicts: his low Speed Carry".
+  - The caption now explains the slower tracked forty: his clip builds speed later.
+  - Figures 5 and 6 read as one story; don't add a third Legette item.
 
 ## Outcome
 

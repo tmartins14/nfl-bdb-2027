@@ -634,12 +634,18 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
     return fig
 
 
-def comboFrameV2(a: np.ndarray, k: int, pick: dict[str, Any], cls: int, att: dict[str, Any]) -> Figure:
-    """The Combine prologue: a dot on a 40-yd lane and speed against yards run, drawing in (his chosen attempt, real time)."""
+def comboFrameV2(a: np.ndarray, k: int, pick: dict[str, Any], cls: int, att: dict[str, Any],
+                 title: str | None = None, subtitle: str | None = None, note: str | None = None) -> Figure:
+    """The Combine prologue: a dot on a 40-yd lane and speed against yards run, drawing in (his chosen attempt, real time).
+
+    title / subtitle override the header, and note is a line drawn between the lane and the speed panel; defaults keep Figure 1 unchanged."""
     d = fq.cumDist(a)
     fig = plt.figure(figsize=(HW, HH))
-    fig.text(0.02, 0.985, "First, his Combine forty", ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
-    fig.text(0.02, 0.905, f"{pick['display_name']} · {pick['position']} · {cls} class · Indianapolis", ha="left", va="top", fontsize=HFS, color=S.INK)
+    fig.text(0.02, 0.985, title if title is not None else "First, his Combine forty", ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
+    fig.text(0.02, 0.905, subtitle if subtitle is not None else f"{pick['display_name']} · {pick['position']} · {cls} class · Indianapolis",
+             ha="left", va="top", fontsize=HFS, color=S.INK)
+    if note:
+        fig.text(0.02, 0.485, note, ha="left", va="center", fontsize=HFS, fontweight="bold", color=S.INK)
     lane = fig.add_axes((0.05, 0.58, 0.90, 0.17))
     lane.set_facecolor(FIELD)
     lane.set_xlim(-1.5, 42)

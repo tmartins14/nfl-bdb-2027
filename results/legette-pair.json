@@ -1,0 +1,250 @@
+{
+  "candidates": [
+    {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "clean": true,
+      "forty_gap_hundredths": 0,
+      "gap_vs_legette_ydps": 0.474,
+      "legette_minus_partner_ydps": 0.474,
+      "mean_tracked_top_speed_ydps": 10.956,
+      "name": "Ladd McConkey",
+      "nfl_id": 57155,
+      "official_forty_s": 4.39,
+      "usable_top_range_ydps": [
+        10.8627,
+        11.0493
+      ]
+    },
+    {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "clean": true,
+      "forty_gap_hundredths": 2,
+      "gap_vs_legette_ydps": 0.316,
+      "legette_minus_partner_ydps": 0.316,
+      "mean_tracked_top_speed_ydps": 11.114,
+      "name": "Ricky Pearsall",
+      "nfl_id": 57152,
+      "official_forty_s": 4.41,
+      "usable_top_range_ydps": [
+        11.1133,
+        11.1147
+      ]
+    },
+    {
+      "attempt_statuses": [
+        "peak_at_end",
+        "ok"
+      ],
+      "clean": false,
+      "forty_gap_hundredths": 1,
+      "gap_vs_legette_ydps": 0.2926,
+      "legette_minus_partner_ydps": 0.2926,
+      "mean_tracked_top_speed_ydps": 11.1374,
+      "name": "Jacob Cowing",
+      "nfl_id": 57256,
+      "official_forty_s": 4.38,
+      "usable_top_range_ydps": [
+        11.1173,
+        11.1575
+      ]
+    },
+    {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "clean": true,
+      "forty_gap_hundredths": 0,
+      "gap_vs_legette_ydps": 0.2713,
+      "legette_minus_partner_ydps": 0.2713,
+      "mean_tracked_top_speed_ydps": 11.1587,
+      "name": "Roman Wilson",
+      "nfl_id": 57205,
+      "official_forty_s": 4.39,
+      "usable_top_range_ydps": [
+        11.132,
+        11.1853
+      ]
+    }
+  ],
+  "chosen_clips_tracked_time_to_40yd": {
+    "faster_clip": {
+      "clip_ends_short": false,
+      "name": "Xavier Legette",
+      "official_forty_s": 4.39,
+      "tracked_time_to_40yd_s": 4.9743
+    },
+    "slower_clip": {
+      "clip_ends_short": false,
+      "name": "Ladd McConkey",
+      "official_forty_s": 4.39,
+      "tracked_time_to_40yd_s": 4.5242
+    }
+  },
+  "label": "post-lock, exploratory; Legette picked after results were seen; partner by Combine-only rule",
+  "legette": {
+    "attempt_statuses": [
+      "ok",
+      "ok"
+    ],
+    "attempt_top_speeds_ydps": [
+      11.4267,
+      11.4333
+    ],
+    "class": 2024,
+    "draft_overall_pick": 32,
+    "mean_tracked_top_speed_ydps": 11.43,
+    "name": "Xavier Legette",
+    "nfl_id": 57153,
+    "official_forty_s": 4.39,
+    "position": "WR",
+    "usable_top_range_ydps": [
+      11.4267,
+      11.4333
+    ]
+  },
+  "legette_nfl_id": 57153,
+  "method": "Legette's \"same forty, different clip\" pair (post-lock, exploratory).\n\nRule: docs/task-history/2026-11-21-r2-visual-swap.md, section \"Legette's same-forty partner rule\" (Tyler approved, written\nbefore this ran). Figure 1's pair rule (same_forty_pair.py) with Xavier Legette (nfl_id 57153) fixed:\n1. Partners: 2024 WRs in the 79 whose official forty is within 0.02 s (2 hundredths) of his 4.39 (sfp.isEligiblePair).\n2. Clean pairs only: every usable attempt of both is status ok, and Legette's slowest usable clip top > the partner's fastest.\n3. Pick: the clean pair with the largest gap in mean top speed; ties go to the smaller forty gap (hundredths), then the\n   lower partner nfl_id.\n4. Fallback: no clean pair -> drop the clean condition and re-apply step 3.\n5. Clip per player: the usable attempt nearest his mean top speed (sfp.chooseAttempt).\n\n`--stage pick` reads Combine data only. `--stage sunday` (run after the pick file is written) joins game data for the two\nplayers and computes the Sunday comparison exactly as same_forty_pair.showStage does (same helpers, same seed, same draws,\nfaster-clip player resampled first).\n",
+  "n_candidates": 4,
+  "n_clean": 3,
+  "pick": {
+    "fallback_used": false,
+    "faster_clip": {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "attempt_top_speeds_ydps": [
+        11.4267,
+        11.4333
+      ],
+      "chosen_attempt": {
+        "attempt": 1,
+        "attempt_index": 0,
+        "clip_ends_short": false,
+        "event_id": "20240302100700_1709411105646_000",
+        "frames": 51,
+        "status": "ok",
+        "top_speed_ydps": 11.4267,
+        "tracked_time_to_40yd_s": 4.9743
+      },
+      "class": 2024,
+      "draft_overall_pick": 32,
+      "mean_tracked_top_speed_ydps": 11.43,
+      "name": "Xavier Legette",
+      "nfl_id": 57153,
+      "official_forty_s": 4.39,
+      "position": "WR",
+      "usable_top_range_ydps": [
+        11.4267,
+        11.4333
+      ]
+    },
+    "forty_gap_hundredths": 0,
+    "legette_role": "faster_clip",
+    "slower_clip": {
+      "attempt_statuses": [
+        "ok",
+        "ok"
+      ],
+      "attempt_top_speeds_ydps": [
+        10.8627,
+        11.0493
+      ],
+      "chosen_attempt": {
+        "attempt": 1,
+        "attempt_index": 0,
+        "clip_ends_short": false,
+        "event_id": "20240302100700_1709411187871_000",
+        "frames": 47,
+        "status": "ok",
+        "top_speed_ydps": 10.8627,
+        "tracked_time_to_40yd_s": 4.5242
+      },
+      "class": 2024,
+      "draft_overall_pick": 34,
+      "mean_tracked_top_speed_ydps": 10.956,
+      "name": "Ladd McConkey",
+      "nfl_id": 57155,
+      "official_forty_s": 4.39,
+      "position": "WR",
+      "usable_top_range_ydps": [
+        10.8627,
+        11.0493
+      ]
+    },
+    "top_speed_gap_ydps": 0.474
+  },
+  "pick_sha256": "b285014f88bd57d798e96d4fe2038119e0bdc7e85758f7d58f80e254d5002d42",
+  "pool": {
+    "id_set_hash_checked": true,
+    "pool_n": 79,
+    "primary_n": 79
+  },
+  "rule": "Partners: 2024 WRs in the 79 with official forty within 0.02 s of Legette's 4.39. Clean pairs only: every usable attempt of both status ok and Legette's slowest clip top above the partner's fastest. Pick: largest gap in mean top speed; ties go to the smaller forty gap in hundredths, then the lower partner nfl_id. Fallback: no clean pair, drop the clean condition and re-apply. Clip per player: usable attempt nearest his mean top speed.",
+  "rule_source": "docs/task-history/2026-11-21-r2-visual-swap.md, 'Legette's same-forty partner rule'",
+  "stage": "pick_and_sunday",
+  "sunday": {
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 20261118,
+      "unit": "games, resampled with replacement per player; one generator, faster-clip player first",
+      "ybar_units": "z within season x position (#11 per-player outcome)"
+    },
+    "difference_faster_minus_slower": {
+      "ci95_game_bootstrap": [
+        -0.0866,
+        0.2871
+      ],
+      "point_z": 0.097,
+      "wording_branch": "same_direction_spans_0"
+    },
+    "difference_legette_minus_partner": {
+      "ci95_game_bootstrap": [
+        -0.0866,
+        0.2871
+      ],
+      "point_z": 0.097
+    },
+    "game_data_joined_for": [
+      57153,
+      57155
+    ],
+    "label": "post-lock, exploratory; Legette picked after results were seen; partner by Combine-only rule",
+    "legette_role": "faster_clip",
+    "players": {
+      "faster_clip": {
+        "draft_overall_pick": 32,
+        "games": 31,
+        "matches_speed_carry_json": true,
+        "name": "Xavier Legette",
+        "nfl_id": 57153,
+        "vertical_peak_outcome_ybar_z": -0.1093,
+        "vertical_routes": 321,
+        "ybar_ci95_game_bootstrap": [
+          -0.2266,
+          0.0083
+        ]
+      },
+      "slower_clip": {
+        "draft_overall_pick": 34,
+        "games": 31,
+        "matches_speed_carry_json": true,
+        "name": "Ladd McConkey",
+        "nfl_id": 57155,
+        "vertical_peak_outcome_ybar_z": -0.2063,
+        "vertical_routes": 208,
+        "ybar_ci95_game_bootstrap": [
+          -0.3505,
+          -0.0543
+        ]
+      }
+    }
+  }
+}

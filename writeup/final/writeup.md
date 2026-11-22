@@ -59,6 +59,10 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 **Table 1.** Speed as he's used: the top and bottom 5 of 79 receivers by Speed Carry, with rank ranges (full top and bottom 10 in the notebook). Combine top speed is in standard deviations within position. Ranges cover game-to-game noise only, not model fit, so they run too narrow, most for extreme forties.
 
+![Xavier Legette and Ladd McConkey, both 4.39, race their Combine clips; Legette peaks higher, but his Sunday peaks are not clearly higher](../../results/figures/f8_legette_same_forty.gif)
+
+**Figure 5.** Same 4.39 forty: Xavier Legette's clip peaks 0.56 yd/s above Ladd McConkey's (0.47 over all attempts) but builds speed later, so it reaches 40 yd later. His Sunday peaks are only slightly higher (0.10 of a position group's spread, −0.09 to 0.29), below what his Combine speed predicts: his low Speed Carry. I chose Legette after seeing his results; McConkey came by Figure 1's Combine-only rule.
+
 ## 5. Monday: a prototype for the film room
 
 The same idea can sit beside the tape. **The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; each deep rep gets a call for the release, the stem and the finish (on pace within ±1 yd/s, behind or ahead). Reps where speed wasn't the point are skipped first: the ball out early, back-shoulder or timing throws, the play over elsewhere, no pass, a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, fewer than one a week per player, and it needs no game history (107 of 178 rookie player-weeks have none). Each call asks one film question and never grades.
@@ -67,7 +71,7 @@ The forty adds little to the call: scored against his position group alone, the 
 
 ![Xavier Legette's 2024 review log; one rep is highlighted, then plays with the pacer beside him](../../results/figures/f7_legette_log.gif)
 
-**Figure 5.** Xavier Legette's 2024 review log, then one week-14 go route from it with the pacer: on pace off the line, behind in the stem and at the finish. He slows well before the ball goes elsewhere. The film question: what told him to slow (his job on the play, the coverage, the quarterback's eyes)? Legette and this rep were chosen after his results were seen.
+**Figure 6.** Legette's Combine forty, which becomes his pacer; his 2024 review log; then one week-14 go route from it with the pacer: on pace off the line, behind in the stem and at the finish. He slows well before the ball goes elsewhere. The film question: what told him to slow (his job on the play, the coverage, the quarterback's eyes)? Legette and this rep were chosen after his results were seen.
 
 | The calls show | Watch for | Practice, once the tape confirms it | Game plan |
 |---|---|---|---|
@@ -79,7 +83,7 @@ The forty adds little to the call: scored against his position group alone, the 
 
 ## 6. How I kept myself honest
 
-I wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was my eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figure 1, Table 1 and §5, is labelled exploratory, and each was written down before it ran. The calls missed my pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
+I wrote each verdict before joining any Combine number to a game number, and locked the code. The carry was my eleventh pre-registered test on these data; none of the first ten reached its verdict, and adjusted together with the other pre-registered tests and the two later ones (13 in all), its p is 0.013 (its raw p sits at the bootstrap's floor). My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. Everything after the lock, including §3, Figures 1 and 5, Table 1 and §5, is labelled exploratory, and each was written down before it ran. The calls missed my pre-set bar for describing the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players. Every test, rule and miss is in the notebook.
 
 ## 7. Limits
 

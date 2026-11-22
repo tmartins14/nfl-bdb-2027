@@ -29,7 +29,8 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 | F4 comparison | Tracked top speed vs stopwatch, ten split, pick, NGS | `writeup_figures.py f4` | Mixed (marked on the figure) |
 | Notebook and coaching PDF only: Ferguson pacer clip (`f1_hero.gif`, `results/anchor-v2.json`) | Terrance Ferguson's 32-yard go catch beside the pacer | `notebooks/film_card.py f1 --anchor v2` | Post-lock, exploratory; outcome-based pick made after results were seen |
 | Notebook only: meter stability (`f6_stability.png`) | Q-E1 meter repeatability | `notebooks/figs_evidence.py f6`, from `queue_validity.py` | Post-lock, exploratory, rule written first |
-| F5 review log GIF | Xavier Legette's 2024 review log, one rep highlighted, then that rep with the pacer (`results/fig6-pick.json`) | `notebooks/fig7_legette_gif.py`, rep from `notebooks/fig6_pick.py` | Post-lock, exploratory; outcome-based pick made after results were seen |
+| F5 Legette same forty | Legette vs Ladd McConkey (both 4.39), partner by Figure 1's rule with Legette fixed, and their Sunday peaks (`results/legette-pair.json`) | `notebooks/legette_pair.py --stage pick` then `--stage sunday`; `notebooks/fig_same_forty.py --pair legette` | Post-lock, exploratory; Legette picked after results were seen, partner by a Combine-only rule committed first (`d2ddd75`) |
+| F6 review log GIF | Legette's Combine forty (his pacer), his 2024 review log, one rep highlighted, then that rep with the pacer (`results/fig6-pick.json`) | `notebooks/fig7_legette_gif.py`, rep from `notebooks/fig6_pick.py` | Post-lock, exploratory; outcome-based pick made after results were seen |
 | T1 Speed as he's used | Top and bottom 5 by Speed Carry | `notebooks/leaderboard.py` | Post-lock, exploratory |
 | T2 Wednesday | Call pattern → film question → drill → lever | Football reasoning, no numbers | — |
 
@@ -290,6 +291,8 @@ print(json.dumps({k: q3[k] for k in q3 if k not in ("implementation_choices",)},
 
 **The Figure 5 rep** (`results/fig6-pick.json`, round 2) comes from Xavier Legette's 2024 review log. Tyler chose Legette (a first-round pick with a fast Combine top speed and a Speed Carry of −0.33) after his results were seen. The rep rule was written and committed (`1a75496`) before `notebooks/fig6_pick.py` ran: in his worst part of the route (the finish), the rep behind in the most parts. None of his 16 scored 2024 reps was thrown to him, so the fallback dropped that condition. The pick is his week-14 go route: on pace off the line, behind in the stem and at the finish, with the pass going elsewhere.
 
+**Legette's same-forty partner** (`results/legette-pair.json`, round 2) is Ladd McConkey: the clean 2024 WR within 0.02 s of Legette's 4.39 with the largest top-speed gap (0.47 yd/s; Pearsall 0.32 and Wilson 0.27 also clean, Cowing not clean). Sunday difference +0.10 [−0.09, +0.29], not settled. Tracked 40-yd clip times (4.97 s, 4.52 s) are not the official ones.
+
 **The earlier anchor** (`results/anchor.json`) is Rome Odunze, now kept for the coaching packet.
 - His Speed Carry is +0.002.
 - The prologue shows his first usable forty attempt. Both attempts are equally close to his mean, so the earlier one is shown. The card's pacer is built from the mean of his attempts.
@@ -334,7 +337,7 @@ for end in ("top", "bottom"):
   3. `notebooks/queue_validity.py`
   4. `notebooks/writeup_numbers.py`
   5. `notebooks/bh_family.py`
-  6. `notebooks/fig6_pick.py`, `notebooks/fig7_legette_gif.py`, `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
+  6. `notebooks/fig6_pick.py`, `notebooks/fig7_legette_gif.py`, `notebooks/legette_pair.py --stage pick` then `--stage sunday`, `notebooks/fig_same_forty.py --pair legette`, `notebooks/writeup_figures.py f3 f4 f7 --player 57130`, `notebooks/figs_evidence.py f2 f6`, `notebooks/film_card.py all`
   7. `notebooks/coaching_packet.py`
   8. Gate-only checks: `notebooks/qe2_gates.py`, `notebooks/qe4_late_throw.py --stage tpos` then `--stage gates`
 - **Hashes:** the lock file pins the player-id set (`carry_idset_sha256`), and every post-lock script re-checks it before reading reps.

@@ -1,0 +1,68 @@
+{
+  "clip_choice": {
+    "both_matched": false,
+    "inputs": "results/legette-pair.json (pick block, unchanged); combine_tracking.csv",
+    "label": "post-lock, exploratory, descriptive; Combine data only",
+    "players": {
+      "faster_clip": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "attempt_index": 0,
+            "event_id": "20240302100700_1709411105646_000",
+            "status": "ok",
+            "top_speed_ydps": 11.426666666,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.6857,
+            "tracked_time_to_40yd_s": 4.9743
+          },
+          {
+            "attempt": 2,
+            "attempt_index": 1,
+            "event_id": "20240302100700_1709411771520_000",
+            "status": "ok",
+            "top_speed_ydps": 11.433333334,
+            "tracked_time_from_first_frame_at_1ydps_s": null,
+            "tracked_time_to_40yd_s": 4.7909
+          }
+        ],
+        "chosen_attempt": 1,
+        "chosen_event_id": "20240302100700_1709411105646_000",
+        "chosen_tracked_time_to_40yd_s": 4.9743,
+        "matched_official_time": false,
+        "name": "Xavier Legette",
+        "nfl_id": 57153,
+        "official_forty_s": 4.39
+      },
+      "slower_clip": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "attempt_index": 0,
+            "event_id": "20240302100700_1709411187871_000",
+            "status": "ok",
+            "top_speed_ydps": 10.862666665999999,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.4242,
+            "tracked_time_to_40yd_s": 4.5242
+          },
+          {
+            "attempt": 2,
+            "attempt_index": 1,
+            "event_id": "20240302100700_1709411860523_000",
+            "status": "ok",
+            "top_speed_ydps": 11.049333332,
+            "tracked_time_from_first_frame_at_1ydps_s": 4.9576,
+            "tracked_time_to_40yd_s": 5.1424
+          }
+        ],
+        "chosen_attempt": 1,
+        "chosen_event_id": "20240302100700_1709411187871_000",
+        "chosen_tracked_time_to_40yd_s": 4.5242,
+        "matched_official_time": false,
+        "name": "Ladd McConkey",
+        "nfl_id": 57155,
+        "official_forty_s": 4.39
+      }
+    },
+    "rule": "use the usable attempt whose tracked time to 40 yd (sfp.runStartIndex/timeToForty) is within 0.05 s of the official forty (closest, then earlier); else keep the pick-file attempt"
+  }
+}
