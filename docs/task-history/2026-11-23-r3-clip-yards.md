@@ -34,6 +34,12 @@ Figure 5 shows that same-forty pairs differ in tracked top speed by a median of 
    - If the yards come out under 1, the writeup says so plainly and frames the clip as a tiebreaker between same-forty receivers.
 6. **Output:** `results/clip-edge-yards.json`, from `notebooks/clip_edge_yards.py`.
 
+## Amendment (approved by Tyler 2026-11-23, written before the re-run)
+
+- **Why:** the critic noted that step 4's slope b doesn't hold the forty fixed, while the claim is about two receivers with the same forty.
+- **Change:** refit b with the official forty (s) as a covariate, alongside the position and class fixed effects. Same players, bootstrap, seed and draws. Recompute the Sunday yards with it. The writeup uses the amended b.
+- **Unchanged:** the Combine-gap yards (steps 1–3). The unamended b stays in the JSON, marked superseded.
+
 ## What was done
 
 ## Outcome
