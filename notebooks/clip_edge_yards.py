@@ -26,6 +26,7 @@ RULE = (
     "4 Sunday b = OLS slope of player-mean raw-centred Sunday vertical peak (yd/s) on mean tracked Combine top speed (yd/s), position and "
     "class fixed effects, 79 primary players; 95% player bootstrap (speed_carry_stage2.SEED, NBOOT). Report b x gap and b x gap x median T. "
     "5 Reading: distance, not separation, because defenders are untracked; if yards < 1 the writeup says so plainly (tiebreaker between same-forty receivers)."
+    " Amended ccdf8e4, before the re-run: official forty (s) added as a covariate to b."
 )
 
 
@@ -48,22 +49,24 @@ def gapYards(gap: float, t: dict[str, float]) -> dict[str, float]:
     return {k: float(gap * t[k]) for k in ("q1", "median", "q3")}
 
 
-def olsSlope(pos: np.ndarray, cls: np.ndarray, x: np.ndarray, y: np.ndarray) -> float:
-    """Slope on x from OLS of y on intercept + position FE + class FE + x (constant FE columns dropped)."""
+def olsSlope(pos: np.ndarray, cls: np.ndarray, x: np.ndarray, y: np.ndarray, cov: np.ndarray | None = None) -> float:
+    """Slope on x from OLS of y on intercept + position FE + class FE (+ cov column) + x (constant FE columns dropped)."""
     import speed_carry_stage2 as sc
 
-    F = sc.designMatrix(pos, cls, np.asarray(x, dtype=float)[:, None])
+    cols = [np.asarray(x, dtype=float)] if cov is None else [np.asarray(cov, dtype=float), np.asarray(x, dtype=float)]
+    F = sc.designMatrix(pos, cls, np.column_stack(cols))
     beta, *_ = np.linalg.lstsq(F, np.asarray(y, dtype=float), rcond=None)
     return float(beta[-1])
 
 
-def bootSlope(pos: np.ndarray, cls: np.ndarray, x: np.ndarray, y: np.ndarray, seed: int, nboot: int) -> np.ndarray:
+def bootSlope(pos: np.ndarray, cls: np.ndarray, x: np.ndarray, y: np.ndarray, seed: int, nboot: int,
+              cov: np.ndarray | None = None) -> np.ndarray:
     rng = np.random.default_rng(seed)
     n = len(x)
     out = np.empty(nboot)
     for i in range(nboot):
         ix = rng.integers(0, n, n)
-        out[i] = olsSlope(pos[ix], cls[ix], x[ix], y[ix])
+        out[i] = olsSlope(pos[ix], cls[ix], x[ix], y[ix], None if cov is None else cov[ix])
     return out
 
 
@@ -114,20 +117,28 @@ def main() -> None:
 
     # Sunday slope on the 79 primary players (id-set hash already checked inside buildReps)
     zr = sc.zRoutes().group_by("nfl_id").agg(pl.col("raw_c").mean().alias("rbar"), pl.len().alias("n"))
-    j = prim.select("nfl_id", "combine_position", "draft_year", "cbar").join(zr, on="nfl_id", how="inner").drop_nulls().sort("nfl_id")
+    j = prim.select("nfl_id", "combine_position", "draft_year", "cbar", "forty").join(zr, on="nfl_id", how="inner").drop_nulls().sort("nfl_id")
     assert j.height == prim.height, f"player set {j.height} != primary {prim.height}"
     pos, cls = j["combine_position"].to_numpy(), j["draft_year"].to_numpy()
     x, y = j["cbar"].to_numpy().astype(float), j["rbar"].to_numpy().astype(float)
-    b = olsSlope(pos, cls, x, y)
-    bb = bootSlope(pos, cls, x, y, sc.SEED, sc.NBOOT)
+    forty = j["forty"].to_numpy().astype(float)
+    b0 = olsSlope(pos, cls, x, y)
+    bb0 = bootSlope(pos, cls, x, y, sc.SEED, sc.NBOOT)
+    b = olsSlope(pos, cls, x, y, forty)
+    bb = bootSlope(pos, cls, x, y, sc.SEED, sc.NBOOT, forty)
     bci = [float(v) for v in np.percentile(bb, [2.5, 97.5])]
+    bci0 = [float(v) for v in np.percentile(bb0, [2.5, 97.5])]
     sunday = {k: sundayYards(b, bb, g, tq["median"]) for k, g in gaps.items()}
+    sunday0 = {k: sundayYards(b0, bb0, g, tq["median"]) for k, g in gaps.items()}
     payload = {
         "label": LABEL, "rule": RULE,
         "reading": "Distance, not separation: defenders are untracked, so this is yards of ground covered at top speed, not yards of separation.",
         "reps": {"n_own_curve_late_throw": nOwn, "n_no_arrival_event": noArrival, "n_trace_not_through_arrival": shortTrace, "n_used": int(len(t))},
-        "T_seconds": tBlock, "combine_gap_yards": yards,
-        "sunday_slope": {"b_ydps_per_ydps": b, "ci95": bci, "n_players": int(j.height), "seed": sc.SEED, "nboot": sc.NBOOT,
+        "T_definition": "seconds from first reaching 95% of the rep's peak to the ball's arrival", "T_seconds": tBlock,
+        "intervals": "slope uncertainty only, T at its median",
+        "b_without_forty_superseded": {"b_ydps_per_ydps": b0, "ci95": bci0, "sunday_yards": sunday0,
+                                       "note": "superseded by the amendment (official forty added as covariate)"}, "combine_gap_yards": yards,
+        "sunday_slope": {"b_ydps_per_ydps": b, "ci95": bci, "model": "position FE + class FE + official forty (s) + mean tracked top speed", "n_players": int(j.height), "seed": sc.SEED, "nboot": sc.NBOOT,
                          "by_position": dict(j.group_by("combine_position").len().sort("combine_position").rows()),
                          "idset_sha256": sc.idsetSha(j["nfl_id"].to_list()),
                          "yards_note": "yards = b x gap x median T; interval from b's bootstrap interval only (T held at its median)"},

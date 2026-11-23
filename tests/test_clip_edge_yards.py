@@ -40,3 +40,13 @@ def testSundayYardsScalesByGapAndT() -> None:
     bb = np.array([0.2, 0.4, 0.6])
     r = cey.sundayYards(0.4, bb, 0.5, 2.0)
     assert abs(r["sunday_peak_diff_ydps"] - 0.2) < 1e-12 and abs(r["yards_at_median_T"] - 0.4) < 1e-12
+
+
+def testOlsSlopeHoldsCovariateFixed() -> None:
+    rng = np.random.default_rng(2)
+    pos = np.array(["WR"] * 20 + ["TE"] * 20)
+    cls = np.tile([2023, 2024], 20)
+    cov = rng.normal(4.5, 0.1, 40)
+    x = -3.0 * cov + rng.normal(0, 0.2, 40)
+    y = 0.7 * x - 5.0 * cov
+    assert abs(cey.olsSlope(pos, cls, x, y, cov) - 0.7) < 1e-9

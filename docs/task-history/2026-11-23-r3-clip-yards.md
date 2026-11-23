@@ -1,8 +1,8 @@
 ---
 title: Round 3, Fix 3 — the clip's edge in yards
-status: in-progress
+status: done
 started: 2026-11-23
-completed: ongoing
+completed: 2026-11-23
 repo: nfl-bdb-2027
 area: notebooks, results, writeup/final
 related_prs: []
@@ -42,7 +42,31 @@ Figure 5 shows that same-forty pairs differ in tracked top speed by a median of 
 
 ## What was done
 
+### 2026-11-23 — First run (analyst; `notebooks/clip_edge_yards.py` → `results/clip-edge-yards.json`, `1bfb6d4`)
+- Of the 1,721 late-throw reps, 1,091 have a ball-arrival event, from 76 players. The 630 without one are dropped under "tracked through arrival".
+- **T:** median 2.6 s (IQR 2.0 to 3.6).
+- **Combine-gap yards:** 0.40 (median gap), 1.63 (max gap), 0.52 (McMillan–Thrash).
+- **The first b,** without the forty: 0.43 (0.24 to 0.63).
+
+### 2026-11-23 — Critic, amendment, re-run
+- **Critic:** b doesn't hold the forty fixed, but the claim is about same-forty pairs. Tyler approved the amendment (`ccdf8e4`) before the re-run.
+- **Amended b:** 0.63 (0.21 to 1.07).
+- **Sunday yards at median T:** 0.25 (0.08 to 0.43), 1.02 (0.34 to 1.74) and 0.33 (0.11 to 0.56). The intervals cover slope uncertainty only.
+- **Wording fixes from the critic:**
+  - T is "from first reaching 95% of his peak to arrival".
+  - The IQR is called the "middle half".
+  - The abstract says "ground, not separation".
+- **Critic: agree.** The RULE string now records the amendment.
+
+### 2026-11-23 — Writeup
+- **§3:** "In Yards, the Edge Is Small" adds 3 sentences.
+- **Abstract:** one clause on the quarter-yard, framed as a tiebreaker.
+- +99 words.
+- **Notebook:** a paragraph on the result, plus the run order.
+
 ## Outcome
+
+**Done.** The yards come out well under one, so the writeup states it plainly and frames the clip as a tiebreaker.
 
 ## Where to look for more
 
