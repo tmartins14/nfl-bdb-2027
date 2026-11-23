@@ -1,8 +1,8 @@
 ---
 title: Round 3, Fix 1 — Figure 1's Sunday reps from routes where speed mattered
-status: in-progress
+status: done
 started: 2026-11-23
-completed: ongoing
+completed: 2026-11-23
 repo: nfl-bdb-2027
 area: notebooks, results/figures, writeup/final
 related_prs: []
@@ -46,7 +46,29 @@ An outside review found that both of Figure 1's "typical" Sunday reps had the ba
 
 ## What was done
 
+### 2026-11-23 — Pick (viz; `hero_routes.py` `selectLate`, `latePicks` → `hero-routes.json` `late_throw_routes`)
+- **Counts** (pool → a → b → c):
+  - McMillan: 23 → 23 → 23 → 8.
+  - Thrash: 6 → 6 → 6 → 2.
+- No fallback fired.
+- **McMillan:** a 2024 week-8 go vs ATL, peak 8.57 (median 8.44), thrown at 99.5% of peak.
+- **Thrash:** his two reps (6.61 and about 8.14) sat equally far from his median, and the game_id tie-break picked the 6.61 rep, a 2024 week-18 go vs BAL. Neither pick was targeted.
+- **The comparison line** was first drawn from all WR reps. It was fixed to the rule: the average WR own_curve go rep (408 reps).
+
+### 2026-11-23 — Scout read and Tyler's decision
+- Tyler first chose to keep the picks with a disclosure.
+- **Scout: no sign-off.** Thrash's rep reads as a clear-out. He levels off near 6.2 yd/s by 5 yd, and the ball goes short elsewhere after 0.7 s in the air. "At top speed by the throw" holds only because he never ran hard. A 2.0 yd/s gap on screen against their usual 0.44 looks cherry-picked.
+- **Tyler: race only.** Figure 1 is the Combine race, ending on their all-vertical Sunday gap: 0.45 yd/s (0.12 to 0.69, `peak_dots`; printed 0.44 in one draft from the same field, 0.445 rounds to 0.45).
+- The late-throw picks stay in the JSON, marked as not shown. This follows the rule's pre-commitment: keep the beat or drop it, never re-pick.
+
+### 2026-11-23 — Render and writeup
+- **GIF:** `f1_race_routes.gif`, 700 × 770, 23 frames, 10.2 s.
+- **Caption:** two sentences.
+- **Notebook:** the F1 row is updated and the notebook is rebuilt.
+
 ## Outcome
+
+**Done.** The hero no longer shows reps that §2 says speed doesn't decide. It shows no Sunday rep at all. The brief's late-throw rep was tried, and dropped on the scout's read.
 
 ## Where to look for more
 

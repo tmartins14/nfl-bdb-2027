@@ -4,9 +4,9 @@
 
 Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. Whether that speed gets him open isn't settled. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team looking for a deep threat in rounds 2 and 3, the clip is worth reading alongside the time.
 
-![Two receivers with the same official forty drawn by distance through their Combine clips; then one typical Sunday route each, his speed against the average receiver's](../../results/figures/f1_race_routes.gif)
+![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip. Jalen McMillan (4.47) and Jamari Thrash (4.46) drawn by distance through their Combine clips, with no clock because tracked clips are timed differently from the official forty. McMillan's top speed is 0.20 yd/s higher over all attempts. Then one typical Sunday route each (standing start, peak nearest his median): 8.0 yd/s against 7.4. Over all verticals, McMillan's peaks run 0.43 of a position group's spread higher (0.11 to 0.67). A rule fixed beforehand picked the pair from Combine data alone; one pair illustrates, it doesn't prove.
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69).
 
 ## 1. The Problem
 

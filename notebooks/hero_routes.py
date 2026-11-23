@@ -271,14 +271,26 @@ def latePicks(reps: list[Any], vmax: dict[tuple[int, int, int], float], recY: di
                      "targeted": bool(c.target), "yards_run_to_arrival": round(float(fq.cumDist(r.game_speed)[-1]), 2),
                      "n_pool": len(latePool([y for _, y in base[role]], level)), "counts": counts[role]}
     routes = sorted({o["route"] for o in out.values()})
+    wrOwn: dict[str, Any] = {}
+    for rt in routes:
+        w = [r for r in reps if r.position == "WR" and r.route == rt and r.t_arrived is not None and r.t_forward is not None and r.t_forward >= a2.runwayS(r.ghost_speed)]
+        cv = binnedMeanSpeed([(fq.cumDist(r.game_speed), np.asarray(r.game_speed, float)) for r in w])
+        k = cv["n_reps"] >= MIN_REPS_BIN
+        wrOwn[rt] = {"label": f"mean speed of all WR {rt.lower()} own_curve reps (late throw) in the set, by yards run since the snap", "route": rt, "bin_yd": BIN_YD,
+                     "min_reps_per_bin": MIN_REPS_BIN, "n_routes": len(w), "n_players": len({r.nfl_id for r in w}),
+                     "yards_centre": [c for c, kk in zip(cv["yards_centre"], k, strict=True) if kk],
+                     "mean_speed_ydps": [round(float(v), 4) for v, kk in zip(cv["mean_speed_ydps"], k, strict=True) if kk],
+                     "n_reps_in_bin": [int(n) for n, kk in zip(cv["n_reps"], k, strict=True) if kk]}
     return {"label": "post-lock, exploratory; late-throw typical route (round 3)",
+            "note": "not shown in Figure 1 (Tyler, 2026-11-23): Thrash's rep read as a clear-out (scout)",
             "rule": "docs/task-history/2026-11-23-r3-hero-late-reps.md, section 'Rule' (approved 2026-11-23): own_curve verticals (thrown, t_forward >= anchor_v2.runwayS), Speed Carry set, "
                     "tracked through arrival, (a) not a sack or scramble, (b) standing start (snap speed < 1 yd/s), (c) throw-frame speed >= 95% of vmax_route; median vmax_route over them; "
                     "nearest the median, a targeted rep winning within 0.10 yd/s; ties game_id then play_id; fallback for both players together: drop (b), then (c), then (a) only",
             "fallback_level": level, "fallback_dropped": list(LATE_DROPS[level]), "fallback_fired": level > 0, "band_ydps": LATE_BAND_YDPS,
             "picks": out,
-            "wr_route_average_by_type": {rt: wrByType[rt] for rt in routes},
-            "wr_route_average_note": "comparison line = mean speed by yards run (1-yd bins) of all WR reps of the same route type in the Speed Carry set; same as top-level wr_route_average_by_type"}
+            "wr_own_curve_average_by_type": wrOwn,
+            "wr_own_curve_average_note": "comparison line (rule step 7) = mean speed by yards run (1-yd bins, same min-reps-per-bin rule) of all WR own_curve reps (thrown, t_forward >= anchor_v2.runwayS) "
+                                         "of the same route type in the Speed Carry set, tracked through arrival"}
 
 
 def run() -> None:
@@ -416,6 +428,7 @@ def run() -> None:
         print("typical", role, t["game_id"], t["play_id"], f"wk{t['week']}", t["opponent"], "peak", t["peak_vmax_route_ydps"], "median", t["his_median_vertical_peak_ydps"],
               "tf", t["t_forward_s"], "top+0.3", t["his_top_speed_time_plus_0p3_s"], "targeted", t["targeted"], t["pass_result"], "fallback", t["fallback_fired"],
               t["route"], "qual", t["n_qualifying"], t["n_qualifying_by_route"])
+    print("wr own_curve avg", {k: (v["n_routes"], len(v["yards_centre"])) for k, v in late["wr_own_curve_average_by_type"].items()})
     print("late level", late["fallback_level"], late["fallback_dropped"])
     for role, p in late["picks"].items():
         print("late", role, p["route"], f"wk{p['week']}", p["opponent"], "peak", p["peak_vmax_route_ydps"], "med", p["his_median_vmax_route_ydps"], "tgt", p["targeted"],
