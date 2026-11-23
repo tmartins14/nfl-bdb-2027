@@ -187,3 +187,28 @@ The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.
   - §3's yards are added to the post-lock list, with the amendment disclosed;
   - the notebook gains the superseded 0.17 and moves the Wednesday table to "notebook only".
 - **Not applied:** the scout's suggested line "Clubs already see that number", because nothing in `results/` backs it. That is Tyler's call.
+
+## Judge read — round 4 Part A (2026-11-23, Opus; Fable needed paid credits)
+
+The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.md` (1,648 words, 6 figures and 1 table) and all six PNGs; F1 and F7 were read as their final frames.
+
+| Criterion | Previous (7.50 read) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 7.25 | 7.25 | Nothing new on the football side. The tiebreaker use reads more clearly, but the outcome is still speed, and separation is still null. |
+| Data Science (30%) | 7.25 | 7.25 | The yards now lead with one number, test 12 is gone and "from the slope alone" is stated. The interval still covers the slope only. §2 says "the question is whether the Combine sees it where it does", but §3 tests all verticals, not the 1,721 late-throw reps. |
+| Writeup (20%) | 7.75 | 8.0 | The process wording is down to one sentence, the yards have their own heading and there are 350 words of headroom. The "That is the share… times the median 2.6 s" sentence is still dense. |
+| Visualization (20%) | 8.0 | 8.25 | The hero now ends on Sunday, with one Combine gap (0.20) in the title. But the 0.13 the slope expects sits in the caption, not the frame. The final frame is a dot-and-whisker with empty space below it. In F7, the pacer still steps at 10 yd and about 23 yd. Footers still name JSON files. |
+
+**Weighted:** 0.3 × 7.25 + 0.3 × 7.25 + 0.2 × 8.0 + 0.2 × 8.25 = 2.175 + 2.175 + 1.60 + 1.65 = **7.60** (+0.10).
+
+**Likely placement:** top 10–20, at the bottom of the 7.6–7.8 ceiling. A finalist slot is still unlikely.
+
+**Against Ghostbusters.**
+- **Closed, on presentation:** one spine, a hero picked by a rule that now ends on Sunday, and stronger rigour (a locked test, every null disclosed, a baseline of draft pick plus NGS).
+- **Not closed, on substance:** Ghostbusters scored a football result against a counterfactual defender, using a new method drawn on the field. This entry is still a correlation with a speed outcome and a quarter-yard edge.
+
+**Top remaining changes** (neither needs new data):
+1. **Close the §2→§3 gap** (about DS +0.1 and Writeup +0.1; +0.05 weighted). Either report the carry on the 1,721 late-throw reps, which needs a rule written first and is post-lock and exploratory, or reword §2's last sentence so it doesn't promise that test.
+2. **Finish the hero and F7** (about Viz +0.25; +0.05 weighted). Draw the slope's 0.13 on F1's final frame, for example as an "expected" tick beside the 0.45 arrow, and trim the empty space. Smooth or label the pacer's steps in F7. Drop the JSON filenames from all footers.
+
+**Orchestrator's note:** change 1 is applied by rewording, not by a new test. §2 now ends "which caps what any speed measure can be worth; §3 sizes the edge where the ball waits." Change 2 is left for Tyler.
