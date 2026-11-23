@@ -20,7 +20,7 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **How I Tested It.** I fixed this test and its possible verdicts before joining its outcome to any Combine number. It is one of 13 tests on these data, all disclosed in the notebook; adjusted across all 13, its p is 0.013.
 
-**How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, which caps what any speed measure can be worth; §3 sizes the edge where the ball waits.
+**How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,815 of the 9,536 with a throw, 82%; Figure 2). Top speed decides a minority of deep routes, which caps what any speed measure can be worth; §3 sizes the edge where the ball waits.
 
 ![Histogram of vertical routes by when the throw came relative to when he could reach top speed](../../results/figures/f2_runway.png)
 
