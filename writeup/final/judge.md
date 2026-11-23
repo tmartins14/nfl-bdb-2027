@@ -212,3 +212,28 @@ The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.
 2. **Finish the hero and F7** (about Viz +0.25; +0.05 weighted). Draw the slope's 0.13 on F1's final frame, for example as an "expected" tick beside the 0.45 arrow, and trim the empty space. Smooth or label the pacer's steps in F7. Drop the JSON filenames from all footers.
 
 **Orchestrator's note:** change 1 is applied by rewording, not by a new test. §2 now ends "which caps what any speed measure can be worth; §3 sizes the edge where the ball waits." Change 2 is left for Tyler.
+
+## Judge read — round 4 Part B, reframe (2026-11-23, Opus; Fable needed paid credits)
+
+The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.md` (1,716 words) and all six PNGs, reading F1 and F7 as their final frames.
+
+| Criterion | Previous (7.60, Part A) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 7.25 | 7.25 | "Size what top speed can win" is a real football framing. But a club analyst will see the 72% as close to expected, since most throws come out before any receiver reaches full speed. "Deep balls" also overstates it: the count is throws to anyone, at release. A GM's action is still a tiebreaker. |
+| Data Science (30%) | 7.25 | 7.0 | The new headline is a count that rests on one assumption (his forty plus 0.3 s), with no sensitivity check and no interval. It has two numerators (7,803 vs 7,815). It also exposes a gap: on most reps the outcome window ends before top speed is possible, yet §3 still tests all verticals, not the 1,721. |
+| Writeup (20%) | 8.0 | 7.75 | The hook and the two-question setup are better. But the abstract's yards sentence doesn't parse ("where the ball waits the edge…"), and the title leads with a cap on the entry's own finding. |
+| Visualization (20%) | 8.25 | 8.0 | The hero no longer matches the title: the title's finding is F2, a static chart. F2 says "skipped", which only makes sense after §6. Part A's items are still open: no 0.13 "expected" mark on F1, empty space in F1, the pacer steps in F7, and JSON footers. |
+
+**Weighted:** 0.3 × 7.25 + 0.3 × 7.0 + 0.2 × 7.75 + 0.2 × 8.0 = 2.175 + 2.10 + 1.55 + 1.60 = **7.43** (−0.17).
+
+**Likely placement:** top 10–20. A finalist slot is unlikely.
+
+**Against Ghostbusters.**
+- **Rigour:** unchanged and still ahead, with a locked test, a pick-plus-NGS baseline and every null disclosed.
+- **Substance:** the gap is the same. Ghostbusters scored a football result against a counterfactual defender, drawn on the field. This entry's headline is now a timing count, and its link is still a correlation with speed.
+
+**Did the reframe beat Part A's spine?** No, not as written. The 72% works best as §1's framing, not as the title. Leading with it caps the result before the reader sees it, and it pulls the title away from the hero.
+
+**Top remaining changes:**
+1. **Restore Part A's title and keep the 72% as the setup in §1** (about +0.15 weighted, no new rule). Say "vertical routes", not "deep balls". Use one numerator. Fix the abstract's yards sentence.
+2. **Run the carry on the 1,721 late-throw reps, plus a check on how the 72% moves with the 0.3 s reaction time** (about DS +0.25 and Football +0.1; +0.1 weighted). Write the rule first; this is post-lock and exploratory. With this headline, this is the test a judge will ask for first.
