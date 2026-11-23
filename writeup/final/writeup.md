@@ -6,7 +6,7 @@ Does the Combine's tracking clip say anything the stopwatch doesn't about how fa
 
 ![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), drawn by distance through their Combine clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69).
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3).
 
 ## 1. The Problem
 
@@ -18,7 +18,7 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **Measures.** On the Combine side, tracked top speed in his forty, averaged over attempts (reliability 0.95). On the game side, his peak speed on verticals, snap to arrival (0.84). Both are compared within position.
 
-**How I Tested It.** I fixed the test and its possible verdicts before joining any Combine number to a game number, and every earlier test on these data is disclosed in the notebook (adjusted p 0.013 across all of them).
+**How I Tested It.** I fixed this test and its possible verdicts before joining its outcome to any Combine number. It is one of 13 tests on these data, all disclosed in the notebook; adjusted across all 13, its p is 0.013.
 
 **How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, so the question is whether the Combine sees it where it does.
 
@@ -44,7 +44,7 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 **Figure 5.** Combine data only: the stopwatch gets most of top speed, not all: a typical receiver sits 0.16 yd/s off his position's line, and same-forty pairs differ by up to 0.63 yd/s. Figure 4's 0.32 credits that leftover.
 
-**What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so the pair illustrates and the slope sizes. Between two receivers with the same forty, the clip is a tiebreaker.
+**What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so McMillan shows the idea; the slope gives the size to expect. Between two receivers with the same forty, the clip is a tiebreaker.
 
 ## 4. Does the Speed Win Anything?
 

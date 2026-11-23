@@ -36,7 +36,7 @@ class Cfg(NamedTuple):
 
 W_PX, H_PX, FOOT_PX, DPI = 700, 480, 56, 100
 SCALE = 2  # render at 2x pixel density (1400 px wide), shown at 700
-PACER_NOTE = "the pacer resets at\neach part of the route"
+PACER_NOTE = "pacer = his forty, minus what a\ntypical WR loses in each part"
 FS = 11
 COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking."
 BRIDGE = "His forty becomes the pacer in the rep that follows."
