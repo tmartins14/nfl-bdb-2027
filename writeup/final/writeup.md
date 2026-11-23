@@ -1,16 +1,20 @@
-# Read the Clip, Not Just the Stopwatch: Speed That Carries Deep
+# Most Deep Balls Beat Top Speed. Read the Clip Anyway.
 
 ## Abstract
 
-Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team choosing a deep threat, read the clip's top speed alongside the forty.
+A club pays for forty speed to win deep balls. But on 72% of 10,908 regular-season vertical routes by 79 Combine-tracked receivers and tight ends (2023–25), the ball was out before his own forty would reach top speed, plus 0.3 s to react, so top speed can decide only a minority of deep balls. Still, the Combine clip's top speed carries to Sunday beyond the stopwatch: over all verticals it goes with his peak speed (correlation 0.42, against 0.30 for the forty), and it adds 0.32 beyond the forty, the ten-yard split, draft slot and the NGS score. Where the ball waits, that edge is worth about a quarter-yard of ground for a typical same-forty pair. From it I also build Speed Carry, a ranking of who plays above or below his Combine speed, and the pacer, a film-room prototype. Size what forty speed can win before paying for it, then break ties with the clip's top speed, not just the time.
 
 ![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3).
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§4).
 
-## 1. The Problem
+## 1. The Problem: Most Deep Balls Beat Top Speed
 
-The forty is the number a deep threat gets quoted by, but it times the whole 40 yards, start included. The Combine's tracking clip also records how fast he actually got. Two receivers can share a forty and differ in that top speed (Figure 1), and on a deep route where the ball waits, top speed is what the defender has to match. If the clip's top speed carries to Sunday, and the stopwatch misses part of it, a team choosing between two 4.4s has a second number to read.
+The forty is the number a deep threat gets quoted by, but it times the whole 40 yards, start included. The Combine's tracking clip also records how fast he actually got, and two receivers can share a forty and differ in that top speed (Figure 1). Top speed only matters if the ball waits for it. I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, which caps what any speed measure can be worth. Two questions follow: does the clip's top speed carry to Sunday beyond the stopwatch (§3), and what is it worth where the ball waits (§4)?
+
+![Histogram of vertical routes by when the throw came relative to when he could reach top speed](../../results/figures/f2_runway.png)
+
+**Figure 2.** Most vertical throws come before he could be at full speed: seconds from his own forty's top-speed time (plus 0.3 s) to the throw.
 
 ## 2. Data and Approach
 
@@ -20,15 +24,9 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **How I Tested It.** I fixed this test and its possible verdicts before joining its outcome to any Combine number. It is one of 13 tests on these data, all disclosed in the notebook; adjusted across all 13, its p is 0.013.
 
-**How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, which caps what any speed measure can be worth; §3 sizes the edge where the ball waits.
+## 3. Results: The Clip Carries Beyond the Stopwatch
 
-![Histogram of vertical routes by when the throw came relative to when he could reach top speed](../../results/figures/f2_runway.png)
-
-**Figure 2.** Most vertical throws come before he could be at full speed: seconds from his own forty's top-speed time (plus 0.3 s) to the throw.
-
-## 3. Results: Combine Top Speed Carries to Sunday
-
-Within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64): it carries, and how strongly is not settled. It holds in four checks (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
+Over all verticals, within position, faster Combine receivers reach higher peaks. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64): it carries, and how strongly is not settled. It holds in four checks (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
 
 ![Scatter of Combine top speed against vertical-route peak speed, 79 players](../../results/figures/f3_combine_speed_carries.png)
 
@@ -44,11 +42,11 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 **Figure 5.** Combine data only: the stopwatch gets most of top speed, not all: a typical receiver sits 0.16 yd/s off his position's line, and same-forty pairs differ by up to 0.63 yd/s. Figure 4's 0.32 credits that leftover.
 
+## 4. Where the Ball Waits
+
 **What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so McMillan shows the idea; the slope gives the size to expect. Between two receivers with the same forty, the clip is a tiebreaker.
 
-## 4. Does the Speed Win Anything?
-
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25).
+**Does It Get Him Open?** Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25).
 
 ## 5. Speed as He's Used
 
