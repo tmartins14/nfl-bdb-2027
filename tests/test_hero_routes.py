@@ -131,7 +131,7 @@ def test_selectLateNearestMedianNoFallback() -> None:
 
 def test_selectLateTargetedWinsOnlyWithinBand() -> None:
     pool = [lc(1, 1, 7.0), lc(2, 1, 8.0), lc(3, 1, 9.0), lc(4, 1, 8.08, target=True), lc(5, 1, 8.30, target=True)]
-    picks, level, meds = hr.selectLate({"m": pool, "t": [lc(9, 9, 7.0)]})
+    picks, _level, meds = hr.selectLate({"m": pool, "t": [lc(9, 9, 7.0)]})
     assert meds["m"] == 8.08 and picks["m"].game_id == 4
     pool2 = [lc(1, 1, 7.0), lc(2, 1, 8.0), lc(3, 1, 9.0), lc(4, 1, 8.5, target=True)]  # median 8.25: targeted 8.5 is 0.25 away -> out of the band
     picks2, _, meds2 = hr.selectLate({"m": pool2, "t": [lc(9, 9, 7.0)]})
