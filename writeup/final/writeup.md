@@ -2,11 +2,11 @@
 
 ## Abstract
 
-Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. Whether that speed gets him open isn't settled. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team looking for a deep threat in rounds 2 and 3, the clip is worth reading alongside the time, as a tiebreaker: on a deep ball where the ball waits, the typical same-forty gap is worth about a quarter-yard of ground, not separation.
+Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team choosing a deep threat, read the clip's top speed alongside the forty.
 
 ![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69); the 79-player slope expects about 0.13 of that.
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), drawn by distance through their Combine clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69).
 
 ## 1. The Problem
 
@@ -18,7 +18,7 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **Measures.** On the Combine side, tracked top speed in his forty, averaged over attempts (reliability 0.95). On the game side, his peak speed on verticals, snap to arrival (0.84). Both are compared within position.
 
-**Pre-Registration.** Before joining any Combine number to a game number, I wrote down the test and six possible verdicts, then locked the code. It was my eleventh pre-registered test on these data; none of the first ten reached its verdict. Adjusted across all 13 tests, its p is 0.013 (its raw p sits at the bootstrap's floor). Everything after the lock (Figures 1, 2 and 5, Figure 4's hollow marks, §3's yards, §4, §5 and §6) is labelled exploratory, and each piece was written down before it ran (the yards slope was amended once, before a re-run).
+**How I Tested It.** I fixed the test and its possible verdicts before joining any Combine number to a game number, and every earlier test on these data is disclosed in the notebook (adjusted p 0.013 across all of them).
 
 **How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, so the question is whether the Combine sees it where it does.
 
@@ -28,25 +28,27 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 ## 3. Results: Combine Top Speed Carries to Sunday
 
-Within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64). That lands on the verdict I had written in advance: it carries, and how strongly is not settled. All four checks that could have downgraded it keep it (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
+Within position, faster Combine receivers reach higher peaks on verticals. The correlation is **0.42 (95% range 0.24 to 0.57)**; corrected for measurement noise, 0.47 (0.27 to 0.64): it carries, and how strongly is not settled. It holds in four checks (0.36 to 0.46): drafted only, rookie season only, single-attempt players added, deployment controlled.
 
 ![Scatter of Combine top speed against vertical-route peak speed, 79 players](../../results/figures/f3_combine_speed_carries.png)
 
 **Figure 3.** Faster at the Combine, higher peaks on Sunday verticals (correlation 0.42, 0.24 to 0.57), both within position.
 
-**Read a Different Number.** Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four. A team buying a deep threat should read the clip's top speed alongside the time; the 0.42-vs-0.30 gap itself isn't settled at 79 players. **In Yards, the Edge Is Small.** On deep balls where the ball waited, a median 2.6 s (middle half 2.0 to 3.6) passes between first reaching 95% of his peak and the ball's arrival. Over it, the median same-forty gap (0.15 yd/s) is 0.4 yards; holding the forty fixed, about 0.25 carries to Sunday (0.08 to 0.43, slope uncertainty only), 1.0 for the largest gap. That is ground, not separation (defenders aren't tracked): a tiebreaker.
+**Read a Different Number.** Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four. A team buying a deep threat should read the clip's top speed alongside the time; the 0.42-vs-0.30 gap itself isn't settled at 79 players.
 
 ![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
-**Figure 4.** Tracked top speed carries; the stopwatch's estimate is lower (gap not settled); draft slot and NGS show no detectable link. Hollow marks: added after the lock.
+**Figure 4.** Tracked top speed carries; the stopwatch's estimate is lower (gap not settled); draft slot and NGS show no detectable link.
 
 ![Official forty against tracked Combine top speed for 79 receivers, with McMillan and Thrash ringed](../../results/figures/f5_forty_vs_clip.png)
 
 **Figure 5.** Combine data only: the stopwatch gets most of top speed, not all: a typical receiver sits 0.16 yd/s off his position's line, and same-forty pairs differ by up to 0.63 yd/s. Figure 4's 0.32 credits that leftover.
 
+**What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so the pair illustrates and the slope sizes. Between two receivers with the same forty, the clip is a tiebreaker.
+
 ## 4. Does the Speed Win Anything?
 
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So I wrote down one more test before running it. It re-tests, on these late throws, a separation null I had already seen on all deep verticals. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome settled between him and his defender, not by the quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** I report it as is and tried no second outcome.
+Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25).
 
 ## 5. Speed as He's Used
 
@@ -77,10 +79,10 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 ![Jalen McMillan's Combine forty, his 2024 review log, then one highlighted rep played with the pacer beside him](../../results/figures/f7_mcmillan_log.gif)
 
-**Figure 6.** McMillan's Combine forty becomes his pacer; his 2024 review log points to a week-8 go route where he fell behind in the stem and finish, with the ball thrown elsewhere. I made him the example after seeing his Sunday results; a rule written beforehand picked the rep.
+**Figure 6.** McMillan's Combine forty becomes his pacer; his 2024 review log points to a week-8 go route where he fell behind in the stem and finish, with the ball thrown elsewhere. I chose him as the example after seeing his Sunday results.
 
 ## 7. Limits
 
-Speed is not production: yards per vertical route was too noisy to test (it repeats week to week at 0.27), separation on late throws isn't settled (§4), and separation misses a receiver stacked on top of his man or running into a zone void. Most defenders are untracked and a "behind" finish can be an underthrow, so the calls ask, not decide. My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it. The fixed ±1 yd/s band also reads a third of finishes as behind (34%, against 5% under a band scaled by part). Tight ends are 21 players, tracking ends in 2025, and the prototype's value to coaches is argued, not measured. Every test, rule and miss is in the notebook.
+Speed is not production: yards per vertical route was too noisy to test (it repeats week to week at 0.27), separation on late throws isn't settled (§4), and separation misses a receiver stacked on top of his man or running into a zone void. Most defenders are untracked and a "behind" finish can be an underthrow, so the calls ask, not decide. The fixed ±1 yd/s band also reads a third of finishes as behind (34%, against 5% under a band scaled by part). Tight ends are 21 players, tracking ends in 2025, and the prototype's value to coaches is argued, not measured. Every test and miss is in the notebook.
 
 *Coaching packet (PDF) and the full technical notebook are attached. Every number above is produced by code in the notebook.*

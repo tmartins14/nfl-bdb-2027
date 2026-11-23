@@ -82,6 +82,22 @@ for f in ("primary_family", "alongside_m12", "alongside_m13"):
         print(f"  {t['test']:<40} p={t['p']:.3f}  BH={t['bh_adjusted_p']:.3f}")
 ```
 
+## 3b. How I kept myself honest
+
+In round 4 the writeup's process wording was cut to one sentence in §2 ("How I Tested It"), so the method speaks through intervals, checks and baselines. Everything removed is kept here, word for word, so nothing is lost. The status of every figure:
+- **Locked test:** Speed Carry (#11) and its four checks (notebook §4).
+- **Post-lock and exploratory, each written down and approved before it ran:** in the writeup, Figures 1, 2 and 5; Figure 4's added (hollow) comparisons; §3's yards; §4 (separation, test 13); §5 (Speed Carry table); and §6 (the pacer).
+
+- Figure 1 caption (round 3): "Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69); the 79-player slope expects about 0.13 of that."
+- Writeup §2 "Pre-Registration" (round 3): "Before joining any Combine number to a game number, I wrote down the test and six possible verdicts, then locked the code. It was my eleventh pre-registered test on these data; none of the first ten reached its verdict. Adjusted across all 13 tests, its p is 0.013 (its raw p sits at the bootstrap's floor). Everything after the lock (Figures 1, 2 and 5, Figure 4's hollow marks, §3's yards, §4, §5 and §6) is labelled exploratory, and each piece was written down before it ran (the yards slope was amended once, before a re-run)."
+- Writeup §3 (round 3): "That lands on the verdict I had written in advance: it carries, and how strongly is not settled. All four checks that could have downgraded it keep it (0.36 to 0.46)..."
+- Writeup §3 yards paragraph (round 3), with the post-lock note that the yards slope was amended once, before a re-run: "**In Yards, the Edge Is Small.** On deep balls where the ball waited, a median 2.6 s (middle half 2.0 to 3.6) passes between first reaching 95% of his peak and the ball's arrival. Over it, the median same-forty gap (0.15 yd/s) is 0.4 yards; holding the forty fixed, about 0.25 carries to Sunday (0.08 to 0.43, slope uncertainty only), 1.0 for the largest gap. That is ground, not separation (defenders aren't tracked): a tiebreaker."
+- Figure 4 caption (round 3): "Hollow marks: added after the lock."
+- Writeup §4 (round 3): "Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. So I wrote down one more test before running it. It re-tests, on these late throws, a separation null I had already seen on all deep verticals. On deep routes thrown late enough for top speed to matter (1,534 reps, a fixed time per position), does Combine top speed go with his separation at the throw? Separation was picked as the one outcome settled between him and his defender, not by the quarterback's choice; target rate, air yards and yards per route measure usage or depth, or were already too noisy. **As an added exploratory look (test 13), it isn't settled at 59 players (r 0.05, −0.15 to 0.25).** I report it as is and tried no second outcome."
+- Figure 6 caption (round 3): "I made him the example after seeing his Sunday results; a rule written beforehand picked the rep."
+- Writeup §7 Limits (round 3): "My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it."
+- Writeup §7 Limits (round 3): "Every test, rule and miss is in the notebook."
+
 ## 4. Speed Carry (#11), pre-registered
 
 - **Feature:** the mean forty top speed (yd/s) over usable attempts. Reliability as used is 0.95.

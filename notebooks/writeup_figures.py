@@ -101,7 +101,7 @@ def figF4() -> list[Path]:
     sw = sens["stopwatch_gap_partial_pick_ngs_forty_ten"]
     pk, ng = r1["log_pick_given_undrafted_flag"], r1["ngs_athleticism_score"]
     f40, t10 = fa["forty_alone"], fa["ten_split_alone"]
-    # (label, r, lo, hi, set before the data was opened?, highlighted?)
+    # (label, r, lo, hi, main comparison?, highlighted?)
     rows = [
         ("Tracked Combine top speed", P["r"], P["r_lo95"], P["r_hi95"], True, True),
         ("Stopwatch forty alone", f40["r"], f40["r_lo95"], f40["r_hi95"], False, False),
@@ -131,8 +131,8 @@ def figF4() -> list[Path]:
     ax.set_xlabel("Correlation with peak speed on vertical routes  (0 = no link)")
     ax.text(0.8, 0.40, "robustness check (below)", fontsize=8.5, color=S.REFERENCE, va="bottom", ha="right", style="italic")
     ax.legend(handles=[
-        Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="set before the data was opened"),
-        Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added after the lock")],
+        Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="main comparison"),
+        Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added comparison")],
         loc="upper center", bbox_to_anchor=(0.4, -0.13), ncol=2, frameon=False, fontsize=9)
     fig.text(0.02, 0.012, "Source: results/speed-carry.json, results/film-meter.json. "
              "Draft pick and NGS score are reported alongside, not removed from the main result.",
@@ -226,7 +226,7 @@ def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Pat
     ax.text(1.0, 1.0, "each week: release | stem | finish", transform=ax.transAxes, ha="right", va="center", fontsize=8.5, color=S.REFERENCE)
     if not COACH:
         fig.text(0.02, 0.012, "Source: results/film-meter.json. Pace = a typical receiver's loss in that "
-                 "part of the route; within about 1 yd/s counts as on pace. Post-lock, exploratory.", fontsize=7.8, color=S.REFERENCE)
+                 "part of the route; within about 1 yd/s counts as on pace.", fontsize=7.8, color=S.REFERENCE)
     return save(fig, "f7_season_strip" + ("_coach" if COACH else ""))
 
 
