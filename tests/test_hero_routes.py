@@ -115,3 +115,44 @@ def test_selectTypicalStandingStart() -> None:
     assert (pick.game_id, pick.play_id) == (3, 1) and not fb  # nearest peak among arrival reps with snap speed < 1 (1.0 is not under 1)
     pick2, fb2 = hr.selectTypical([hr.TCand(1, 1, 7.5, True, False, snap_speed=3.0), hr.TCand(2, 1, 7.6, True, False, snap_speed=2.0)], 7.5, False, 1.0)
     assert (pick2.game_id, pick2.play_id) == (1, 1) and fb2  # no standing-start rep: drop the condition and flag it
+
+
+def lc(game: int, play: int, peak: float, target: bool = False, a: bool = True, b: bool = True, c: bool = True) -> hr.LCand:
+    return hr.LCand(game, play, peak, target, a, b, c)
+
+
+def test_selectLateNearestMedianNoFallback() -> None:
+    mc = [lc(1, 1, 7.0), lc(2, 1, 8.0), lc(3, 1, 9.0), lc(4, 1, 7.9, b=False), lc(5, 1, 8.0, a=False), lc(6, 1, 8.0, c=False)]
+    th = [lc(1, 1, 7.0), lc(2, 1, 7.4)]
+    picks, level, meds = hr.selectLate({"m": mc, "t": th})
+    assert level == 0 and meds["m"] == 8.0 and (picks["m"].game_id, picks["m"].play_id) == (2, 1)  # failing reps are out of pool and median
+    assert meds["t"] == 7.2 and (picks["t"].game_id) == 1  # tie 0.2 vs 0.2 -> earliest game
+
+
+def test_selectLateTargetedWinsOnlyWithinBand() -> None:
+    pool = [lc(1, 1, 7.0), lc(2, 1, 8.0), lc(3, 1, 9.0), lc(4, 1, 8.08, target=True), lc(5, 1, 8.30, target=True)]
+    picks, _level, meds = hr.selectLate({"m": pool, "t": [lc(9, 9, 7.0)]})
+    assert meds["m"] == 8.08 and picks["m"].game_id == 4
+    pool2 = [lc(1, 1, 7.0), lc(2, 1, 8.0), lc(3, 1, 9.0), lc(4, 1, 8.5, target=True)]  # median 8.25: targeted 8.5 is 0.25 away -> out of the band
+    picks2, _, meds2 = hr.selectLate({"m": pool2, "t": [lc(9, 9, 7.0)]})
+    assert meds2["m"] == 8.25 and picks2["m"].game_id == 2  # no targeted rep in the band: nearest the median, tie 8.0 vs 8.5 -> earliest game
+    pool3 = [lc(1, 1, 8.0), lc(2, 1, 8.05, target=True), lc(3, 1, 8.0, target=True), lc(4, 1, 8.1)]
+    p3, _, m3 = hr.selectLate({"m": pool3, "t": [lc(9, 9, 7.0)]})
+    assert m3["m"] == 8.025 and p3["m"].game_id == 2  # both targeted reps are in the band, each 0.025 from the median -> earliest game
+
+
+def test_selectLateFallbackIsJointAndOrdered() -> None:
+    mc = [lc(1, 1, 8.0), lc(2, 1, 8.2, b=False)]
+    th = [lc(1, 1, 7.0, b=False), lc(2, 1, 7.4, b=False, c=False)]  # Thrash has no (a,b,c) rep: level drops for BOTH
+    picks, level, _ = hr.selectLate({"m": mc, "t": th})
+    assert level == 1 and picks["m"].game_id in (1, 2) and picks["t"].game_id == 1  # (a,c): McMillan keeps both reps, Thrash's only (a,c) rep is game 1
+    th2 = [lc(1, 1, 7.0, b=False, c=False), lc(2, 1, 7.4, b=False, c=False, a=True)]
+    _, level2, _ = hr.selectLate({"m": mc, "t": th2})
+    assert level2 == 2
+
+
+def test_selectLateRaisesWhenEmptyEvenUnderA() -> None:
+    import pytest
+
+    with pytest.raises(ValueError):
+        hr.selectLate({"m": [lc(1, 1, 8.0)], "t": [lc(1, 1, 7.0, a=False)]})
