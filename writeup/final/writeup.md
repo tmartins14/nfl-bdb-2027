@@ -6,7 +6,7 @@ Does the Combine's tracking clip say anything the stopwatch doesn't about how fa
 
 ![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69).
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69); the 79-player slope expects about 0.13 of that.
 
 ## 1. The Problem
 
@@ -18,7 +18,7 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **Measures.** On the Combine side, tracked top speed in his forty, averaged over attempts (reliability 0.95). On the game side, his peak speed on verticals, snap to arrival (0.84). Both are compared within position.
 
-**Pre-Registration.** Before joining any Combine number to a game number, I wrote down the test and six possible verdicts, then locked the code. It was my eleventh pre-registered test on these data; none of the first ten reached its verdict. Adjusted across all 13 tests, its p is 0.013 (its raw p sits at the bootstrap's floor). Everything after the lock (Figures 1, 2 and 5, Figure 4's hollow marks, §4, §5 and §6) is labelled exploratory, and each piece was written down before it ran.
+**Pre-Registration.** Before joining any Combine number to a game number, I wrote down the test and six possible verdicts, then locked the code. It was my eleventh pre-registered test on these data; none of the first ten reached its verdict. Adjusted across all 13 tests, its p is 0.013 (its raw p sits at the bootstrap's floor). Everything after the lock (Figures 1, 2 and 5, Figure 4's hollow marks, §3's yards, §4, §5 and §6) is labelled exploratory, and each piece was written down before it ran (the yards slope was amended once, before a re-run).
 
 **How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,803 of the 9,536 with a throw; Figure 2). Top speed decides a minority of deep routes, so the question is whether the Combine sees it where it does.
 

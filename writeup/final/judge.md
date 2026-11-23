@@ -153,3 +153,37 @@ Ideator acting as the judging panel, run on Opus (Fable needed usage credits). I
 **Orchestrator's notes on the read:**
 - The critic and the scout both read this final version and signed off once their fixes were applied (task records `docs/task-history/2026-11-21-rev-*.md`).
 - Change 2 is a within-player design. Item A's critic warned that within-player designs on these reps mostly detect confounding, such as coverage and the throw going to the open man. Any rule for it should answer that first.
+
+## Judge read — round 3 final (2026-11-23, Opus; Fable needed paid credits)
+
+The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.md` (1,820 words, 6 figures and 1 table) and all six PNGs; F1 and F7 were read as their final frames. Fable was not used because it needed paid usage credits.
+
+| Criterion | Previous (7.33 read) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 7.0 | 7.25 | The quarter-yard answers "what does a GM do at r 0.42?": use it as a tiebreaker between same forties, and it is sized honestly. The outcome is still speed, not winning (separation is null). "Rounds 2 and 3" is asserted, not tested. |
+| Data Science (30%) | 7.25 | 7.25 | The yards rule was written first and its amendment is disclosed. But its interval covers slope uncertainty only, and "0.4 yards, of which 0.25 carries" is hard to parse. Test 12 is never named. |
+| Writeup (20%) | 7.5 | 7.75 | One spine now: the pacer is down to a paragraph and a figure. §3's last paragraph is the densest in the piece, and its "In Yards" heading is buried mid-paragraph. |
+| Visualization (20%) | 7.75 | 8.0 | The hero now matches the title. It is picked by rule and drawn by distance, and the Thrash clip problem is gone. But the Sunday gap is a line of text, not drawn. F1 shows two Combine gaps (0.20 in the title, 0.25 in the zoom), and the full-range panel makes the gap almost invisible. F7 is low-resolution, and the pacer still jumps at 10 yd and at the throw. |
+
+**Weighted:** 0.3 × 7.25 + 0.3 × 7.25 + 0.2 × 7.75 + 0.2 × 8.0 = 2.175 + 2.175 + 1.55 + 1.60 = **7.50** (+0.17).
+
+**Likely placement:** top 10–20. A finalist slot is still unlikely. 7.50 sits just under the 7.6–7.8 ceiling the last read set; the missing piece is the second football link.
+
+**Against Ghostbusters.**
+- **Where it matches or beats the 2026 winner:**
+  - rigour: a locked test, every null disclosed, and a pick-plus-NGS baseline (our research found no outcome validation for Ghostbusters);
+  - a named metric;
+  - a Monday use;
+  - an animated hero.
+- **Where it falls short, which is where finalists are separated:** Ghostbusters scored a football result against a counterfactual defender, a new method, drawn on the field. This entry's outcome is speed, its method is a correlation, its edge is a quarter-yard, and its hero is a line chart. It is honest but modest.
+
+**Top remaining changes, by expected gain** (neither needs a new rule):
+1. **Draw the Sunday end of the hero** (about Viz +0.25 and Football +0.1; +0.08 weighted). End the GIF on both players' vertical peaks, marking the observed 0.45 against the 0.13 the slope expects. Or draw the quarter-yard at the catch point. Keep one Combine gap number.
+2. **Rewrite §3's yards paragraph** (about Writeup +0.25 and DS +0.1; +0.08 weighted). Lead with one number (about 0.25 yd, range 0.08 to 0.43, and 1.0 for the widest pair). Drop the 0.4 intermediate, give the yards their own heading, and name or drop test 12.
+
+**Orchestrator's notes on the read:**
+- The critic and the scout both read the combined round-3 version (master plus PRs 37–39). Their fixes are on `claude/r3-final-reads`:
+  - Figure 1 now says the slope expects 0.13 of the 0.45;
+  - §3's yards are added to the post-lock list, with the amendment disclosed;
+  - the notebook gains the superseded 0.17 and moves the Wednesday table to "notebook only".
+- **Not applied:** the scout's suggested line "Clubs already see that number", because nothing in `results/` backs it. That is Tyler's call.
