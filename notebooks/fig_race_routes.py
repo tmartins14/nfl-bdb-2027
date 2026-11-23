@@ -1,6 +1,6 @@
 """Figure 1 (file f1_race_routes): the same-forty race, then one TYPICAL go route per player side by side (GIF + final-frame PNG).
-Post-lock, exploratory. Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `typical_routes` and
-`wr_go_average`, speed-carry.json). Reuses the clip loaders of fig_same_forty.py (which is not modified).
+Post-lock, exploratory. Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `late_throw_routes` and
+`wr_route_average_by_type`, speed-carry.json). Reuses the clip loaders of fig_same_forty.py (which is not modified).
 
 Beat 1: the race (real time, same clips as f6_same_forty), ending on the labelled peak gap.
 Beat 2: two columns (McMillan | Thrash): the tracked path draws in (lane, throw marker), with his speed by yards run against the dotted average WR go
@@ -38,7 +38,7 @@ from bowl.paths import resultsDir
 
 FIGS = resultsDir() / "figures"
 STEM = "f1_race_routes"
-W, H, DPI = 7.0, 8.4, 100  # 700 x 840 px
+W, H, DPI = 7.0, 7.7, 100  # 700 x 770 px
 FIELD = fc.FIELD
 DT = fq.DT_S
 RACE_STEP_YD, RACE_FRAME_MS = 2.0, 160  # the race beat advances by distance (no clock): 2 yd per frame
@@ -123,7 +123,7 @@ def routeData(R: dict[str, Any]) -> dict[str, dict[str, Any]]:
     allReps = fm.buildReps()[0]
     out: dict[str, dict[str, Any]] = {}
     for role in ROLES:
-        t = R["typical_routes"][role]
+        t = R["late_throw_routes"]["picks"][role]
         rep = next(r for r in allReps if r.nfl_id == t["nfl_id"] and r.play == (t["game_id"], t["play_id"]))
         paths, plays = fc.loadTracking([rep])
         key = fc.repKey(rep)
@@ -137,49 +137,39 @@ def routeData(R: dict[str, Any]) -> dict[str, dict[str, Any]]:
         dg = fq.cumDist(rep.game_speed)
         s = np.asarray(rep.game_speed, float)
         assert abs(float(s.max()) - t["peak_game_speed_ydps"]) < 1e-3 and abs(float(dg[-1]) - t["yards_run_to_arrival"]) < 0.01
-        kFwd = min(int(round(rep.t_forward / DT)), n - 1)
+        kFwd = t["throw_frame"]
+        assert abs(float(s[kFwd]) - t["throw_frame_speed_ydps"]) < 1e-3
         out[role] = {"n": n, "up": up, "lat": lat, "d": dg, "s": s, "kFwd": kFwd, "kPeak": int(np.argmax(s))}
     return out
 
 
-NEAR_MEDIAN_YDPS = 0.3  # a pick whose peak is farther than this from his median is said to be (title and header)
-
-
-def offMedian(t: dict[str, Any]) -> str:
-    d = t["peak_minus_median_ydps"]
-    return "" if abs(d) <= NEAR_MEDIAN_YDPS else f", {abs(d):.1f} {'above' if d > 0 else 'below'} his median"
-
-
 def titleText(R: dict[str, Any]) -> str:
-    t = R["typical_routes"]
+    t = R["late_throw_routes"]["picks"]
     a, b = t["faster_clip"], t["slower_clip"]
-    same = a["route"] == b["route"]
-    second = f"{lastName(b['name'])}'s at {b['peak_vmax_route_ydps']:.1f}" if same else f"{lastName(b['name'])}'s typical {b['route'].lower()} route at {b['peak_vmax_route_ydps']:.1f}"
-    near = all(abs(x["peak_minus_median_ydps"]) <= NEAR_MEDIAN_YDPS for x in (a, b))
-    tail = " (each at his own median)" if near else "".join(f" ({lastName(x['name'])}: {offMedian(x)[2:]})" for x in (a, b) if offMedian(x))
-    return (f"Same forty. On Sunday, {lastName(a['name'])}'s typical {a['route'].lower()} route peaks at {a['peak_vmax_route_ydps']:.1f} yd/s,\n"
-            f"{second}{tail}")
+    return (f"Same forty. On Sunday, with the ball thrown after he reached top speed,\n"
+            f"{lastName(a['name'])} peaked at {a['peak_vmax_route_ydps']:.1f} yd/s, {lastName(b['name'])} at {b['peak_vmax_route_ydps']:.1f}" + (" (both go routes)" if a["route"] == b["route"] == "GO" else f" ({a['route'].lower()}, {b['route'].lower()})"))
 
 
 def routesBody(fig: Figure, J: dict[str, Any], R: dict[str, Any], D: dict[str, dict[str, Any]], k: int | None, final: bool, sc: dict[str, Any]) -> None:
-    txt(fig, 0.14, 0.72, "Then Sunday: one typical vertical route each. The tracked path, then his speed against the average WR\nroute of the same type at the same yards run.", color=S.REFERENCE)
-    avgs = {r: R["wr_route_average_by_type"][R["typical_routes"][r]["route"]] for r in ROLES}
+    txt(fig, 0.14, 0.72, "Then Sunday: one late-throw route each. The tracked path, then his speed against the average WR\nroute of the same type at the same yards run.", color=S.REFERENCE)
+    LT = R["late_throw_routes"]["picks"]
+    avgs = {r: R["wr_route_average_by_type"][LT[r]["route"]] for r in ROLES}
     upMax = max(float(D[r]["up"].max()) for r in ROLES) + 3
     xMax = max(float(D[r]["d"][-1]) for r in ROLES) + 1
     yMax = max(max(float(D[r]["s"].max()) for r in ROLES), max(float(np.max(np.array(avgs[r]["mean_speed_ydps"])[np.array(avgs[r]["yards_centre"]) <= xMax])) for r in ROLES)) + 2.6
     colW, colL = 2.95, (0.62, 3.95)
     for j, role in enumerate(ROLES):
         d, (col, mk, ls) = D[role], STYLE[role]
-        t = R["typical_routes"][role]
+        t = LT[role]
         avg = avgs[role]
         ax_, ay = np.array(avg["yards_centre"]), np.array(avg["mean_speed_ydps"])
         l = colL[j]
         txt(fig, l - 0.35, 1.2, t["name"], fontweight="bold", fontsize=12)
-        txt(fig, l - 0.35, 1.45, f"{t['route'].lower()} route, {t['season']} week {t['week']} vs {t['opponent']}, thrown " + ("to him" if t["targeted"] else "elsewhere") +
-            f"\ntypical: peak {t['peak_vmax_route_ydps']:.1f} yd/s, his median {t['his_median_vertical_peak_ydps']:.1f}"
-            + ("\nball out before he could reach top speed" if t["ball_out_before_he_could_reach_top_speed"] else ""))
+        txt(fig, l - 0.35, 1.45, f"{t['route'].lower()} route, {t['season']} week {t['week']} vs {t['opponent']}" + (", thrown to him" if t["targeted"] else "") +
+            f"\npeak {t['peak_vmax_route_ydps']:.1f} yd/s (his median here {t['his_median_vmax_route_ydps']:.1f})"
+            f"\nthrown at {t['t_forward_s']:.1f} s, at {100 * t['throw_speed_share_of_peak']:.1f}% of his peak speed")
         kk = d["n"] - 1 if k is None else min(k, d["n"] - 1)
-        lane = axT(fig, l, 2.3, colW, 1.45)
+        lane = axT(fig, l, 2.55, colW, 1.3)
         lane.set_facecolor(FIELD)
         half = upMax * colW / 1.5 / 2
         lane.set_xlim(-half, half)
@@ -198,7 +188,7 @@ def routesBody(fig: Figure, J: dict[str, Any], R: dict[str, Any], D: dict[str, d
         lane.set_yticks([])
         for sp in lane.spines.values():
             sp.set_visible(False)
-        a = axT(fig, l, 3.95, colW, 1.75)
+        a = axT(fig, l, 4.1, colW, 1.9)
         a.set_xlim(0, xMax)
         a.set_ylim(0, yMax)
         a.set_xticks(range(0, int(xMax), 10))
@@ -216,21 +206,16 @@ def routesBody(fig: Figure, J: dict[str, Any], R: dict[str, Any], D: dict[str, d
         if kk >= d["kPeak"]:
             pk = float(d["s"][d["kPeak"]])
             a.plot([d["d"][d["kPeak"]]], [pk], marker="*", ms=14, color=col, mec=S.INK, mew=1.0, zorder=6)
-            a.annotate(f"peak {pk:.1f}", xy=(d["d"][d["kPeak"]], pk), xytext=(d["d"][d["kPeak"]] + 1.0, pk + 1.0), fontsize=FS, color=S.INK, ha="left", va="bottom",
+            a.annotate(f"peak {pk:.1f}", xy=(d["d"][d["kPeak"]], pk), xytext=(d["d"][d["kPeak"]] - 1.0, pk + 1.3), fontsize=FS, color=S.INK, ha="right", va="bottom",
                        arrowprops={"arrowstyle": "-", "color": S.INK, "lw": 0.8})
+        if kk >= d["kFwd"]:
+            xt, yt = float(d["d"][d["kFwd"]]), float(d["s"][d["kFwd"]])
+            a.plot([xt], [yt], marker="D", ms=7, color=S.INK, mec="white", mew=0.8, zorder=6)
+            a.annotate("throw", xy=(xt, yt), xytext=(xt + 1.2, yt - 2.4), fontsize=FS, color=S.INK, ha="left", va="top", arrowprops={"arrowstyle": "-", "color": S.INK, "lw": 0.8})
         a.text(xMax - 0.3, 0.3, f"dotted: average WR {t['route'].lower()} route", ha="right", va="bottom", fontsize=FS, color=S.INK)
-    if final:
-        dd = J["show"]["difference_faster_minus_slower"]
-        fn, sn = lastName(J["pick"]["faster_clip"]["name"]), lastName(J["pick"]["slower_clip"]["name"])
-        txt(fig, 0.14, 6.25, f"On Sunday vertical routes, {fn}'s peaks beat {sn}'s by {dd['point_z']:.2f} of a position\n"
-            f"group's spread (95% interval over games: {dd['ci95_game_bootstrap'][0]:.2f} to {dd['ci95_game_bootstrap'][1]:.2f}).\n"
-            f"Across all {sc['n']} players, faster Combine receivers reach higher Sunday peaks on\n"
-            f"verticals: correlation {sc['r']:.2f} ({sc['r_lo95']:.2f} to {sc['r_hi95']:.2f}).", fontweight="bold")
-    na = ", ".join(f"{a['n_routes']:,} {a['route'].lower()}" for a in {avgs[r]["route"]: avgs[r] for r in ROLES}.values())
-    body = ("Each route is the player's vertical route with a peak nearest his median: a typical rep, picked by rule. "
-            f"Dotted: all WR routes of that type in the Speed Carry set ({na}). Routes play at 3x. Post-lock, exploratory. "
-            "Sources: results/same-forty-pair.json, hero-routes.json, speed-carry.json.")
-    txt(fig, 0.14, 7.25, "\n".join(textwrap.wrap(body, 108)), color=S.REFERENCE)
+    body = ("Late-throw reps: ball out after he reached top speed, standing start. "
+            f"Dotted: all WR routes of that type. Routes play at 3x. Post-lock, exploratory. Source: results/hero-routes.json.")
+    txt(fig, 0.14, 6.95, "\n".join(textwrap.wrap(body, 108)), color=S.REFERENCE)
 
 
 def frame(beat: int, k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, R: dict[str, Any], D: Any, sc: dict[str, Any], gap: bool = False,
@@ -259,7 +244,8 @@ def main() -> None:
     R = json.loads((resultsDir() / "hero-routes.json").read_text())
     sc = json.loads((resultsDir() / "speed-carry.json").read_text())["results"]["primary"]
     D = routeData(R)
-    assert all(not t["fallback_fired"] and t["snap_speed_ydps"] < 1.0 for t in R["typical_routes"].values()), "footer assumes both picks start from a stance"
+    LT = R["late_throw_routes"]
+    assert not LT["fallback_fired"] and all(t["snap_speed_ydps"] < 1.0 and t["throw_speed_share_of_peak"] >= 0.95 for t in LT["picks"].values()), "footer assumes no fallback fired"
     nRoute = max(d["n"] for d in D.values())
     FIGS.mkdir(parents=True, exist_ok=True)
     fin = frame(2, None, J, C, clips, R, D, sc, final=True)
