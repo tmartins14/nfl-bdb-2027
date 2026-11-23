@@ -1,0 +1,153 @@
+{
+  "T_definition": "seconds from first reaching 95% of the rep's peak to the ball's arrival",
+  "T_seconds": {
+    "iqr": 1.6,
+    "max": 13.3,
+    "median": 2.6,
+    "median_of_player_medians": 2.725,
+    "min": 0.1,
+    "n_T_zero": 0,
+    "n_players": 76,
+    "n_reps": 1091,
+    "q1": 2.0,
+    "q3": 3.6
+  },
+  "b_without_forty_superseded": {
+    "b_ydps_per_ydps": 0.43084,
+    "ci95": [
+      0.24411,
+      0.63371
+    ],
+    "note": "superseded by the amendment (official forty added as covariate)",
+    "sunday_yards": {
+      "max_same_forty": {
+        "gap_ydps": 0.6254,
+        "sunday_peak_diff_ci95": [
+          0.15266,
+          0.39632
+        ],
+        "sunday_peak_diff_ydps": 0.26944,
+        "yards_at_median_T": 0.70055,
+        "yards_at_median_T_ci95": [
+          0.39693,
+          1.03043
+        ]
+      },
+      "mcmillan_thrash": {
+        "gap_ydps": 0.2,
+        "sunday_peak_diff_ci95": [
+          0.04882,
+          0.12674
+        ],
+        "sunday_peak_diff_ydps": 0.08617,
+        "yards_at_median_T": 0.22403,
+        "yards_at_median_T_ci95": [
+          0.12694,
+          0.32953
+        ]
+      },
+      "median_same_forty": {
+        "gap_ydps": 0.1533,
+        "sunday_peak_diff_ci95": [
+          0.03742,
+          0.09715
+        ],
+        "sunday_peak_diff_ydps": 0.06605,
+        "yards_at_median_T": 0.17172,
+        "yards_at_median_T_ci95": [
+          0.0973,
+          0.25258
+        ]
+      }
+    }
+  },
+  "baseline_note": "Descriptive conversion; no pick + NGS baseline comparison is made here (slope not partialled for pick or NGS).",
+  "combine_gap_yards": {
+    "max_same_forty": {
+      "gap_ydps": 0.6254,
+      "median": 1.62604,
+      "q1": 1.2508,
+      "q3": 2.25144
+    },
+    "mcmillan_thrash": {
+      "gap_ydps": 0.2,
+      "median": 0.52,
+      "q1": 0.4,
+      "q3": 0.72
+    },
+    "median_same_forty": {
+      "gap_ydps": 0.1533,
+      "median": 0.39858,
+      "q1": 0.3066,
+      "q3": 0.55188
+    }
+  },
+  "intervals": "slope uncertainty only, T at its median",
+  "label": "post-lock, exploratory; descriptive",
+  "reading": "Distance, not separation: defenders are untracked, so this is yards of ground covered at top speed, not yards of separation.",
+  "reps": {
+    "n_no_arrival_event": 630,
+    "n_own_curve_late_throw": 1721,
+    "n_trace_not_through_arrival": 0,
+    "n_used": 1091
+  },
+  "rule": "1 Reps: own_curve late-throw reps (qeA_gates; thrown and t_forward >= his mean-ghost time to 95% of peak + 0.3 s), kept if tracked through the ball's arrival. 2 T = seconds from the first frame at >= 95% of that rep's vmax_route to the ball's arrival frame; median and IQR over reps, plus the median of player medians. 3 Combine-gap yards = gap x T at T's Q1, median, Q3 for gaps 0.15 (median same-forty), 0.63 (max same-forty) and the McMillan-Thrash gap. 4 Sunday b = OLS slope of player-mean raw-centred Sunday vertical peak (yd/s) on mean tracked Combine top speed (yd/s), position and class fixed effects, 79 primary players; 95% player bootstrap (speed_carry_stage2.SEED, NBOOT). Report b x gap and b x gap x median T. 5 Reading: distance, not separation, because defenders are untracked; if yards < 1 the writeup says so plainly (tiebreaker between same-forty receivers). Amended ccdf8e4, before the re-run: official forty (s) added as a covariate to b.",
+  "sunday_slope": {
+    "b_ydps_per_ydps": 0.62812,
+    "by_position": {
+      "TE": 21,
+      "WR": 58
+    },
+    "ci95": [
+      0.20803,
+      1.06842
+    ],
+    "idset_sha256": "a7fd0b9f05cbdf9930b216ab9daff771c82c1979ba25c0c05d008b2ecddee718",
+    "model": "position FE + class FE + official forty (s) + mean tracked top speed",
+    "n_players": 79,
+    "nboot": 2000,
+    "seed": 20261118,
+    "yards_note": "yards = b x gap x median T; interval from b's bootstrap interval only (T held at its median)"
+  },
+  "sunday_yards": {
+    "max_same_forty": {
+      "gap_ydps": 0.6254,
+      "sunday_peak_diff_ci95": [
+        0.1301,
+        0.66819
+      ],
+      "sunday_peak_diff_ydps": 0.39283,
+      "yards_at_median_T": 1.02135,
+      "yards_at_median_T_ci95": [
+        0.33826,
+        1.73729
+      ]
+    },
+    "mcmillan_thrash": {
+      "gap_ydps": 0.2,
+      "sunday_peak_diff_ci95": [
+        0.04161,
+        0.21368
+      ],
+      "sunday_peak_diff_ydps": 0.12562,
+      "yards_at_median_T": 0.32662,
+      "yards_at_median_T_ci95": [
+        0.10817,
+        0.55558
+      ]
+    },
+    "median_same_forty": {
+      "gap_ydps": 0.1533,
+      "sunday_peak_diff_ci95": [
+        0.03189,
+        0.16379
+      ],
+      "sunday_peak_diff_ydps": 0.09629,
+      "yards_at_median_T": 0.25036,
+      "yards_at_median_T_ci95": [
+        0.08291,
+        0.42585
+      ]
+    }
+  }
+}
