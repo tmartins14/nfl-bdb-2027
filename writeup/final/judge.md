@@ -212,3 +212,47 @@ The ideator acted as the judging panel, on Opus. It read `writeup/final/writeup.
 2. **Finish the hero and F7** (about Viz +0.25; +0.05 weighted). Draw the slope's 0.13 on F1's final frame, for example as an "expected" tick beside the 0.45 arrow, and trim the empty space. Smooth or label the pacer's steps in F7. Drop the JSON filenames from all footers.
 
 **Orchestrator's note:** change 1 is applied by rewording, not by a new test. §2 now ends "which caps what any speed measure can be worth; §3 sizes the edge where the ball waits." Change 2 is left for Tyler.
+
+## Judge read — against all 2024–26 finalists (2026-11-23, Opus; Fable needed paid credits)
+
+Tyler asked for this read on 2026-11-23. The finalist reference is `docs/research/2026-11-23-finalists-2024-2026.md`. It is web-sourced, and some of it is unconfirmed: the method behind 2024's "Pull the Plug", Wendel's 2025 entry, and most of the 2026 finalists. Semi-finalist and honorable-mention cut-offs are not in it, so the placements below are judgment.
+
+These scores are set against the finalist field, so they run about 0.35 below the in-house reads. Compare A with B by the gap between them.
+
+| Criterion | A | B | Why |
+|---|---|---|---|
+| Football (30%) | 7.0 | 7.0 | The use is a tiebreaker between same-forty receivers, worth about a quarter-yard. The outcome is speed; separation is null. |
+| Data Science (30%) | 7.0 | 6.75 | Both: test locked first, pick-plus-NGS baseline, 13-test adjustment. Both: the method is a correlation. B also headlines the 72%, which rests on one assumption with no sensitivity check. Both use two numerators, 7,803 of all routes and 7,815 of thrown routes. |
+| Writeup (20%) | 7.75 | 7.5 | A has one spine. B's title caps its own finding, and its abstract's yards sentence doesn't parse. |
+| Visualization (20%) | 7.5 | 7.25 | F3, F4 and F5 are clean. The hero ends as a dot-and-whisker with empty space below it, and the slope's 0.13 is not marked. F7's pacer steps at 10 and 23 yd. Footers name JSON files. In B, the title's finding is the static F2, not the hero. |
+| **Weighted** | 0.3×7.0 + 0.3×7.0 + 0.2×7.75 + 0.2×7.5 = 2.10 + 2.10 + 1.55 + 1.50 = **7.25** | 0.3×7.0 + 0.3×6.75 + 0.2×7.5 + 0.2×7.25 = 2.10 + 2.025 + 1.50 + 1.45 = **7.08** | |
+
+| Year | What finalists did | Where we match or beat it | Where we fall short |
+|---|---|---|---|
+| 2024 (tackling) | Tackle-probability metrics: missed tackle opportunities (checked on film) and momentum-shared tackles. Edge setting tied to outcomes on zone runs. | More formal validation than most: a locked test, a baseline, every null disclosed. Speed Carry gets a named gut check. | Their metrics score a football result (a tackle, run yards). Ours scores speed. The pacer is film-checked on one rep, chosen after seeing results. |
+| 2025 (pre-snap) | A transformer predicting coverage, safety entropy, disguise prediction. An interactive whiteboard. | Yurko's criteria were base rates, simpler baselines and uncertainty. We report all three. | Their downstream use changes a call every week. Ours is a draft-day tiebreaker plus a prototype that repeats only 0.62. |
+| 2026 (ball in air) | Ghost defenders, CPAA, reachable regions with interception odds. Counterfactuals drawn on the field, often animated. | A harder data unit (79 players, not frames), handled with honest intervals. The hero is picked by a rule. | No counterfactual and no field view of what the speed buys. The edge is stated in text, not drawn. |
+
+The task differs from past years, and a player-level correlation fits 79 players. That is credited under correctness. It still scores low on "innovative".
+
+**Placement estimate:**
+- A, 2024: semi-finalist. Its rigour stands out in a field with light validation, but the outcome isn't a football result.
+- A, 2025: honorable mention. A deeper field, and finalists' tools act weekly.
+- A, 2026: honorable mention. The counterfactual-on-field entries clearly outclass it on method and visuals.
+- B, 2024: honorable mention. A headline count with no sensitivity check costs Data Science.
+- B, 2025: honorable mention. As A, but weaker framing.
+- B, 2026: below. The title's finding is a static histogram in a field of animated counterfactuals.
+
+**Recommendation: A.** Keep the 72% as setup. In both versions, use one numerator or explain the 12 extra reps.
+
+**Three changes most likely to reach finalist range:**
+1. **Link speed to a football result** (new analysis; write the rule first; post-lock and exploratory). On the 1,721 late-throw reps:
+   - run the carry;
+   - test whether ground gained goes with completion or air yards on targeted reps, guarding against coverage confounding;
+   - check how the 72% moves with a 0.2–0.5 s reaction time.
+
+   This is the only change that moves Football past about 7.5. It may come back null; report it either way.
+2. **A ghost-receiver hero** (new figure computation, no new test). On one rule-picked late-throw rep, run a ghost at Thrash's Combine-implied speed beside McMillan, and mark the ground gap at the catch.
+3. **A same-forty, different-clip board** (new computation on Combine data only, no new test). Rank every tracked WR's clip-minus-forty residual, including players too thin on Sunday data to score.
+
+**Expected result:** even with all three, about 7.7–8.0 on this scale, on the semi-finalist/finalist border. Reaching finalist range depends on change 1 coming back positive.
