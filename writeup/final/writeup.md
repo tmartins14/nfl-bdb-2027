@@ -73,7 +73,7 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 ## 6. Monday: A Prototype for the Film Room
 
-**The pacer** puts the finding beside the tape. It is his own forty, slowed by what receivers at his position typically lose in each part of a route. On Monday it points a coach at a deep rep where he fell behind it, in the release, the stem or the finish, and asks one film question: what told him to slow? It never grades. It is a prototype review aid, not a measure of the player: its calls repeat only 0.62 (−0.06 to 0.82) between odd and even weeks, short of my pre-set bar, so the tape decides. The full build and a coaching table are in the notebook and the coaching packet.
+**The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; the position group does most of the scoring, and his forty is mostly the reference line. On Monday it points a coach at a deep rep where he fell behind it, in the release, the stem or the finish, and asks one film question: what told him to slow, his job, the coverage or the throw? It flags; the tape grades. Its calls repeat only 0.62 (−0.06 to 0.82) between odd and even weeks, short of my pre-set bar, so it is a prototype review aid, not a measure of the player.
 
 ![Jalen McMillan's Combine forty, his 2024 review log, then one highlighted rep played with the pacer beside him](../../results/figures/f7_mcmillan_log.gif)
 
