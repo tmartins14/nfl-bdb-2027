@@ -42,8 +42,11 @@ BRIDGE = "His forty becomes the pacer in the rep that follows."
 ELSEWHERE = ("ball thrown\n(elsewhere)", "thrown\nelsewhere")  # for reps not thrown to him; reps thrown to him keep the plain "throw"
 
 
+SHORT_NOTE = "Calls net out the typical receiver's gap."
+
+
 def sourceLine(c: Cfg) -> str:
-    return f"Source: results/film-meter.json, results/{c.pickFile}.json. Post-lock, exploratory."
+    return f"Source: results/{c.pickFile}.json. Post-lock, exploratory."
 
 
 def titleFor(name: str, c: Cfg) -> str:
@@ -121,9 +124,8 @@ def logFrame(highlight: bool, pick: dict[str, Any], c: Cfg, title: str) -> Figur
 
 def footerStrip(note: bool, source: str) -> Image.Image:
     fig = plt.figure(figsize=(W_PX / DPI, FOOT_PX / DPI))
-    if note:
-        fig.text(0.02, 0.72, fc.NOTE, ha="left", va="center", fontsize=10, color=S.REFERENCE)
-    fig.text(0.02, 0.28, source, ha="left", va="center", fontsize=FS, color=S.REFERENCE)
+    line = f"{SHORT_NOTE} {source}" if note else source  # one footer line (round 3)
+    fig.text(0.02, 0.5, line, ha="left", va="center", fontsize=10, color=S.REFERENCE)
     return grab(fig)
 
 

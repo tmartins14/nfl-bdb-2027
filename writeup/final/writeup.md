@@ -73,21 +73,11 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 ## 6. Monday: A Prototype for the Film Room
 
-The same idea can sit beside the tape. **The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; each deep rep gets a call for the release, the stem and the finish (on pace within ±1 yd/s, behind or ahead). Reps where speed wasn't the point are skipped first: the ball out early, back-shoulder or timing throws, the play over elsewhere, no pass, a tight end chipping. That leaves 1,349 of 10,908 across 1,695 player-weeks, fewer than one a week per player, and it needs no game history (107 of 178 rookie player-weeks in weeks 1–4 have none). Each call asks one film question and never grades.
-
-The forty adds little to the call: scored against his position group alone, the calls differ on only 9% (8% to 11%) of route parts, so his forty works as the reference line more than as the judge. The calls don't yet describe the player: they repeat at 0.62 (−0.06 to 0.82) over 35 players, short of my pre-set bar, so this is a review aid.
+**The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; the position group does most of the scoring, and his forty is mostly the reference line. On Monday it points a coach at a deep rep where he fell behind it, in the release, the stem or the finish, and asks one film question: what told him to slow, his job, the coverage or the throw? It flags; the tape grades. Its calls repeat only 0.62 (−0.06 to 0.82) between odd and even weeks, short of my pre-set bar, so it is a prototype review aid, not a measure of the player.
 
 ![Jalen McMillan's Combine forty, his 2024 review log, then one highlighted rep played with the pacer beside him](../../results/figures/f7_mcmillan_log.gif)
 
-**Figure 6.** McMillan's Combine forty becomes his pacer; then his 2024 review log; then one week-8 go route with the pacer: on pace off the line, behind in the stem and finish, ball thrown elsewhere. Film question: what told him to slow (his job, the coverage, the quarterback's eyes)? I made him the example after seeing his Sunday results; a rule written beforehand picked the rep.
-
-| The calls show | Watch for | Practice, once the tape confirms it | Game plan |
-|---|---|---|---|
-| Release behind, often against press or man | Jammed, a planned hesitation, or squeezed to the sideline? | Releases vs. press | Free him: motion, stack, bunch, off the ball |
-| Stem behind | Selling something, reading the safety, or a hand-fight? | Stem at full tempo, eat the cushion | Simplify his reads |
-| Finish behind with the ball in the air | Came back for an underthrow, or slowed to find the ball? Check the throw first. | Ball-tracking at speed | Timing throws over shots |
-
-**Table 2.** Each call asks a film question first; drills and game plan follow once the tape confirms it.
+**Figure 6.** McMillan's Combine forty becomes his pacer; his 2024 review log points to a week-8 go route where he fell behind in the stem and finish, with the ball thrown elsewhere. I made him the example after seeing his Sunday results; a rule written beforehand picked the rep.
 
 ## 7. Limits
 
