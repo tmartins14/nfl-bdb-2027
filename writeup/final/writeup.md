@@ -4,9 +4,9 @@
 
 Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team choosing a deep threat, read the clip's top speed alongside the forty.
 
-![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
+![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap and an expected-gap ghost on one deep ball](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3).
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3). Last, on one of his deep balls where the ball waited, a receiver with Thrash's clip speed would be expected to trail by 0.36 yd at the ball's arrival.
 
 ## 1. The Problem
 
@@ -45,6 +45,24 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 **Figure 5.** Combine data only: the stopwatch gets most of top speed, not all: a typical receiver sits 0.16 yd/s off his position's line, and same-forty pairs differ by up to 0.63 yd/s. Figure 4's 0.32 credits that leftover.
 
 **What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so McMillan shows the idea; the slope gives the size to expect. Between two receivers with the same forty, the clip is a tiebreaker.
+
+**A Board for Draft Day.** Table 2 ranks all 94 Combine-tracked receivers by how far his clip top speed sits from what his forty predicts, including 36 too thin on Sunday to score. Between two same-forty receivers, the higher one is faster on the clip.
+
+| Receiver | Forty | Clip vs. forty (yd/s) | Scored Sunday |
+|---|---|---|---|
+| Isaiah Bond (2025) | 4.39 | +0.51 | yes |
+| Justin Shorter (2023) | 4.55 | +0.37 | no |
+| Jadon Haselwood (2023) | 4.66 | +0.34 | no |
+| Jalin Hyatt (2023) | 4.40 | +0.34 | yes |
+| Brenden Rice (2024) | 4.50 | +0.26 | no |
+| … | | | |
+| Jamari Thrash (2024) | 4.46 | -0.25 | yes |
+| Jayden Higgins (2025) | 4.47 | -0.26 | yes |
+| Rome Odunze (2024) | 4.45 | -0.27 | yes |
+| Ladd McConkey (2024) | 4.39 | -0.31 | yes |
+| Konata Mumpfield (2025) | 4.59 | -0.32 | yes |
+
+**Table 2.** The same-forty board: top and bottom 5 of 94 receivers (2023–25), clip top speed minus the speed his forty predicts within position. Combine data only; full board in the notebook.
 
 ## 4. Does the Speed Win Anything?
 

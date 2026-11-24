@@ -156,3 +156,18 @@ def test_selectLateRaisesWhenEmptyEvenUnderA() -> None:
 
     with pytest.raises(ValueError):
         hr.selectLate({"m": [lc(1, 1, 8.0)], "t": [lc(1, 1, 7.0, a=False)]})
+
+
+def test_ghostDeficitIntegratesFromFirstFrameAtShare() -> None:
+    s = np.array([0.0, 4.0, 8.0, 9.4, 10.0, 10.0, 10.0])   # 95% of 10 is 9.5, first reached at index 4
+    g = hr.ghostDeficit(s, d=0.5, dt=0.1)
+    assert g["k95"] == 4
+    assert abs(g["T_s"] - 0.2) < 1e-9
+    assert np.allclose(g["deficit_yd"], [0, 0, 0, 0, 0, 0.05, 0.10])
+
+
+def test_ghostPathShortensAlongStraightPath() -> None:
+    x = np.arange(0.0, 7.0)
+    y = np.zeros(7)
+    gx, gy = hr.ghostPath(x, y, np.array([0, 0, 0, 0, 0.5, 1.0, 1.5]))
+    assert np.allclose(gx, [0, 1, 2, 3, 3.5, 4.0, 4.5]) and np.allclose(gy, 0)

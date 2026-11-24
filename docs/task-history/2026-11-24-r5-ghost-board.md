@@ -39,6 +39,20 @@ Tyler picked changes 2 and 3 from the judge read against the 2024–26 finalists
 
 ## What was done
 
+### 2026-11-24 — Board (analyst; `notebooks/same_forty_board.py` → `results/same-forty-board.json`)
+- **Pool:** 94 WR and 34 TE; 36 WR and 13 TE are outside the 79. 14 players have only one usable attempt.
+- **WR residual SD:** 0.157 yd/s.
+- **Top of the board:** Bond (+0.51), Shorter, Haselwood, Hyatt and Rice. Three of the five are outside the 79.
+- **Bottom of the board:** Thrash (−0.25), Higgins, Odunze, McConkey and Mumpfield. All five are in the 79.
+- **Writeup:** Table 2, with the top and bottom 5 WRs. It is slimmed to four columns for word count.
+
+### 2026-11-24 — Ghost (viz; `hero_routes.py --ghost` → `hero-routes.json` `ghost`; `fig_race_routes.py`)
+- **Inputs:** d = 0.126 yd/s. McMillan first reaches 95% of his peak at 2.4 s, and T = 2.9 s on this rep.
+- **Result:** the expected gap at the ball's arrival is 0.36 yd. That is close to 0.33 at the median T.
+- **Ball arrival:** there is no ball tracking, and he was not targeted, so "arrival" is his position at the pass_arrived frame.
+- **Display:** the gap is invisible at field scale, so a 1:1 zoom panel shows it.
+- **Output:** the GIF is 43 frames, 17.6 s and 0.11 MB. The final frame is also saved as `f1_ghost.png`.
+
 ## Outcome
 
 ## Where to look for more
