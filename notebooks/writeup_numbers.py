@@ -28,7 +28,8 @@ HERO_N_NEXT = 5
 # ---------------------------------------------------------------------------------------------
 # a) runway margin (pure)
 # ---------------------------------------------------------------------------------------------
-def runwayMargins(game: np.ndarray, ghost: np.ndarray, tForward: float | None, dt: float = fq.DT_S) -> dict[str, float | None]:
+def runwayMargins(game: np.ndarray, ghost: np.ndarray, tForward: float | None, dt: float = fq.DT_S,
+                  allowS: float = fq.STANCE_ALLOW_S) -> dict[str, float | None]:
     """Margins at the throw. None values when there is no throw.
 
     time_margin_s = t_forward - (ghost time to TOP_SPEED_FRAC of peak + STANCE_ALLOW_S): negative is exactly the excuse test.
@@ -38,9 +39,9 @@ def runwayMargins(game: np.ndarray, ghost: np.ndarray, tForward: float | None, d
         return {"time_margin_s": None, "yards_margin": None, "yards_margin_allow": None, "yards_at_throw": None, "ghost_yards_to_top": None}
     dg, dc = fq.cumDist(game, dt), fq.cumDist(ghost, dt)
     iTop = int(np.argmax(np.asarray(ghost) >= fq.TOP_SPEED_FRAC * np.max(ghost)))
-    iAllow = min(iTop + int(round(fq.STANCE_ALLOW_S / dt)), len(dc) - 1)
+    iAllow = min(iTop + int(round(allowS / dt)), len(dc) - 1)
     yThrow = float(dg[min(int(round(tForward / dt)), len(dg) - 1)])
-    return {"time_margin_s": tForward - (iTop * dt + fq.STANCE_ALLOW_S), "yards_at_throw": yThrow, "ghost_yards_to_top": float(dc[iTop]),
+    return {"time_margin_s": tForward - (iTop * dt + allowS), "yards_at_throw": yThrow, "ghost_yards_to_top": float(dc[iTop]),
             "yards_margin": yThrow - float(dc[iTop]), "yards_margin_allow": yThrow - float(dc[iAllow])}
 
 

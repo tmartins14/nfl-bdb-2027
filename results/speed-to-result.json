@@ -1,0 +1,136 @@
+{
+  "bh": {
+    "family": {
+      "m": 14,
+      "tests": [
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "A1"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "A2"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "B"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "Kick-Slide"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "Get-Off"
+        },
+        {
+          "bh_adjusted_p": 0.2757,
+          "p": 0.0734,
+          "test": "C-prime"
+        },
+        {
+          "bh_adjusted_p": 0.2757,
+          "p": 0.0433,
+          "test": "VSP"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 1.0,
+          "test": "Z1"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 0.5207,
+          "test": "R1"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 0.537,
+          "test": "Pull Burst"
+        },
+        {
+          "bh_adjusted_p": 0.014,
+          "p": 0.001,
+          "test": "Speed Carry #11"
+        },
+        {
+          "bh_adjusted_p": 0.9415,
+          "p": 0.3362,
+          "test": "Speed Exchange Rate #12 (descriptive)"
+        },
+        {
+          "bh_adjusted_p": 1.0,
+          "p": 0.5777,
+          "test": "Separation on late-throw verticals #13 (revision A, exploratory)"
+        },
+        {
+          "bh_adjusted_p": 0.2757,
+          "p": 0.0788,
+          "test": "Speed to completion #14 (revision, post-lock exploratory)"
+        }
+      ]
+    },
+    "m": 14,
+    "note": "earlier 13 entries copied from results/bh-family.json alongside_m13, unchanged; #14 appended",
+    "test_14_bh_adjusted_p": 0.2757
+  },
+  "brute_force_cross_check_completion": {
+    "b": -0.0266,
+    "se": 0.0149
+  },
+  "chain": "Combine to game speed is test 11 (r 0.42); game speed to completion is this test. Combine is not linked directly to completion.",
+  "label": "post-lock, exploratory; rule approved before it ran",
+  "method": "Rule B (approved 2026-11-24, written before it ran): does faster pre-throw speed go with completions? POST-LOCK, EXPLORATORY.\n\nReps: all targeted verticals in the Speed Carry set (thrown, targeted, no sack/scramble): 1,154 reps from 75 players (power-change1 D4).\nExposure: his peak speed from the snap to the pass_forward frame (yd/s). Primary outcome: completion (pass_result == C). Secondary: air\nyards (pass_length), reported with NO verdict. Model: linear probability model with player fixed effects and controls for t_forward,\nman/zone (a missing coverage label gets its own flag) and route type; CR1 standard errors clustered by team-season (stands in for the QB;\nplayer_play has no passer id), 95% CI from t(G - 1). Same design as power_change1.designs D2 / D4, same estimator (power_change1.clusterSlope).\nVerdicts, mechanical from the completion interval (rows written in advance, see verdictRows):\n  \"faster goes with completions\" if the low end > 0;  \"any effect is small\" if the high end < +5 pp per yd/s;  otherwise \"not settled\".\nIt runs once and is reported whatever it shows. Test 14 enters the BH family (the m = 13 list in results/bh-family.json, earlier entries unchanged).\nThe writeup chain: Combine to game speed (test 11), then game speed to completion (this test); Combine is not linked directly to completion.\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks PC1_CACHE=<dir> python notebooks/speed_to_result.py\n",
+  "n_players": 75,
+  "n_reps": 1154,
+  "n_team_seasons": 72,
+  "primary_completion": {
+    "b": -0.0266,
+    "ci95_pp": [
+      -5.64,
+      0.31
+    ],
+    "estimate_pp_per_ydps": -2.66,
+    "hi": 0.0031,
+    "lo": -0.0564,
+    "mean_outcome": 0.4055,
+    "n_players": 75,
+    "n_reps": 1154,
+    "n_team_seasons": 72,
+    "p_two_sided": 0.0788,
+    "sd_exposure_within_player": 0.8783,
+    "se": 0.0149,
+    "small_threshold_pp": 5.0,
+    "t_crit": 1.9939,
+    "verdict": "any effect is small",
+    "verdict_rows_fired": [
+      "any effect is small"
+    ]
+  },
+  "question": "Within a player, does a faster pre-throw peak go with a completion on a targeted vertical?",
+  "reproduces_1154_reps_75_players": true,
+  "secondary_air_yards": {
+    "b": 7.5266,
+    "ci95_yd": [
+      6.9109,
+      8.1423
+    ],
+    "estimate_yd_per_ydps": 7.5266,
+    "hi": 8.1423,
+    "lo": 6.9109,
+    "mean_outcome": 23.039,
+    "n_players": 75,
+    "n_reps": 1154,
+    "n_team_seasons": 72,
+    "p_two_sided": 0.0,
+    "sd_exposure_within_player": 0.8783,
+    "se": 0.3088,
+    "t_crit": 1.9939,
+    "verdict": "none (reported only)"
+  }
+}
