@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "ball_out_excuse_via_excuseReason_excluding_earlier_no_pass": 7803,
+    "count_all_throws_at_default": 7815,
+    "count_excluding_no_pass_excuse": 7803,
+    "counts_on_integer_tenths_grid": [
+      7562,
+      7815,
+      7978,
+      8147
+    ],
+    "counts_raw_float_compare_no_tolerance": [
+      7763,
+      7815,
+      8012,
+      8214
+    ],
+    "default_allowance_s": 0.3,
+    "float_compare_note": "raw float t < ttt + a counts exact ties for a != 0.3 (float noise); only a = 0.3 is unaffected, so the default reproduces either way",
+    "grid_counts_match": true,
+    "n_routes": 10908,
+    "n_throws": 9536,
+    "negative_time_margin_via_runwayMargins": 7815,
+    "reproduces_7803": true,
+    "reproduces_7815": true,
+    "reproduces_9536_throws_10908_routes": true
+  },
+  "label": "post-lock, exploratory; rule approved before it ran",
+  "method": "Rule A (approved 2026-11-24): how the 72% \"thrown before his own forty reached 95% of peak + allowance\" count moves with the allowance.\n\nPOST-LOCK, EXPLORATORY; rule approved before it ran. No outcome is read.\nRoutes: the 10,908 Speed Carry verticals (writeup_numbers / film_queue set). For a in {0.2, 0.3, 0.4, 0.5} s, a route is counted when it\nhas a throw with t_forward < (his mean-forty time to 95% of peak) + a. One numerator for everything: no no-pass exclusion.\nShares are over routes with a throw (9,536) and over all routes (10,908). The default a = 0.3 must give 7,815 (7,803 once the 12 no-pass\nexcuses are dropped), checked against film_queue.excuseReason and writeup_numbers.runwayMargins at their default.\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/allowance_sensitivity.py\n",
+  "note": "One numerator throughout (no no-pass exclusion); an outcome is never read.",
+  "question": "How does the share of vertical routes thrown before his own forty reached 95% of peak + allowance change with the allowance?",
+  "table": [
+    {
+      "allowance_s": 0.2,
+      "count": 7562,
+      "n_routes": 10908,
+      "n_throws": 9536,
+      "share_of_all_routes": 0.6933,
+      "share_of_throws": 0.793
+    },
+    {
+      "allowance_s": 0.3,
+      "count": 7815,
+      "n_routes": 10908,
+      "n_throws": 9536,
+      "share_of_all_routes": 0.7164,
+      "share_of_throws": 0.8195
+    },
+    {
+      "allowance_s": 0.4,
+      "count": 7978,
+      "n_routes": 10908,
+      "n_throws": 9536,
+      "share_of_all_routes": 0.7314,
+      "share_of_throws": 0.8366
+    },
+    {
+      "allowance_s": 0.5,
+      "count": 8147,
+      "n_routes": 10908,
+      "n_throws": 9536,
+      "share_of_all_routes": 0.7469,
+      "share_of_throws": 0.8543
+    }
+  ]
+}
