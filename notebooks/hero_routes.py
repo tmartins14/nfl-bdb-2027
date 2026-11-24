@@ -64,14 +64,15 @@ def ghostPath(x: np.ndarray, y: np.ndarray, deficit: np.ndarray) -> tuple[np.nda
     return np.interp(a, arc, x), np.interp(a, arc, y)
 
 
-def ghostBlock() -> dict[str, Any]:
-    """Build the ghost on the already-picked late-throw rep (late_throw_routes.picks.faster_clip); read d from clip-edge-yards.json."""
+def ghostBlock(hr: dict[str, Any] | None = None, label: str | None = None, note: str | None = None) -> dict[str, Any]:
+    """Build the ghost on a picked rep `hr` (default: late_throw_routes.picks.faster_clip, the round-5 ghost); read d from clip-edge-yards.json."""
     import polars as pl
 
     from bowl.paths import rawDataDir, resultsDir
 
     dt = 0.1
-    hr = json.loads((resultsDir() / f"{OUT_NAME}.json").read_text())["late_throw_routes"]["picks"]["faster_clip"]
+    if hr is None:
+        hr = json.loads((resultsDir() / f"{OUT_NAME}.json").read_text())["late_throw_routes"]["picks"]["faster_clip"]
     edge = json.loads((resultsDir() / "clip-edge-yards.json").read_text())["sunday_yards"]["mcmillan_thrash"]
     d = float(edge["sunday_peak_diff_ydps"])
     g, p, n, season = hr["game_id"], hr["play_id"], hr["nfl_id"], hr["season"]
@@ -87,13 +88,114 @@ def ghostBlock() -> dict[str, Any]:
     assert abs((len(sp) - 1) * dt - hr["t_arrived_s"]) < 1e-6, "rep length does not match the pick"
     gd = ghostDeficit(sp, d, dt)
     gx, gy = ghostPath(x, y, gd["deficit_yd"])
-    return {"label": "expected gap, not observed: same path and speed until his first frame at 95% of the rep's peak, then his speed minus d (docs/task-history/2026-11-24-r5-ghost-board.md)",
+    return {"label": label or "expected gap, not observed: same path and speed until his first frame at 95% of the rep's peak, then his speed minus d (docs/task-history/2026-11-24-r5-ghost-board.md)",
             "game_id": g, "play_id": p, "nfl_id": n, "d_ydps": d, "k95": gd["k95"], "t95_s": round(gd["k95"] * dt, 2), "T_s": round(gd["T_s"], 2),
             "ground_gap_at_arrival_yd": round(float(gd["deficit_yd"][-1]), 4), "straight_line_gap_at_arrival_yd": round(float(np.hypot(x[-1] - gx[-1], y[-1] - gy[-1])), 4),
             "median_T_check_yards": edge["yards_at_median_T"], "arrival_x": round(float(x[-1]), 2), "arrival_y": round(float(y[-1]), 2),
-            "ball_arrival_note": "no ball tracking in the data: the arrival point is his position at the pass_arrived frame (he was not the target)",
+            "ball_arrival_note": note or "no ball tracking in the data: the arrival point is his position at the pass_arrived frame (he was not the target)",
             "dt_s": dt, "x": [round(float(v), 3) for v in x], "y": [round(float(v), 3) for v in y],
             "ghost_x": [round(float(v), 3) for v in gx], "ghost_y": [round(float(v), 3) for v in gy]}
+
+
+TARGETED_SEASONS = (2024, 2025)
+TARGETED_LEVELS = ("own_curve, targeted, not sack/scramble, 95% at the throw frame", "drop the 95%-at-throw condition", "drop own_curve (targeted, tracked through arrival)")
+
+
+@dataclass
+class DCand:
+    """One rep for Rule D (pure). ownCurve: thrown at or after his top-speed time (own_curve late throw). notSack: not a sack or scramble.
+    atTop: speed at the throw frame >= 95% of vmax_route. Reps are already in the Speed Carry set (not nullified), vertical, tracked through arrival."""
+    game_id: int
+    play_id: int
+    peak: float
+    target: bool
+    ownCurve: bool
+    notSack: bool
+    atTop: bool
+
+
+def targetedPool(cands: list[DCand], level: int) -> list[DCand]:
+    """Level 0: own_curve, targeted, not sack, 95% at throw. 1: drop the 95% condition. 2: drop own_curve too (targeted and tracked through arrival only)."""
+    if level == 0:
+        return [c for c in cands if c.ownCurve and c.target and c.notSack and c.atTop]
+    if level == 1:
+        return [c for c in cands if c.ownCurve and c.target and c.notSack]
+    return [c for c in cands if c.target]
+
+
+def selectTargeted(cands: list[DCand]) -> tuple[DCand, int, float]:
+    """Rule D steps 2-3: the first level with a rep; the rep whose peak (vmax_route) is nearest the median over that pool; ties earliest game_id then play_id."""
+    for level in range(3):
+        pool = targetedPool(cands, level)
+        if pool:
+            med = float(np.median([c.peak for c in pool]))
+            return min(pool, key=lambda c: (round(abs(c.peak - med), 9), c.game_id, c.play_id)), level, med
+    raise ValueError("no targeted rep tracked through arrival")
+
+
+def targetedPick() -> dict[str, Any]:
+    """Rule D (docs/task-history/2026-11-24-r6-board-ghost.md): pick McMillan's targeted late-throw rep and build the ghost on it. Never reads catch, yards or EPA."""
+    import anchor_v2 as a2
+    import film_meter as fm
+    import film_queue as fq
+    import polars as pl
+    import speed_carry_stage2 as sc
+
+    from bowl.paths import rawDataDir, resultsDir
+
+    pid = PLAYERS["faster_clip"]
+    reps = fm.buildReps()[0]
+    zr = sc.zRoutes()
+    vmax = {(int(g), int(p), int(n)): float(v) for g, p, n, v in zr.select("game_id", "play_id", "nfl_id", "vmax_route").iter_rows()}
+    raw = rawDataDir()
+    pp = pl.read_csv(raw / "player_play.csv", null_values=["NA"], columns=["game_id", "play_id", "nfl_id", "possession_team"])
+    team = {(int(a), int(b), int(c)): d for a, b, c, d in pp.iter_rows()}
+    games = {int(r[0]): (r[1], r[2]) for r in pl.read_csv(raw / "games.csv", null_values=["NA"], columns=["game_id", "home_team_abbr", "visitor_team_abbr"]).iter_rows()}
+    mine = [r for r in reps if r.nfl_id == pid and r.route in VERTICAL and r.season in TARGETED_SEASONS and r.t_arrived is not None and (r.play[0], r.play[1], pid) in vmax]
+    pairs = []
+    for r in mine:
+        k = min(int(round(r.t_forward / fq.DT_S)), len(r.game_speed) - 1) if r.t_forward is not None else None
+        pk = vmax[(r.play[0], r.play[1], pid)]
+        pairs.append((r, DCand(r.play[0], r.play[1], pk, bool(r.target), r.t_forward is not None and r.t_forward >= a2.runwayS(r.ghost_speed),
+                               r.pass_result not in ("S", "R"), k is not None and float(r.game_speed[k]) >= 0.95 * pk)))
+    cs = [c for _, c in pairs]
+    c, level, med = selectTargeted(cs)
+    r = next(x for x, y in pairs if y is c)
+    k = min(int(round(r.t_forward / fq.DT_S)), len(r.game_speed) - 1)
+    home, away = games[c.game_id]
+    tm = team[(c.game_id, c.play_id, pid)]
+    counts = {"verticals_in_set_2024_25_with_arrival": len(cs), "own_curve": sum(c.ownCurve for c in cs), "own_curve_not_sack_or_scramble": sum(c.ownCurve and c.notSack for c in cs),
+              "own_curve_targeted": sum(c.ownCurve and c.target for c in cs), "own_curve_targeted_not_sack": len(targetedPool(cs, 1)),
+              "own_curve_at_top_by_throw": sum(c.ownCurve and c.atTop for c in cs), "all_conditions": len(targetedPool(cs, 0)),
+              "targeted_with_arrival_any": len(targetedPool(cs, 2))}
+    pick = {"nfl_id": pid, "name": "Jalen McMillan", "game_id": c.game_id, "play_id": c.play_id, "season": r.season, "week": r.week, "opponent": away if tm == home else home,
+            "possession_team": tm, "route": r.route, "vmax_route_ydps": round(c.peak, 4), "his_median_vmax_route_ydps": round(med, 4), "peak_minus_median_ydps": round(c.peak - med, 4),
+            "t_forward_s": r.t_forward, "t_arrived_s": r.t_arrived, "throw_frame": k, "throw_frame_speed_ydps": round(float(r.game_speed[k]), 4),
+            "throw_speed_share_of_peak": round(float(r.game_speed[k]) / c.peak, 4), "targeted": bool(c.target)}
+    gb = ghostBlock(pick, label="expected gap, not observed: same path and speed until his first frame at 95% of the rep's peak, then his speed minus d (Rule D, docs/task-history/2026-11-24-r6-board-ghost.md)",
+                    note="no ball tracking in the data: the arrival point is his position at the pass_arrived frame (the pass was thrown to him)")
+    fig6 = json.loads((resultsDir() / "mcmillan-pick.json").read_text())["pick"]
+    return {"label": "expected gap, not observed; targeted late-throw rep (Rule D, approved 2026-11-24, written before it ran)",
+            "rule": "docs/task-history/2026-11-24-r6-board-ghost.md, 'Rule D'", "counts": counts, "fallback_level": level, "fallback_used": TARGETED_LEVELS[level], "fallback_fired": level > 0,
+            "median_vmax_route_ydps": round(med, 4), "n_pool": len(targetedPool(cs, level)), "pick": pick,
+            "same_play_as_figure_6": bool((fig6["game_id"], fig6["play_id"]) == (c.game_id, c.play_id)), "figure_6_play": [fig6["game_id"], fig6["play_id"]],
+            "d_ydps": gb["d_ydps"], "T_s": gb["T_s"], "gap_at_arrival_yd": gb["ground_gap_at_arrival_yd"], **gb}
+
+
+def addTargeted() -> None:
+    """Add "ghost_targeted" to results/hero-routes.json, and mark the round-5 "ghost" superseded (kept). Every other key untouched."""
+    from bowl.paths import resultsDir
+
+    f = resultsDir() / f"{OUT_NAME}.json"
+    o = json.loads(f.read_text())
+    g = targetedPick()
+    o["ghost"]["superseded"] = "SUPERSEDED by ghost_targeted (Rule D, docs/task-history/2026-11-24-r6-board-ghost.md): the round-5 rep was not thrown to him; kept for the record"
+    o["ghost_targeted"] = g
+    f.write_text(json.dumps(o, indent=2, default=lambda v: v.item()) + "\n")
+    p = g["pick"]
+    print("counts", g["counts"], "level", g["fallback_level"], "median", g["median_vmax_route_ydps"], "n_pool", g["n_pool"])
+    print("pick", p["game_id"], p["play_id"], f"wk{p['week']}", p["opponent"], p["route"], p["vmax_route_ydps"], p["throw_speed_share_of_peak"], p["t_forward_s"], p["t_arrived_s"])
+    print("d", g["d_ydps"], "T", g["T_s"], "gap", g["gap_at_arrival_yd"], "same as fig 6", g["same_play_as_figure_6"])
 
 
 def addGhost() -> None:
@@ -506,4 +608,4 @@ def run() -> None:
 if __name__ == "__main__":
     import sys as _sys
 
-    addGhost() if "--ghost" in _sys.argv else run()
+    addTargeted() if "--targeted" in _sys.argv else addGhost() if "--ghost" in _sys.argv else run()
