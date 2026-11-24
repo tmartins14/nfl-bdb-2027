@@ -99,6 +99,8 @@ In round 4 the writeup's process wording was cut to one sentence in §2 ("How I 
 - Writeup §7 Limits (round 3): "My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it."
 - Writeup §7 Limits (round 3): "Every test, rule and miss is in the notebook."
 
+- Writeup §5 Gut Check (to round 4): "Film: Bell's verticals thrown after he could reach top speed (still gaining at 20 yards?); Rice's, split by throws before and after that point (low only on early throws points to role)."
+
 ## 4. Speed Carry (#11), pre-registered
 
 - **Feature:** the mean forty top speed (yd/s) over usable attempts. Reliability as used is 0.95.

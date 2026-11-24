@@ -1,8 +1,8 @@
 ---
 title: Round 5 — ghost-receiver hero beat and the same-forty board
-status: in-progress
+status: done
 started: 2026-11-24
-completed: ongoing
+completed: 2026-11-24
 repo: nfl-bdb-2027
 area: notebooks, results, writeup/final
 related_prs: [41, 43]
@@ -53,6 +53,21 @@ Tyler picked changes 2 and 3 from the judge read against the 2024–26 finalists
 - **Display:** the gap is invisible at field scale, so a 1:1 zoom panel shows it.
 - **Output:** the GIF is 43 frames, 17.6 s and 0.11 MB. The final frame is also saved as `f1_ghost.png`.
 
+### 2026-11-24 — Critic and scout reads, on the combined version with change 1
+- **Scout: yes, with changes.**
+  - The ghost runs on a rep where the pass went elsewhere, the same one Figure 6 uses. The caption now says so, and gives 0.36 yd as "about a foot".
+  - Table 2 adds "A tiebreaker, not a draft grade."
+  - §4 adds that faster reps were also deeper throws.
+- **Critic: first verdict "weak", fixes applied.**
+  - §4 now reads "any gain is small"; the interval reaches −5.6, so "any effect is small" overstated it. It also says depth isn't controlled.
+  - §2 marks §4's two tests as added checks.
+  - The board says "faster than his time predicts", not "faster on the clip", which was true by construction. It also says "94 wide receivers".
+  - "Post-lock, exploratory" is written as "added check", keeping the writeup free of process words.
+- **Not run:** the critic's settling test, Rule B with air yards as a control. It would need a new rule.
+- **Word count:** the fixes took it to 2,014 words. The Gut Check's film line (moved to notebook §3b) and §3's repeat of the abstract's takeaway were cut, which brings it to 1,968.
+
 ## Outcome
+
+**Done.** 1,968 words; 6 figures and 2 tables.
 
 ## Where to look for more
