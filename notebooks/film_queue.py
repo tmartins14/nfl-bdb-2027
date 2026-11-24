@@ -222,11 +222,11 @@ def isGo(rep: Rep) -> bool:
 # ---------------------------------------------------------------------------------------------
 # Step 1: auto-excuse
 # ---------------------------------------------------------------------------------------------
-def excuseReason(rep: Rep) -> str | None:
+def excuseReason(rep: Rep, allowS: float = STANCE_ALLOW_S) -> str | None:
     """First auto-excuse rule that fires (order below), or None. The five rules:
 
     1 no_pass: no pass_forward, a sack (S) or scramble (R), or the ball held >= LONG_DROPBACK_S with no target.
-    2 ball_out_before_runway: pass_forward earlier than the ghost's time to TOP_SPEED_FRAC of top speed + STANCE_ALLOW_S.
+    2 ball_out_before_runway: pass_forward earlier than the ghost's time to TOP_SPEED_FRAC of top speed + allowS (default STANCE_ALLOW_S).
     3 play_over_elsewhere: not the target and the ball left before his own peak.
     4 back_shoulder_timing: targeted and (GO thrown under SHORT_GO_PASS_LENGTH_YD, or within SIDELINE_YD of the
       sideline, or speed at arrival <= SLOW_BEFORE_ARRIVAL_FRAC of his peak).
@@ -235,7 +235,7 @@ def excuseReason(rep: Rep) -> str | None:
     if rep.t_forward is None or rep.pass_result in ("S", "R") or (
             rep.dropback_s is not None and rep.dropback_s >= LONG_DROPBACK_S and not rep.target):
         return "no_pass"
-    if rep.t_forward < ghostTimeToTop(rep.ghost_speed) + STANCE_ALLOW_S:
+    if rep.t_forward < ghostTimeToTop(rep.ghost_speed) + allowS:
         return "ball_out_before_runway"
     if not rep.target and rep.t_forward < peakTime(rep):
         return "play_over_elsewhere"
