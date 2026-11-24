@@ -1,4 +1,4 @@
-"""Figure 6 GIF: one receiver's season review log, then the one rep it points to (default Xavier Legette 2024; --nfl-id etc. for others). Post-lock, exploratory.
+"""Figure 6 GIF: one receiver's season review log, then the one rep it points to (default Xavier Legette 2024; --nfl-id etc. for others).
 
 Phase 1 is the season review log (writeup_figures.drawWeekBlocks, from results/film-meter.json) with week 14 outlined;
 phase 2 plays the picked rep (results/fig6-pick.json) with film_card.heroFrameV2, the same frame as Figure 1.
@@ -35,8 +35,10 @@ class Cfg(NamedTuple):
 
 
 W_PX, H_PX, FOOT_PX, DPI = 700, 480, 56, 100
+SCALE = 2  # render at 2x pixel density (1400 px wide), shown at 700
+PACER_NOTE = "pacer = his forty, minus what a\ntypical WR loses in each part"
 FS = 11
-COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking. Post-lock, exploratory."
+COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking."
 BRIDGE = "His forty becomes the pacer in the rep that follows."
 
 ELSEWHERE = ("ball thrown\n(elsewhere)", "thrown\nelsewhere")  # for reps not thrown to him; reps thrown to him keep the plain "throw"
@@ -46,7 +48,7 @@ SHORT_NOTE = "Calls net out the typical receiver's gap."
 
 
 def sourceLine(c: Cfg) -> str:
-    return f"Source: results/{c.pickFile}.json. Post-lock, exploratory."
+    return f"Source: results/{c.pickFile}.json."
 
 
 def titleFor(name: str, c: Cfg) -> str:
@@ -131,15 +133,23 @@ def footerStrip(note: bool, source: str) -> Image.Image:
 
 def grab(f: Figure) -> Image.Image:
     buf = io.BytesIO()
-    f.savefig(buf, dpi=DPI, format="png")
+    f.savefig(buf, dpi=DPI * SCALE, format="png")
     plt.close(f)
     return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
 
 
+def noteJump(fig: Figure, geo: dict[str, Any]) -> Figure:
+    """One short label on the pacer's drop at the 10 yd boundary (the same reset happens at the throw)."""
+    ax = fig.axes[1]
+    ax.annotate(PACER_NOTE, xy=(10.0, float(np.interp(10.0, geo["dAxis"], geo["pace"]))), xytext=(11.2, ax.get_ylim()[1] - 0.15),
+                fontsize=10, color=S.INK, ha="left", va="top", arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=1.2, shrinkA=2, shrinkB=2), zorder=8)
+    return fig
+
+
 def withFooter(img: Image.Image, foot: Image.Image) -> Image.Image:
-    out = Image.new("RGB", (W_PX, H_PX + FOOT_PX), (255, 255, 255))
+    out = Image.new("RGB", (W_PX * SCALE, (H_PX + FOOT_PX) * SCALE), (255, 255, 255))
     out.paste(img, (0, 0))
-    out.paste(foot, (0, H_PX))
+    out.paste(foot, (0, H_PX * SCALE))
     return out
 
 
@@ -178,10 +188,10 @@ def build(c: Cfg = Cfg()) -> list[str]:
     footLog, foot = footerStrip(False, source), footerStrip(True, source)
     pro, pnum = prologue(name, bundle["cls"], rep.position, c, title)
     log = [withFooter(grab(logFrame(h, pick, c, title)), footLog) for h in (False, True)]
-    play = [withFooter(grab(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], k, title=title, subtitle=sub,
-                                                  throwLabel=throwLabel, footnote=False)), foot) for k in range(geo["n"])]
-    fin = fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], geo["n"] - 1, title=title, subtitle=sub,
-                                                  throwLabel=throwLabel, footnote=False)
+    play = [withFooter(grab(noteJump(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], k, title=title, subtitle=sub,
+                                                  throwLabel=throwLabel, footnote=False, laneLabelLeft=True), geo)), foot) for k in range(geo["n"])]
+    fin = noteJump(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], geo["n"] - 1, title=title, subtitle=sub,
+                                                  throwLabel=throwLabel, footnote=False, laneLabelLeft=True), geo)
     png = withFooter(grab(fin), foot)
     png.save(fc.FIGS / f"{c.out}.png", optimize=True)
     palC = pro[-1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)

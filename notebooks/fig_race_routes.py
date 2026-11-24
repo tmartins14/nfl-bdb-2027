@@ -1,8 +1,8 @@
 """Figure 1 (file f1_race_routes): the same-forty race, then one TYPICAL go route per player side by side (GIF + final-frame PNG).
-Post-lock, exploratory. Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `late_throw_routes` and
+Every number is read from results/ (same-forty-pair.json, same-forty-clips.json, hero-routes.json `late_throw_routes` and
 `wr_route_average_by_type`, speed-carry.json). Reuses the clip loaders of fig_same_forty.py (which is not modified).
 
-Beat 1: the race (real time, same clips as f6_same_forty), ending on the labelled peak gap.
+Beat 1: the race (real time, same clips as f6_same_forty), ending on the gap between the two peaks.
 Beat 2: two columns (McMillan | Thrash): the tracked path draws in (lane, throw marker), with his speed by yards run against the dotted average WR go
 route; peak marked, his median vertical peak noted. Each route is the one picked by hero_routes.selectTypical. Close: the Sunday difference and the Speed Carry r.
 
@@ -12,7 +12,6 @@ CLI: python notebooks/fig_race_routes.py   (writes results/figures/f1_race_route
 import io
 import json
 import sys
-import textwrap
 from pathlib import Path
 from typing import Any
 
@@ -71,7 +70,7 @@ def txt(fig: Figure, x: float, off: float, s: str, **kw: Any) -> None:
     fig.text(x / W, (H - off) / H, s, **kw)
 
 
-def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], xProg: float | None, gap: bool, closing: str | None = None) -> None:
+def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]], xProg: float | None, gap: bool) -> None:
     P = J["pick"]
     pk = {r: c["top"] for r, c in clips.items()}
     txt(fig, 0.14, 0.72, f"Same official forty: {P['faster_clip']['official_forty_s']:.2f} s and {P['slower_clip']['official_forty_s']:.2f} s. One Combine clip each,\n"
@@ -111,21 +110,41 @@ def raceBody(fig: Figure, J: dict[str, Any], C: dict[str, Any], clips: dict[str,
             zoom.axhline(v, color=STYLE[role][0], lw=1.2, ls=":", zorder=2)
         zoom.fill_between([0, 24], lo, hi, color=S.ON_PACE, alpha=0.7, zorder=1, lw=0)
         zoom.annotate("", xy=(10, hi), xytext=(10, lo), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
-        zoom.text(11.3, lo - 0.04, f"peak gap, these clips: {hi - lo:.2f} yd/s", ha="left", va="top", fontsize=FS, fontweight="bold", color=S.INK)
-    if closing is not None:
-        txt(fig, 0.14, 6.55, "\n".join(textwrap.wrap(closing, 66)), fontweight="bold")
-        txt(fig, 0.14, 7.2, "Post-lock, exploratory. Source: results/same-forty-pair.json, results/hero-routes.json.", color=S.REFERENCE)
-        return
+        zoom.text(11.3, (hi + lo) / 2, "gap between the two peaks", ha="left", va="center", fontsize=FS, fontweight="bold", color=S.INK)
     txt(fig, 0.14, 6.55, "Each clip is the attempt nearest that player's mean top speed. Tracked clips are timed differently from the\n"
-        "official forty, so they are drawn by distance, not raced on a clock. "
-        f"Mean top-speed gap over all forty attempts: {P['top_speed_gap_ydps']:.2f} yd/s.\n"
-        "Sources: results/same-forty-pair.json, results/same-forty-clips.json. Post-lock, exploratory, descriptive.", color=S.REFERENCE)
+        "official forty, so they are drawn by distance, not raced on a clock.\n"
+        "Sources: results/same-forty-pair.json, results/same-forty-clips.json.", color=S.REFERENCE)
 
 
-def closingLine(R: dict[str, Any], J: dict[str, Any]) -> str:
-    d = R["peak_dots"]["difference_faster_minus_slower_ydps"]
+def sundayBody(fig: Figure, R: dict[str, Any], J: dict[str, Any]) -> None:
+    """Final frame: each player's average vertical peak on Sunday (95% game-bootstrap interval), the WR average as a reference line."""
+    PD = R["peak_dots"]
+    txt(fig, 0.14, 0.72, "Sunday: average peak speed on every vertical route (go, post, corner, wheel),\nwith the 95% interval from resampling his games.", color=S.REFERENCE)
+    ax = axT(fig, 0.95, 1.7, 5.8, 3.9)
+    ax.grid(axis="y", color=S.RULE, lw=0.6, zorder=0)
+    ax.tick_params(labelsize=FS)
+    ax.set_xlim(-1.1, 2.7)
+    ax.set_ylim(7.0, 8.2)
+    ax.set_yticks([7.0, 7.5, 8.0])
+    ax.set_ylabel("average peak speed (yd/s)", fontsize=FS)
+    xs = {}
+    for i, role in enumerate(ROLES):
+        d = PD["players"][role]
+        col, mk, ls = STYLE[role]
+        lo, hi = d["ci95_game_bootstrap"]
+        xs[role] = i * 1.6
+        ax.errorbar([xs[role]], [d["mean_peak_ydps"]], yerr=[[d["mean_peak_ydps"] - lo], [hi - d["mean_peak_ydps"]]], color=col, ecolor=col, elinewidth=2.4, capsize=7, capthick=2.4, marker=mk, ms=11, mec="white", mew=1, ls="", zorder=4)
+        ax.text(xs[role] + (-0.12 if i == 0 else 0.12), d["mean_peak_ydps"] + (0.12 if i == 0 else 0.0), f"{d['mean_peak_ydps']:.2f}\n[{lo:.2f}, {hi:.2f}]", ha="right" if i == 0 else "left", va="center", fontsize=FS, color=S.INK)
+    ax.set_xticks([0, 1.6])
+    ax.set_xticklabels([f"{lastName(PD['players'][r]['name'])}\n{PD['players'][r]['n_routes']} routes, {PD['players'][r]['n_games']} games" for r in ROLES], fontsize=FS)
+    wr = PD["wr_average_peak"]["mean_peak_ydps"]
+    ax.axhline(wr, color=S.REFERENCE, lw=1.4, ls=":", zorder=2)
+    ax.text(2.68, wr, f"average WR: {wr:.2f}", ha="right", va="bottom", fontsize=FS, color=S.REFERENCE)
+    d = PD["difference_faster_minus_slower_ydps"]
     lo, hi = d["ci95_game_bootstrap"]
-    return f"Sunday, over all their verticals: {lastName(J['pick']['faster_clip']['name'])}'s peaks run {d['point']:.2f} yd/s higher ({lo:.2f} to {hi:.2f})"
+    ax.annotate("", xy=(0.8, PD["players"]["faster_clip"]["mean_peak_ydps"]), xytext=(0.8, PD["players"]["slower_clip"]["mean_peak_ydps"]), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
+    ax.text(0.8, PD["players"]["slower_clip"]["mean_peak_ydps"] - 0.1, f"{lastName(PD['players']['faster_clip']['name'])} {d['point']:.2f} yd/s\nhigher ({lo:.2f} to {hi:.2f})", ha="center", va="top", fontsize=FS, fontweight="bold", color=S.INK)
+    txt(fig, 0.14, 7.2, "Source: results/hero-routes.json.", color=S.REFERENCE)
 
 
 def titleText(J: dict[str, Any]) -> str:
@@ -134,10 +153,13 @@ def titleText(J: dict[str, Any]) -> str:
             f"{lastName(P['faster_clip']['name'])} still tops out {P['top_speed_gap_ydps']:.2f} yd/s faster over all forty attempts")
 
 
-def frame(k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, gap: bool = False, closing: str | None = None) -> Figure:
+def frame(k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, gap: bool = False, R: dict[str, Any] | None = None) -> Figure:
     fig = plt.figure(figsize=(W, H))
     txt(fig, 0.14, 0.08, titleText(J), fontsize=13, fontweight="bold")
-    raceBody(fig, J, C, clips, k, gap, closing)
+    if R is not None:
+        sundayBody(fig, R, J)
+    else:
+        raceBody(fig, J, C, clips, k, gap)
     return fig
 
 
@@ -155,11 +177,10 @@ def main() -> None:
     clips = {r: fsf.loadClip(C["clip_choice"]["players"][r]) for r in ROLES}
     R = json.loads((resultsDir() / "hero-routes.json").read_text())
     FIGS.mkdir(parents=True, exist_ok=True)
-    line = closingLine(R, J)
-    fin = frame(None, J, C, clips, gap=True, closing=line)
+    fin = frame(None, J, C, clips, R=R)
     fin.savefig(FIGS / f"{STEM}.png", dpi=200)
     plt.close(fin)
-    last = grab(frame(None, J, C, clips, gap=True, closing=line))
+    last = grab(frame(None, J, C, clips, R=R))
     raceK = [0.0, *[float(x) for x in np.arange(RACE_STEP_YD, fsf.FORTY + 1e-9, RACE_STEP_YD)]]  # drawn together by distance, no clock
     imgs = [grab(frame(k, J, C, clips)) for k in raceK]
     imgs.append(grab(frame(None, J, C, clips, gap=True)))

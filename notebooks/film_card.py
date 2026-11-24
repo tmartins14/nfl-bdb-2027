@@ -532,7 +532,7 @@ def heroTitle(pick: dict[str, Any]) -> str:
 
 def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: dict[str, Any], cls: int, k: int,
                 title: str | None = None, subtitle: str | None = None, throwLabel: tuple[str, str] | None = None,
-                footnote: bool = True) -> Figure:
+                footnote: bool = True, laneLabelLeft: bool = False) -> Figure:
     """One Sunday frame: his path with the pacer ring, speed against the pacer, and the three calls as they are earned.
 
     title / subtitle override the anchor-rep header text; throwLabel = (lane label, speed-panel label) replaces "throw";
@@ -566,7 +566,10 @@ def heroFrameV2(rep: fq.Rep, geo: dict[str, Any], cell: dict[str, Any], pick: di
     lane.plot(geo["lat"][: k + 1], geo["up"][: k + 1], color=S.GAME, lw=2.6, zorder=2)
     if k >= geo["kFwd"]:
         lane.plot(geo["lat"][geo["kFwd"]], geo["up"][geo["kFwd"]], marker="D", ms=6, color=S.INK, zorder=4)
-        lane.text(geo["lat"][geo["kFwd"]] + (1.0 if throwLabel is None else 2.2), geo["up"][geo["kFwd"]], laneThrow, fontsize=HFS, va="center", ha="left", color=S.INK)
+        if laneLabelLeft:
+            lane.text(geo["lat"][geo["kFwd"]] - 1.0, geo["up"][geo["kFwd"]], laneThrow, fontsize=HFS, va="center", ha="right", color=S.INK)
+        else:
+            lane.text(geo["lat"][geo["kFwd"]] + (1.0 if throwLabel is None else 2.2), geo["up"][geo["kFwd"]], laneThrow, fontsize=HFS, va="center", ha="left", color=S.INK)
     lane.plot([geo["px"][k]], [geo["py"][k]], marker="o", ms=12, mfc="none", mec=S.REFERENCE, mew=2.4, zorder=3)
     lane.plot([geo["lat"][k]], [geo["up"][k]], marker="o", ms=10, color=S.GAME, mec="white", mew=1.2, zorder=5)
     lane.set_xticks([])
