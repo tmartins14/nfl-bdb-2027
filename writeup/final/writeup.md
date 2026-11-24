@@ -4,9 +4,9 @@
 
 Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team choosing a deep threat, read the clip's top speed alongside the forty.
 
-![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap](../../results/figures/f1_race_routes.gif)
+![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap and an expected-gap ghost on one deep ball](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3).
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3). Last, on one of his late-thrown go routes where the pass went elsewhere, a receiver with Thrash's clip speed would be expected to trail him by 0.36 yd, about a foot, when that pass arrived.
 
 ## 1. The Problem
 
@@ -34,7 +34,7 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 **Figure 3.** Faster at the Combine, higher peaks on Sunday verticals (correlation 0.42, 0.24 to 0.57), both within position.
 
-**Read a Different Number.** Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four. A team buying a deep threat should read the clip's top speed alongside the time; the 0.42-vs-0.30 gap itself isn't settled at 79 players.
+**Read a Different Number.** Against the same outcome (Figure 4), the stopwatch forty gives 0.30, the ten-yard split 0.09, draft slot 0.03 and the NGS score 0.01 (neither of the last two is detectable). Tracked top speed still adds 0.32 (0.07 to 0.52) beyond all four, though the 0.42-vs-0.30 gap itself isn't settled at 79 players.
 
 ![Correlations with ranges for tracked top speed, stopwatch forty, ten split, draft pick and NGS](../../results/figures/f4_what_carries.png)
 
@@ -46,6 +46,24 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 **What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so McMillan shows the idea; the slope gives the size to expect. Between two receivers with the same forty, the clip is a tiebreaker.
 
+**A Board for Draft Day.** Table 2 ranks 94 wide receivers by how far his clip top speed sits from what his forty predicts, including 36 too thin on Sunday to score. Between two same-forty receivers, the higher one is faster than his time predicts.
+
+| Receiver | Forty | Clip vs. forty (yd/s) | Scored Sunday |
+|---|---|---|---|
+| Isaiah Bond (2025) | 4.39 | +0.51 | yes |
+| Justin Shorter (2023) | 4.55 | +0.37 | no |
+| Jadon Haselwood (2023) | 4.66 | +0.34 | no |
+| Jalin Hyatt (2023) | 4.40 | +0.34 | yes |
+| Brenden Rice (2024) | 4.50 | +0.26 | no |
+| … | | | |
+| Jamari Thrash (2024) | 4.46 | -0.25 | yes |
+| Jayden Higgins (2025) | 4.47 | -0.26 | yes |
+| Rome Odunze (2024) | 4.45 | -0.27 | yes |
+| Ladd McConkey (2024) | 4.39 | -0.31 | yes |
+| Konata Mumpfield (2025) | 4.59 | -0.32 | yes |
+
+**Table 2.** The same-forty board: top and bottom 5 of 94 receivers (2023–25), clip top speed minus the speed his forty predicts within position. Combine data only; full board in the notebook. A tiebreaker, not a draft grade.
+
 ## 4. Does the Speed Win Anything?
 
 Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25). I then asked the plainest result question, comparing each receiver with himself on all 1,154 targeted verticals: when he got faster before the throw, did he complete more? Not more: −2.7 points per yd/s (−5.6 to +0.3), so any gain is small. Faster reps were also deeper throws (+7.5 air yards per yd/s, 6.9 to 8.1), which this added check doesn't control, so it finds no catch gain rather than a cost. Speed carries from the Combine to Sunday; on these data it doesn't yet show up in catches.
@@ -54,7 +72,7 @@ Faster on Sunday is only half a football answer: a coordinator wants to know whe
 
 **Speed Carry** is how much higher or lower a receiver's vertical peaks run than his position, class and Combine speed predict, as his team uses him (Table 1). It sorts receivers into ends, not ranks: reliability 0.78 clears my 0.7 bar, but its range (0.64 to 0.87) doesn't. Role and QB timing sit inside it, and it ignores draft slot and targets: a low value can mean decoy or quick-game routes, or his Combine clip, never a verdict on the player.
 
-**The Gut Check.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, known for straight-line speed, and three tight ends. The bottom fits known roles: Darnell Washington, an in-line tight end, and Rashee Rice, on a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with low Combine top speeds, at the top; Xavier Legette, a first-round pick with a high Combine top speed and 321 verticals, at the bottom. Film: Bell's verticals thrown after he could reach top speed (still gaining at 20 yards?); Rice's, split by throws before and after that point (low only on early throws points to role).
+**The Gut Check.** Across the full top and bottom 10 (notebook §10b), the top includes Arian Smith and Derius Davis, known for straight-line speed, and three tight ends. The bottom fits known roles: Darnell Washington, an in-line tight end, and Rashee Rice, on a short, catch-and-run diet. Surprises: Ronnie Bell and Jalen Brooks, late picks with low Combine top speeds, at the top; Xavier Legette, a first-round pick with a high Combine top speed and 321 verticals, at the bottom.
 
 | Player | Combine top speed (vs position) | Speed Carry (range) | Rank range | Verticals |
 |---|---|---|---|---|

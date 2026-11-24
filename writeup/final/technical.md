@@ -22,7 +22,7 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 
 | Writeup figure | What it shows | Produced by | Status |
 |---|---|---|---|
-| F1 hero GIF: same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, ending (round 4) on a drawn Sunday frame: both players' average vertical peaks with game-bootstrap intervals and their gap, 0.45 yd/s (0.12 to 0.69; `results/hero-routes.json` `peak_dots`, used by the figure despite that block's older 'not used' note). Round 3 re-picked late-throw reps (`late_throw_routes`, rule `docs/task-history/2026-11-23-r3-hero-late-reps.md`): McMillan 8 qualifying, Thrash 2; Thrash's pick read as a clear-out (scout), so Tyler dropped those reps; built by `notebooks/fig_race_routes.py`) | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
+| F1 hero GIF: same forty, different clip | A rule-picked pair with near-identical stopwatch forties, raced on distance, ending (round 4) on a drawn Sunday frame, then (round 5) a ghost beat on McMillan's rule-picked late-throw rep: a receiver with Thrash's clip speed runs 0.126 yd/s slower once McMillan reaches 95% of his peak (the forty-held Sunday difference, `clip-edge-yards.json`), trailing 0.36 yd at the ball's arrival (`hero-routes.json` `ghost`; arrival is his position at pass_arrived, he was not targeted); both players' average vertical peaks with game-bootstrap intervals and their gap, 0.45 yd/s (0.12 to 0.69; `results/hero-routes.json` `peak_dots`, used by the figure despite that block's older 'not used' note). Round 3 re-picked late-throw reps (`late_throw_routes`, rule `docs/task-history/2026-11-23-r3-hero-late-reps.md`): McMillan 8 qualifying, Thrash 2; Thrash's pick read as a clear-out (scout), so Tyler dropped those reps; built by `notebooks/fig_race_routes.py`) | `notebooks/fig_same_forty.py`, from `same_forty_pair.py` and `same-forty-clips.json` | Post-lock, exploratory, rule written first, pick committed before the join |
 | Notebook and coaching PDF only: Monday page, Odunze hero and review log (`f5_monday_page.png`, `f1_hero_odunze.gif`) | Film clips on real reps | `notebooks/film_card.py f5`, `f1 --anchor v1` | Post-lock, exploratory |
 | F2 runway | Time at throw minus time to top speed, all vertical reps | `notebooks/figs_evidence.py f2`, from `writeup_numbers.py` | Post-lock, exploratory |
 | F3 carry scatter | The pre-registered test | `writeup_figures.py f3`, from `speed_carry_stage2.py` | Pre-registered |
@@ -98,6 +98,8 @@ In round 4 the writeup's process wording was cut to one sentence in §2 ("How I 
 - Figure 6 caption (round 3): "I made him the example after seeing his Sunday results; a rule written beforehand picked the rep."
 - Writeup §7 Limits (round 3): "My locked film rule failed as a filter (it flagged 1,343 of the 1,349 reps it kept), so the pacer's calls replaced it."
 - Writeup §7 Limits (round 3): "Every test, rule and miss is in the notebook."
+
+- Writeup §5 Gut Check (to round 4): "Film: Bell's verticals thrown after he could reach top speed (still gaining at 20 yards?); Rice's, split by throws before and after that point (low only on early throws points to role)."
 
 ## 4. Speed Carry (#11), pre-registered
 
@@ -327,6 +329,7 @@ The forty adds little to the call: scored against his position group alone, the 
 
 **The same-forty pairs test** (`results/same-forty-pairs.json`, round 2): every same-position, same-class pair with official forties within 0.02 s (97 pairs, 64 players). The faster clip had the higher Sunday peak in 62 (64%, 95% player bootstrap 47% to 80%); mean within-pair difference +0.125 (−0.050 to +0.287) of a position group's spread. WR 54 of 86; TE 8 of 11 (descriptive). Not settled on its own. Tracked clips run a median 0.16 s slower than official forties (6 of 73 players within 0.05 s), so the Figure 1 clips are drawn by distance, not raced on a clock. Its figure (`f5_same_forty_pairs.png`) stays in this notebook; the writeup's Figure 5 is the forty-vs-clip scatter instead.
 
+**The same-forty board (Table 2)** (`results/same-forty-board.json`, round 5, Combine data only; design in `docs/task-history/2026-11-24-r5-ghost-board.md`). Every 2023–25 Combine WR and TE with an official forty and a usable clip: 94 WR and 34 TE, of whom 36 WR and 13 TE are outside the 79. Residual = mean clip top speed minus the within-position line on the official forty (WR residual SD 0.157 yd/s). The full board is in the JSON.
 **Change 1** (round 5, post-lock and exploratory; rules approved before they ran, `docs/task-history/2026-11-24-r5-change1.md`).
 - **Rule A, the reaction-allowance sensitivity** (`results/allowance-sensitivity.json`). Ball out before his top-speed time plus a:
   - 0.2 s: 7,562 (79.3% of 9,536 throws; 69.3% of 10,908 routes);

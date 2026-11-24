@@ -44,6 +44,70 @@ RULE = ("Reps: the player's reps in the Speed Carry outcome set (the #11 vertica
         f"at least {MIN_REPS_BIN} reps reached the bin.")
 
 
+GHOST_SHARE = 0.95  # the ghost starts running slower at his first frame at this share of the rep's peak speed
+
+
+def ghostDeficit(speed: np.ndarray, d: float, dt: float, share: float = GHOST_SHARE) -> dict[str, Any]:
+    """Change 2 (docs/task-history/2026-11-24-r5-ghost-board.md). The ghost runs his speed until his first frame at `share` of the rep's peak,
+    then his speed minus d (yd/s) to the last frame. Returns k95, T (s from k95 to the last frame) and the cumulative distance deficit per frame
+    (d * dt per frame after k95, so deficit[-1] = d * T)."""
+    s = np.asarray(speed, float)
+    k95 = int(np.argmax(s >= share * float(np.max(s))))
+    deficit = np.maximum(np.arange(len(s)) - k95, 0) * d * dt
+    return {"k95": k95, "T_s": (len(s) - 1 - k95) * dt, "deficit_yd": deficit}
+
+
+def ghostPath(x: np.ndarray, y: np.ndarray, deficit: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Ghost positions: his path, taken at arc length (his arc length minus the deficit) at each frame."""
+    arc = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
+    a = np.clip(arc - deficit, 0.0, None)
+    return np.interp(a, arc, x), np.interp(a, arc, y)
+
+
+def ghostBlock() -> dict[str, Any]:
+    """Build the ghost on the already-picked late-throw rep (late_throw_routes.picks.faster_clip); read d from clip-edge-yards.json."""
+    import polars as pl
+
+    from bowl.paths import rawDataDir, resultsDir
+
+    dt = 0.1
+    hr = json.loads((resultsDir() / f"{OUT_NAME}.json").read_text())["late_throw_routes"]["picks"]["faster_clip"]
+    edge = json.loads((resultsDir() / "clip-edge-yards.json").read_text())["sunday_yards"]["mcmillan_thrash"]
+    d = float(edge["sunday_peak_diff_ydps"])
+    g, p, n, season = hr["game_id"], hr["play_id"], hr["nfl_id"], hr["season"]
+    t = (pl.scan_csv(rawDataDir() / f"game_tracking_{season}.csv", null_values=["NA"], schema_overrides={"time": pl.Utf8, "event": pl.Utf8})
+         .filter((pl.col("game_id") == g) & (pl.col("play_id") == p) & (pl.col("nfl_id") == n))
+         .select("time", "x", "y", "s", "event").collect()
+         .with_columns(pl.col("time").str.to_datetime("%Y-%m-%dT%H:%M:%S%.3f").dt.epoch("ms").alias("ms")).sort("ms"))
+    ms, ev = t["ms"].to_numpy(), t["event"].to_list()
+    snap = next(m for m, e in zip(ms, ev, strict=True) if e == "ball_snap")
+    arr = next(m for m, e in zip(ms, ev, strict=True) if e == "pass_arrived")
+    keep = (ms >= snap) & (ms <= arr)
+    x, y, sp = t["x"].to_numpy()[keep], t["y"].to_numpy()[keep], t["s"].to_numpy()[keep]
+    assert abs((len(sp) - 1) * dt - hr["t_arrived_s"]) < 1e-6, "rep length does not match the pick"
+    gd = ghostDeficit(sp, d, dt)
+    gx, gy = ghostPath(x, y, gd["deficit_yd"])
+    return {"label": "expected gap, not observed: same path and speed until his first frame at 95% of the rep's peak, then his speed minus d (docs/task-history/2026-11-24-r5-ghost-board.md)",
+            "game_id": g, "play_id": p, "nfl_id": n, "d_ydps": d, "k95": gd["k95"], "t95_s": round(gd["k95"] * dt, 2), "T_s": round(gd["T_s"], 2),
+            "ground_gap_at_arrival_yd": round(float(gd["deficit_yd"][-1]), 4), "straight_line_gap_at_arrival_yd": round(float(np.hypot(x[-1] - gx[-1], y[-1] - gy[-1])), 4),
+            "median_T_check_yards": edge["yards_at_median_T"], "arrival_x": round(float(x[-1]), 2), "arrival_y": round(float(y[-1]), 2),
+            "ball_arrival_note": "no ball tracking in the data: the arrival point is his position at the pass_arrived frame (he was not the target)",
+            "dt_s": dt, "x": [round(float(v), 3) for v in x], "y": [round(float(v), 3) for v in y],
+            "ghost_x": [round(float(v), 3) for v in gx], "ghost_y": [round(float(v), 3) for v in gy]}
+
+
+def addGhost() -> None:
+    """Add the "ghost" key to results/hero-routes.json (every other key untouched)."""
+    from bowl.paths import resultsDir
+
+    f = resultsDir() / f"{OUT_NAME}.json"
+    o = json.loads(f.read_text())
+    o["ghost"] = ghostBlock()
+    f.write_text(json.dumps(o, indent=2) + "\n")
+    gb = o["ghost"]
+    print("ghost d", gb["d_ydps"], "k95", gb["k95"], "T", gb["T_s"], "gap", gb["ground_gap_at_arrival_yd"], "straight", gb["straight_line_gap_at_arrival_yd"])
+
+
 @dataclass
 class Cand:
     """One rep's pick-relevant fields (pure; no tracking)."""
@@ -440,4 +504,6 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    import sys as _sys
+
+    addGhost() if "--ghost" in _sys.argv else run()

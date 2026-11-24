@@ -6,6 +6,9 @@ Beat 1: the race (real time, same clips as f6_same_forty), ending on the gap bet
 Beat 2: two columns (McMillan | Thrash): the tracked path draws in (lane, throw marker), with his speed by yards run against the dotted average WR go
 route; peak marked, his median vertical peak noted. Each route is the one picked by hero_routes.selectTypical. Close: the Sunday difference and the Speed Carry r.
 
+Beat 3 (ghost): the same late-throw rep from above, with a ghost on his path at the same forty but Thrash's clip speed (results/hero-routes.json `ghost`, an
+expected gap, not an observed one), a zoom at the ball's arrival, and the gap labelled. Also saved as f1_ghost.png / .svg.
+
 CLI: python notebooks/fig_race_routes.py   (writes results/figures/f1_race_routes.gif / .png)
 """
 
@@ -45,6 +48,7 @@ ROLES = ("faster_clip", "slower_clip")
 STYLE = fsf.STYLE
 FS = 11
 HOLD_RACE_MS, HOLD_ROUTE_MS, HOLD_END_MS = 1500, 1200, 4500
+GHOST_STRIDE, GHOST_FRAME_MS, HOLD_GHOST_MS = 3, 100, 5500
 LANE_STRIDE, LANE_FRAME_MS = 3, 100  # routes play at 3x (a stride-3 frame is 0.3 s of tracking)
 
 
@@ -147,14 +151,77 @@ def sundayBody(fig: Figure, R: dict[str, Any], J: dict[str, Any]) -> None:
     txt(fig, 0.14, 7.2, "Source: results/hero-routes.json.", color=S.REFERENCE)
 
 
+def ghostBody(fig: Figure, R: dict[str, Any], k: int | None) -> None:
+    """Field view of the late-throw rep (top view, upfield to the right, yards from his start). k=None is the final frame with the zoom at the arrival."""
+    G, P = R["ghost"], R["late_throw_routes"]["picks"]["faster_clip"]
+    x0, y0 = G["x"][0], G["y"][0]
+    u, v = x0 - np.array(G["x"]), y0 - np.array(G["y"])  # rotate 180 degrees: upfield to the right, orientation kept
+    gu, gv = x0 - np.array(G["ghost_x"]), y0 - np.array(G["ghost_y"])
+    n = len(u)
+    kk = n - 1 if k is None else k
+    col, mk, _ = STYLE["faster_clip"]
+    gcol = STYLE["slower_clip"][0]
+    txt(fig, 0.14, 0.72, f"{lastName(P['name'])}, {P['season']} week {P['week']} vs {P['opponent']}, go route, ball thrown at {P['t_forward_s']:.1f} s, arriving {P['t_arrived_s']:.1f} s.\n"
+        f"Top view, upfield to the right, yards from his start. The ghost runs his speed to {G['t95_s']:.1f} s, then {G['d_ydps']:.2f} yd/s slower.", color=S.REFERENCE)
+    ax = axT(fig, 0.75, 1.75, 6.0, 1.2)
+    ax.set_facecolor(FIELD)
+    ax.set_xlim(-1.5, 36.5)
+    ax.set_ylim(-3.8, 3.8)
+    ax.set_yticks([])
+    ax.set_xticks(range(0, 36, 5))
+    ax.tick_params(labelsize=FS)
+    ax.set_xlabel("yards upfield from his start", fontsize=FS, labelpad=2)
+    for xx in range(0, 37, 5):
+        ax.axvline(xx, color="white", lw=1.0, zorder=0)
+    ax.plot(u[: kk + 1], v[: kk + 1], color=col, lw=2.6, zorder=3)
+    ax.plot(gu[: kk + 1], gv[: kk + 1], color=gcol, lw=1.2, ls=(0, (4, 2)), zorder=2)
+    ax.plot([gu[kk]], [gv[kk]], marker="o", ms=11, mfc="none", mec=gcol, mew=2.0, zorder=4)
+    ax.plot([u[kk]], [v[kk]], marker=mk, ms=6, color=col, mec="white", mew=0.8, zorder=5)
+    ax.plot([u[-1]], [v[-1]], marker="X", ms=11, color=S.INK, mec="white", mew=0.8, zorder=6)
+    ax.annotate("ball arrives", xy=(u[-1], v[-1]), xytext=(u[-1] - 1.2, v[-1] + 2.3), ha="right", va="center", fontsize=FS, color=S.INK, arrowprops={"arrowstyle": "-", "color": S.INK, "lw": 1})
+    txt(fig, 0.14, 7.2, "Source: results/hero-routes.json, results/clip-edge-yards.json.", color=S.REFERENCE)
+    if k is not None:
+        return
+    gap = G["ground_gap_at_arrival_yd"]
+    ax.add_patch(plt.Rectangle((u[-1] - 1.1, v[-1] - 0.4), 1.5, 0.8, fill=False, ec=S.INK, lw=1.2, zorder=7))
+    zm = axT(fig, 0.75, 3.85, 6.0, 2.75)
+    zm.set_facecolor(FIELD)
+    zm.set_xlim(u[-1] - 1.1, u[-1] + 0.5)
+    zm.set_ylim(v[-1] - 0.4, v[-1] + 0.4)
+    zm.set_aspect("equal", adjustable="box")
+    zm.set_yticks([])
+    zm.tick_params(labelsize=FS)
+    zm.set_xlabel("yards upfield from his start (same scale both ways)", fontsize=FS, labelpad=2)
+    zm.set_title("Zoom at the ball's arrival", fontsize=FS, loc="left", color=S.INK, pad=3)
+    zm.plot(u, v, color=col, lw=2.6, zorder=3)
+    zm.plot(gu, gv, color=gcol, lw=1.4, ls=(0, (4, 2)), zorder=2)
+    zm.axvline(u[-1], color=S.INK, lw=1.0, ls=":", zorder=1)
+    zm.plot([gu[-1]], [gv[-1]], marker="o", ms=18, mfc="none", mec=gcol, mew=2.4, zorder=4)
+    zm.plot([u[-1]], [v[-1]], marker=mk, ms=12, color=col, mec="white", mew=1.0, zorder=5)
+    yb = v[-1] - 0.17
+    zm.annotate("", xy=(u[-1], yb), xytext=(gu[-1], yb), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.8, "shrinkA": 0, "shrinkB": 0})
+    zm.text(u[-1] - 0.03, yb - 0.04, f"expected gap at the ball's\narrival: {gap:.2f} yd", ha="right", va="top", fontsize=FS, fontweight="bold", color=S.INK)
+    zm.text(gu[-1] - 0.04, v[-1] + 0.09, "same forty, Thrash's clip\nspeed (expected)", ha="right", va="bottom", fontsize=FS, color=S.INK)
+    zm.text(u[-1] + 0.04, v[-1] + 0.09, f"{lastName(P['name'])}", ha="left", va="bottom", fontsize=FS, color=S.INK)
+
+
+def ghostTitle(R: dict[str, Any]) -> str:
+    G = R["ghost"]
+    return (f"At the ball's arrival, a receiver with Thrash's clip speed\nwould be {G['ground_gap_at_arrival_yd']:.2f} yd behind {lastName(R['late_throw_routes']['picks']['faster_clip']['name'])} (expected)")
+
+
 def titleText(J: dict[str, Any]) -> str:
     P = J["pick"]
     return (f"Same official forty, {P['faster_clip']['official_forty_s']:.2f} s and {P['slower_clip']['official_forty_s']:.2f} s:\n"
             f"{lastName(P['faster_clip']['name'])} still tops out {P['top_speed_gap_ydps']:.2f} yd/s faster over all forty attempts")
 
 
-def frame(k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, gap: bool = False, R: dict[str, Any] | None = None) -> Figure:
+def frame(k: float | None, J: dict[str, Any], C: dict[str, Any], clips: Any, gap: bool = False, R: dict[str, Any] | None = None, ghost: int | None | str = "off") -> Figure:
     fig = plt.figure(figsize=(W, H))
+    if ghost != "off":
+        txt(fig, 0.14, 0.08, ghostTitle(R), fontsize=13, fontweight="bold")
+        ghostBody(fig, R, ghost)  # type: ignore[arg-type]
+        return fig
     txt(fig, 0.14, 0.08, titleText(J), fontsize=13, fontweight="bold")
     if R is not None:
         sundayBody(fig, R, J)
@@ -188,9 +255,19 @@ def main() -> None:
     durs[0] = 1000
     imgs.append(last)
     durs.append(HOLD_END_MS)
-    sheet = Image.new("RGB", (imgs[0].width, imgs[0].height * 2))
-    sheet.paste(imgs[-2], (0, 0))
+    nG = len(R["ghost"]["x"])
+    for kg in [*range(0, nG - 1, GHOST_STRIDE), nG - 1]:
+        imgs.append(grab(frame(None, J, C, clips, R=R, ghost=kg)))
+        durs.append(GHOST_FRAME_MS)
+    gfin = frame(None, J, C, clips, R=R, ghost=None)
+    for ext in ("png", "svg"):
+        gfin.savefig(FIGS / f"f1_ghost.{ext}", dpi=200)
+    imgs.append(grab(gfin))
+    durs.append(HOLD_GHOST_MS)
+    sheet = Image.new("RGB", (imgs[0].width, imgs[0].height * 3))
+    sheet.paste(imgs[-2 - len(range(0, nG - 1, GHOST_STRIDE))], (0, 0))
     sheet.paste(last, (0, imgs[0].height))
+    sheet.paste(imgs[-1], (0, imgs[0].height * 2))
     pal = sheet.quantize(colors=48, method=Image.Quantize.MEDIANCUT)
     frames = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in imgs]
     p = FIGS / f"{STEM}.gif"
