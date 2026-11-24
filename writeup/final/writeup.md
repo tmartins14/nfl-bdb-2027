@@ -18,7 +18,7 @@ The forty is the number a deep threat gets quoted by, but it times the whole 40 
 
 **Measures.** On the Combine side, tracked top speed in his forty, averaged over attempts (reliability 0.95). On the game side, his peak speed on verticals, snap to arrival (0.84). Both are compared within position.
 
-**How I Tested It.** I fixed this test and its possible verdicts before joining its outcome to any Combine number. It is one of 14 tests on these data, all disclosed in the notebook; adjusted across all 14, its p is 0.014.
+**How I Tested It.** I fixed this test and its possible verdicts before joining its outcome to any Combine number. It is one of 14 tests on these data, all disclosed in the notebook (§4's two are added checks); adjusted across all 14, its p is 0.014.
 
 **How Often Top Speed Decides.** I compared when the ball came out with when his own forty reached top speed, plus 0.3 s to react. **On 7,803 of the 10,908 (72%), the ball was out first** (7,815 of the 9,536 with a throw, 82%; Figure 2). With a reaction allowance of 0.2 to 0.5 s instead of 0.3, the share runs 69% to 75%. Top speed decides a minority of deep routes, which caps what any speed measure can be worth; §3 sizes the edge where the ball waits.
 
@@ -66,7 +66,7 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 ## 4. Does the Speed Win Anything?
 
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25). I then asked the plainest result question, comparing each receiver with himself on all 1,154 targeted verticals: when he got faster before the throw, did he complete more? No: −2.7 points per yd/s (−5.6 to +0.3), so any effect is small. Speed carries from the Combine to Sunday; on these data, it doesn't yet carry to catches.
+Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25). I then asked the plainest result question, comparing each receiver with himself on all 1,154 targeted verticals: when he got faster before the throw, did he complete more? Not more: −2.7 points per yd/s (−5.6 to +0.3), so any gain is small. Faster reps were also deeper throws (+7.5 air yards per yd/s, 6.9 to 8.1), which this added check doesn't control, so it finds no catch gain rather than a cost. Speed carries from the Combine to Sunday; on these data it doesn't yet show up in catches.
 
 ## 5. Speed as He's Used
 
