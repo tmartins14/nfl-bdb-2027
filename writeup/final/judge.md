@@ -280,3 +280,31 @@ This uses the same scale as Part A, which runs about 0.35 below the in-house rea
 **Top 2 remaining changes:**
 1. **Give the board uncertainty and test its rival explanation** (about DS +0.25, Football +0.1). Add a reliability or a per-player range for the residual. Then recompute it from the official attempt's clip alone: averaging all clips against the best attempt's time could inflate the residuals, and Thrash's 5.03 s clip is the warning. This uses Combine data only, but write the rule first.
 2. **Put the ghost on a rep thrown to him, late enough for top speed to matter, and animate the gap opening** (about Viz +0.25, Football +0.1). The new pick needs a rule. Also mark 0.13 on the Sunday frame, and drop the full-length panel and the JSON footers.
+
+## Judge read — round 6, against 2024–26 finalists (2026-11-24, Opus; Fable needed paid credits)
+
+Same scale as Part A and round 5 (about 0.35 below the in-house reads). It read the writeup (1,982 words, 6 figures and 2 tables), the seven PNGs (F1 and F7 as final frames), the finalist reference and the round-5 read.
+
+| Criterion | Previous (7.40) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 7.25 | 7.25 | The board is now something a scout can trust, and the ghost is on a rep thrown to him. But the outcome is still speed, and separation and completion are still null. This criterion can't pass about 7.5 without a result link. |
+| Data Science (30%) | 7.25 | 7.5 | Round 5's main gap is closed: the board has per-player ranges, a reliability of 0.82 (0.70 to 0.90) and a rank correlation of 0.91 on the faster clip alone, and Rice is flagged. Two gaps remain. The check rebuilds from the faster clip, not the official attempt. The ghost is still the slope times the time, now with an interval. |
+| Writeup (20%) | 7.5 | 7.5 | §4 is shorter, and the week-16 ghost no longer collides with the week-8 log rep. Headroom is down to 18 words. Figure 1's caption still carries three numbers with intervals. §6 spends about 150 words on a prototype that repeats only 0.62. |
+| Visualization (20%) | 7.75 | 8.0 | The Sunday frame now marks the 0.13, and the ghost is a zoom on a targeted rep. The ghost frame is abstract: no field, an unlabelled vertical axis, and the pass result isn't shown. F7 still steps at 10 and 23 yd. Every footer still names JSON files. |
+
+**Weighted:** 0.3×7.25 + 0.3×7.5 + 0.2×7.5 + 0.2×8.0 = 2.175 + 2.25 + 1.50 + 1.60 = **7.53** (+0.13).
+
+**Placement:**
+- **2024:** semi-finalist, with an outside finalist chance. The validated board stands out in a field that validated lightly.
+- **2025:** semi-finalist at the margin. The finalists' tools act every week; this one acts once a year.
+- **2026:** honorable mention. The ghost comparison is now fair, but it is still one foot of ground with no defender, against counterfactual defenders.
+
+**Top 2 remaining changes:**
+1. **Link the board to a football result. This needs new analysis:** write the rule and power gate first; it is post-lock and exploratory. Test whether the Combine-only clip-minus-forty residual goes with deep-target share or air yards per vertical, between players. This is the only path past Football 7.5. It may come back null; report it either way.
+2. **Polish the figures and cut words. No new analysis:**
+   - drop the JSON footers from all six figures;
+   - give the ghost frame a field reference, an axis label and the pass result;
+   - smooth or label F7's steps;
+   - cut §6 to about 80 words so Figure 1's caption can breathe.
+
+   About Viz +0.25 and Writeup +0.1.
