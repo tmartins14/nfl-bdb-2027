@@ -1,8 +1,8 @@
 ---
 title: Round 6 — board uncertainty and a ghost on a targeted rep
-status: in-progress
+status: done
 started: 2026-11-24
-completed: ongoing
+completed: 2026-11-24
 repo: nfl-bdb-2027
 area: notebooks, results, writeup/final
 related_prs: [45]
@@ -86,7 +86,23 @@ There are 32 words of headroom. To make room, tighten Figure 1's caption and §4
 - §4 is tightened by about 50 words.
 - Figure 1's caption is rewritten for the targeted post.
 
+### 2026-11-24 — Critic and scout reads
+- **Critic: holds, once the wording is fixed.** Applied:
+  - "his two-clip average repeats at 0.82";
+  - "rebuilt from his faster clip alone" (it was not the official clip);
+  - Rice and Higgins are marked † for leaving the top or bottom 10 on one clip;
+  - Figure 1 gives 0.13 (0.04 to 0.21) as "against", not "more than";
+  - the ghost gap carries its interval (0.11 to 0.56, `clip-edge-yards.json` `mcmillan_thrash` at the same T = 2.6 s).
+- **Scout: yes-with-change.** Applied:
+  - the Rice note in the Table 2 caption (5th to 26th);
+  - §4 notes that speed's pre-snap effect (a corner's cushion) is unmeasured;
+  - "settled … isn't settled" is reworded.
+- **Not changed:** the figure's "expected from his clip: 0.13" label, which is already accurate.
+- **Word count:** trimmed the Gut Check to stay under 2,000.
+
 ## Outcome
+
+**Done.** The final word count and figure/table count are in the PR.
 
 ## Where to look for more
 
