@@ -64,6 +64,28 @@ There are 32 words of headroom. To make room, tighten Figure 1's caption and §4
 
 ## What was done
 
+### 2026-11-24 — Rule C (analyst; `same_forty_board.py` → `same-forty-board.json` `rule_c`)
+- **WR reliability:** single-clip ICC 0.70 (0.54 to 0.81). Stepped up to two clips, 0.82 (0.70 to 0.90).
+- **Official-clip stand-in board:** rank correlation 0.914. 4 of 5 at each end are retained. The verdict is "holds".
+  - Bond stays 1st. Thrash moves from 90th to 87th.
+  - Choices: 79 players used the fastest clip, 3 the other clip, and 12 had one clip.
+- **TE:** rank correlation 0.84, holds.
+- **Flagged, not deviations:**
+  - When only one clip reaches 40 yd, the "other attempt" fallback is used.
+  - Attempt residuals use the existing mean-based line.
+  - Rice's range is wide (+0.10 to +0.42).
+
+### 2026-11-24 — Rule D (viz; `hero_routes.py --targeted` → `hero-routes.json` `ghost_targeted`)
+- **Counts:** 97 verticals with an arrival; 23 late-throw, of which 2 were targeted and at 95% when thrown. No fallback fired.
+- **Pick:** both reps sat equally far from the median (8.55), so the tie went to the earlier game: 2024 week 16 vs DAL, a post, vmax 9.45, thrown at 97% of peak. It is a different play from Figure 6's.
+- **Ghost:** d = 0.126 yd/s, T = 2.6 s, gap at arrival 0.33 yd.
+- **Figure:** the gap is animated as it opens. The full-length panel is dropped. The Sunday frame marks the 0.13 his clip predicts. The GIF is 50 frames, 19.1 s and 0.17 MB.
+
+### 2026-11-24 — Writeup
+- Table 2 gains ranges and one sentence on reliability and the official-clip check.
+- §4 is tightened by about 50 words.
+- Figure 1's caption is rewritten for the targeted post.
+
 ## Outcome
 
 ## Where to look for more

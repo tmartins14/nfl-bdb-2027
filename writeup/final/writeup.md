@@ -6,7 +6,7 @@ Does the Combine's tracking clip say anything the stopwatch doesn't about how fa
 
 ![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap and an expected-gap ghost on one deep ball](../../results/figures/f1_race_routes.gif)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone and drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 the 79-player slope expects (§3). Last, on one of his late-thrown go routes where the pass went elsewhere, a receiver with Thrash's clip speed would be expected to trail him by 0.36 yd, about a foot, when that pass arrived.
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone; McMillan's clip tops out 0.20 yd/s higher. On Sunday his vertical peaks run 0.45 yd/s higher (0.12 to 0.69), more than the 0.13 his clip predicts (§3). On a late post thrown to him, a receiver with Thrash's clip speed would trail by 0.33 yd, about a foot, when the ball arrived.
 
 ## 1. The Problem
 
@@ -46,27 +46,27 @@ Within position, faster Combine receivers reach higher peaks on verticals. The c
 
 **What the Edge Is Worth in Yards.** For a typical same-forty pair, the clip's edge is worth about 0.25 yards of ground on a deep ball (0.08 to 0.43, from the slope alone), and about 1.0 for the widest pair. That is the share of the top-speed gap that carries to Sunday with the forty held fixed, times the median 2.6 s from first reaching 95% of top speed to the ball's arrival on deep balls where it waited. It is ground, not separation; defenders aren't tracked. The same slope expects about 0.13 yd/s of McMillan's 0.45 (Figure 1), so McMillan shows the idea; the slope gives the size to expect. Between two receivers with the same forty, the clip is a tiebreaker.
 
-**A Board for Draft Day.** Table 2 ranks 94 wide receivers by how far his clip top speed sits from what his forty predicts, including 36 too thin on Sunday to score. Between two same-forty receivers, the higher one is faster than his time predicts.
+**A Board for Draft Day.** Table 2 ranks 94 wide receivers by how far his clip top speed sits from what his forty predicts, including 36 too thin on Sunday to score. Between two same-forty receivers, the higher one is faster than his time predicts. It repeats between a receiver's two clips (reliability 0.82, 0.70 to 0.90) and holds when rebuilt from the clip nearest his official time (rank correlation 0.91).
 
-| Receiver | Forty | Clip vs. forty (yd/s) | Scored Sunday |
+| Receiver | Forty | Clip vs. forty, yd/s (range over his clips) | Scored Sunday |
 |---|---|---|---|
-| Isaiah Bond (2025) | 4.39 | +0.51 | yes |
-| Justin Shorter (2023) | 4.55 | +0.37 | no |
-| Jadon Haselwood (2023) | 4.66 | +0.34 | no |
-| Jalin Hyatt (2023) | 4.40 | +0.34 | yes |
-| Brenden Rice (2024) | 4.50 | +0.26 | no |
+| Isaiah Bond (2025) | 4.39 | +0.51 (+0.49 to +0.54) | yes |
+| Justin Shorter (2023) | 4.55 | +0.37 (+0.35 to +0.39) | no |
+| Jadon Haselwood (2023) | 4.66 | +0.34 (+0.32 to +0.37) | no |
+| Jalin Hyatt (2023) | 4.40 | +0.34 (+0.31 to +0.37) | yes |
+| Brenden Rice (2024) | 4.50 | +0.26 (+0.10 to +0.42) | no |
 | … | | | |
-| Jamari Thrash (2024) | 4.46 | -0.25 | yes |
-| Jayden Higgins (2025) | 4.47 | -0.26 | yes |
-| Rome Odunze (2024) | 4.45 | -0.27 | yes |
-| Ladd McConkey (2024) | 4.39 | -0.31 | yes |
-| Konata Mumpfield (2025) | 4.59 | -0.32 | yes |
+| Jamari Thrash (2024) | 4.46 | -0.25 (-0.28 to -0.21) | yes |
+| Jayden Higgins (2025) | 4.47 | -0.26 (-0.35 to -0.18) | yes |
+| Rome Odunze (2024) | 4.45 | -0.27 (-0.29 to -0.24) | yes |
+| Ladd McConkey (2024) | 4.39 | -0.31 (-0.41 to -0.22) | yes |
+| Konata Mumpfield (2025) | 4.59 | -0.32 (-0.37 to -0.27) | yes |
 
 **Table 2.** The same-forty board: top and bottom 5 of 94 receivers (2023–25), clip top speed minus the speed his forty predicts within position. Combine data only; full board in the notebook. A tiebreaker, not a draft grade.
 
 ## 4. Does the Speed Win Anything?
 
-Faster on Sunday is only half a football answer: a coordinator wants to know whether it gets a receiver open. I tested separation at the throw, the one outcome settled between him and his defender rather than by the quarterback's choice, on deep routes thrown late enough for top speed to matter (1,534 reps). It isn't settled at 59 players (r 0.05, −0.15 to 0.25). I then asked the plainest result question, comparing each receiver with himself on all 1,154 targeted verticals: when he got faster before the throw, did he complete more? Not more: −2.7 points per yd/s (−5.6 to +0.3), so any gain is small. Faster reps were also deeper throws (+7.5 air yards per yd/s, 6.9 to 8.1), which this added check doesn't control, so it finds no catch gain rather than a cost. Speed carries from the Combine to Sunday; on these data it doesn't yet show up in catches.
+Faster on Sunday is only half a football answer: does it get him open? Separation at the throw, settled between him and his defender rather than by the quarterback, isn't settled on late deep throws (1,534 reps, 59 players; r 0.05, −0.15 to 0.25). Within each receiver, on all 1,154 targeted verticals, a faster run-up to the throw didn't bring more completions (−2.7 points per yd/s, −5.6 to +0.3), though faster reps were also deeper throws (+7.5 air yards per yd/s), which this added check doesn't control. Speed carries from the Combine to Sunday; on these data it doesn't yet show up in catches.
 
 ## 5. Speed as He's Used
 

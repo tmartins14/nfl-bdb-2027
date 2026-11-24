@@ -1576,5 +1576,2228 @@
     "id_set_hash_checked": true,
     "primary_n": 79
   },
-  "residual": "mean usable top speed minus within-position OLS line on official forty, fitted on whole pool"
+  "residual": "mean usable top speed minus within-position OLS line on official forty, fitted on whole pool",
+  "rule_c": {
+    "by_position": {
+      "TE": {
+        "n": 34,
+        "n_two_attempt": 32,
+        "named_ranks": {
+          "Bond": [],
+          "Thrash": []
+        },
+        "players": [
+          {
+            "attempt_residuals_ydps": [
+              -0.26415661747621577,
+              -0.2208232854762162
+            ],
+            "mean_board_rank": 33,
+            "name": "Michael Mayer",
+            "nfl_id": 55900,
+            "proxy_board_rank": 33,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.21741629987428368,
+            "range_ydps": [
+              -0.26415661747621577,
+              -0.2208232854762162
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.13075261809385808,
+              -0.004752616093858464
+            ],
+            "mean_board_rank": 28,
+            "name": "Tucker Kraft",
+            "nfl_id": 55943,
+            "proxy_board_rank": 20,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.0019449914858249429,
+            "range_ydps": [
+              -0.13075261809385808,
+              -0.004752616093858464
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.1662673903179357,
+              0.11293405681793622
+            ],
+            "mean_board_rank": 4,
+            "name": "Darnell Washington",
+            "nfl_id": 55958,
+            "proxy_board_rank": 6,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.11274487645648001,
+            "range_ydps": [
+              0.11293405681793622,
+              0.1662673903179357
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.11341928409385638,
+              -0.19141928409385933
+            ],
+            "mean_board_rank": 32,
+            "name": "Josh Whyle",
+            "nfl_id": 56012,
+            "proxy_board_rank": 32,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.1886116594858258,
+            "range_ydps": [
+              -0.19141928409385933,
+              -0.11341928409385638
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.2819740691415298,
+              0.36447406914153113
+            ],
+            "mean_board_rank": 1,
+            "name": "Will Mallory",
+            "nfl_id": 56027,
+            "proxy_board_rank": 1,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.27579127884109056,
+            "range_ydps": [
+              0.2819740691415298,
+              0.36447406914153113
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.022642023023676572,
+              0.05797535502367879
+            ],
+            "mean_board_rank": 12,
+            "name": "Payne Durham",
+            "nfl_id": 56036,
+            "proxy_board_rank": 9,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.07157147752188031,
+            "range_ydps": [
+              0.022642023023676572,
+              0.05797535502367879
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.17714597142924582,
+              -0.12181263802924569
+            ],
+            "mean_board_rank": 31,
+            "name": "Davis Allen",
+            "nfl_id": 56040,
+            "proxy_board_rank": 28,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.11001459851273943,
+            "range_ydps": [
+              -0.17714597142924582,
+              -0.12181263802924569
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.15912562192583835,
+              0.09223673325917048
+            ],
+            "mean_board_rank": 5,
+            "name": "Zack Kuntz",
+            "nfl_id": 56085,
+            "proxy_board_rank": 4,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.15354219261929636,
+            "range_ydps": [
+              0.09223673325917048,
+              0.15912562192583835
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.08517671452378295,
+              0.020510046523783743
+            ],
+            "mean_board_rank": 9,
+            "name": "Blake Whiteheart",
+            "nfl_id": 56400,
+            "proxy_board_rank": 12,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.023917032125716275,
+            "range_ydps": [
+              0.020510046523783743,
+              0.08517671452378295
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.06931805128850144,
+              -0.10134861671149942
+            ],
+            "mean_board_rank": 18,
+            "name": "Ben Sinnott",
+            "nfl_id": 57174,
+            "proxy_board_rank": 10,
+            "proxy_choice": "fallback_higher_top",
+            "proxy_residual_ydps": 0.07152631490263772,
+            "range_ydps": [
+              -0.10134861671149942,
+              0.06931805128850144
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.08693405681793642,
+              -0.20239927718206374
+            ],
+            "mean_board_rank": 24,
+            "name": "Tip Reiman",
+            "nfl_id": 57203,
+            "proxy_board_rank": 8,
+            "proxy_choice": "fallback_higher_top",
+            "proxy_residual_ydps": 0.08674487645648021,
+            "range_ydps": [
+              -0.20239927718206374,
+              0.08693405681793642
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.05275262009385706,
+              -0.001419284093858053
+            ],
+            "mean_board_rank": 21,
+            "name": "Ja'Tavion Sanders",
+            "nfl_id": 57222,
+            "proxy_board_rank": 25,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.04994499548582354,
+            "range_ydps": [
+              -0.05275262009385706,
+              -0.001419284093858053
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.0019046015055455001,
+              0.13476206649445288
+            ],
+            "mean_board_rank": 8,
+            "name": "Theo Johnson",
+            "nfl_id": 57228,
+            "proxy_board_rank": 5,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.13037735917570892,
+            "range_ydps": [
+              -0.0019046015055455001,
+              0.13476206649445288
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.11158105856441836
+            ],
+            "mean_board_rank": 29,
+            "name": "Cade Stover",
+            "nfl_id": 57244,
+            "proxy_board_rank": 29,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.11117087793197733,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.18692460641734066,
+              -0.3955912764173437
+            ],
+            "mean_board_rank": 34,
+            "name": "Jared Wiley",
+            "nfl_id": 57252,
+            "proxy_board_rank": 34,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.39697917876659794,
+            "range_ydps": [
+              -0.3955912764173437,
+              -0.18692460641734066
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.023812726965019237,
+              0.069812728965017
+            ],
+            "mean_board_rank": 11,
+            "name": "Tanner McLachlan",
+            "nfl_id": 57314,
+            "proxy_board_rank": 11,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.06782546562186553,
+            "range_ydps": [
+              0.023812726965019237,
+              0.069812728965017
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.05018727303498238,
+              -0.06818727303498306
+            ],
+            "mean_board_rank": 25,
+            "name": "Jaheim Bell",
+            "nfl_id": 57351,
+            "proxy_board_rank": 26,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.07017453637813453,
+            "range_ydps": [
+              -0.06818727303498306,
+              -0.05018727303498238
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.021864585681953486
+            ],
+            "mean_board_rank": 19,
+            "name": "Devin Culp",
+            "nfl_id": 57366,
+            "proxy_board_rank": 22,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.03224290293968046,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.08601537084726552,
+              -0.005484630152732706
+            ],
+            "mean_board_rank": 13,
+            "name": "Brevyn Spann-Ford",
+            "nfl_id": 57649,
+            "proxy_board_rank": 19,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.002117882406487581,
+            "range_ydps": [
+              -0.005484630152732706,
+              0.08601537084726552
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.25661137146490987,
+              0.2306113694649099
+            ],
+            "mean_board_rank": 2,
+            "name": "Dallin Holker",
+            "nfl_id": 57741,
+            "proxy_board_rank": 2,
+            "proxy_choice": "fallback_higher_top",
+            "proxy_residual_ydps": 0.26481324501802916,
+            "range_ydps": [
+              0.2306113694649099,
+              0.25661137146490987
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.043860289133034414,
+              0.022837106200299218
+            ],
+            "mean_board_rank": 17,
+            "name": "Terrance Ferguson",
+            "nfl_id": 58251,
+            "proxy_board_rank": 13,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.02204856484494222,
+            "range_ydps": [
+              -0.043860289133034414,
+              0.022837106200299218
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.006704567141424533,
+              0.016014337141424306
+            ],
+            "mean_board_rank": 15,
+            "name": "Harold Fannin",
+            "nfl_id": 58272,
+            "proxy_board_rank": 14,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.020020683737254075,
+            "range_ydps": [
+              0.006704567141424533,
+              0.016014337141424306
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.08481488122924574,
+              0.14449165717075374
+            ],
+            "mean_board_rank": 14,
+            "name": "Gunnar Helm",
+            "nfl_id": 58325,
+            "proxy_board_rank": 27,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.07301684171273948,
+            "range_ydps": [
+              -0.08481488122924574,
+              0.14449165717075374
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.0020156630056522573,
+              0.1054078669943479
+            ],
+            "mean_board_rank": 10,
+            "name": "Mitchell Evans",
+            "nfl_id": 58368,
+            "proxy_board_rank": 18,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.0037887665718727703,
+            "range_ydps": [
+              -0.0020156630056522573,
+              0.1054078669943479
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.056276992064526965,
+              -0.1821643303978604
+            ],
+            "mean_board_rank": 30,
+            "name": "Jackson Hawes",
+            "nfl_id": 58378,
+            "proxy_board_rank": 31,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.1715650128691486,
+            "range_ydps": [
+              -0.1821643303978604,
+              -0.056276992064526965
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.20462643149423876,
+              0.2421676294942401
+            ],
+            "mean_board_rank": 3,
+            "name": "Robbie Ouzts",
+            "nfl_id": 58380,
+            "proxy_board_rank": 3,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.22061999796803455,
+            "range_ydps": [
+              0.20462643149423876,
+              0.2421676294942401
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0019113465237818872,
+              0.011864908523781637
+            ],
+            "mean_board_rank": 16,
+            "name": "Gavin Bartholomew",
+            "nfl_id": 58407,
+            "proxy_board_rank": 17,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.00531833212571442,
+            "range_ydps": [
+              0.0019113465237818872,
+              0.011864908523781637
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.01584836147621793,
+              -0.04531117347621638
+            ],
+            "mean_board_rank": 22,
+            "name": "Thomas Fidone",
+            "nfl_id": 58424,
+            "proxy_board_rank": 23,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.04190418787428385,
+            "range_ydps": [
+              -0.04531117347621638,
+              -0.01584836147621793
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.05625321931783134,
+              0.09570672331783037
+            ],
+            "mean_board_rank": 7,
+            "name": "Moliki Matavao",
+            "nfl_id": 58453,
+            "proxy_board_rank": 7,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.10570667985264315,
+            "range_ydps": [
+              0.05625321931783134,
+              0.09570672331783037
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.07818315438801271,
+              -0.049705042388012544
+            ],
+            "mean_board_rank": 26,
+            "name": "Jake Briningstool",
+            "nfl_id": 58515,
+            "proxy_board_rank": 24,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.04330125181659028,
+            "range_ydps": [
+              -0.07818315438801271,
+              -0.049705042388012544
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0029168709943476756,
+              -0.05169955100565282
+            ],
+            "mean_board_rank": 20,
+            "name": "Jalin Conyers",
+            "nfl_id": 58737,
+            "proxy_board_rank": 15,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.008721300571872703,
+            "range_ydps": [
+              -0.05169955100565282,
+              0.0029168709943476756
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.008125761758684291,
+              -0.08467910675868318
+            ],
+            "mean_board_rank": 23,
+            "name": "Bryson Nesbit",
+            "nfl_id": 58950,
+            "proxy_board_rank": 16,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.0060697217334162445,
+            "range_ydps": [
+              -0.08467910675868318,
+              -0.008125761758684291
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0011544814355808342,
+              -0.13483630056441953
+            ],
+            "mean_board_rank": 27,
+            "name": "Joshua Simon",
+            "nfl_id": 58998,
+            "proxy_board_rank": 30,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.1344261199319785,
+            "range_ydps": [
+              -0.13483630056441953,
+              0.0011544814355808342
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.013360218093856346,
+              0.17500291990614336
+            ],
+            "mean_board_rank": 6,
+            "name": "C.J. Dippre",
+            "nfl_id": 59026,
+            "proxy_board_rank": 21,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.010552593485822825,
+            "range_ydps": [
+              -0.013360218093856346,
+              0.17500291990614336
+            ],
+            "single_attempt": false
+          }
+        ],
+        "proxy_choice_counts": {
+          "fallback_higher_top": 3,
+          "fallback_other": 13,
+          "fastest": 16,
+          "single_attempt": 2
+        },
+        "proxy_line": {
+          "intercept_ydps": 23.229235317297626,
+          "n": 34,
+          "r": -0.8982588428442689,
+          "residual_sd_ydps": 0.13843333583583822,
+          "slope_ydps_per_s": -2.7195359611539023
+        },
+        "reliability": {
+          "icc_ci95": [
+            0.3725428594531261,
+            0.8360007114021526
+          ],
+          "icc_single_attempt": 0.6866060295385681,
+          "n_players": 32,
+          "reliability_k2_SB": 0.8141866179933128,
+          "reliability_k2_ci95": [
+            0.5428505340720887,
+            0.9106758033298314
+          ]
+        },
+        "retained": {
+          "bottom5_in_bottom10": 5,
+          "top5_in_top10": 5
+        },
+        "spearman_rho": 0.839266615737204,
+        "verdict": "holds"
+      },
+      "WR": {
+        "n": 94,
+        "n_two_attempt": 82,
+        "named_ranks": {
+          "Bond": [
+            {
+              "mean_board_rank": 1,
+              "name": "Isaiah Bond",
+              "proxy_board_rank": 1
+            }
+          ],
+          "Thrash": [
+            {
+              "mean_board_rank": 90,
+              "name": "Jamari Thrash",
+              "proxy_board_rank": 87
+            }
+          ]
+        },
+        "players": [
+          {
+            "attempt_residuals_ydps": [
+              0.1740757684048706,
+              0.09074243507153845
+            ],
+            "mean_board_rank": 18,
+            "name": "Jordan Addison",
+            "nfl_id": 55887,
+            "proxy_board_rank": 27,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.0927146391960143,
+            "range_ydps": [
+              0.09074243507153845,
+              0.1740757684048706
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.18149691352983943,
+              0.2281635801965063
+            ],
+            "mean_board_rank": 7,
+            "name": "Jonathan Mingo",
+            "nfl_id": 55904,
+            "proxy_board_rank": 8,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.23191393294221996,
+            "range_ydps": [
+              0.18149691352983943,
+              0.2281635801965063
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.1691558083492719,
+              -0.11751085765072844
+            ],
+            "mean_board_rank": 39,
+            "name": "Jayden Reed",
+            "nfl_id": 55915,
+            "proxy_board_rank": 73,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.11316778869793609,
+            "range_ydps": [
+              -0.11751085765072844,
+              0.1691558083492719
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.04013092256733053,
+              -0.04946425456732939
+            ],
+            "mean_board_rank": 55,
+            "name": "Rashee Rice",
+            "nfl_id": 55920,
+            "proxy_board_rank": 54,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.03934415085701204,
+            "range_ydps": [
+              -0.04946425456732939,
+              -0.04013092256733053
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.15323189458136
+            ],
+            "mean_board_rank": 81,
+            "name": "Marvin Mims",
+            "nfl_id": 55928,
+            "proxy_board_rank": 77,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.14473981217901688,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.057186879738205576
+            ],
+            "mean_board_rank": 32,
+            "name": "Tank Dell",
+            "nfl_id": 55934,
+            "proxy_board_rank": 34,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": 0.05915908386268143,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.3730058637797722,
+              0.3052280871131057
+            ],
+            "mean_board_rank": 4,
+            "name": "Jalin Hyatt",
+            "nfl_id": 55938,
+            "proxy_board_rank": 5,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.3125347371012932,
+            "range_ydps": [
+              0.3052280871131057,
+              0.3730058637797722
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.09355904897437206,
+              -0.2251076170256301
+            ],
+            "mean_board_rank": 62,
+            "name": "Cedric Tillman",
+            "nfl_id": 55939,
+            "proxy_board_rank": 28,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.09256767206345273,
+            "range_ydps": [
+              -0.2251076170256301,
+              0.09355904897437206
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0529234513633039,
+              -0.14840988363669716
+            ],
+            "mean_board_rank": 57,
+            "name": "Michael Wilson",
+            "nfl_id": 55959,
+            "proxy_board_rank": 35,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.04956120962406807,
+            "range_ydps": [
+              -0.14840988363669716,
+              0.0529234513633039
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.21411697377977568,
+              0.1907836404464387
+            ],
+            "mean_board_rank": 8,
+            "name": "Tre Tucker",
+            "nfl_id": 55965,
+            "proxy_board_rank": 10,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.2214236237679632,
+            "range_ydps": [
+              0.1907836404464387,
+              0.21411697377977568
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.3347525717241737,
+              0.18225257172417386
+            ],
+            "mean_board_rank": 6,
+            "name": "Derius Davis",
+            "nfl_id": 55990,
+            "proxy_board_rank": 11,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.1919300865406779,
+            "range_ydps": [
+              0.18225257172417386,
+              0.3347525717241737
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.3900668148216031,
+              0.3481223714882695
+            ],
+            "mean_board_rank": 2,
+            "name": "Justin Shorter",
+            "nfl_id": 56015,
+            "proxy_board_rank": 2,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.3884827217036051,
+            "range_ydps": [
+              0.3481223714882695,
+              0.3900668148216031
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.14419464558543815,
+              0.0786390889187718
+            ],
+            "mean_board_rank": 21,
+            "name": "Kayshon Boutte",
+            "nfl_id": 56052,
+            "proxy_board_rank": 17,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.14557413350283532,
+            "range_ydps": [
+              0.0786390889187718,
+              0.14419464558543815
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.05772926818247548,
+              0.013062604182474402
+            ],
+            "mean_board_rank": 36,
+            "name": "Trey Palmer",
+            "nfl_id": 56056,
+            "proxy_board_rank": 38,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.024518267620212697,
+            "range_ydps": [
+              0.013062604182474402,
+              0.05772926818247548
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.08082865595626387,
+              -0.16616198795626325
+            ],
+            "mean_board_rank": 80,
+            "name": "A.T. Perry",
+            "nfl_id": 56060,
+            "proxy_board_rank": 79,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.16300435141762826,
+            "range_ydps": [
+              -0.16616198795626325,
+              -0.08082865595626387
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.085559046974371,
+              -0.021107619025631408
+            ],
+            "mean_board_rank": 37,
+            "name": "Elijah Higgins",
+            "nfl_id": 56062,
+            "proxy_board_rank": 47,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.022098995936550736,
+            "range_ydps": [
+              -0.021107619025631408,
+              0.085559046974371
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.007948720372862539,
+              -0.07711538537286344
+            ],
+            "mean_board_rank": 54,
+            "name": "Xavier Hutchinson",
+            "nfl_id": 56070,
+            "proxy_board_rank": 46,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.008347381076703186,
+            "range_ydps": [
+              -0.07711538537286344,
+              -0.007948720372862539
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.12891805198813877,
+              0.07002916198814013
+            ],
+            "mean_board_rank": 24,
+            "name": "Andrei Iosivas",
+            "nfl_id": 56071,
+            "proxy_board_rank": 31,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.07555766335508984,
+            "range_ydps": [
+              0.07002916198814013,
+              0.12891805198813877
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.16148137650204042,
+              0.1468147075020383
+            ],
+            "mean_board_rank": 15,
+            "name": "Demario Douglas",
+            "nfl_id": 56075,
+            "proxy_board_rank": 15,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.16641716166191145,
+            "range_ydps": [
+              0.1468147075020383,
+              0.16148137650204042
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.00016198995626304225,
+              -0.04949532195626283
+            ],
+            "mean_board_rank": 48,
+            "name": "Antoine Green",
+            "nfl_id": 56084,
+            "proxy_board_rank": 41,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.002995646582371947,
+            "range_ydps": [
+              -0.04949532195626283,
+              -0.00016198995626304225
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.2442311086828699,
+              0.1342311086828687
+            ],
+            "mean_board_rank": 9,
+            "name": "Jalen Brooks",
+            "nfl_id": 56109,
+            "proxy_board_rank": 7,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.2343489886657668,
+            "range_ydps": [
+              0.1342311086828687,
+              0.2442311086828699
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.274218732358964,
+              -0.1351076190256304
+            ],
+            "mean_board_rank": 84,
+            "name": "Ronnie Bell",
+            "nfl_id": 56118,
+            "proxy_board_rank": 76,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.13609899593654973,
+            "range_ydps": [
+              -0.274218732358964,
+              -0.1351076190256304
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.13258234851606865,
+              0.11458234851606797
+            ],
+            "mean_board_rank": 19,
+            "name": "Grant DuBose",
+            "nfl_id": 56121,
+            "proxy_board_rank": 24,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.1118128229839126,
+            "range_ydps": [
+              0.11458234851606797,
+              0.13258234851606865
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0012490165160681244
+            ],
+            "mean_board_rank": 44,
+            "name": "Dontay Demus",
+            "nfl_id": 56198,
+            "proxy_board_rank": 45,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.0015205090160872459,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.06302994855329835,
+              -0.02102994655330015
+            ],
+            "mean_board_rank": 53,
+            "name": "Malik Heath",
+            "nfl_id": 56220,
+            "proxy_board_rank": 61,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.06994848753500804,
+            "range_ydps": [
+              -0.06302994855329835,
+              -0.02102994655330015
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.03923189458135923,
+              -0.12923189658136103
+            ],
+            "mean_board_rank": 67,
+            "name": "Bryce Ford-Wheaton",
+            "nfl_id": 56232,
+            "proxy_board_rank": 51,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.030739812179016113,
+            "range_ydps": [
+              -0.12923189658136103,
+              -0.03923189458135923
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.3189855871411673,
+              0.36698558714116913
+            ],
+            "mean_board_rank": 3,
+            "name": "Jadon Haselwood",
+            "nfl_id": 56238,
+            "proxy_board_rank": 3,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.35888161574530386,
+            "range_ydps": [
+              0.3189855871411673,
+              0.36698558714116913
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.2211076210256291,
+              -0.261774287025629
+            ],
+            "mean_board_rank": 89,
+            "name": "Joseph Ngata",
+            "nfl_id": 56239,
+            "proxy_board_rank": 89,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2627656639365483,
+            "range_ydps": [
+              -0.261774287025629,
+              -0.2211076210256291
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.11193121821053609,
+              -0.034068783789464874
+            ],
+            "mean_board_rank": 35,
+            "name": "Jason Brownlee",
+            "nfl_id": 56248,
+            "proxy_board_rank": 53,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.03802374173577938,
+            "range_ydps": [
+              -0.034068783789464874,
+              0.11193121821053609
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.12160565205776663,
+              0.027605650724433772
+            ],
+            "mean_board_rank": 29,
+            "name": "Jaray Jenkins",
+            "nfl_id": 56361,
+            "proxy_board_rank": 39,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.023057976571040584,
+            "range_ydps": [
+              0.027605650724433772,
+              0.12160565205776663
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.3401480391687084,
+              -0.11918529149795987
+            ],
+            "mean_board_rank": 22,
+            "name": "Rakim Jarrett",
+            "nfl_id": 56541,
+            "proxy_board_rank": 4,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.3450838243285794,
+            "range_ydps": [
+              -0.11918529149795987,
+              0.3401480391687084
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.11960565005776758,
+              -0.1735054592755656
+            ],
+            "mean_board_rank": 49,
+            "name": "Mitch Tinsley",
+            "nfl_id": 56559,
+            "proxy_board_rank": 23,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.11505797590437439,
+            "range_ydps": [
+              -0.1735054592755656,
+              0.11960565005776758
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.05679917480757091,
+              -0.03920082719242757
+            ],
+            "mean_board_rank": 42,
+            "name": "Jacob Copeland",
+            "nfl_id": 56563,
+            "proxy_board_rank": 32,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.06292039238160108,
+            "range_ydps": [
+              -0.03920082719242757,
+              0.05679917480757091
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.2888441916507283,
+              -0.241510857650729
+            ],
+            "mean_board_rank": 92,
+            "name": "Rome Odunze",
+            "nfl_id": 57130,
+            "proxy_board_rank": 93,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2845011226979359,
+            "range_ydps": [
+              -0.2888441916507283,
+              -0.241510857650729
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.11439593818247396
+            ],
+            "mean_board_rank": 20,
+            "name": "Brian Thomas",
+            "nfl_id": 57144,
+            "proxy_board_rank": 21,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": 0.12585160162021225,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.10354192703966092,
+              -0.10220859303966101
+            ],
+            "mean_board_rank": 73,
+            "name": "Ricky Pearsall",
+            "nfl_id": 57152,
+            "proxy_board_rank": 68,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.09549465925855216,
+            "range_ydps": [
+              -0.10354192703966092,
+              -0.10220859303966101
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.15844253926587193,
+              0.16510920726587308
+            ],
+            "mean_board_rank": 14,
+            "name": "Xavier Legette",
+            "nfl_id": 57153,
+            "proxy_board_rank": 12,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.17300857346113752,
+            "range_ydps": [
+              0.15844253926587193,
+              0.16510920726587308
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.022553249594997382
+            ],
+            "mean_board_rank": 47,
+            "name": "Keon Coleman",
+            "nfl_id": 57154,
+            "proxy_board_rank": 49,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.027693639955467475,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.40555746073412813,
+              -0.21889079473412743
+            ],
+            "mean_board_rank": 93,
+            "name": "Ladd McConkey",
+            "nfl_id": 57155,
+            "proxy_board_rank": 94,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.3976580945388637,
+            "range_ydps": [
+              -0.40555746073412813,
+              -0.21889079473412743
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.06154351127990054
+            ],
+            "mean_board_rank": 31,
+            "name": "Ja'Lynn Polk",
+            "nfl_id": 57158,
+            "proxy_board_rank": 33,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": 0.06173756678314035,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.009929627970292287
+            ],
+            "mean_board_rank": 45,
+            "name": "Adonai Mitchell",
+            "nfl_id": 57173,
+            "proxy_board_rank": 43,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": 0.0009333192603673268,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.13248914234927156,
+              0.22182247634927243
+            ],
+            "mean_board_rank": 11,
+            "name": "Jermaine Burton",
+            "nfl_id": 57201,
+            "proxy_board_rank": 9,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.22616554530206479,
+            "range_ydps": [
+              0.13248914234927156,
+              0.22182247634927243
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.08289079473412819,
+              -0.13622412673412754
+            ],
+            "mean_board_rank": 77,
+            "name": "Roman Wilson",
+            "nfl_id": 57205,
+            "proxy_board_rank": 74,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.1283247605388631,
+            "range_ydps": [
+              -0.13622412673412754,
+              -0.08289079473412819
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.0028286559562626934,
+              -0.03682865595626339
+            ],
+            "mean_board_rank": 46,
+            "name": "Jalen McMillan",
+            "nfl_id": 57213,
+            "proxy_board_rank": 44,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.00032898058237229577,
+            "range_ydps": [
+              -0.03682865595626339,
+              -0.0028286559562626934
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.0645030898034964,
+              -0.0791697558034965
+            ],
+            "mean_board_rank": 66,
+            "name": "Luke McCaffrey",
+            "nfl_id": 57221,
+            "proxy_board_rank": 58,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.060752737057782724,
+            "range_ydps": [
+              -0.0791697558034965,
+              -0.0645030898034964
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.15112474096033957
+            ],
+            "mean_board_rank": 16,
+            "name": "Troy Franklin",
+            "nfl_id": 57223,
+            "proxy_board_rank": 16,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": 0.15783867474144841,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.09022571497436971,
+              0.013559050974370379
+            ],
+            "mean_board_rank": 33,
+            "name": "Javon Baker",
+            "nfl_id": 57231,
+            "proxy_board_rank": 29,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.08923433806345038,
+            "range_ydps": [
+              0.013559050974370379,
+              0.09022571497436971
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.037469651609157495,
+              -0.10302520494249201
+            ],
+            "mean_board_rank": 64,
+            "name": "Devontez Walker",
+            "nfl_id": 57234,
+            "proxy_board_rank": 50,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.027792136792653466,
+            "range_ydps": [
+              -0.10302520494249201,
+              -0.037469651609157495
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.13639856308135911,
+              -0.17656522658135998
+            ],
+            "mean_board_rank": 82,
+            "name": "Jacob Cowing",
+            "nfl_id": 57256,
+            "proxy_board_rank": 80,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.16807314417901686,
+            "range_ydps": [
+              -0.17656522658135998,
+              -0.13639856308135911
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.27650308980349436,
+              -0.21450308980349675
+            ],
+            "mean_board_rank": 90,
+            "name": "Jamari Thrash",
+            "nfl_id": 57277,
+            "proxy_board_rank": 87,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.21075273705778308,
+            "range_ydps": [
+              -0.27650308980349436,
+              -0.21450308980349675
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.27352639134519485,
+              0.06647360665480662
+            ],
+            "mean_board_rank": 74,
+            "name": "Bub Means",
+            "nfl_id": 57291,
+            "proxy_board_rank": 90,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.26799788997824514,
+            "range_ydps": [
+              -0.27352639134519485,
+              0.06647360665480662
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.10453415852576065,
+              -0.1352008251924275
+            ],
+            "mean_board_rank": 79,
+            "name": "Jha'Quan Jackson",
+            "nfl_id": 57302,
+            "proxy_board_rank": 75,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.12907960761839732,
+            "range_ydps": [
+              -0.1352008251924275,
+              -0.10453415852576065
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.05782865595626241,
+              -0.15949532345626238
+            ],
+            "mean_board_rank": 76,
+            "name": "Malik Washington",
+            "nfl_id": 57304,
+            "proxy_board_rank": 56,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.05467101941762742,
+            "range_ydps": [
+              -0.15949532345626238,
+              -0.05782865595626241
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.010456484720096526,
+              -0.1831231547200982
+            ],
+            "mean_board_rank": 72,
+            "name": "Johnny Wilson",
+            "nfl_id": 57305,
+            "proxy_board_rank": 85,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.1829290992168584,
+            "range_ydps": [
+              -0.1831231547200982,
+              -0.010456484720096526
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.06451862349796045
+            ],
+            "mean_board_rank": 60,
+            "name": "Ryan Flournoy",
+            "nfl_id": 57336,
+            "proxy_board_rank": 57,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.05958283833808942,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.09752798058543632,
+              0.42286131358543777
+            ],
+            "mean_board_rank": 5,
+            "name": "Brenden Rice",
+            "nfl_id": 57345,
+            "proxy_board_rank": 26,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.0989074685028335,
+            "range_ydps": [
+              0.09752798058543632,
+              0.42286131358543777
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.37549532195626334,
+              -0.08949532395626214
+            ],
+            "mean_board_rank": 86,
+            "name": "Devaughn Vele",
+            "nfl_id": 57355,
+            "proxy_board_rank": 64,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.08633768741762715,
+            "range_ydps": [
+              -0.37549532195626334,
+              -0.08949532395626214
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.08518529149796095
+            ],
+            "mean_board_rank": 68,
+            "name": "Cornelius Johnson",
+            "nfl_id": 57373,
+            "proxy_board_rank": 63,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.08024950633808992,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.1953710504005315,
+              -0.2053710484005311
+            ],
+            "mean_board_rank": 83,
+            "name": "Isaiah Williams",
+            "nfl_id": 57565,
+            "proxy_board_rank": 86,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2016968731751625,
+            "range_ydps": [
+              -0.2053710484005311,
+              -0.1953710504005315
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.10808431548393216
+            ],
+            "mean_board_rank": 75,
+            "name": "Jalen Coker",
+            "nfl_id": 57606,
+            "proxy_board_rank": 70,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.11085384101608753,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.08019305734519477,
+              0.017806940654805814
+            ],
+            "mean_board_rank": 51,
+            "name": "Lideatrick Griffin",
+            "nfl_id": 57660,
+            "proxy_board_rank": 62,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.07466455597824506,
+            "range_ydps": [
+              -0.08019305734519477,
+              0.017806940654805814
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.17661700795626167,
+              -0.3522827979562635
+            ],
+            "mean_board_rank": 91,
+            "name": "Jayden Higgins",
+            "nfl_id": 58239,
+            "proxy_board_rank": 83,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.17345937141762668,
+            "range_ydps": [
+              -0.3522827979562635,
+              -0.17661700795626167
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.07159810703966052
+            ],
+            "mean_board_rank": 65,
+            "name": "Luther Burden",
+            "nfl_id": 58244,
+            "proxy_board_rank": 60,
+            "proxy_choice": "single_attempt",
+            "proxy_residual_ydps": -0.06488417325855167,
+            "range_ydps": null,
+            "single_attempt": true
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.10810704688689476,
+              -0.06513702288689416
+            ],
+            "mean_board_rank": 69,
+            "name": "Kyle Williams",
+            "nfl_id": 58274,
+            "proxy_board_rank": 69,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": -0.10080039689870723,
+            "range_ydps": [
+              -0.10810704688689476,
+              -0.06513702288689416
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.04228966865480466,
+              -0.003152277345195742
+            ],
+            "mean_board_rank": 41,
+            "name": "Isaac TeSlaa",
+            "nfl_id": 58275,
+            "proxy_board_rank": 42,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.00237622402175397,
+            "range_ydps": [
+              -0.003152277345195742,
+              0.04228966865480466
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.04182347209499859,
+              -0.09083457542833173
+            ],
+            "mean_board_rank": 63,
+            "name": "Pat Bryant",
+            "nfl_id": 58279,
+            "proxy_board_rank": 55,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.046963862455468686,
+            "range_ydps": [
+              -0.09083457542833173,
+              -0.04182347209499859
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.04879756126587331,
+              -0.03979039073412771
+            ],
+            "mean_board_rank": 43,
+            "name": "Jaylin Noel",
+            "nfl_id": 58284,
+            "proxy_board_rank": 52,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.03189102453886328,
+            "range_ydps": [
+              -0.03979039073412771,
+              0.04879756126587331
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.11777060157140795,
+              0.06816606157140548
+            ],
+            "mean_board_rank": 25,
+            "name": "Tai Felton",
+            "nfl_id": 58307,
+            "proxy_board_rank": 20,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.1268554001808333,
+            "range_ydps": [
+              0.06816606157140548,
+              0.11777060157140795
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.013679992029707932,
+              -0.10377936997029202
+            ],
+            "mean_board_rank": 56,
+            "name": "Chimere Dike",
+            "nfl_id": 58308,
+            "proxy_board_rank": 66,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.09291642273963241,
+            "range_ydps": [
+              -0.10377936997029202,
+              0.013679992029707932
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.015981638025891698,
+              0.06653577530744315
+            ],
+            "mean_board_rank": 40,
+            "name": "Dont'e Thornton",
+            "nfl_id": 58313,
+            "proxy_board_rank": 30,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.07976958736641926,
+            "range_ydps": [
+              -0.015981638025891698,
+              0.06653577530744315
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.12549536972417386,
+              0.029940255724174136
+            ],
+            "mean_board_rank": 28,
+            "name": "Arian Smith",
+            "nfl_id": 58315,
+            "proxy_board_rank": 18,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.13517288454067788,
+            "range_ydps": [
+              0.029940255724174136,
+              0.12549536972417386
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.14096936397029047,
+              -0.03381833197029316
+            ],
+            "mean_board_rank": 71,
+            "name": "Jaylin Lane",
+            "nfl_id": 58333,
+            "proxy_board_rank": 48,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.022955384739633544,
+            "range_ydps": [
+              -0.14096936397029047,
+              -0.03381833197029316
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.18362814119242898,
+              -0.24774455719242816
+            ],
+            "mean_board_rank": 85,
+            "name": "Jalen Royals",
+            "nfl_id": 58338,
+            "proxy_board_rank": 84,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.17750692361839882,
+            "range_ydps": [
+              -0.24774455719242816,
+              -0.18362814119242898
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.006760475497959106,
+              -0.06667080249795987
+            ],
+            "mean_board_rank": 52,
+            "name": "Elic Ayomanor",
+            "nfl_id": 58341,
+            "proxy_board_rank": 59,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.06173501733808884,
+            "range_ydps": [
+              -0.06667080249795987,
+              -0.006760475497959106
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.1418705889047409,
+              0.15797327557140584
+            ],
+            "mean_board_rank": 17,
+            "name": "Jordan Watkins",
+            "nfl_id": 58343,
+            "proxy_board_rank": 14,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.16705807418083118,
+            "range_ydps": [
+              0.1418705889047409,
+              0.15797327557140584
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.12192233842859324,
+              0.015004187571406646
+            ],
+            "mean_board_rank": 59,
+            "name": "KeAndre Lambert-Smith",
+            "nfl_id": 58363,
+            "proxy_board_rank": 72,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.11283753981916789,
+            "range_ydps": [
+              -0.12192233842859324,
+              0.015004187571406646
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.04270596419650374,
+              -0.1719690898034969
+            ],
+            "mean_board_rank": 61,
+            "name": "LaJohntay Wester",
+            "nfl_id": 58408,
+            "proxy_board_rank": 81,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.16821873705778323,
+            "range_ydps": [
+              -0.1719690898034969,
+              0.04270596419650374
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.24395795019650457,
+              0.13031133352983737
+            ],
+            "mean_board_rank": 10,
+            "name": "Jimmy Horn",
+            "nfl_id": 58413,
+            "proxy_board_rank": 19,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.13406168627555104,
+            "range_ydps": [
+              0.13031133352983737,
+              0.24395795019650457
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.1740901685673304,
+              0.07567297943266915
+            ],
+            "mean_board_rank": 58,
+            "name": "Tez Johnson",
+            "nfl_id": 58440,
+            "proxy_board_rank": 82,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.1733033968570119,
+            "range_ydps": [
+              -0.1740901685673304,
+              0.07567297943266915
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.03495875590500219,
+              0.10876856790500078
+            ],
+            "mean_board_rank": 30,
+            "name": "Ricky White",
+            "nfl_id": 58443,
+            "proxy_board_rank": 37,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.0298183655445321,
+            "range_ydps": [
+              0.03495875590500219,
+              0.10876856790500078
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.11845949619650398,
+              -0.031025771803495417
+            ],
+            "mean_board_rank": 34,
+            "name": "Kaden Prather",
+            "nfl_id": 58445,
+            "proxy_board_rank": 22,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.12220984894221765,
+            "range_ydps": [
+              -0.031025771803495417,
+              0.11845949619650398
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.27242864978946457,
+              -0.36500321578946426
+            ],
+            "mean_board_rank": 94,
+            "name": "Konata Mumpfield",
+            "nfl_id": 58447,
+            "proxy_board_rank": 91,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2763836077357791,
+            "range_ydps": [
+              -0.36500321578946426,
+              -0.27242864978946457
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.1699017331131074,
+              0.16067737044643948
+            ],
+            "mean_board_rank": 13,
+            "name": "Dominic Lovett",
+            "nfl_id": 58449,
+            "proxy_board_rank": 13,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.167984020434627,
+            "range_ydps": [
+              0.16067737044643948,
+              0.1699017331131074
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.2501129558494011,
+              0.1031678485160672
+            ],
+            "mean_board_rank": 12,
+            "name": "Traeshon Holden",
+            "nfl_id": 58493,
+            "proxy_board_rank": 6,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.2473434303172457,
+            "range_ydps": [
+              0.1031678485160672,
+              0.2501129558494011
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.07833881146989974,
+              -0.16110146746989962
+            ],
+            "mean_board_rank": 78,
+            "name": "Josh Kelly",
+            "nfl_id": 58494,
+            "proxy_board_rank": 65,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.08881364769408151,
+            "range_ydps": [
+              -0.16110146746989962,
+              -0.07833881146989974
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.28235785134519453,
+              -0.1908302953451937
+            ],
+            "mean_board_rank": 87,
+            "name": "Elijhah Badger",
+            "nfl_id": 58514,
+            "proxy_board_rank": 92,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2768293499782448,
+            "range_ydps": [
+              -0.28235785134519453,
+              -0.1908302953451937
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.049950702516069256,
+              0.12743670051606948
+            ],
+            "mean_board_rank": 26,
+            "name": "Kobe Hudson",
+            "nfl_id": 58721,
+            "proxy_board_rank": 36,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.047181176983913886,
+            "range_ydps": [
+              0.049950702516069256,
+              0.12743670051606948
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.011281878067329387,
+              -0.1630613705673305
+            ],
+            "mean_board_rank": 70,
+            "name": "Andrew Armstrong",
+            "nfl_id": 58734,
+            "proxy_board_rank": 78,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.162274598857012,
+            "range_ydps": [
+              -0.1630613705673305,
+              -0.011281878067329387
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.1438483488633029,
+              -0.09034030363669565
+            ],
+            "mean_board_rank": 38,
+            "name": "Antwane Wells",
+            "nfl_id": 58883,
+            "proxy_board_rank": 67,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.09370254537593148,
+            "range_ydps": [
+              -0.09034030363669565,
+              0.1438483488633029
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.09073450958543816,
+              0.10912084158543678
+            ],
+            "mean_board_rank": 23,
+            "name": "Da'Quan Felton",
+            "nfl_id": 58901,
+            "proxy_board_rank": 25,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.11050032950283395,
+            "range_ydps": [
+              0.09073450958543816,
+              0.10912084158543678
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.011501727738204792,
+              0.1454253237382055
+            ],
+            "mean_board_rank": 27,
+            "name": "Roc Taylor",
+            "nfl_id": 58977,
+            "proxy_board_rank": 40,
+            "proxy_choice": "fallback_other",
+            "proxy_residual_ydps": 0.013473931862680644,
+            "range_ydps": [
+              0.011501727738204792,
+              0.1454253237382055
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.0464302675160706,
+              -0.10830319748393258
+            ],
+            "mean_board_rank": 50,
+            "name": "Nick Nash",
+            "nfl_id": 58997,
+            "proxy_board_rank": 71,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.11107272301608795,
+            "range_ydps": [
+              -0.10830319748393258,
+              0.0464302675160706
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              -0.26278666288689223,
+              -0.21444707488689296
+            ],
+            "mean_board_rank": 88,
+            "name": "Isaiah Neyor",
+            "nfl_id": 59004,
+            "proxy_board_rank": 88,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": -0.2554800128987047,
+            "range_ydps": [
+              -0.26278666288689223,
+              -0.21444707488689296
+            ],
+            "single_attempt": false
+          },
+          {
+            "attempt_residuals_ydps": [
+              0.538709806599206,
+              0.48741569326587175
+            ],
+            "mean_board_rank": 1,
+            "name": "Isaiah Bond",
+            "nfl_id": 59278,
+            "proxy_board_rank": 1,
+            "proxy_choice": "fastest",
+            "proxy_residual_ydps": 0.5466091727944704,
+            "range_ydps": [
+              0.48741569326587175,
+              0.538709806599206
+            ],
+            "single_attempt": false
+          }
+        ],
+        "proxy_choice_counts": {
+          "fallback_higher_top": 0,
+          "fallback_other": 3,
+          "fastest": 79,
+          "single_attempt": 12
+        },
+        "proxy_line": {
+          "intercept_ydps": 22.271198804566534,
+          "n": 94,
+          "r": -0.8024557441397733,
+          "residual_sd_ydps": 0.16765175845224234,
+          "slope_ydps_per_s": -2.5081717640154153
+        },
+        "reliability": {
+          "icc_ci95": [
+            0.5408172506187845,
+            0.812894972472112
+          ],
+          "icc_single_attempt": 0.7002832702742477,
+          "n_players": 82,
+          "reliability_k2_SB": 0.8237254138968213,
+          "reliability_k2_ci95": [
+            0.7019874773876972,
+            0.8967921306085328
+          ]
+        },
+        "retained": {
+          "bottom5_in_bottom10": 4,
+          "top5_in_top10": 4
+        },
+        "spearman_rho": 0.9141711519705233,
+        "verdict": "holds"
+      }
+    },
+    "design": "docs/task-history/2026-11-24-r6-board-ghost.md",
+    "label": "Combine data only; descriptive",
+    "verdict_rule": "holds iff spearman rho >= 0.8 and >= 4 of top 5 stay in top 10 and of bottom 5 in bottom 10"
+  }
 }

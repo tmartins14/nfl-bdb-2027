@@ -171,3 +171,45 @@ def test_ghostPathShortensAlongStraightPath() -> None:
     y = np.zeros(7)
     gx, gy = hr.ghostPath(x, y, np.array([0, 0, 0, 0, 0.5, 1.0, 1.5]))
     assert np.allclose(gx, [0, 1, 2, 3, 3.5, 4.0, 4.5]) and np.allclose(gy, 0)
+
+
+def dc(game: int, play: int, peak: float, target: bool = True, own: bool = True, a: bool = True, c: bool = True) -> hr.DCand:
+    return hr.DCand(game, play, peak, target, own, a, c)
+
+
+def test_selectTargetedNearestMedianOfStepOnePool() -> None:
+    cs = [dc(1, 1, 7.0), dc(2, 1, 8.0), dc(3, 1, 9.0), dc(4, 1, 8.1, target=False), dc(5, 1, 8.0, c=False)]  # untargeted / below-95% reps are out of the pool and the median
+    pick, level, med = hr.selectTargeted(cs)
+    assert level == 0 and med == 8.0 and (pick.game_id, pick.play_id) == (2, 1)
+
+
+def test_selectTargetedTieGoesToEarliestGameThenPlay() -> None:
+    pick, _level, med = hr.selectTargeted([dc(5, 2, 8.0), dc(3, 9, 9.0), dc(3, 4, 7.0)])  # median 8.0 is a rep: unique nearest
+    assert med == 8.0 and pick.game_id == 5
+    pick2, _, med2 = hr.selectTargeted([dc(7, 1, 7.0), dc(4, 2, 9.0), dc(4, 1, 9.0), dc(7, 2, 7.0)])  # median 8.0, all 1.0 away
+    assert med2 == 8.0 and (pick2.game_id, pick2.play_id) == (4, 1)
+
+
+def test_selectTargetedFallbackOrder() -> None:
+    cs = [dc(1, 1, 8.0, c=False), dc(2, 1, 9.0, c=False)]  # none at 95%: drop that condition first, own_curve stays
+    _, level, _ = hr.selectTargeted(cs)
+    assert level == 1
+    cs2 = [dc(1, 1, 8.0, own=False, c=False), dc(2, 1, 9.0, target=False)]  # none own_curve: drop own_curve, keep targeted
+    pick, level2, _ = hr.selectTargeted(cs2)
+    assert level2 == 2 and pick.game_id == 1
+    import pytest
+
+    with pytest.raises(ValueError):
+        hr.selectTargeted([dc(1, 1, 8.0, target=False)])
+
+
+def test_ghostBlockAcceptsAPickAndTargetedResultIsStored() -> None:
+    import json
+
+    from bowl.paths import resultsDir
+
+    o = json.loads((resultsDir() / "hero-routes.json").read_text())
+    g, f6 = o["ghost_targeted"], json.loads((resultsDir() / "mcmillan-pick.json").read_text())["pick"]
+    assert "superseded" in o["ghost"].get("superseded", "").lower()
+    assert (g["pick"]["game_id"], g["pick"]["play_id"]) != (f6["game_id"], f6["play_id"]) and g["same_play_as_figure_6"] is False
+    assert g["pick"]["targeted"] and abs(g["gap_at_arrival_yd"] - g["d_ydps"] * g["T_s"]) < 1e-3
