@@ -256,3 +256,27 @@ The task differs from past years, and a player-level correlation fits 79 players
 3. **A same-forty, different-clip board** (new computation on Combine data only, no new test). Rank every tracked WR's clip-minus-forty residual, including players too thin on Sunday data to score.
 
 **Expected result:** even with all three, about 7.7–8.0 on this scale, on the semi-finalist/finalist border. Reaching finalist range depends on change 1 coming back positive.
+
+## Judge read — round 5, against 2024–26 finalists (2026-11-24, Opus; Fable needed paid credits)
+
+This uses the same scale as Part A, which runs about 0.35 below the in-house reads. It read the writeup (1,968 words, 6 figures, 2 tables), the seven PNGs, `docs/research/2026-11-23-finalists-2024-2026.md` and the last read.
+
+| Criterion | Previous (Part A, 7.25 on this scale) | Now | Why |
+|---|---|---|---|
+| Football (30%) | 7.0 | 7.25 | Table 2 is the first thing a scout can use on draft day, and it covers 36 receivers with no Sunday data. The outcome is still speed: separation and completion are both null. |
+| Data Science (30%) | 7.0 | 7.25 | The 72% now has a range (69–75%), and the completion check names its own depth confound. But the board ranks 94 residuals with no interval or reliability. The ghost is the slope times 2.9 s drawn as a path, not a model. |
+| Writeup (20%) | 7.75 | 7.5 | Finding, size and tool now form one arc. But only 32 words of headroom are left, §4 and Figure 1's caption are the densest text in the piece, and two "week 8 go route, ball elsewhere" reps (plays 2655 and 3539) read as one. |
+| Visualization (20%) | 7.5 | 7.75 | The ghost gives the hero a field-view ending, and the zoom is honest about scale. But the full-length panel shows nothing, and the ghost rep wasn't thrown to him. The slope's 0.13 still isn't marked on the Sunday frame. F7 still steps at 10 and 23 yd, and the footers still name JSON files. |
+
+**Weighted:** 0.3×7.25 + 0.3×7.25 + 0.2×7.5 + 0.2×7.75 = 2.175 + 2.175 + 1.50 + 1.55 = **7.40** (+0.15).
+
+**Placement:**
+- **2024:** semi-finalist, with an outside chance of finalist. The board and the validation stand out in a field that validated lightly.
+- **2025:** honorable mention to semi-finalist. The finalists' tools act every week.
+- **2026:** honorable mention. The ghost invites a direct comparison with Ghostbusters, and a one-foot gap on a rep not thrown to him loses it.
+
+**The completion null helps, slightly.** It answers a judge's first question, reports its interval and names the depth confound. It can't lift Football, though. It tests game speed, not Combine speed, and depth confounds it, so a judge may read it as uninformative rather than as a clean null. Keep it to one paragraph.
+
+**Top 2 remaining changes:**
+1. **Give the board uncertainty and test its rival explanation** (about DS +0.25, Football +0.1). Add a reliability or a per-player range for the residual. Then recompute it from the official attempt's clip alone: averaging all clips against the best attempt's time could inflate the residuals, and Thrash's 5.03 s clip is the warning. This uses Combine data only, but write the rule first.
+2. **Put the ghost on a rep thrown to him, late enough for top speed to matter, and animate the gap opening** (about Viz +0.25, Football +0.1). The new pick needs a rule. Also mark 0.13 on the Sunday frame, and drop the full-length panel and the JSON footers.
