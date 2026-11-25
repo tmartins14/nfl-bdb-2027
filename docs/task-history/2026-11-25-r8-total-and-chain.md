@@ -29,13 +29,25 @@ Rule E found no detectable link between the Combine clip and deep targets or com
 
 ## What was done
 
-### 2026-11-25 — Outcome-blind design (design-statistician)
+### 2026-11-25 — Outcome-blind design (design-statistician; `notebooks/r8_design_power.py` → `results/r8-design-power.json`)
 
-Pending.
+All outcomes are simulated; no Combine feature was joined to a game outcome and no raw data was read. Seed 20261125.
+
+- **Question 1, clip alone (class FE, no forty).** Power for deep_per_vertical_oe as a single two-sided test: 0.27, 0.54 and 0.80 at true ρ 0.2, 0.3 and 0.4. Max-T over two outcomes: 0.18, 0.42, 0.71.
+  - **Not new information on #15/#16's data.** By the omitted-variable identity, the clip-alone slope equals the both-in clip slope plus the forty slope times the slope of the forty on the clip. Rule E already reports all three, so this can only be reported as an estimate derived from #15/#16, not as a blind test.
+  - The forty disclosure can't separate the two at this n. The share of variance they have in common is uninformative (q10–q90 runs from about 0 to 0.99). Proposed: the clip-alone row is the only one with a verdict; the forty-alone row gets an interval only; the commonality pieces are descriptive.
+  - The only genuinely new join is separation_targets (power 0.55 at ρ 0.3). It would be the third look at separation, after qeA and #13.
+- **Question 2, chain.** Ranked: **B2**, then B4, B3, B1.
+  - **B2:** within player, separation at the throw per yd/s of peak speed in a fixed early window, on all vertical routes. That is about 5,460 reps, 79 players and about 77 team-season clusters. MDE80 is 0.09 to 0.17 yd per yd/s, depending on the within-player SD of the exposure.
+  - **B2's main risk:** an unmeasured rep-level confounder could add about 1.5 MDE of bias.
+  - **The chain** (Combine SD → Sunday speed → separation): its lower 95% bound is above 0 with probability 0.64 at β 0.1 and 1.0 at β 0.2. It is a model-based translation into football units, not a causal effect, and nothing beyond the stopwatch.
+  - **B1** (#14's reps with an air-yards control) is a sensitivity of #14, not a new test, because those reps and both #14 estimates are already seen.
+- **Game-only to-do list before any rule** (Kaggle or laptop, nine items): `design_catalog.game_only_todo_for_analyst`. The key items are the within-player SD of the exposure, how often separation is filled on routes with no target, and c, the match between #11's peak and the early-window peak.
+- **Loose end:** ruff flags 8 implicit string joins in `designCatalog`. Notebooks are outside the lint gate, and the warnings don't affect results.
 
 ## Outcome
 
-In progress. Next: design-statistician power results, then rules for Tyler to approve.
+In progress. Design done. Waiting on Tyler for two things: how to handle question 1 (a derived estimate from #15, or the new separation_targets join), and whether to run the game-only to-do list for B2 on Kaggle or the laptop. Raw data isn't in the cloud session.
 
 ## Where to look for more
 
