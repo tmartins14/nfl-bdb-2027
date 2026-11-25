@@ -107,8 +107,9 @@
       "r_within_class": -0.874646
     }
   },
+  "implementation_fix": "second run fixes the QB-context denominator (targets with a completion value, pl.col('c').count(), not pl.len()); an implementation fix, not a rule change. Method name corrected: the clip residual permuted within class is the Smith residual-permutation method, not Freedman-Lane.",
   "label": "post-lock, exploratory; rule approved before it ran",
-  "method": "Rule E (docs/task-history/2026-11-25-r7-rule-e.md): the Combine clip against deep targets and completion.\n\nPost-lock, exploratory; rule approved before it ran. Tests 15 and 16 added to the BH family (m = 16).\nOrder: step 0 (Combine only: clip-forty r, simulated power at rho = 0.3, fixed ID lists) is written to the JSON BEFORE any\noutcome is joined to the Combine features; then models, max-T Freedman-Lane permutation, player bootstrap, verdicts, BH.\n\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/rule_e_outcomes.py\n",
+  "method": "Rule E (docs/task-history/2026-11-25-r7-rule-e.md): the Combine clip against deep targets and completion.\n\nPost-lock, exploratory; rule approved before it ran. Tests 15 and 16 added to the BH family (m = 16).\nOrder: step 0 (Combine only: clip-forty r, simulated power at rho = 0.3, fixed ID lists) is written to the JSON BEFORE any\noutcome is joined to the Combine features; then models, max-T Smith residual-permutation test, player bootstrap, verdicts, BH.\n\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/rule_e_outcomes.py\n",
   "n_boot": 2000,
   "n_perm": 10000,
   "outcomes": {
@@ -125,6 +126,13 @@
       ],
       "clip_sd_ydps": 0.295757,
       "description": "completion per target (QB-context control)",
+      "effect_bounds_outcome_sd_per_clip_sd": {
+        "ci95": [
+          -0.906262,
+          0.169361
+        ],
+        "statement": "excludes positive effects above +0.17 outcome-SD per clip-SD and negative effects below -0.91"
+      },
       "forty_coef_per_s": -0.559305,
       "n": 63,
       "n_boot_valid": 2000,
@@ -147,6 +155,13 @@
       ],
       "clip_sd_ydps": 0.289171,
       "description": "deep targets per vertical route run, over expected",
+      "effect_bounds_outcome_sd_per_clip_sd": {
+        "ci95": [
+          -0.40266,
+          0.25542
+        ],
+        "statement": "excludes positive effects above +0.26 outcome-SD per clip-SD and negative effects below -0.40"
+      },
       "forty_coef_per_s": -0.196382,
       "n": 68,
       "n_boot_valid": 2000,
@@ -315,7 +330,55 @@
     "player_team_seasons_using_fallback": 20,
     "rule": "team-season with no teammate target in the data uses the league completion rate on targets"
   },
+  "qb_context_flag_check": {
+    "clip_coef_per_0.1_ydps": -0.017393,
+    "clip_coef_per_0.1_ydps_ci95_player_bootstrap": [
+      -0.041077,
+      0.007352
+    ],
+    "effect_bounds_outcome_sd_per_clip_sd_ci95": [
+      -0.957089,
+      0.171304
+    ],
+    "label": "labelled check alongside the primary; does not replace it",
+    "model": "primary completion model plus the share of his targets in fallback team-seasons",
+    "n": 63,
+    "n_players_with_any_fallback": 16,
+    "t_clip": -1.509549,
+    "verdict_note": "no separate permutation test run for the check"
+  },
   "question": "Does the Combine clip add to the forty for deep targets and completion?",
   "seed": 20261118,
-  "stage": "complete"
+  "stage": "complete",
+  "step0_file": "results/rule-e-step0.json",
+  "superseded_first_run": {
+    "bh_adjusted_p_m16": {
+      "Rule E completion per target #16 (post-lock, exploratory)": 0.438356,
+      "Rule E deep targets per vertical route #15 (post-lock, exploratory)": 1.0,
+      "Speed Carry #11": 0.016
+    },
+    "completion_per_target": {
+      "clip_coef_per_0.1_ydps": -0.017879,
+      "clip_coef_per_0.1_ydps_ci95_player_bootstrap": [
+        -0.038895,
+        0.007269
+      ],
+      "clip_coef_per_SD": -0.052877,
+      "clip_coef_per_SD_ci95_player_bootstrap": [
+        -0.115035,
+        0.021498
+      ],
+      "clip_sd_ydps": 0.295757,
+      "description": "completion per target (QB-context control)",
+      "forty_coef_per_s": -0.559305,
+      "n": 63,
+      "n_boot_valid": 2000,
+      "outcome_sd_across_players": 0.126934,
+      "p_family_adjusted_maxT": 0.236976,
+      "p_unadjusted_permutation": 0.136986,
+      "t_clip": -1.548821,
+      "verdict": "no detectable link"
+    },
+    "status": "superseded: first run counted targets with no pass_result in the QB-context denominator (pl.len()); an implementation fix, not a rule change"
+  }
 }

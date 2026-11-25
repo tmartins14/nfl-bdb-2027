@@ -49,13 +49,13 @@ def test_maxTNullIsUniformAndAlternativeIsSmall() -> None:
         _, _, _, y2 = synth(45, 0.0, seed + 500)
         Z = re_.designMatrix(cls, forty)
         sub = np.arange(45)
-        r = re_.maxTFreedmanLane([y, y2], [clip, clip], [Z, Z], [sub, sub], cls, 199, rng)
+        r = re_.maxTSmith([y, y2], [clip, clip], [Z, Z], [sub, sub], cls, 199, rng)
         assert np.all(r["p_adjusted"] >= r["p_unadjusted"] - 1e-12)
         ps.append(r["p_adjusted"].min())
     assert np.mean(np.array(ps) < 0.05) < 0.2
     cls, forty, clip, y = synth(60, 3.0, 9)
     Z = re_.designMatrix(cls, forty)
-    r = re_.maxTFreedmanLane([y], [clip], [Z], [np.arange(60)], cls, 199, rng)
+    r = re_.maxTSmith([y], [clip], [Z], [np.arange(60)], cls, 199, rng)
     assert r["p_adjusted"][0] <= 0.02
 
 
