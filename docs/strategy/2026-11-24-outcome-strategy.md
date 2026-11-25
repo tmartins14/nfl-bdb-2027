@@ -1,83 +1,89 @@
 # Strategy: finding the football outcome, and rethinking the hero
 
-Draft, 2026-11-24. This is for Tyler to decide on; nothing below has run.
+Draft v2, 2026-11-24. It folds in the scout's and the design-statistician's reads. This is for Tyler to decide on; nothing below has run.
 
 ## Why this
 
 Two things are open:
-- **The entry has no football outcome yet.** It shows that Combine clip speed carries to Sunday speed (r 0.42), but not that it changes what happens on a play. Every finalist from 2024 to 2026 scored a football result, and the judge caps our Football score at about 7.5 without one.
+- **The entry has no football outcome yet.** It shows that Combine clip speed carries to Sunday speed (r 0.42), but not that it changes what happens on a play. Every 2024–26 finalist scored a football result, and the judge caps our Football score at about 7.5 without one.
 - **The hero is hard to read.** Figure 1's second and third beats (the Sunday dot frame and the ghost) take effort to follow before the GIF loops.
 
-## 1. What we have tested so far
+## 1. What we've tested, and the hard constraint
 
-| Link | Sample | Result | Why it's limited |
-|---|---|---|---|
-| Combine top speed → Sunday peak speed | 79 players, all verticals | r 0.42 (0.24 to 0.57) | It's speed, not an outcome |
-| Combine top speed → separation at the throw | late deep throws, 59 players | r 0.05 (−0.15 to 0.25) | Late throws only; few players |
-| Game speed → completion, within player | 1,154 targeted verticals | −2.7 pp per yd/s (−5.6 to +0.3) | Faster reps were also deeper throws; tests game speed, not Combine |
-| Yards per vertical route | 79 players | Not testable (repeats at 0.27) | Too noisy between players |
-| Target rate; catch rate and air yards on late throws | — | Failed the reliability gate, or too few players | Usage, or too thin |
+| Link | Sample | Result |
+|---|---|---|
+| Combine top speed → Sunday peak speed | 79 players | r 0.42 (0.24 to 0.57) |
+| Combine top speed → separation at the throw | late deep throws, 59 players | r 0.05 (−0.15 to 0.25) |
+| Game speed → completion, within player | 1,154 targeted verticals | −2.7 pp per yd/s (−5.6 to +0.3); depth confounded |
+| Yards per route, target rate, late-throw catch rate and air yards | — | Too noisy or too thin |
 
-**The lesson:**
-- **Combine questions are between players.** They can only ask whether faster-clip receivers do X. That caps n at about 79 players (or 94 on the board), so the outcome must repeat reliably within a player to be testable.
-- **Within-player tests have far more reps**, but they test game speed, not Combine speed.
-- Both kinds can be useful, but they answer different questions.
+**The constraint** (design-statistician; Fisher-z, α 0.05, 80% power):
+- **Players are the unit.** A "Combine → outcome" question compares players, so n is about 79 (or 94 for board WRs).
+- **The minimum effect.** Detecting it needs an observed partial r of about 0.32 (79) or 0.29 (94). The true correlation needed grows as the outcome gets noisier:
 
-## 2. Candidate outcomes
-
-Every field below is in `player_play`. Counts are across all players; no Combine number is joined.
-
-| # | Outcome | What it measures | Football reading | Expected issues |
+| Outcome reliability | 1.0 | 0.8 | 0.5 | 0.3 |
 |---|---|---|---|---|
-| A | **Cushion**: the defender's pre-snap distance (`cushion`, about 104k rows) | How the defense respects him before the snap | "Corners play off fast receivers." The defense decides it, not the QB. All routes, a large sample. | Scheme and coverage drive it; control for man/zone and alignment |
-| B | **Depth of targets**: aDOT and the share of targets 20+ air yards (`pass_length`) | How deep the QB throws to him | Tyler's "QBs throw farther to faster players" | Usage, not performance; route mix drives it |
-| C | **Under-throw proxy**: at arrival, did he decelerate or turn back? (receiver tracking; there is no ball tracking) | Whether the ball made him wait | "The QB under-throws the fast guy" | A proxy only; needs validating on film first |
-| D | **Separation on all throws** (`separation_at_pass_forward`, about 47k rows) | Open at the throw | The coordinator's question | It was null on late throws; all throws adds n but mixes early throws |
-| E | **EPA, yards per target, YAC over expected** (`expected_points_added`, `expected_yards_after_catch`) | Value | The judges' language | Very noisy per player; likely fails reliability |
-| F | **Career**: games started, offensive snaps (`player_career_successes`) | Did the team keep playing him | A GM's outcome | Draft slot drives it; it must beat pick + NGS |
+| ρ needed, 79 players | 0.33 | 0.36 | 0.46 | 0.59 |
+| ρ needed, 94 players | 0.30 | 0.33 | 0.42 | 0.54 |
 
-## 3. Samples to consider
+- **Multiple tests:** multiply by about 1.2 for a 6-test correction.
+- **Pooling reps doesn't help.** Effective n is about the sum of player reliabilities: roughly 12 for EPA and 23 for separation.
+- **Indirect outcomes are a long shot.** An outcome reached only through game speed gets about 0.47 × ρ(game speed, outcome). That would need ρ ≥ 0.7 there, which is unrealistic.
+- **So the best candidates** are outcomes that are reliable per player and that the defense or QB reacts to directly.
 
-- **All routes** (A, B): the largest sample, and best for between-player reliability.
-- **All targeted throws** (B, C, D, E): about 9,800 targets overall. We would use our players' share.
-- **Subsets where speed should matter most:**
-  - man coverage against zone;
-  - outside alignment;
-  - throws after his top-speed time against before.
+## 2. Candidates
 
-  A subset is a *prediction*, written down before running (e.g. "the cushion effect is larger against man"). It is not a search.
+| # | Outcome | Decided by | Decision it changes | Prior verdict (stats) |
+|---|---|---|---|---|
+| **A** | **Cushion**: the corner's pre-snap distance (`cushion`), all routes | The defense | GM: which same-forty receiver corners will play off, which opens the underneath routes | **Likely passes.** Hundreds of routes each, and defenses react to known speed |
+| **B** | **Deep targets per vertical route run** (recast from aDOT; raw aDOT is just route mix) | QB and play call | OC: how to deploy him | **Likely passes.** It is usage, and is labelled as such |
+| C | **Under-throw proxy**: decelerating or turning back at arrival (there's no ball tracking) | QB ball placement | QB coach; it also feeds the pacer's "behind" flag | **Fails power** (about 2 late deep targets per player). Film feasibility only |
+| D | **Separation on all throws** | Performance | Coordinator | **Fails.** Reliability about 0.3; the 72% early throws dilute it; it re-uses the r 0.05 test |
+| E | **EPA, yards per target, YAC over expected** | QB, line, scheme | — | **Fails.** Reliability ≤ 0.3; not specific to the clip |
+| F | **Career starts and snaps** | The club itself | — | **Fails.** Draft slot drives it; the 2025 class has one season |
 
-## 4. Guardrails
+**Controls for A** (scout):
+- man/zone (Cover-3 corners bail by rule);
+- wide vs slot vs bunch/stack (stacks are off by rule);
+- down and distance (third-and-long);
+- red zone;
+- opponent.
 
-Tyler's "see what correlations we can find" is useful, but done loosely it finds noise: about 6 outcomes × 4 samples is 24 tries at 79 players. So:
-1. **Measure first, outcome-blind.** For each candidate, compute game-only reliability (odd vs even weeks), the n of players, and base rates. No Combine join. Drop anything that can't repeat (gate ≥ 0.3, as before).
-2. **Scout ranks the survivors** by football meaning (performance vs usage) and by the decision each serves.
-3. **Tyler picks 1–2 primaries plus a short list of secondaries.** Each gets a rule and a power simulation before it runs. The families stay disclosed (BH, test 15 onward).
-4. **For the Combine link:** between players, with the official forty in the model, so it means "beyond the stopwatch". Within-player versions can follow as the mechanism.
-5. **An exploratory screen**, if wanted, is labelled as such. Anything it finds is confirmed on held-out data before the writeup leans on it. Options: 2023–24 classes to discover, the 2025 class to confirm, or odd and even weeks.
+**Fairest version of A:** compare him with his teammates on the same snap, which fixes the coverage call and the situation.
 
-## 5. Proposed order
+**Biggest objection to A:** corners play off *reputation* (the forty, draft slot), not the clip. Holding the official forty in the model is the whole test.
 
-1. Outcome inventory and reliability, outcome-blind (design-statistician). About one session.
-2. Scout read of the survivors.
-3. Tyler picks; rules and power simulations; approval.
-4. Run once; critic read.
-5. Rethink the hero around whatever the outcome shows.
+## 3. Design (if Tyler approves)
 
-## 6. Hero rethink (decide after step 4)
+1. **Measure first, outcome-blind.** Game-only reliability (odd vs even weeks), n of players, base rates, and the clip–forty correlation for A and B. No Combine join.
+2. **Pass bar:** reliability ≥ 0.7, plus simulated power ≥ 0.5 at the scout's smallest meaningful effect.
+3. **At most 2 primaries** (A and/or B), on all routes or all targets, for the 94 board WRs.
+   - Fix the minimum-routes rule before the join, because playing time tracks speed.
+   - **Model:** outcome ~ clip top speed + official forty + position/class fixed effects + team-season effects. Report both coefficients: "beyond the stopwatch" is the clip coefficient.
+   - **State in advance** whether alignment is a control or a mediator.
+4. **False positives:** one max-T permutation test across the primaries, shuffling the Combine feature within position × class.
+   - **Not class holdouts:** the 2025 class is about 25 players, so a holdout confirms a true 0.3 only about 25% of the time.
+   - **Not odd/even weeks as a holdout:** both halves contain the same players, so it is a reliability check, not a holdout.
+5. **Subsets are written predictions,** reported as interaction estimates and labelled exploratory (they need about 4× the n):
+   - the cushion effect is larger against man, larger outside and larger on neutral downs;
+   - it grows later in the rookie season, once there's tape on him.
+6. **Film gate for C** before any use: grade blind, on all-22, the 10 go/post targets with the largest drop in speed before arrival, plus 10 unflagged ones. The question is "did he wait or turn for the ball?" Counter-examples: back-shoulder balls, box-outs, sitting down against zone.
+7. **Each run** gets a rule written and approved first, joins the disclosed family (test 15 onward), and is reported whatever it shows.
 
-**The problem:** three beats with three different units (the clip race, Sunday averages, a ghost in yards) in one looping GIF.
+## 4. Proposed order
+
+1. Outcome-blind inventory and power for A and B (design-statistician). About one session.
+2. Tyler picks the primaries; rules; approval.
+3. Run once; critic and scout read; film check (scout's picks for A).
+4. Rethink the hero around the result.
+
+## 5. Hero rethink (decide after step 3)
+
+**The problem:** three beats with three units (the clip race, Sunday averages, a ghost in yards) in one looping GIF.
 
 **Options:**
 - **(a) Hero = the Combine race only.** Short, with one message. The Sunday gap and the ghost become a small static figure in §3.
-- **(b) A static two-panel hero:** Combine top speeds on the left, Sunday peaks on the right, with the same two players. It needs no animation to read, and the GIF moves to the notebook.
-- **(c) Keep the GIF, but slow it:** hold each beat about 4 s, with one headline sentence per beat, and pause on the final frame.
+- **(b) A static two-panel hero:** Combine top speeds on the left, Sunday peaks on the right, with the same two players. It needs no animation to read.
+- **(c) Keep the GIF, but slow it:** hold each beat about 4 s, with one headline per beat, and pause on the final frame.
 
-If step 4 finds an outcome (for example, corners give him more cushion), the hero should end on that, not on the ghost.
-
-## Leading candidates, before any data
-
-- **Cushion (A):** a defense-decided outcome, with a large sample and a clean football story.
-- **Depth of targets (B):** Tyler's hypothesis.
-- **The under-throw proxy (C):** worth an outcome-blind feasibility check.
-- **EPA (E):** likely too noisy between players, but cheap to check in step 1.
+If cushion comes back positive, the natural hero becomes "same forty, different clip, and the corner plays off the faster one". That's a field picture showing two receivers and their cushions, which judges read instantly.
