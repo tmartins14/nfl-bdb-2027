@@ -1,0 +1,2868 @@
+{
+  "bar": {
+    "alpha": "0.05 two-sided (also 0.025 for two primaries)",
+    "k_covariates_in_df": 4,
+    "min_units_per_half": 3,
+    "n_players_min": 60,
+    "power": 0.8,
+    "reliability_SB_min": 0.7
+  },
+  "cushion_what_it_is": {
+    "by_role": {
+      "defense_cushion_mean_sd_median": [
+        6.024375,
+        2.932111,
+        6.05
+      ],
+      "defense_rows_with_cushion": 44220,
+      "defense_rows_with_cushion_by_lined_up_position": {
+        "CB": 26775,
+        "EDGE": 3755,
+        "HIGH_SAFETY": 2119,
+        "MLB": 27,
+        "OLB": 1436,
+        "SLOT_CB": 10085
+      },
+      "offense_cushion_mean_sd_median": [
+        6.079567,
+        2.966634,
+        6.09
+      ],
+      "offense_route_rows_with_cushion": 39707,
+      "offense_rows_with_cushion": 39708,
+      "offense_rows_with_cushion_by_lined_up_position": {
+        "SLOT_WR": 13611,
+        "T": 1,
+        "TE": 3843,
+        "WR": 22253
+      },
+      "route_rows_cushion_null_share": 0.080452
+    },
+    "geometry_check": {
+      "matched_defender_position": {
+        "CB": 3768,
+        "EDGE": 312,
+        "HIGH_SAFETY": 247,
+        "OLB": 100,
+        "SLOT_CB": 1575
+      },
+      "median_abs_cushion_minus_depth_at_snap": 0.06,
+      "median_abs_cushion_minus_euclid_at_snap": 0.002421,
+      "offense_rows_on_plays_with_a_tracked_defender_with_cushion": 18158,
+      "pairs_with_both_snap_positions": 6008,
+      "pairs_with_equal_cushion": 6040,
+      "share_of_those_with_an_equal_cushion_defender": 0.332415,
+      "share_within_0p1yd_of_depth": 0.610186,
+      "share_within_0p1yd_of_euclid": 0.996338
+    },
+    "teammate_rel_definition": "his cushion minus the mean cushion of the other offensive route runners with a cushion on the same play; rows where he is the only tracked route runner with a cushion are dropped",
+    "teammate_rel_rows": 16579,
+    "teammate_rel_share_of_cushion_rows": 0.417533
+  },
+  "expectation_models": {
+    "cpoe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "comp ~ C(team_coverage_man_zone) + C(route_ran) + pass_length + t_forward + pass_length^2",
+      "levels": {
+        "route_ran": 12,
+        "team_coverage_man_zone": 2
+      },
+      "n_columns": 16,
+      "n_dropped_for_null_numeric": 33,
+      "n_rows": 7810,
+      "r2": 0.13554
+    },
+    "cushion_oe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "cushion ~ C(lined_up_position) + C(receiver_alignment) + C(team_coverage_man_zone) + C(down) + C(def_team_season) + yards_to_go + yards_to_goal + yards_to_go^2 + yards_to_goal^2",
+      "levels": {
+        "def_team_season": 96,
+        "down": 4,
+        "lined_up_position": 4,
+        "receiver_alignment": 9,
+        "team_coverage_man_zone": 3
+      },
+      "n_columns": 116,
+      "n_dropped_for_null_numeric": 0,
+      "n_rows": 39707,
+      "r2": 0.107948
+    },
+    "deep_per_vertical_oe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "deep ~ C(route_ran) + C(down) + C(team_share_missing) + team_deep_share_lpo + yards_to_go",
+      "levels": {
+        "down": 4,
+        "route_ran": 4,
+        "team_share_missing": 2
+      },
+      "n_columns": 10,
+      "n_dropped_for_null_numeric": 0,
+      "n_rows": 15373,
+      "r2": 0.004327
+    },
+    "epa_oe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "expected_points_added ~ C(down) + C(team_coverage_man_zone) + C(route_ran) + pass_length + yards_to_go + yards_to_goal + pass_length^2",
+      "levels": {
+        "down": 4,
+        "route_ran": 12,
+        "team_coverage_man_zone": 2
+      },
+      "n_columns": 20,
+      "n_dropped_for_null_numeric": 0,
+      "n_rows": 7843,
+      "r2": 0.022708
+    },
+    "separation_oe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "separation_at_pass_forward ~ C(route_ran) + C(team_coverage_man_zone) + C(lined_up_position) + pass_length + t_forward + pass_length^2",
+      "levels": {
+        "lined_up_position": 5,
+        "route_ran": 12,
+        "team_coverage_man_zone": 2
+      },
+      "n_columns": 20,
+      "n_dropped_for_null_numeric": 33,
+      "n_rows": 7810,
+      "r2": 0.32618
+    },
+    "underthrow_oe": {
+      "fit_on": "all route runners' rows of this unit (every nfl_id in player_play)",
+      "formula": "ut ~ C(team_coverage_type) + pass_length + t_forward + pass_length^2",
+      "levels": {
+        "team_coverage_type": 8
+      },
+      "n_columns": 11,
+      "n_dropped_for_null_numeric": 1,
+      "n_rows": 1285,
+      "r2": 0.016854
+    }
+  },
+  "hard_rule": "no Combine feature is read or joined; the 94 board WRs and the 79 are id lists only",
+  "id_set_79_hash_matches_speed_carry": true,
+  "id_sets": {
+    "board_wr_94": {
+      "by_position": {
+        "WR": 94
+      },
+      "n": 94
+    },
+    "carry_79": {
+      "by_position": {
+        "TE": 21,
+        "WR": 58
+      },
+      "n": 79
+    }
+  },
+  "label": "outcome-blind inventory; no Combine data",
+  "method": "Step 1 outcome inventory (docs/strategy/2026-11-24-outcome-strategy.md, section 6). OUTCOME-BLIND; NO COMBINE DATA.\n\nQuestion (Tyler, 2026-11-24, written before it ran): for each of the five candidate outcome ideas, raw and \"over expected\",\nhow reliable is the player-level outcome, how many players have enough plays, and what true correlation would a later\nCombine test need for 80% power at that n and reliability?\n\nHARD RULE: no Combine feature is read or joined. The two player sets are ID lists only:\n- board_wr_94: results/same-forty-board.json players with position \"WR\" (only nfl_id and position are taken).\n- carry_79: the Speed Carry #11 primary set = board players with in_sunday_sample true (only nfl_id, position and the flag\n  are taken); the sorted id list must hash to results/speed-carry.json carry_idset_sha256 (checked, else exit).\nNo Combine file (combine_results.csv, combine_tracking.csv) is opened here.\n\nROWS: player_play, REG games (games.csv), play_nullified_by_penalty != \"Y\", offense rows (team_abbr == possession_team)\nwith route_ran non-null (\"route rows\"; every route runner in the data, all positions). Targets = route rows with target.\nEvents (ball_snap, pass_forward, pass_arrived) are the first time of each event per play in game_tracking_<season>.csv.\nthrow time t_forward = pass_forward - ball_snap (s).\n\nEXPECTATION MODELS (\"over expected\"): OLS (linear probability for 0/1) fit on ALL route runners' rows of that unit, context\nonly: never player identity, his speed or any Combine feature. Categorical columns get dummies (null is its own level);\nnumeric columns enter linearly, plus a square where listed. The player-level derived outcome is his mean residual.\n\nRELIABILITY: per player, the mean of the unit values in odd weeks and in even weeks (all seasons 2023-25 pooled; the\n\"full season\" target of Spearman-Brown is the player's full-sample mean). Players need >= MIN_HALF units in each half.\nIn carry_79 (WR + TE) each half-mean is centred on its position mean (position FE); board_wr_94 is all WR. Pearson r of\nthe half-means, Spearman-Brown 2r/(1+r), 95% percentile player bootstrap (N_BOOT draws, position-centring redone in each).\n\nPOWER: observed partial r needed for 80% power at two-sided alpha (Fisher z, df n - 3 - K_COVARIATES, K = 4 as in the\nsection-1 table): r_obs = tanh((z_a + z_b) / sqrt(n - 3 - K)); true rho needed = r_obs / sqrt(reliability) (outcome-side\nattenuation only). Also reported at alpha 0.025 (two primaries). Pass bar: reliability (point) >= 0.7 and n >= 60.\n\nRun: BDB_DATA_DIR=<raw> PYTHONPATH=src:notebooks python notebooks/outcome_inventory.py\n",
+  "n_boot": 1000,
+  "not_done": [
+    "any Combine join or test of a Combine link",
+    "the clip-forty correlation (section 3 step 1; Combine-only, out of scope here)",
+    "simulated power at the scout's smallest meaningful effect (section 3 bar; needs the effect from the scout)",
+    "the section-3 film gate for the under-throw proxy"
+  ],
+  "outcomes": {
+    "completion_per_target": {
+      "all_receivers_unit_mean": 0.642739,
+      "all_receivers_unit_sd": 0.479223,
+      "all_receivers_units": 7843,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.427065,
+            0.853492
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5325,
+          "pass": true,
+          "player_mean_of_means": 0.589908,
+          "player_sd_of_means": 0.126934,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.465713
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.427106
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.597026
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.547534
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.422319
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.38731
+            }
+          },
+          "r_half": 0.540655,
+          "reliability_SB": 0.701851,
+          "unit_mean": 0.615211,
+          "unit_sd": 0.486591,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            207.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.43554,
+            0.853999
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5182,
+          "pass": true,
+          "player_mean_of_means": 0.61375,
+          "player_sd_of_means": 0.131681,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.441865
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.404847
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.560647
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.513678
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.400382
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.366839
+            }
+          },
+          "r_half": 0.539854,
+          "reliability_SB": 0.701176,
+          "unit_mean": 0.63296,
+          "unit_sd": 0.482044,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            190.0
+          ]
+        }
+      },
+      "def": "pass_result == C on targets (raw for CPOE)",
+      "idea": "1 EPA",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.068618,
+            0.784153
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.461781,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.126956,
+            0.760499
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.441216,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "cpoe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 0.44584,
+      "all_receivers_units": 7810,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.463556,
+            0.76133
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5298,
+          "pass": false,
+          "player_mean_of_means": -0.027203,
+          "player_sd_of_means": 0.09734,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.489905
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.449293
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.573046
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.525542
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.447151
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.410083
+            }
+          },
+          "r_half": 0.464391,
+          "reliability_SB": 0.634245,
+          "unit_mean": -0.011195,
+          "unit_sd": 0.449186,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            204.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.449407,
+            0.745873
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5153,
+          "pass": false,
+          "player_mean_of_means": -0.019893,
+          "player_sd_of_means": 0.093308,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.469795
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.430437
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.551929
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.505691
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.428421
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.392529
+            }
+          },
+          "r_half": 0.449572,
+          "reliability_SB": 0.620283,
+          "unit_mean": -0.010691,
+          "unit_sd": 0.450002,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            184.0
+          ]
+        }
+      },
+      "def": "completion minus LPM (air yards + air^2, man/zone, route, throw time)",
+      "idea": "1 EPA",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.067092,
+            0.668787
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.369931,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.110346,
+            0.694444
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.362557,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "cushion": {
+      "all_receivers_unit_mean": 6.079436,
+      "all_receivers_unit_sd": 2.966557,
+      "all_receivers_units": 39707,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.23894,
+            0.710741
+          ],
+          "min_units_per_half": 3,
+          "n_players": 71,
+          "n_players_in_set_with_any_unit": 73,
+          "n_units_in_set": 28850,
+          "pass": false,
+          "player_mean_of_means": 6.07984,
+          "player_sd_of_means": 0.584644,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.513763
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.470665
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.751551
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.688505
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.435759
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.399205
+            }
+          },
+          "r_half": 0.343457,
+          "reliability_SB": 0.511303,
+          "unit_mean": 6.156547,
+          "unit_sd": 2.977895,
+          "units_per_player_median": 266.0,
+          "units_per_player_p10_p90": [
+            48.0,
+            880.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.358978,
+            0.733742
+          ],
+          "min_units_per_half": 3,
+          "n_players": 78,
+          "n_players_in_set_with_any_unit": 79,
+          "n_units_in_set": 28406,
+          "pass": false,
+          "player_mean_of_means": 6.041275,
+          "player_sd_of_means": 0.579176,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.457425
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.418736
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.584813
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.53535
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.409053
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.374455
+            }
+          },
+          "r_half": 0.415191,
+          "reliability_SB": 0.586763,
+          "unit_mean": 6.104473,
+          "unit_sd": 2.958794,
+          "units_per_player_median": 220.0,
+          "units_per_player_p10_p90": [
+            65.0,
+            866.0
+          ]
+        }
+      },
+      "def": "pre-snap cushion on his own (offense) row",
+      "idea": "5 cushion",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.031213,
+            0.669162
+          ],
+          "n_players": 72,
+          "pass": false,
+          "reliability_SB": 0.438224,
+          "units_per_player_median": 266.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.210706,
+            0.705384
+          ],
+          "n_players": 79,
+          "pass": false,
+          "reliability_SB": 0.524282,
+          "units_per_player_median": 219.0
+        }
+      },
+      "unit": "route with a cushion"
+    },
+    "cushion_oe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 2.801868,
+      "all_receivers_units": 39707,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.45085,
+            0.788348
+          ],
+          "min_units_per_half": 3,
+          "n_players": 71,
+          "n_players_in_set_with_any_unit": 73,
+          "n_units_in_set": 28850,
+          "pass": false,
+          "player_mean_of_means": -0.023273,
+          "player_sd_of_means": 0.536355,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.456523
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.418227
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.547125
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.501228
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.413755
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.379046
+            }
+          },
+          "r_half": 0.478806,
+          "reliability_SB": 0.647558,
+          "unit_mean": 0.050943,
+          "unit_sd": 2.78302,
+          "units_per_player_median": 266.0,
+          "units_per_player_p10_p90": [
+            48.0,
+            880.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.456895,
+            0.78623
+          ],
+          "min_units_per_half": 3,
+          "n_players": 78,
+          "n_players_in_set_with_any_unit": 79,
+          "n_units_in_set": 28406,
+          "pass": false,
+          "player_mean_of_means": 0.004008,
+          "player_sd_of_means": 0.52155,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.43559
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.398748
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.518374
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.47453
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.395163
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.36174
+            }
+          },
+          "r_half": 0.478266,
+          "reliability_SB": 0.647063,
+          "unit_mean": 0.035289,
+          "unit_sd": 2.794277,
+          "units_per_player_median": 220.0,
+          "units_per_player_p10_p90": [
+            65.0,
+            866.0
+          ]
+        }
+      },
+      "def": "cushion minus model (lined_up_position, receiver_alignment, man/zone, down, distance + ^2, yards to goal + ^2, opponent team-season)",
+      "idea": "5 cushion",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.386421,
+            0.769348
+          ],
+          "n_players": 72,
+          "pass": false,
+          "reliability_SB": 0.61216,
+          "units_per_player_median": 266.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.393806,
+            0.761811
+          ],
+          "n_players": 79,
+          "pass": false,
+          "reliability_SB": 0.616619,
+          "units_per_player_median": 219.0
+        }
+      },
+      "unit": "route with a cushion"
+    },
+    "cushion_teammate_rel": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 4.029233,
+      "all_receivers_units": 16579,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.229542,
+            0.774814
+          ],
+          "min_units_per_half": 3,
+          "n_players": 56,
+          "n_players_in_set_with_any_unit": 63,
+          "n_units_in_set": 10936,
+          "pass": false,
+          "player_mean_of_means": 0.074331,
+          "player_sd_of_means": 0.843422,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.414002,
+              "reachable": true,
+              "rho_needed": 0.542082
+            },
+            "0.05": {
+              "r_obs_needed": 0.380143,
+              "reachable": true,
+              "rho_needed": 0.497747
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.414002,
+              "reachable": true,
+              "rho_needed": 0.864116
+            },
+            "0.05": {
+              "r_obs_needed": 0.380143,
+              "reachable": true,
+              "rho_needed": 0.793443
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.414002,
+              "reachable": true,
+              "rho_needed": 0.470332
+            },
+            "0.05": {
+              "r_obs_needed": 0.380143,
+              "reachable": true,
+              "rho_needed": 0.431865
+            }
+          },
+          "r_half": 0.411709,
+          "reliability_SB": 0.583278,
+          "unit_mean": 0.168953,
+          "unit_sd": 4.013793,
+          "units_per_player_median": 161.5,
+          "units_per_player_p10_p90": [
+            32.0,
+            462.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.170515,
+            0.736998
+          ],
+          "min_units_per_half": 3,
+          "n_players": 64,
+          "n_players_in_set_with_any_unit": 71,
+          "n_units_in_set": 11630,
+          "pass": false,
+          "player_mean_of_means": -0.090537,
+          "player_sd_of_means": 0.882271,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.387076,
+              "reachable": true,
+              "rho_needed": 0.613953
+            },
+            "0.05": {
+              "r_obs_needed": 0.354935,
+              "reachable": true,
+              "rho_needed": 0.562973
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.387076,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.354935,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.387076,
+              "reachable": true,
+              "rho_needed": 0.450883
+            },
+            "0.05": {
+              "r_obs_needed": 0.354935,
+              "reachable": true,
+              "rho_needed": 0.413443
+            }
+          },
+          "r_half": 0.24804,
+          "reliability_SB": 0.397487,
+          "unit_mean": 0.059643,
+          "unit_sd": 4.050272,
+          "units_per_player_median": 137.5,
+          "units_per_player_p10_p90": [
+            25.0,
+            365.0
+          ]
+        }
+      },
+      "def": "his cushion minus his teammates' mean on the same play",
+      "idea": "5 cushion",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.090041,
+            0.722356
+          ],
+          "n_players": 59,
+          "pass": false,
+          "reliability_SB": 0.427423,
+          "units_per_player_median": 154.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.050231,
+            0.724395
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.421944,
+          "units_per_player_median": 132.0
+        }
+      },
+      "unit": "route with a cushion and >= 1 tracked teammate with one"
+    },
+    "deep_per_vertical": {
+      "all_receivers_unit_mean": 0.067001,
+      "all_receivers_unit_sd": 0.250031,
+      "all_receivers_units": 15373,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.213236,
+            0.905804
+          ],
+          "min_units_per_half": 3,
+          "n_players": 68,
+          "n_players_in_set_with_any_unit": 72,
+          "n_units_in_set": 11730,
+          "pass": true,
+          "player_mean_of_means": 0.065823,
+          "player_sd_of_means": 0.049089,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.442688
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.405704
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.813037
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.745112
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.394479
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.361522
+            }
+          },
+          "r_half": 0.561596,
+          "reliability_SB": 0.719259,
+          "unit_mean": 0.068798,
+          "unit_sd": 0.253121,
+          "units_per_player_median": 126.0,
+          "units_per_player_p10_p90": [
+            36.0,
+            359.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.254718,
+            0.731891
+          ],
+          "min_units_per_half": 3,
+          "n_players": 76,
+          "n_players_in_set_with_any_unit": 79,
+          "n_units_in_set": 10917,
+          "pass": false,
+          "player_mean_of_means": 0.053672,
+          "player_sd_of_means": 0.036998,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.485605
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.444622
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.703393
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.64403
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.414958
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.379938
+            }
+          },
+          "r_half": 0.364654,
+          "reliability_SB": 0.534427,
+          "unit_mean": 0.059357,
+          "unit_sd": 0.236302,
+          "units_per_player_median": 99.0,
+          "units_per_player_p10_p90": [
+            28.0,
+            328.0
+          ]
+        }
+      },
+      "def": "targeted with pass_length >= 20",
+      "idea": "3 deep targets",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.282922,
+            0.910075
+          ],
+          "n_players": 70,
+          "pass": true,
+          "reliability_SB": 0.733031,
+          "units_per_player_median": 119.5
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.308846,
+            0.754589
+          ],
+          "n_players": 78,
+          "pass": false,
+          "reliability_SB": 0.555559,
+          "units_per_player_median": 96.0
+        }
+      },
+      "unit": "vertical route run (GO/POST/CORNER/WHEEL)"
+    },
+    "deep_per_vertical_oe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 0.24949,
+      "all_receivers_units": 15373,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.215489,
+            0.891719
+          ],
+          "min_units_per_half": 3,
+          "n_players": 68,
+          "n_players_in_set_with_any_unit": 72,
+          "n_units_in_set": 11730,
+          "pass": true,
+          "player_mean_of_means": -0.000159,
+          "player_sd_of_means": 0.047868,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.44767
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.41027
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.808776
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.741207
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.37544,
+              "reachable": true,
+              "rho_needed": 0.397582
+            },
+            "0.05": {
+              "r_obs_needed": 0.344074,
+              "reachable": true,
+              "rho_needed": 0.364366
+            }
+          },
+          "r_half": 0.542423,
+          "reliability_SB": 0.703339,
+          "unit_mean": 0.001344,
+          "unit_sd": 0.25269,
+          "units_per_player_median": 126.0,
+          "units_per_player_p10_p90": [
+            36.0,
+            359.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.239185,
+            0.742163
+          ],
+          "min_units_per_half": 3,
+          "n_players": 76,
+          "n_players_in_set_with_any_unit": 79,
+          "n_units_in_set": 10917,
+          "pass": false,
+          "player_mean_of_means": -0.010958,
+          "player_sd_of_means": 0.036183,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.491893
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.45038
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.725873
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.664613
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.354999,
+              "reachable": true,
+              "rho_needed": 0.412076
+            },
+            "0.05": {
+              "r_obs_needed": 0.325039,
+              "reachable": true,
+              "rho_needed": 0.377299
+            }
+          },
+          "r_half": 0.352128,
+          "reliability_SB": 0.520851,
+          "unit_mean": -0.006535,
+          "unit_sd": 0.23602,
+          "units_per_player_median": 99.0,
+          "units_per_player_p10_p90": [
+            28.0,
+            328.0
+          ]
+        }
+      },
+      "def": "deep minus LPM (route, down, distance, team-season deep share of targets leaving him out; league share plus a missing indicator when he is the team-season's only targeted tracked receiver)",
+      "idea": "3 deep targets",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.239632,
+            0.909735
+          ],
+          "n_players": 70,
+          "pass": true,
+          "reliability_SB": 0.713287,
+          "units_per_player_median": 119.5
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.25408,
+            0.735502
+          ],
+          "n_players": 78,
+          "pass": false,
+          "reliability_SB": 0.538818,
+          "units_per_player_median": 96.0
+        }
+      },
+      "unit": "vertical route run"
+    },
+    "epa_oe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 1.638672,
+      "all_receivers_units": 7843,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.273394,
+            0.666547
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5325,
+          "pass": false,
+          "player_mean_of_means": -0.083039,
+          "player_sd_of_means": 0.38284,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.568947
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.521783
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.746184
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.684327
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.477887
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.438271
+            }
+          },
+          "r_half": 0.307411,
+          "reliability_SB": 0.470259,
+          "unit_mean": -0.05373,
+          "unit_sd": 1.677709,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            207.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.229544,
+            0.625473
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5182,
+          "pass": false,
+          "player_mean_of_means": -0.067193,
+          "player_sd_of_means": 0.362595,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.550927
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.504773
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.772272
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.707574
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.467841
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.428647
+            }
+          },
+          "r_half": 0.291191,
+          "reliability_SB": 0.451043,
+          "unit_mean": -0.042634,
+          "unit_sd": 1.64406,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            190.0
+          ]
+        }
+      },
+      "def": "EPA minus model (air yards + air^2, down, distance, yards to goal, man/zone, route)",
+      "idea": "1 EPA",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.148749,
+            0.659297
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.453768,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.008382,
+            0.64084
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.363925,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "epa_per_target": {
+      "all_receivers_unit_mean": 0.167547,
+      "all_receivers_unit_sd": 1.657601,
+      "all_receivers_units": 7843,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.17028,
+            0.670923
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5325,
+          "pass": false,
+          "player_mean_of_means": 0.09998,
+          "player_sd_of_means": 0.393135,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.584453
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.536003
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.945493
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.867113
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.476326
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.436839
+            }
+          },
+          "r_half": 0.286701,
+          "reliability_SB": 0.445638,
+          "unit_mean": 0.125478,
+          "unit_sd": 1.693668,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            207.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.112863,
+            0.627332
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5182,
+          "pass": false,
+          "player_mean_of_means": 0.109541,
+          "player_sd_of_means": 0.372429,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.564725
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.517414
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": false,
+              "rho_needed": 1.101357
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": false,
+              "rho_needed": 1.009089
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.467148
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.428012
+            }
+          },
+          "r_half": 0.273295,
+          "reliability_SB": 0.429272,
+          "unit_mean": 0.12756,
+          "unit_sd": 1.660144,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            190.0
+          ]
+        }
+      },
+      "def": "expected_points_added on targets",
+      "idea": "1 EPA",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.014652,
+            0.674939
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.426055,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.200903,
+            0.648918
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.342123,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "separation_all_routes_extra": {
+      "all_receivers_unit_mean": 3.151007,
+      "all_receivers_unit_sd": 2.1608,
+      "all_receivers_units": 37835,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.235239,
+            0.839209
+          ],
+          "min_units_per_half": 3,
+          "n_players": 71,
+          "n_players_in_set_with_any_unit": 73,
+          "n_units_in_set": 26624,
+          "pass": false,
+          "player_mean_of_means": 3.126747,
+          "player_sd_of_means": 0.427464,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.458727
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.420245
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.757439
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.693899
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.367369,
+              "reachable": true,
+              "rho_needed": 0.401021
+            },
+            "0.05": {
+              "r_obs_needed": 0.336551,
+              "reachable": true,
+              "rho_needed": 0.36738
+            }
+          },
+          "r_half": 0.472052,
+          "reliability_SB": 0.641352,
+          "unit_mean": 3.127181,
+          "unit_sd": 2.126705,
+          "units_per_player_median": 258.0,
+          "units_per_player_p10_p90": [
+            43.0,
+            798.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.364766,
+            0.851682
+          ],
+          "min_units_per_half": 3,
+          "n_players": 78,
+          "n_players_in_set_with_any_unit": 79,
+          "n_units_in_set": 27110,
+          "pass": false,
+          "player_mean_of_means": 3.149131,
+          "player_sd_of_means": 0.413399,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.420767
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.385179
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.580155
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.531086
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.350389,
+              "reachable": true,
+              "rho_needed": 0.379675
+            },
+            "0.05": {
+              "r_obs_needed": 0.320754,
+              "reachable": true,
+              "rho_needed": 0.347562
+            }
+          },
+          "r_half": 0.530754,
+          "reliability_SB": 0.693454,
+          "unit_mean": 3.164325,
+          "unit_sd": 2.164833,
+          "units_per_player_median": 222.0,
+          "units_per_player_p10_p90": [
+            58.0,
+            785.0
+          ]
+        }
+      },
+      "def": "separation_at_pass_forward on every route row with a value",
+      "idea": "2 separation",
+      "kind": "raw (extra, not in the section-6 table)",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.217083,
+            0.841619
+          ],
+          "n_players": 71,
+          "pass": false,
+          "reliability_SB": 0.641352,
+          "units_per_player_median": 258.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.346221,
+            0.851849
+          ],
+          "n_players": 78,
+          "pass": false,
+          "reliability_SB": 0.693454,
+          "units_per_player_median": 222.0
+        }
+      },
+      "unit": "route with a value"
+    },
+    "separation_oe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 1.977579,
+      "all_receivers_units": 7810,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.273377,
+            0.672233
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5298,
+          "pass": false,
+          "player_mean_of_means": 0.015802,
+          "player_sd_of_means": 0.414985,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.660769
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.605993
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.475862
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.436414
+            }
+          },
+          "r_half": 0.211125,
+          "reliability_SB": 0.348643,
+          "unit_mean": 0.033991,
+          "unit_sd": 1.957083,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            204.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.28187,
+            0.5985
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5153,
+          "pass": false,
+          "player_mean_of_means": 0.025702,
+          "player_sd_of_means": 0.402066,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.69026
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.632432
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.478268
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.4382
+            }
+          },
+          "r_half": 0.167768,
+          "reliability_SB": 0.28733,
+          "unit_mean": 0.023393,
+          "unit_sd": 2.016711,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            184.0
+          ]
+        }
+      },
+      "def": "separation minus model (route, man/zone, alignment = lined_up_position, air yards + air^2, throw time)",
+      "idea": "2 separation",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.093771,
+            0.689406
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.439962,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.532092,
+            0.558813
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.183818,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "separation_targets": {
+      "all_receivers_unit_mean": 3.7723,
+      "all_receivers_unit_sd": 2.405339,
+      "all_receivers_units": 7843,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            0.485604,
+            0.879726
+          ],
+          "min_units_per_half": 3,
+          "n_players": 63,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 5325,
+          "pass": true,
+          "player_mean_of_means": 3.603707,
+          "player_sd_of_means": 0.760651,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.451831
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.414375
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.559886
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.513472
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.390158,
+              "reachable": true,
+              "rho_needed": 0.415975
+            },
+            "0.05": {
+              "r_obs_needed": 0.357815,
+              "reachable": true,
+              "rho_needed": 0.381491
+            }
+          },
+          "r_half": 0.594438,
+          "reliability_SB": 0.74564,
+          "unit_mean": 3.68478,
+          "unit_sd": 2.407453,
+          "units_per_player_median": 68.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            207.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.380284,
+            0.831842
+          ],
+          "min_units_per_half": 3,
+          "n_players": 70,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 5182,
+          "pass": false,
+          "player_mean_of_means": 3.756493,
+          "player_sd_of_means": 0.754034,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.452393
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.414493
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.599997
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.549731
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.370001,
+              "reachable": true,
+              "rho_needed": 0.405679
+            },
+            "0.05": {
+              "r_obs_needed": 0.339004,
+              "reachable": true,
+              "rho_needed": 0.371693
+            }
+          },
+          "r_half": 0.50254,
+          "reliability_SB": 0.66892,
+          "unit_mean": 3.799537,
+          "unit_sd": 2.430566,
+          "units_per_player_median": 44.0,
+          "units_per_player_p10_p90": [
+            15.0,
+            190.0
+          ]
+        }
+      },
+      "def": "separation_at_pass_forward on targets",
+      "idea": "2 separation",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.149118,
+            0.776125
+          ],
+          "n_players": 69,
+          "pass": false,
+          "reliability_SB": 0.447293,
+          "units_per_player_median": 44.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.074213,
+            0.786271
+          ],
+          "n_players": 76,
+          "pass": false,
+          "reliability_SB": 0.433521,
+          "units_per_player_median": 40.5
+        }
+      },
+      "unit": "target"
+    },
+    "underthrow": {
+      "all_receivers_unit_mean": 0.136858,
+      "all_receivers_unit_sd": 0.343832,
+      "all_receivers_units": 1286,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.22645,
+            0.719419
+          ],
+          "min_units_per_half": 3,
+          "n_players": 37,
+          "n_players_in_set_with_any_unit": 64,
+          "n_units_in_set": 1020,
+          "pass": false,
+          "player_mean_of_means": 0.127788,
+          "player_sd_of_means": 0.089315,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": true,
+              "rho_needed": 0.83496
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": true,
+              "rho_needed": 0.771123
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": true,
+              "rho_needed": 0.601415
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": true,
+              "rho_needed": 0.555434
+            }
+          },
+          "r_half": 0.229445,
+          "reliability_SB": 0.37325,
+          "unit_mean": 0.139216,
+          "unit_sd": 0.346341,
+          "units_per_player_median": 21.0,
+          "units_per_player_p10_p90": [
+            7.0,
+            45.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.321827,
+            0.731517
+          ],
+          "min_units_per_half": 3,
+          "n_players": 32,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 835,
+          "pass": false,
+          "player_mean_of_means": 0.127184,
+          "player_sd_of_means": 0.08917,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": true,
+              "rho_needed": 0.910827
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": true,
+              "rho_needed": 0.843527
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": true,
+              "rho_needed": 0.641608
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": true,
+              "rho_needed": 0.594201
+            }
+          },
+          "r_half": 0.221738,
+          "reliability_SB": 0.362988,
+          "unit_mean": 0.128144,
+          "unit_sd": 0.33445,
+          "units_per_player_median": 18.0,
+          "units_per_player_p10_p90": [
+            7.0,
+            45.0
+          ]
+        }
+      },
+      "def": "see underthrow_proxy.definition",
+      "idea": "4 under-throws",
+      "kind": "raw",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.700003,
+            0.372747
+          ],
+          "n_players": 59,
+          "pass": false,
+          "reliability_SB": -0.15162,
+          "units_per_player_median": 10.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.719461,
+            0.261256
+          ],
+          "n_players": 59,
+          "pass": false,
+          "reliability_SB": -0.193103,
+          "units_per_player_median": 8.0
+        }
+      },
+      "unit": "deep target with a valid arrival window"
+    },
+    "underthrow_oe": {
+      "all_receivers_unit_mean": 0.0,
+      "all_receivers_unit_sd": 0.341034,
+      "all_receivers_units": 1285,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.295831,
+            0.722792
+          ],
+          "min_units_per_half": 3,
+          "n_players": 37,
+          "n_players_in_set_with_any_unit": 64,
+          "n_units_in_set": 1019,
+          "pass": false,
+          "player_mean_of_means": -0.009814,
+          "player_sd_of_means": 0.088454,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": true,
+              "rho_needed": 0.853511
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": true,
+              "rho_needed": 0.788255
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.510112,
+              "reachable": true,
+              "rho_needed": 0.60001
+            },
+            "0.05": {
+              "r_obs_needed": 0.471111,
+              "reachable": true,
+              "rho_needed": 0.554136
+            }
+          },
+          "r_half": 0.217434,
+          "reliability_SB": 0.357201,
+          "unit_mean": 0.004092,
+          "unit_sd": 0.343643,
+          "units_per_player_median": 21.0,
+          "units_per_player_p10_p90": [
+            7.0,
+            45.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.139532,
+            0.748986
+          ],
+          "min_units_per_half": 3,
+          "n_players": 32,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 834,
+          "pass": false,
+          "player_mean_of_means": -0.011557,
+          "player_sd_of_means": 0.087921,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": true,
+              "rho_needed": 0.836161
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": true,
+              "rho_needed": 0.774378
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.54876,
+              "reachable": true,
+              "rho_needed": 0.634082
+            },
+            "0.05": {
+              "r_obs_needed": 0.508213,
+              "reachable": true,
+              "rho_needed": 0.58723
+            }
+          },
+          "r_half": 0.274461,
+          "reliability_SB": 0.43071,
+          "unit_mean": -0.008884,
+          "unit_sd": 0.332027,
+          "units_per_player_median": 18.0,
+          "units_per_player_p10_p90": [
+            7.0,
+            45.0
+          ]
+        }
+      },
+      "def": "flag minus LPM (air yards + air^2, throw time, team_coverage_type)",
+      "idea": "4 under-throws",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.651398,
+            0.334985
+          ],
+          "n_players": 59,
+          "pass": false,
+          "reliability_SB": -0.135665,
+          "units_per_player_median": 10.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            -0.611097,
+            0.282405
+          ],
+          "n_players": 59,
+          "pass": false,
+          "reliability_SB": -0.143517,
+          "units_per_player_median": 8.0
+        }
+      },
+      "unit": "deep target with a valid arrival window"
+    },
+    "yac_oe": {
+      "all_receivers_unit_mean": 0.313665,
+      "all_receivers_unit_sd": 4.31832,
+      "all_receivers_units": 4720,
+      "by_set": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.025199,
+            0.614417
+          ],
+          "min_units_per_half": 3,
+          "n_players": 54,
+          "n_players_in_set_with_any_unit": 70,
+          "n_units_in_set": 3044,
+          "pass": false,
+          "player_mean_of_means": -0.003248,
+          "player_sd_of_means": 1.0072,
+          "position_fe": false,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.421657,
+              "reachable": true,
+              "rho_needed": 0.774063
+            },
+            "0.05": {
+              "r_obs_needed": 0.387329,
+              "reachable": true,
+              "rho_needed": 0.711045
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.421657,
+              "reachable": false,
+              "rho_needed": null
+            },
+            "0.05": {
+              "r_obs_needed": 0.387329,
+              "reachable": false,
+              "rho_needed": null
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.421657,
+              "reachable": true,
+              "rho_needed": 0.537932
+            },
+            "0.05": {
+              "r_obs_needed": 0.387329,
+              "reachable": true,
+              "rho_needed": 0.494137
+            }
+          },
+          "r_half": 0.174214,
+          "reliability_SB": 0.296733,
+          "unit_mean": 0.182694,
+          "unit_sd": 4.316641,
+          "units_per_player_median": 46.5,
+          "units_per_player_p10_p90": [
+            10.0,
+            128.0
+          ]
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.17389,
+            0.744063
+          ],
+          "min_units_per_half": 3,
+          "n_players": 59,
+          "n_players_in_set_with_any_unit": 78,
+          "n_units_in_set": 3063,
+          "pass": false,
+          "player_mean_of_means": -0.067106,
+          "player_sd_of_means": 1.0268,
+          "position_fe": true,
+          "power_80": {
+            "0.025": {
+              "r_obs_needed": 0.403262,
+              "reachable": true,
+              "rho_needed": 0.605546
+            },
+            "0.05": {
+              "r_obs_needed": 0.370075,
+              "reachable": true,
+              "rho_needed": 0.555712
+            }
+          },
+          "power_80_at_ci_lower": {
+            "0.025": {
+              "r_obs_needed": 0.403262,
+              "reachable": true,
+              "rho_needed": 0.967053
+            },
+            "0.05": {
+              "r_obs_needed": 0.370075,
+              "reachable": true,
+              "rho_needed": 0.887467
+            }
+          },
+          "power_80_at_ci_upper": {
+            "0.025": {
+              "r_obs_needed": 0.403262,
+              "reachable": true,
+              "rho_needed": 0.467501
+            },
+            "0.05": {
+              "r_obs_needed": 0.370075,
+              "reachable": true,
+              "rho_needed": 0.429027
+            }
+          },
+          "r_half": 0.284923,
+          "reliability_SB": 0.443486,
+          "unit_mean": 0.149854,
+          "unit_sd": 3.970387,
+          "units_per_player_median": 38.0,
+          "units_per_player_p10_p90": [
+            11.0,
+            117.0
+          ]
+        }
+      },
+      "def": "yards_after_catch - expected_yards_after_catch (provided column)",
+      "idea": "1 EPA",
+      "kind": "derived",
+      "sensitivity_min_half_1": {
+        "board_wr_94": {
+          "ci95_SB": [
+            -0.084591,
+            0.522917
+          ],
+          "n_players": 65,
+          "pass": false,
+          "reliability_SB": 0.221267,
+          "units_per_player_median": 36.0
+        },
+        "carry_79": {
+          "ci95_SB": [
+            0.012969,
+            0.611355
+          ],
+          "n_players": 73,
+          "pass": false,
+          "reliability_SB": 0.357322,
+          "units_per_player_median": 27.0
+        }
+      },
+      "unit": "reception"
+    }
+  },
+  "question": "Section-6 step 1: per-player reliability, n and base rates for the five outcome ideas, raw and over expected.",
+  "reuses_data_from": [
+    "same-forty-board (#R6 board): the 94 WR ids and the in_sunday_sample flag (ids only)",
+    "speed-carry (#11): the 79-player id set (hash check only) and the vertical-route definition GO/POST/CORNER/WHEEL",
+    "phase-c-outcome-reliability (Phase C stage 1): separation_at_pass_forward per route and YAC over expected, odd/even reliability on a different population and model",
+    "football-consequence-gates (qeA) and qeA_consequence (Item A Option 1, the r 0.05 test): EPA per route, catch and separation_at_pass_forward on runway verticals; the separation and EPA targets here include those reps",
+    "qe4_late_throw (Q-E4): separation on late-throw verticals (subset of the targets here)",
+    "film_queue / film_meter: cushion and team_coverage_man_zone as context chips on vertical reps (no test on cushion)"
+  ],
+  "seed": 20261124,
+  "summary_table": [
+    {
+      "ci95": [
+        0.17028,
+        0.670923
+      ],
+      "n": 63,
+      "outcome": "epa_per_target",
+      "pass": false,
+      "reliability_SB": 0.445638,
+      "rho_needed_a05": 0.536003,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        0.112863,
+        0.627332
+      ],
+      "n": 70,
+      "outcome": "epa_per_target",
+      "pass": false,
+      "reliability_SB": 0.429272,
+      "rho_needed_a05": 0.517414,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        0.273394,
+        0.666547
+      ],
+      "n": 63,
+      "outcome": "epa_oe",
+      "pass": false,
+      "reliability_SB": 0.470259,
+      "rho_needed_a05": 0.521783,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        0.229544,
+        0.625473
+      ],
+      "n": 70,
+      "outcome": "epa_oe",
+      "pass": false,
+      "reliability_SB": 0.451043,
+      "rho_needed_a05": 0.504773,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        -0.025199,
+        0.614417
+      ],
+      "n": 54,
+      "outcome": "yac_oe",
+      "pass": false,
+      "reliability_SB": 0.296733,
+      "rho_needed_a05": 0.711045,
+      "set": "board_wr_94",
+      "units_median": 46.5
+    },
+    {
+      "ci95": [
+        0.17389,
+        0.744063
+      ],
+      "n": 59,
+      "outcome": "yac_oe",
+      "pass": false,
+      "reliability_SB": 0.443486,
+      "rho_needed_a05": 0.555712,
+      "set": "carry_79",
+      "units_median": 38.0
+    },
+    {
+      "ci95": [
+        0.427065,
+        0.853492
+      ],
+      "n": 63,
+      "outcome": "completion_per_target",
+      "pass": true,
+      "reliability_SB": 0.701851,
+      "rho_needed_a05": 0.427106,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        0.43554,
+        0.853999
+      ],
+      "n": 70,
+      "outcome": "completion_per_target",
+      "pass": true,
+      "reliability_SB": 0.701176,
+      "rho_needed_a05": 0.404847,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        0.463556,
+        0.76133
+      ],
+      "n": 63,
+      "outcome": "cpoe",
+      "pass": false,
+      "reliability_SB": 0.634245,
+      "rho_needed_a05": 0.449293,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        0.449407,
+        0.745873
+      ],
+      "n": 70,
+      "outcome": "cpoe",
+      "pass": false,
+      "reliability_SB": 0.620283,
+      "rho_needed_a05": 0.430437,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        0.485604,
+        0.879726
+      ],
+      "n": 63,
+      "outcome": "separation_targets",
+      "pass": true,
+      "reliability_SB": 0.74564,
+      "rho_needed_a05": 0.414375,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        0.380284,
+        0.831842
+      ],
+      "n": 70,
+      "outcome": "separation_targets",
+      "pass": false,
+      "reliability_SB": 0.66892,
+      "rho_needed_a05": 0.414493,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        -0.273377,
+        0.672233
+      ],
+      "n": 63,
+      "outcome": "separation_oe",
+      "pass": false,
+      "reliability_SB": 0.348643,
+      "rho_needed_a05": 0.605993,
+      "set": "board_wr_94",
+      "units_median": 68.0
+    },
+    {
+      "ci95": [
+        -0.28187,
+        0.5985
+      ],
+      "n": 70,
+      "outcome": "separation_oe",
+      "pass": false,
+      "reliability_SB": 0.28733,
+      "rho_needed_a05": 0.632432,
+      "set": "carry_79",
+      "units_median": 44.0
+    },
+    {
+      "ci95": [
+        0.235239,
+        0.839209
+      ],
+      "n": 71,
+      "outcome": "separation_all_routes_extra",
+      "pass": false,
+      "reliability_SB": 0.641352,
+      "rho_needed_a05": 0.420245,
+      "set": "board_wr_94",
+      "units_median": 258.0
+    },
+    {
+      "ci95": [
+        0.364766,
+        0.851682
+      ],
+      "n": 78,
+      "outcome": "separation_all_routes_extra",
+      "pass": false,
+      "reliability_SB": 0.693454,
+      "rho_needed_a05": 0.385179,
+      "set": "carry_79",
+      "units_median": 222.0
+    },
+    {
+      "ci95": [
+        0.213236,
+        0.905804
+      ],
+      "n": 68,
+      "outcome": "deep_per_vertical",
+      "pass": true,
+      "reliability_SB": 0.719259,
+      "rho_needed_a05": 0.405704,
+      "set": "board_wr_94",
+      "units_median": 126.0
+    },
+    {
+      "ci95": [
+        0.254718,
+        0.731891
+      ],
+      "n": 76,
+      "outcome": "deep_per_vertical",
+      "pass": false,
+      "reliability_SB": 0.534427,
+      "rho_needed_a05": 0.444622,
+      "set": "carry_79",
+      "units_median": 99.0
+    },
+    {
+      "ci95": [
+        0.215489,
+        0.891719
+      ],
+      "n": 68,
+      "outcome": "deep_per_vertical_oe",
+      "pass": true,
+      "reliability_SB": 0.703339,
+      "rho_needed_a05": 0.41027,
+      "set": "board_wr_94",
+      "units_median": 126.0
+    },
+    {
+      "ci95": [
+        0.239185,
+        0.742163
+      ],
+      "n": 76,
+      "outcome": "deep_per_vertical_oe",
+      "pass": false,
+      "reliability_SB": 0.520851,
+      "rho_needed_a05": 0.45038,
+      "set": "carry_79",
+      "units_median": 99.0
+    },
+    {
+      "ci95": [
+        -0.22645,
+        0.719419
+      ],
+      "n": 37,
+      "outcome": "underthrow",
+      "pass": false,
+      "reliability_SB": 0.37325,
+      "rho_needed_a05": 0.771123,
+      "set": "board_wr_94",
+      "units_median": 21.0
+    },
+    {
+      "ci95": [
+        -0.321827,
+        0.731517
+      ],
+      "n": 32,
+      "outcome": "underthrow",
+      "pass": false,
+      "reliability_SB": 0.362988,
+      "rho_needed_a05": 0.843527,
+      "set": "carry_79",
+      "units_median": 18.0
+    },
+    {
+      "ci95": [
+        -0.295831,
+        0.722792
+      ],
+      "n": 37,
+      "outcome": "underthrow_oe",
+      "pass": false,
+      "reliability_SB": 0.357201,
+      "rho_needed_a05": 0.788255,
+      "set": "board_wr_94",
+      "units_median": 21.0
+    },
+    {
+      "ci95": [
+        -0.139532,
+        0.748986
+      ],
+      "n": 32,
+      "outcome": "underthrow_oe",
+      "pass": false,
+      "reliability_SB": 0.43071,
+      "rho_needed_a05": 0.774378,
+      "set": "carry_79",
+      "units_median": 18.0
+    },
+    {
+      "ci95": [
+        0.23894,
+        0.710741
+      ],
+      "n": 71,
+      "outcome": "cushion",
+      "pass": false,
+      "reliability_SB": 0.511303,
+      "rho_needed_a05": 0.470665,
+      "set": "board_wr_94",
+      "units_median": 266.0
+    },
+    {
+      "ci95": [
+        0.358978,
+        0.733742
+      ],
+      "n": 78,
+      "outcome": "cushion",
+      "pass": false,
+      "reliability_SB": 0.586763,
+      "rho_needed_a05": 0.418736,
+      "set": "carry_79",
+      "units_median": 220.0
+    },
+    {
+      "ci95": [
+        0.45085,
+        0.788348
+      ],
+      "n": 71,
+      "outcome": "cushion_oe",
+      "pass": false,
+      "reliability_SB": 0.647558,
+      "rho_needed_a05": 0.418227,
+      "set": "board_wr_94",
+      "units_median": 266.0
+    },
+    {
+      "ci95": [
+        0.456895,
+        0.78623
+      ],
+      "n": 78,
+      "outcome": "cushion_oe",
+      "pass": false,
+      "reliability_SB": 0.647063,
+      "rho_needed_a05": 0.398748,
+      "set": "carry_79",
+      "units_median": 220.0
+    },
+    {
+      "ci95": [
+        0.229542,
+        0.774814
+      ],
+      "n": 56,
+      "outcome": "cushion_teammate_rel",
+      "pass": false,
+      "reliability_SB": 0.583278,
+      "rho_needed_a05": 0.497747,
+      "set": "board_wr_94",
+      "units_median": 161.5
+    },
+    {
+      "ci95": [
+        -0.170515,
+        0.736998
+      ],
+      "n": 64,
+      "outcome": "cushion_teammate_rel",
+      "pass": false,
+      "reliability_SB": 0.397487,
+      "rho_needed_a05": 0.562973,
+      "set": "carry_79",
+      "units_median": 137.5
+    }
+  ],
+  "underthrow_proxy": {
+    "base_rate_all_receivers": 0.136858,
+    "base_rate_by_pass_result": {
+      "C": 0.109409,
+      "I": 0.13413,
+      "IN": 0.328947
+    },
+    "base_rate_drop_component": 0.13297,
+    "base_rate_turn_component": 0.004666,
+    "deep_targets_all_receivers": 1286,
+    "deep_targets_with_valid_window": 1286,
+    "definition": "Unit: a deep target (targeted route row, pass_length >= 20). Arrival time t_arrived = the play's pass_arrived event; when a play has none (mostly incompletions), the earliest of ['pass_outcome_caught', 'pass_outcome_incomplete', 'pass_outcome_interception', 'pass_outcome_touchdown', 'dropped_pass'] instead (arrival_source 'fallback'; that event can trail the true arrival, so base rates are reported by source). Window: his tracking frames with time in [t_arrived - 500 ms, t_arrived]; the last frame must be within 50 ms of t_arrived and the window must hold >= 4 frames, else the rep is dropped. Flag = 1 if (max s in window - s at the last frame) >= 1.5 yd/s (sharp deceleration into the catch point) OR the absolute change in 'dir' (direction of motion) between the first and last frames of the window > 90.0 deg (turned back for the ball). Receiver tracking only: there is no ball tracking, so this is a proxy for an under-thrown ball, not a measure of it; it needs the section-3 film gate before any use.",
+    "drop_yps_median_p90": [
+      0.62,
+      1.63
+    ],
+    "n_and_base_rate_by_arrival_source": {
+      "fallback": [
+        558,
+        0.172043
+      ],
+      "pass_arrived": [
+        728,
+        0.10989
+      ]
+    },
+    "turn_deg_median_p90_max": [
+      5.19,
+      16.07,
+      162.62
+    ]
+  }
+}
