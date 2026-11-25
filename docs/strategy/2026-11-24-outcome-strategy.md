@@ -87,3 +87,28 @@ Two things are open:
 - **(c) Keep the GIF, but slow it:** hold each beat about 4 s, with one headline per beat, and pause on the final frame.
 
 If cushion comes back positive, the natural hero becomes "same forty, different clip, and the corner plays off the faster one". That's a field picture showing two receivers and their cushions, which judges read instantly.
+
+## 6. Step 1 scope: all five ideas, raw and derived (Tyler, 2026-11-24, written before it ran)
+
+Tyler asked to check all five ideas, and to add derived "over expected" versions where a raw stat mixes in context.
+
+This step is **outcome-blind toward the Combine**. It uses game data only; no Combine number is read or joined. It measures, for each outcome: per-player reliability (odd vs even weeks, Spearman-Brown to the full season), n of players, and base rates. Players are the 94 board WRs and the 79, used as an ID list only.
+
+**Expectation models** for the "over expected" versions:
+- They are fit on **all** receivers in `player_play`, not only ours.
+- They use context only: never the player's identity, his speed or any Combine feature.
+- The player-level outcome is his mean residual.
+
+| Idea | Raw | Derived (over expected) |
+|---|---|---|
+| 1. EPA | EPA per target | **EPA over expected:** EPA minus a model on air yards, down, distance, yard line, man/zone, route. **YAC over expected:** `yards_after_catch` − `expected_yards_after_catch`. **Completion over expected:** completion minus a model on air yards, man/zone, route and throw time |
+| 2. Separation, all throws | `separation_at_pass_forward` on all targets | **Separation over expected:** minus a model on route, man/zone, air yards, throw time, alignment |
+| 3. Deep throws to him | deep targets (20+ air yards) per vertical route run | **Over expected:** minus a model on route mix, team-season pass rate deep, down/distance |
+| 4. Under-throws | the share of deep targets where he decelerates sharply or turns back before arrival (receiver tracking; there is no ball) | **Over expected:** minus a model on air yards, throw time, coverage |
+| 5. Cushion | mean pre-snap `cushion` per route | **Cushion over expected:** minus a model on alignment, man/zone, down, distance, yard line, opponent team-season. **Teammate-relative:** his cushion minus his teammates' on the same snap |
+
+**Bar to pass:**
+- reliability ≥ 0.7 (Spearman-Brown, full season), and n ≥ 60 players;
+- plus the ρ needed for 80% power, from the §1 table, reported per outcome.
+
+**Not done in this step:** any Combine join, and any test of the Combine link. Each passing outcome then needs its own rule, approved by Tyler, before it is joined.
