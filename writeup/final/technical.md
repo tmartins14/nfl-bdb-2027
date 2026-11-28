@@ -72,7 +72,7 @@ print(carry["results"]["wording"])
 ```
 
 ### Disclosure: this is the eleventh test
-None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family, at m = 12 with the descriptive #12 shown alongside, and at m = 13 adding the revision's separation check (§4, `notebooks/bh_family.py`). The adjusted p is reported, not required.
+None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family, at m = 12 with the descriptive #12 shown alongside, at m = 13 adding the revision's separation check (§4, `notebooks/bh_family.py`), at m = 14 adding speed to completion (test 14, §10b), and at m = 16 adding Rule E's deep targets and completion (tests 15 and 16, §10b; Speed Carry's adjusted p is 0.016). The adjusted p is reported, not required.
 
 ```python
 for f in ("primary_family", "alongside_m12", "alongside_m13"):
@@ -86,7 +86,7 @@ for f in ("primary_family", "alongside_m12", "alongside_m13"):
 
 In round 4 the writeup's process wording was cut to one sentence in §2 ("How I Tested It"), so the method speaks through intervals, checks and baselines. Everything removed is kept here, word for word, so nothing is lost. The status of every figure:
 - **Locked test:** Speed Carry (#11) and its four checks (notebook §4).
-- **Post-lock and exploratory, each written down and approved before it ran:** in the writeup, Figures 1, 2 and 5; Figure 4's added (hollow) comparisons; §3's yards; §4 (separation, test 13); §5 (Speed Carry table); and §6 (the pacer).
+- **Post-lock and exploratory, each written down and approved before it ran:** in the writeup, Figures 1, 2 and 5; Figure 4's added (hollow) comparisons; §3's yards; §4 (separation, test 13; speed to completion, test 14; deep targets and completion beyond the forty, tests 15 and 16); §5 (Speed Carry table); and §6 (the pacer).
 
 - Abstract (round 3): "Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. Whether that speed gets him open isn't settled. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team looking for a deep threat in rounds 2 and 3, the clip is worth reading alongside the time, as a tiebreaker: on a deep ball where the ball waits, the typical same-forty gap is worth about a quarter-yard of ground, not separation."
 - Figure 1 caption (round 3): "Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired from Combine data by a rule fixed beforehand, drawn by distance through their clips; McMillan's top speed is 0.20 yd/s higher over all attempts. On Sunday, over all their verticals, his peaks run 0.45 yd/s higher (0.12 to 0.69); the 79-player slope expects about 0.13 of that."
@@ -341,6 +341,12 @@ The forty adds little to the call: scored against his position group alone, the 
   - completion: −2.66 pp per yd/s of pre-throw peak (95% −5.64 to +0.31; p 0.079). Verdict, computed in code: "any effect is small".
   - air yards (secondary, no verdict): +7.53 yd per yd/s (6.91 to 8.14). This is likely mechanical: deeper throws come later, after more acceleration.
   - Test 14 joins the BH family: its adjusted p is 0.276, and Speed Carry's becomes 0.014 at m = 14.
+- **Rule E, the clip against deep targets and completion beyond the forty** (round 7, post-lock and exploratory; rule approved before it ran, `docs/task-history/2026-11-25-r7-rule-e.md`; `results/rule-e-outcomes.json`, step 0 in `results/rule-e-step0.json`). Board WRs, player-level OLS on mean clip top speed, the official forty and class; Smith residual permutation with max-T across both outcomes (10,000).
+  - Step 0, before the join: clip–forty r −0.85 (−0.91 to −0.79); power at a true ρ of 0.3 was 0.19 (deep) and 0.15 (completion).
+  - Test 15, deep targets per vertical route over expected (68 players): −0.0003 per 0.1 yd/s (−0.0067 to +0.0042), family p 0.998. No detectable link.
+  - Test 16, completion per target with QB context (63 players): −0.018 per 0.1 yd/s (−0.039 to +0.007), family p 0.237. No detectable link.
+  - Bounds, outcome SD per clip SD: deep −0.40 to +0.26; completion −0.91 to +0.17. Only large positive effects are ruled out.
+  - BH at m = 16: #15 1.000, #16 0.438; Speed Carry's adjusted p becomes 0.016.
 
 **Forty vs clip (Figure 5)** (`results/forty-vs-clip.json`, round 2, Combine data only): official forty against mean tracked top speed for the 79. The forty explains most of top speed (r −0.83 WR, −0.88 TE), and a typical receiver sits 0.16 yd/s off his position's line (0.15 TE). Over the 97 same-forty pairs, the top-speed gap has a median of 0.15 and a maximum of 0.63 yd/s. No Sunday value is read.
 
