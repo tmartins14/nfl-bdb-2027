@@ -5,6 +5,7 @@ Writes results/coaching-packet.pdf. Post-lock, exploratory content; no statistic
 CLI: python notebooks/coaching_packet.py   (needs the film_card bundle; set BDB_DATA_DIR if it isn't cached)
 """
 
+import json
 import os
 import re
 import sys
@@ -31,6 +32,7 @@ COPY = ROOT / "writeup" / "final" / "coaching_copy.md"
 FIGS = resultsDir() / "figures"
 OUT = resultsDir() / "coaching-packet.pdf"
 W, H = 11.0, 8.5
+EXAMPLE_ID, EXAMPLE_PICK, EXAMPLE_OUT = 57213, "mcmillan-pick", "f7_mcmillan_log"  # Jalen McMillan, the writeup's running example
 PREVIEW = Path(os.environ["PACKET_PREVIEW"]) if os.environ.get("PACKET_PREVIEW") else None  # page PNGs for checking layout
 
 
@@ -108,7 +110,8 @@ def placeImage(fig: Figure, name: str, rect: tuple[float, float, float, float]) 
 def build() -> Path:
     S.applyClipboardStyle()
     pages = parsePages(COPY.read_text())
-    b = fc.prepBundle()
+    pick = json.loads((resultsDir() / f"{EXAMPLE_PICK}.json").read_text())["pick"]  # the writeup's running example (Figure 6), round 9
+    b = fc.prepBundleV2({"game_id": pick["game_id"], "play_id": pick["play_id"], "nfl_id": EXAMPLE_ID}, f"bundle_{EXAMPLE_OUT}.pkl")
     rep, geo, cell, hdr = fc.heroBits(b, b["heroKey"])
     with PdfPages(OUT) as pdf:
         for i, pg in enumerate(pages, start=1):

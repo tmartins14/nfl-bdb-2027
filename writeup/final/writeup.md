@@ -4,9 +4,9 @@
 
 Does the Combine's tracking clip say anything the stopwatch doesn't about how fast a receiver will play on Sunday? I used 79 Combine-tracked receivers and tight ends (2023–25 classes) and their 10,908 regular-season vertical routes. The top speed in a receiver's Combine clip goes with his peak speed on verticals (correlation 0.42, against 0.30 for the stopwatch time). It still adds 0.32 beyond the stopwatch, the ten-yard split, draft slot and the NGS score, and the last two show no detectable link on their own. From it I build Speed Carry, which sorts receivers by whether they play above or below their Combine speed, and the pacer, a film-room prototype. For a team choosing a deep threat, read the clip's top speed alongside the forty.
 
-![Two receivers with the same official forty drawn by distance through their Combine clips, ending on their Sunday peak-speed gap and an expected-gap ghost on one deep ball](../../results/figures/f1_race_routes.gif)
+![Left, two receivers' Combine forty clips by yards run, one topping out 0.20 yd/s higher; right, their average Sunday vertical peaks, 0.45 yd/s apart against 0.13 predicted](../../results/figures/f1_same_forty_two_days.png)
 
-**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone; McMillan's clip tops out 0.20 yd/s higher. On Sunday his vertical peaks run 0.45 yd/s higher (0.12 to 0.69), against the 0.13 (0.04 to 0.21) the clip gap predicts (§3). On a late post thrown to him, a receiver with Thrash's clip speed would be expected to trail by 0.33 yd (0.11 to 0.56), about a foot, when the ball arrived.
+**Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46), paired on Combine data alone. McMillan's clip tops out 0.20 yd/s higher; on Sunday his vertical peaks run 0.45 yd/s higher (0.12 to 0.69), against the 0.13 (0.04 to 0.21) the clip gap predicts (§3).
 
 ## 1. The Problem
 
@@ -93,11 +93,11 @@ Faster on Sunday is only half a football answer: does it get him open? Separatio
 
 ## 6. Monday: A Prototype for the Film Room
 
-**The pacer** is his own forty, slowed by what receivers at his position typically lose in each part of a route; the position group does most of the scoring, and his forty is mostly the reference line. On Monday it points a coach at a deep rep where he fell behind it, in the release, the stem or the finish, and asks one film question: what told him to slow, his job, the coverage or the throw? It flags; the tape grades. Its calls repeat only 0.62 (−0.06 to 0.82) between odd and even weeks, short of my pre-set bar, so it is a prototype review aid, not a measure of the player.
+**The pacer** is his own forty, slowed by what a typical receiver at his position loses in each part of a route (the position does most of the work). It flags a deep rep where he fell behind, in the release, stem or finish, and asks the film one question: what told him to slow, his job, the coverage or the throw? The tape grades. Its calls repeat only 0.62 (−0.06 to 0.82) between odd and even weeks, so it is a review aid, not a measure of the player.
 
-![Jalen McMillan's Combine forty, his 2024 review log, then one highlighted rep played with the pacer beside him](../../results/figures/f7_mcmillan_log.gif)
+![Jalen McMillan's Combine forty, his 2024 review log with one week-8 rep highlighted, then that rep played with the pacer beside him](../../results/figures/f7_mcmillan_log.gif)
 
-**Figure 6.** McMillan's Combine forty becomes his pacer; his 2024 review log points to a week-8 go route where he fell behind in the stem and finish, with the ball thrown elsewhere. I chose him as the example after seeing his Sunday results.
+**Figure 6.** McMillan's Combine forty becomes his pacer; his 2024 review log highlights one rep, a week-8 go route, which then plays beside the pacer: behind in the stem and finish, ball thrown elsewhere. I chose him as the example after seeing his Sunday results.
 
 ## 7. Limits
 

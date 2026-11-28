@@ -38,7 +38,7 @@ W_PX, H_PX, FOOT_PX, DPI = 700, 480, 56, 100
 SCALE = 2  # render at 2x pixel density (1400 px wide), shown at 700
 PACER_NOTE = "pacer = his forty, minus what a\ntypical WR loses in each part"
 FS = 11
-COMBINE_SOURCE = "Source: combine_results.csv (official forty), Combine tracking."
+COMBINE_SOURCE = "Official forty and Combine tracking."
 BRIDGE = "His forty becomes the pacer in the rep that follows."
 
 ELSEWHERE = ("ball thrown\n(elsewhere)", "thrown\nelsewhere")  # for reps not thrown to him; reps thrown to him keep the plain "throw"
@@ -48,7 +48,7 @@ SHORT_NOTE = "Calls net out the typical receiver's gap."
 
 
 def sourceLine(c: Cfg) -> str:
-    return f"Source: results/{c.pickFile}.json."
+    return "Rep picked by a rule written beforehand; numbers in the notebook."
 
 
 def titleFor(name: str, c: Cfg) -> str:
@@ -111,12 +111,23 @@ def logFrame(highlight: bool, pick: dict[str, Any], c: Cfg, title: str) -> Figur
         ax.spines[sp].set_visible(False)
     if highlight:
         wk = f"{c.season}-{pick['week']:02d}"
-        n = weeks[wk]["n_reps"] - weeks[wk]["n_excused"]
         x0 = xs[wk]
-        ax.add_patch(Rectangle((x0 - 0.04, -0.1), 1.08, maxStack + 0.2, fill=False, ec=S.INK, lw=2.2, zorder=6))
-        word = "this rep" if n == 1 else f"one of these {n}"
-        ax.annotate(f"week {pick['week']}: {word}", xy=(x0 + 0.5, maxStack + 0.1), xytext=(x0 - 3.2, maxStack + 0.75),
-                    fontsize=FS, fontweight="bold", color=S.INK, ha="right", va="center",
+        # One rep, not a week: fade the log, then redraw only the picked rep's three blocks (one per part) on top, outlined.
+        # Blocks stack behind, on pace, ahead from the baseline, so the rep's block in each part is the first of its state.
+        ax.add_patch(Rectangle((-0.3, -3.7), len(keys) + 0.6, maxStack + 4.7, fc=S.PAPER, ec="none", alpha=0.72, zorder=5))
+        colW, gp = 1.0 / 3, 0.06
+        order = ("behind", "on_pace", "ahead")
+        top = 0.0
+        for i, ph in enumerate(S.PHASES):
+            st = pick["bins"][ph]
+            cells = weeks[wk]["cells"][ph]
+            yb = sum(cells[o] for o in order[: order.index(st)])
+            ax.add_patch(Rectangle((x0 + i * colW + gp / 2, yb + 0.04), colW - gp, 0.92, fc=S.STATES[st][0], ec=S.INK, lw=2.0, zorder=6))
+            top = max(top, yb + 1.0)
+        word = {"behind": "behind", "on_pace": "on pace", "ahead": "ahead"}
+        parts = ", ".join(f"{ph} {word[pick['bins'][ph]]}" for ph in S.PHASES)
+        ax.annotate(f"This rep is played next: week {pick['week']}, go route\n({parts})", xy=(x0 + 1.0, top - 0.3), xytext=(x0 + 1.6, maxStack + 0.95),
+                    fontsize=FS, fontweight="bold", color=S.INK, ha="left", va="center",
                     arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=1.6, shrinkA=2, shrinkB=2), zorder=7)
     handles = [Patch(fc=S.STATES[s][0], ec=S.REFERENCE, label=S.STATES[s][2]) for s in ("behind", "on_pace", "ahead")]
     handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="skipped"))

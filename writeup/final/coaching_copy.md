@@ -43,7 +43,7 @@ Those reps are still on the tape. If you want full speed on a clear-out, coach i
 [FIG: F2 throw-timing chart, simplified]
 
 ## Page 5 — A Monday page
-One rookie's week: every scored rep as a clip, plus the skipped reps by reason. This is his busiest week, picked by rule. Across the league, it averages fewer than one clip a week, so the list stays short.
+One rookie's week: every scored rep as a clip, plus the skipped reps by reason. This is Jalen McMillan's week 8 of 2024, the week of the clip on page 1. Across the league, it averages fewer than one clip a week, so the list stays short.
 
 [FIG: F5 contact sheet]
 

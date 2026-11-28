@@ -496,6 +496,28 @@ def anchorV2() -> dict[str, Any]:
     return json.loads((resultsDir() / "anchor-v2.json").read_text())
 
 
+def prepBundlePlayer(heroKey: str, cacheName: str) -> dict[str, Any]:
+    """All reps of the player in heroKey ("game-play-nfl_id"), with heroKey as the hero rep; cached outside the repo (round 9: McMillan for the coaching packet)."""
+    f = CACHE / cacheName
+    if f.exists():
+        out = pickle.loads(f.read_bytes())
+        if out["heroKey"] == heroKey:
+            return out
+    import film_meter as fm
+    import polars as pl
+
+    player = int(heroKey.split("-")[2])
+    mine = [r for r in fm.buildReps()[0] if r.nfl_id == player]
+    assert any(repKey(r) == heroKey for r in mine), "hero rep not among the player's reps"
+    paths, plays = loadTracking(mine)
+    cls = int(pl.read_csv(rawDataDir() / "players.csv", null_values=["NA"], columns=["nfl_id", "draft_year"])
+              .filter(pl.col("nfl_id") == player)["draft_year"][0])
+    out = {"reps": mine, "paths": paths, "plays": plays, "heroKey": heroKey, "player": player, "cls": cls, "next": []}
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(pickle.dumps(out))
+    return out
+
+
 def prepBundleV2(pick: dict[str, Any] | None = None, cacheName: str = "bundle_v2.pkl") -> dict[str, Any]:
     """The v2 anchor rep (results/anchor-v2.json pick): rep, tracking path, play context, draft class, cached outside the repo.
 
@@ -734,7 +756,7 @@ def figF5(b: dict[str, Any]) -> list[Path]:
         return [r for r in mine if r.season == s and r.week == w and repKey(r) in cellsBy and repKey(r) in b["paths"]]
 
     s, w = hero.season, hero.week
-    rule = "the week of the Figure 1 rep"
+    rule = "the week of the example rep"
     if len(scored(s, w)) < 2:
         rook = [r for r in mine if r.rookie]
         weeks = sorted({(r.season, r.week) for r in rook}, key=lambda sw: (-len(scored(*sw)), sw))
@@ -844,8 +866,9 @@ def main() -> None:
     ap.add_argument("what", nargs="+", choices=["prep", "f1", "f5", "gallery", "qe3", "all"])
     ap.add_argument("--anchor", choices=["v1", "v2"], default="v2",
                     help="f1 only: v2 = Ferguson (Figure 1, results/anchor-v2.json), v1 = Odunze (writes the _odunze files). f5/gallery/qe3 always use the Odunze bundle.")
+    ap.add_argument("--hero-key", default=None, help="f5 only: game-play-nfl_id of the hero rep; builds that player's Monday page (round 9: McMillan)")
     a = ap.parse_args()
-    b = prepBundle()
+    b = prepBundlePlayer(a.hero_key, f"bundle_player_{a.hero_key}.pkl") if a.hero_key else prepBundle()
     print(f"bundle: {len(b['reps'])} reps, {len(b['paths'])} paths, hero {b['heroKey']}")
     todo = {"f1": figF1V2 if a.anchor == "v2" else figF1, "f5": figF5, "gallery": figGallery, "qe3": figQe3Pair}
     for name, fn in todo.items():

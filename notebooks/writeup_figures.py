@@ -88,7 +88,7 @@ def figF3() -> list[Path]:
             f"How strong is not settled.",
             transform=ax.transAxes, va="top", ha="left", fontsize=10.5, linespacing=1.4,
             bbox=dict(boxstyle="square,pad=0.5", fc=S.PAPER, ec=S.INK, lw=1), zorder=6)
-    fig.text(0.02, 0.012, "Source: results/speed-carry.json. Range = 95% interval from resampling players. "
+    fig.text(0.02, 0.012, "Range = 95% interval from resampling players. "
              "Correlation is after removing differences between positions and draft classes.",
              fontsize=7.8, color=S.REFERENCE)
     return save(fig, "f3_combine_speed_carries")
@@ -134,8 +134,7 @@ def figF4() -> list[Path]:
         Line2D([], [], marker="o", ls="", mfc=S.REFERENCE, mec=S.REFERENCE, ms=7, label="main comparison"),
         Line2D([], [], marker="D", ls="", mfc=S.PAPER, mec=S.REFERENCE, mew=2, ms=6.5, label="added comparison")],
         loc="upper center", bbox_to_anchor=(0.4, -0.13), ncol=2, frameon=False, fontsize=9)
-    fig.text(0.02, 0.012, "Source: results/speed-carry.json, results/film-meter.json. "
-             "Draft pick and NGS score are reported alongside, not removed from the main result.",
+    fig.text(0.02, 0.012, "Draft pick and NGS score are reported alongside, not removed from the main result.",
              fontsize=7.8, color=S.REFERENCE)
     return save(fig, "f4_what_carries")
 
