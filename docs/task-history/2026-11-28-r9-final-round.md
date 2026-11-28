@@ -1,8 +1,8 @@
 ---
 title: Round 9 — Rule E on the record, a static hero, polish and the coaching packet
-status: in-progress
+status: done
 started: 2026-11-28
-completed: ongoing
+completed: 2026-11-28
 repo: nfl-bdb-2027
 area: writeup/final, notebooks, results/figures
 related_prs: [47, 48]
@@ -52,13 +52,28 @@ After the exhaustive search for a Combine → football-metric link came back wit
 - The page-5 copy names the week.
 - The notebook's figure map and anchor notes are updated, and the notebook is rebuilt.
 
+### 2026-11-28 — Critic, scout and judge reads, and fixes
+- **Critic (weak until fixed):**
+  - Figure 1 showed one clip each, a 0.25 gap, under a 0.20 mean-gap label, and no clip is known to be the official run. Now every usable attempt is drawn (two each): both of McMillan's sit above both of Thrash's at the top, and the caption says "over his two forty attempts (both shown)".
+  - §4's bounds sentence now says the checks exclude only large positive links, and for completion not a large negative one.
+  - Figure 6's footer drops "rule … beforehand".
+- **Scout:**
+  - The Sunday panel is retitled "0.45 yd/s apart; the clip gap predicts 0.13", with the +0.13 marker as heavy as the 0.45.
+  - §4 is in football words: deep targets, completion rate, percentage points.
+  - The week-8 rep is a fair example (TB down 12, 11:59 left in the fourth), though a coach may first ask whether it was a clear-out.
+  - **Not done:** mph conversions, highlighting the packet's page-6 log, and a check-down subtitle on Figure 6.
+- **Judge (finalist scale): 7.58, up from 7.53.**
+  - Tables renumbered in reading order (the board is Table 1); the footnote says "Brenden Rice"; the abstract says the 0.42-vs-0.30 gap isn't settled; Figure 6's footer is reconciled with the caption.
+  - **Not done:** ringing Thrash on F3, smoothing the pacer steps, and moving F7's "20 yd" label.
+- **Writeup:** 1,992 words; 6 figures and 2 tables.
+
 ## Film for Tyler (part 5)
 
 Figure 6's rep: 2024 week 8, ATL at TB, Q4 11:59, 1st and 15 at the TB 22, ATL leading 31–19. McMillan runs a go route; the ball goes short right to Bucky Irving for 6. (game 2024102706, play 3539)
 
 ## Outcome
 
-In progress: critic, scout and judge reads next, then the PR.
+Done. Parts 1–4 are ready for review. Part 5 (film and the brag video) is Tyler's.
 
 ## Where to look for more
 

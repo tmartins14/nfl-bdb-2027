@@ -39,8 +39,9 @@ def lastName(n: str) -> str:
     return n.split()[-1]
 
 
-def combinePanel(ax: Any, J: dict[str, Any], C: dict[str, Any], clips: dict[str, dict[str, np.ndarray]]) -> None:
-    """Both clips by yards run, zoomed on the top of the curve, with the gap between the two peaks."""
+def combinePanel(ax: Any, J: dict[str, Any], C: dict[str, Any], clips: dict[str, list[dict[str, np.ndarray]]]) -> None:
+    """Every usable forty attempt of both players by yards run, zoomed on the top of the curve, with the gap between their mean tops
+    (round 9 critic: one clip each showed a 0.25 gap against a 0.20 mean-gap label, and no clip is known to be the official run)."""
     ax.set_xlim(0, 41)
     ax.set_ylim(9.0, 11.5)
     ax.set_yticks([9.0, 9.5, 10.0, 10.5, 11.0, 11.5])
@@ -52,16 +53,17 @@ def combinePanel(ax: Any, J: dict[str, Any], C: dict[str, Any], clips: dict[str,
     pk = {}
     for role in ROLES:
         col, _mk, ls = STYLE[role]
-        c = clips[role]
         tr = C["clip_choice"]["players"][role]
-        ax.plot(c["d"], c["s"], color=col, lw=2.8, ls=ls, zorder=3, label=f"{tr['name']} ({tr['official_forty_s']:.2f} s)")
+        for j, c in enumerate(clips[role]):
+            ax.plot(c["d"], c["s"], color=col, lw=2.4, ls=ls, zorder=3,
+                    label=f"{tr['name']} ({tr['official_forty_s']:.2f} s), {len(clips[role])} attempts" if j == 0 else None)
         pk[role] = float(J["pick"][role]["mean_tracked_top_speed_ydps"])
         ax.axhline(pk[role], xmin=0, xmax=1, color=col, lw=1.0, ls=":", zorder=2)
     hi, lo = pk["faster_clip"], pk["slower_clip"]
     gapAll = J["pick"]["top_speed_gap_ydps"]
     ax.annotate("", xy=(6, hi), xytext=(6, lo), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
     ax.text(1.0, lo - 0.08, f"top speed {gapAll:.2f} yd/s higher", ha="left", va="top", fontsize=FS, fontweight="bold", color=S.INK)
-    ax.text(1.0, lo - 0.22, "dotted: each player's mean\nover his forty attempts", ha="left", va="top", fontsize=FS, color=S.REFERENCE)
+    ax.text(1.0, lo - 0.22, "dotted: each player's mean top speed\nover his attempts (one line each)", ha="left", va="top", fontsize=FS, color=S.REFERENCE)
     ax.legend(loc="lower right", fontsize=FS, frameon=True, framealpha=1, edgecolor=S.RULE, handlelength=2.6)
     ax.set_title("Combine: same forty, different top speed", fontsize=12.5, fontweight="bold", loc="left", color=S.INK)
 
@@ -94,17 +96,21 @@ def sundayPanel(ax: Any, R: dict[str, Any]) -> None:
     ax.annotate("", xy=(0.55, fast), xytext=(0.55, slow), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
     ax.text(0.62, (fast + slow) / 2 + 0.06, f"{dd['point']:.2f} higher\n({lo:.2f} to {hi:.2f})", ha="left", va="center", fontsize=FS, fontweight="bold", color=S.INK)
     exp = float(json.loads((resultsDir() / "clip-edge-yards.json").read_text())["sunday_yards"]["mcmillan_thrash"]["sunday_peak_diff_ydps"])
-    ax.annotate("", xy=(1.05, slow + exp), xytext=(1.05, slow), arrowprops={"arrowstyle": "<->", "color": S.REFERENCE, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
-    ax.plot([0.95, 1.15], [slow, slow], color=S.REFERENCE, lw=1.0, ls=":", zorder=2)
-    ax.text(1.05, slow - 0.03, f"clip gap predicts\n+{exp:.2f}", ha="center", va="top", fontsize=FS, color=S.REFERENCE)
-    ax.set_title("Sunday: the faster clip plays faster", fontsize=12.5, fontweight="bold", loc="left", color=S.INK)
+    ax.annotate("", xy=(1.05, slow + exp), xytext=(1.05, slow), arrowprops={"arrowstyle": "<->", "color": S.INK, "lw": 1.6, "shrinkA": 0, "shrinkB": 0})
+    ax.plot([0.95, 1.15], [slow, slow], color=S.INK, lw=1.0, ls=":", zorder=2)
+    ax.text(1.05, slow - 0.03, f"clip gap predicts\n+{exp:.2f}", ha="center", va="top", fontsize=FS, fontweight="bold", color=S.INK)
+    ax.set_title(f"Sunday: {dd['point']:.2f} yd/s apart; the clip gap predicts {exp:.2f}", fontsize=12.5, fontweight="bold", loc="left", color=S.INK)
 
 
 def main() -> None:
     S.applyClipboardStyle()
     J = fsf.loadJson()
     C = fsf.clipChoice(J)
-    clips = {r: fsf.loadClip(C["clip_choice"]["players"][r]) for r in ROLES}
+    clips = {}
+    for r in ROLES:
+        P = C["clip_choice"]["players"][r]
+        att = [a for a in P["attempts"] if a["status"] in fsf.sfp.sc.USABLE]
+        clips[r] = [fsf.loadClip({"nfl_id": P["nfl_id"], "chosen_event_id": a["event_id"], "chosen_attempt": a["attempt"]}) for a in att]
     R = json.loads((resultsDir() / "hero-routes.json").read_text())
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.0, 4.8), gridspec_kw={"width_ratios": [1.25, 1.0], "wspace": 0.28})
     combinePanel(a, J, C, clips)

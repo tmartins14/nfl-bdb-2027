@@ -48,7 +48,7 @@ SHORT_NOTE = "Calls net out the typical receiver's gap."
 
 
 def sourceLine(c: Cfg) -> str:
-    return "Rep picked by a rule written beforehand; numbers in the notebook."
+    return "Player chosen after his Sunday results; rep chosen by a set criterion (notebook)."
 
 
 def titleFor(name: str, c: Cfg) -> str:
