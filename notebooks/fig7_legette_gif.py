@@ -1,6 +1,7 @@
 """Figure 6 GIF: one receiver's season review log, then the one rep it points to (default Xavier Legette 2024; --nfl-id etc. for others).
 
-Phase 1 is the season review log (writeup_figures.drawWeekBlocks, from results/film-meter.json) with week 14 outlined;
+Phase 1 is the season review log (writeup_figures.drawWeekReps: one boxed group per rep, from results/film-meter.json) with the picked rep outlined and the rest faded;
+round 9b: the Combine-forty prologue is no longer played (the forty race is Figure 1); prologue() is kept for reference;
 phase 2 plays the picked rep (results/fig6-pick.json) with film_card.heroFrameV2, the same frame as Figure 1.
 Run: PYTHONPATH=<worktree>/src:<worktree>/notebooks BDB_DATA_DIR=<raw dir> python notebooks/fig7_legette_gif.py [--nfl-id N --season Y --pick-file F --out O]
 Writes results/figures/<out>.gif and .png (default f7_legette_log).
@@ -87,17 +88,20 @@ def logFrame(highlight: bool, pick: dict[str, Any], c: Cfg, title: str) -> Figur
         for ph in S.PHASES:
             for s in tot:
                 tot[s] += w["cells"][ph][s]
-    maxStack = max(sum(c.values()) for w in weeks.values() for c in w["cells"].values())
+    repsBy = wf.weekRepBins(str(c.playerId), keys)
+    maxStack = max(len(v) for v in repsBy.values())
     maxExc = max(max(w["n_excused"] for w in weeks.values()), 1)
+    pickKey = f"{pick['game_id']}-{pick['play_id']}-{c.playerId}"
     fig = plt.figure(figsize=(W_PX / DPI, H_PX / DPI))
     fig.text(0.02, 0.985, title, ha="left", va="top", fontsize=13, fontweight="bold", color=S.INK)
     fig.text(0.02, 0.915, f"Review log: {nScored} scored vertical-route reps; behind pace in {tot['behind'] / sum(tot.values()):.0%} "
              f"of scored parts.", ha="left", va="top", fontsize=FS, color=S.INK)
-    fig.text(0.02, 0.865, f"{nSkipped} more reps skipped (speed was not the point). Blocks per week: release | stem | finish.",
+    fig.text(0.02, 0.865, f"{nSkipped} more reps skipped (speed was not the point). Each box is one rep: release | stem | finish.",
              ha="left", va="top", fontsize=FS, color=S.INK)
     ax = fig.add_axes((0.075, 0.25, 0.915, 0.50))
     for k, w in weeks.items():
-        wf.drawWeekBlocks(ax, w, xs[k], maxExc)
+        assert len(repsBy[k]) == w["n_reps"] - w["n_excused"], f"week {k}: per-rep cells differ from the strip"
+        wf.drawWeekReps(ax, repsBy[k], xs[k], w["n_excused"], maxExc, highlight=pickKey if highlight else None)
     ax.axhline(0, color=S.INK, lw=1)
     ax.set_xticks([xs[k] + 0.5 for k in keys], [str(int(k[5:])) for k in keys], fontsize=FS)
     ax.set_xlabel(f"NFL week, {c.season}", fontsize=FS)
@@ -112,23 +116,12 @@ def logFrame(highlight: bool, pick: dict[str, Any], c: Cfg, title: str) -> Figur
     if highlight:
         wk = f"{c.season}-{pick['week']:02d}"
         x0 = xs[wk]
-        # One rep, not a week: fade the log, then redraw only the picked rep's three blocks (one per part) on top, outlined.
-        # Blocks stack behind, on pace, ahead from the baseline, so the rep's block in each part is the first of its state.
-        ax.add_patch(Rectangle((-0.3, -3.7), len(keys) + 0.6, maxStack + 4.7, fc=S.PAPER, ec="none", alpha=0.72, zorder=5))
-        colW, gp = 1.0 / 3, 0.06
-        order = ("behind", "on_pace", "ahead")
-        top = 0.0
-        for i, ph in enumerate(S.PHASES):
-            st = pick["bins"][ph]
-            cells = weeks[wk]["cells"][ph]
-            yb = sum(cells[o] for o in order[: order.index(st)])
-            ax.add_patch(Rectangle((x0 + i * colW + gp / 2, yb + 0.04), colW - gp, 0.92, fc=S.STATES[st][0], ec=S.INK, lw=2.0, zorder=6))
-            top = max(top, yb + 1.0)
+        row = [k for k, _ in repsBy[wk]].index(pickKey)
         word = {"behind": "behind", "on_pace": "on pace", "ahead": "ahead"}
         parts = ", ".join(f"{ph} {word[pick['bins'][ph]]}" for ph in S.PHASES)
-        ax.annotate(f"This rep is played next: week {pick['week']}, go route\n({parts})", xy=(x0 + 1.0, top - 0.3), xytext=(x0 + 1.6, maxStack + 0.95),
+        ax.annotate(f"This rep is played next: week {pick['week']}, go route\n({parts})", xy=(x0 + 0.95, row + 0.5), xytext=(x0 + 1.6, maxStack + 0.95),
                     fontsize=FS, fontweight="bold", color=S.INK, ha="left", va="center",
-                    arrowprops=dict(arrowstyle="-|>", color=S.INK, lw=1.6, shrinkA=2, shrinkB=2), zorder=7)
+                    arrowprops={"arrowstyle": "-|>", "color": S.INK, "lw": 1.6, "shrinkA": 2, "shrinkB": 2}, zorder=7)
     handles = [Patch(fc=S.STATES[s][0], ec=S.REFERENCE, label=S.STATES[s][2]) for s in ("behind", "on_pace", "ahead")]
     handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="skipped"))
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=FS, handlelength=1.6)
@@ -197,7 +190,6 @@ def build(c: Cfg = Cfg()) -> list[str]:
     throwLabel = None if pick["target"] else ELSEWHERE
     source = sourceLine(c)
     footLog, foot = footerStrip(False, source), footerStrip(True, source)
-    pro, pnum = prologue(name, bundle["cls"], rep.position, c, title)
     log = [withFooter(grab(logFrame(h, pick, c, title)), footLog) for h in (False, True)]
     play = [withFooter(grab(noteJump(fc.heroFrameV2(rep, geo, cell, pick, bundle["cls"], k, title=title, subtitle=sub,
                                                   throwLabel=throwLabel, footnote=False, laneLabelLeft=True), geo)), foot) for k in range(geo["n"])]
@@ -205,20 +197,16 @@ def build(c: Cfg = Cfg()) -> list[str]:
                                                   throwLabel=throwLabel, footnote=False, laneLabelLeft=True), geo)
     png = withFooter(grab(fin), foot)
     png.save(fc.FIGS / f"{c.out}.png", optimize=True)
-    palC = pro[-1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
     palA = log[1].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
     palB = play[-1].quantize(colors=48, method=Image.Quantize.MEDIANCUT)
-    q = [f.quantize(palette=palC, dither=Image.Dither.NONE) for f in pro] + [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in log] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in play]
+    q = [f.quantize(palette=palA, dither=Image.Dither.NONE) for f in log] + [f.quantize(palette=palB, dither=Image.Dither.NONE) for f in play]
     durs = [int(fc.DT * 1000)] * len(q)
-    nP = len(pro)
-    durs[0], durs[nP - 1] = 400, 1500  # prologue: brief start, hold on the forty and the bridge line
-    durs[nP], durs[nP + 1] = 500, 1500
+    durs[0], durs[1] = 1200, 2500  # round 9b: no Combine-forty prologue; open on the log, then hold on the highlighted rep
     durs[-1] = 2500
     p = fc.FIGS / f"{c.out}.gif"
     q[0].save(p, save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True, disposal=1)
     assert p.stat().st_size <= 2 * 1024 * 1024, f"GIF {p.stat().st_size} bytes > 2 MB"
-    return [f"{p.name} {p.stat().st_size / 1024:.0f} KB, {len(q)} frames, {q[0].size}, {sum(durs) / 1000:.1f} s",
-            str(pnum)]
+    return [f"{p.name} {p.stat().st_size / 1024:.0f} KB, {len(q)} frames, {q[0].size}, {sum(durs) / 1000:.1f} s"]
 
 
 def main() -> None:

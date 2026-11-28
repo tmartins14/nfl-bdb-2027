@@ -48,7 +48,7 @@ One rookie's week: every scored rep as a clip, plus the skipped reps by reason. 
 [FIG: F5 contact sheet]
 
 ## Page 6 — Review log
-His vertical reps week by week. Each column is one week's scored reps. The hatched ticks under the line are reps that were skipped.
+His vertical reps week by week. Each column is one week; each box is one scored rep (release | stem | finish). The hatched ticks under the line are reps that were skipped.
 Use it to find tape, not to label the player. A run of orange means "go look at these weeks together". It doesn't mean "this is who he is". I checked whether the colours hold steady from week to week for the same player, and the answer isn't settled yet.
 
 [FIG: F7 review log]

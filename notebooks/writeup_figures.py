@@ -166,6 +166,42 @@ def drawWeekBlocks(ax: plt.Axes, w: dict[str, Any], x0: float, maxExc: int, colW
         S.hatchedRect(ax, x0 + 0.1, -0.3 - h, 0.8, h)
 
 
+def weekRepBins(nflId: str, weekKeys: list[str]) -> dict[str, list[tuple[str, dict[str, Any]]]]:
+    """Scored reps of one player per week key ("YYYY-WW"), in play order: [(rep key, {phase: state or None})] (round 9b: one group per rep)."""
+    cells = loadJson("film-meter.json")["A_meter"]["cells_by_rep"]
+    out: dict[str, list[tuple[str, dict[str, Any]]]] = {k: [] for k in weekKeys}
+    for key, c in cells.items():
+        if key.endswith(f"-{nflId}"):
+            wk = f"{c['season']}-{int(c['week']):02d}"
+            if wk in out:
+                out[wk].append((key, c["bin"]))
+    for wk in out:
+        out[wk].sort(key=lambda kc: tuple(int(v) for v in kc[0].split("-")[:2]))
+    return out
+
+
+def drawWeekReps(ax: plt.Axes, reps: list[tuple[str, dict[str, Any]]], x0: float, nExcused: int, maxExc: int,
+                 highlight: Optional[str] = None) -> None:
+    """One week's column of the review log: each scored rep is one boxed group of three cells (release | stem | finish), stacked in play order;
+    hatched skipped reps below the line. With highlight, every other rep is faded and the highlighted group gets a heavy outline."""
+    left, width, cw = x0 + 0.06, 0.88, 0.88 / 3
+    for j, (key, bins) in enumerate(reps):
+        y = j + 0.08
+        dim = highlight is not None and key != highlight
+        a = 0.22 if dim else 1.0
+        for i, ph in enumerate(S.PHASES):
+            st = bins.get(ph) or "none"
+            ax.add_patch(Rectangle((left + i * cw, y), cw, 0.84, fc=S.STATES[st][0], ec=S.PAPER, lw=0.8, alpha=a, zorder=2))
+        hot = highlight is not None and key == highlight
+        ax.add_patch(Rectangle((left, y), width, 0.84, fill=False, ec=S.INK if hot else S.REFERENCE, lw=2.4 if hot else 0.9,
+                               alpha=1.0 if hot else (0.3 if dim else 1.0), zorder=3))
+    if nExcused:
+        h = nExcused / maxExc * 3.0
+        r = S.hatchedRect(ax, x0 + 0.1, -0.3 - h, 0.8, h)
+        if highlight is not None:
+            r.set_alpha(0.3)
+
+
 def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Path]:
     strip = loadJson("film-meter.json")["A_meter"]["player_weekly_strip"]
     pid = str(nflId) if nflId else defaultPlayer(strip)
@@ -203,9 +239,11 @@ def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Pat
     fig, ax = plt.subplots(figsize=(14, 6.4))
     fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.20)
     S.sentenceTitle(fig, title, sub)
-    colW, gap = 1.0 / 3, 0.06  # one column per phase inside a week slot
+    repsBy = weekRepBins(pid, keys)
     for k, w in weeks.items():
-        drawWeekBlocks(ax, w, xs[k], maxExc, colW, gap)
+        assert len(repsBy[k]) == w["n_reps"] - w["n_excused"], f"week {k}: per-rep cells differ from the strip"
+        drawWeekReps(ax, repsBy[k], xs[k], w["n_excused"], maxExc)
+    maxStack = max(maxStack, *(len(v) for v in repsBy.values()))
     ax.axhline(0, color=S.INK, lw=1)
     top = maxStack + 1.4
     for s in seasons:
@@ -215,14 +253,14 @@ def figF7(nflId: Optional[str] = None, season: Optional[str] = None) -> list[Pat
     ax.set_xlabel("NFL week")
     ax.set_xlim(-0.3, x + 0.3); ax.set_ylim(-3.7, maxStack + 2.2)
     ax.set_yticks(range(0, maxStack + 1, 1 if maxStack < 8 else 2))
-    ax.set_ylabel("scored reps in the week\n(one block per rep, per part of the route)")
+    ax.set_ylabel("scored reps in the week\n(one boxed group of three per rep)")
     ax.spines["left"].set_bounds(0, maxStack)
     ax.text(-0.25, -3.5, f"hatched, below the line: skipped reps (tallest = {maxExc})", fontsize=8.5, color=S.REFERENCE)
     handles = [Patch(fc=S.STATES[s][0], ec=S.REFERENCE, label=f"{S.STATES[s][1]} {S.STATES[s][2]}")
                for s in ("behind", "on_pace", "ahead")]
     handles.append(Patch(fc=S.PAPER, ec=S.REFERENCE, hatch="////", label="– skipped"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=4, frameon=False, fontsize=9.5)
-    ax.text(1.0, 1.0, "each week: release | stem | finish", transform=ax.transAxes, ha="right", va="center", fontsize=8.5, color=S.REFERENCE)
+    ax.text(1.0, 1.0, "each box is one rep: release | stem | finish", transform=ax.transAxes, ha="right", va="center", fontsize=8.5, color=S.REFERENCE)
     if not COACH:
         fig.text(0.02, 0.012, "Source: results/film-meter.json. Pace = a typical receiver's loss in that "
                  "part of the route; within about 1 yd/s counts as on pace.", fontsize=7.8, color=S.REFERENCE)

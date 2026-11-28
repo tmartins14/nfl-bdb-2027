@@ -67,6 +67,23 @@ After the exhaustive search for a Combine → football-metric link came back wit
   - **Not done:** ringing Thrash on F3, smoothing the pacer steps, and moving F7's "20 yd" label.
 - **Writeup:** 1,992 words; 6 figures and 2 tables.
 
+### 2026-11-28 — Round 9b: Tyler's comments on PR 49
+- **Figure 1 (Tyler):** take the Combine forty out of the prototype and put it at the top as a race for each player, with a static image of Sunday speed beside it.
+  - Tyler chose to race by distance, so both dots finish together. A race on the tracked clock would show a gap the official forties don't: 4.46 s against 4.74 s from the first frame at 1 yd/s.
+  - Each player gets a straight 40-yd lane, with a running top-speed readout above both speed curves. The Sunday panel stays static on the right.
+  - Script: `notebooks/fig_race_sunday.py` → `f1_race_sunday.gif`, 41 frames, 10.2 s.
+  - The static two-panel figure stays in the notebook.
+- **Figure 6 (Tyler):** each rep must read as one group, not three blocks.
+  - The review log now draws each scored rep as one boxed group of three cells (release, stem, finish), stacked in play order (`writeup_figures.weekRepBins`, `drawWeekReps`).
+  - Each week's rep count is asserted against the weekly strip.
+  - The Combine-forty opening is dropped, so the GIF is 52 frames, 11.1 s.
+  - The packet's review log and the notebook's log use the same layout.
+- **Tables (Tyler):** McMillan is shown in italics in both.
+  - Table 1: 46th of 94, −0.02 (−0.04 to −0.00) (`same-forty-board.json`).
+  - Table 2: 40th of 79 by point estimate, +0.00 (−0.13 to +0.12), rank range 27–56, Combine −0.08 SD, 147 verticals (`leaderboard.json` `players_by_nfl_id`).
+- **Critic:** holds. Figure 1's caption now says the clips are drawn yard by yard and not timed, that a clip may not be his official run, and that the clips shown differ by 0.25. The yards sentence names the rep's own peak.
+- **Words:** cut to fit, with the removed text kept in notebook §3b. 1,998 words.
+
 ## Film for Tyler (part 5)
 
 Figure 6's rep: 2024 week 8, ATL at TB, Q4 11:59, 1st and 15 at the TB 22, ATL leading 31–19. McMillan runs a go route; the ball goes short right to Bucky Irving for 6. (game 2024102706, play 3539)
