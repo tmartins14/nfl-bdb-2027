@@ -8,6 +8,8 @@ Teams buy receiver speed on a stopwatch. What do they get on Sunday? I used 79 C
 
 **Figure 1.** Same stopwatch, different clip: Jalen McMillan (4.47) and Jamari Thrash (4.46) drawn yard by yard through one Combine forty each (not timed; the clip may not be his official run). Over two attempts each, McMillan tops out 0.20 yd/s higher (0.25 in the clips shown); on Sunday his vertical peaks run 0.45 yd/s higher (0.12 to 0.69), against the 0.13 (0.04 to 0.21) the clip gap predicts (§3).
 
+Watch both runs on the NFL's YouTube channel (on-screen times are unofficial): [McMillan](https://www.youtube.com/watch?v=4KsePUUwryY&t=547s), [Thrash](https://www.youtube.com/watch?v=4KsePUUwryY&t=1253s).
+
 ## 1. The Problem
 
 Teams judge a receiver's speed before he has run one NFL route, usually by his forty. That time covers the whole 40 yards, start included. The Combine's tracking clip also records how fast he actually got, and two receivers can share a forty but not a top speed (Figure 1).
