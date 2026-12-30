@@ -2,15 +2,15 @@
 //
 // Run from the repo root:  swift scripts/video/side_by_side.swift scripts/video/<layout>.json
 // Layout JSON: out, width, height, seconds, and panels. Each panel: file, x, y, w, h (pixels from the top left), label, and optional
-// start (seconds into the source), delay (seconds before it starts moving) and speed (1 = real time). A source that ends early holds
-// its last frame. Panels keep their aspect ratio. Film goes in data/film/, which is gitignored: never commit it.
+// start (seconds into the source), delay (seconds before it starts moving), speed (1 = real time), and from / until (seconds it is on
+// screen). Sources are video files, GIFs or PNG stills; one that ends early holds its last frame. Panels keep their aspect ratio. Film goes in data/film/, which is gitignored: never commit it.
 
 import AVFoundation
 import AppKit
 
 struct Panel: Decodable {
     let file: String, x: Double, y: Double, w: Double, h: Double, label: String
-    let start: Double?, delay: Double?, speed: Double?
+    let start: Double?, delay: Double?, speed: Double?, from: Double?, until: Double?
 }
 struct Layout: Decodable { let out: String, width: Int, height: Int, seconds: Double, panels: [Panel] }
 
@@ -29,7 +29,7 @@ final class Source {
     init(_ path: String) {
         let url = URL(fileURLWithPath: path)
         guard FileManager.default.fileExists(atPath: path) else { stop("missing: \(path)") }
-        if url.pathExtension.lowercased() == "gif" {
+        if ["gif", "png"].contains(url.pathExtension.lowercased()) {
             guard let src = CGImageSourceCreateWithURL(url as CFURL, nil) else { stop("can't read \(path)") }
             for i in 0..<CGImageSourceGetCount(src) {
                 let props = CGImageSourceCopyPropertiesAtIndex(src, i, nil) as? [CFString: Any]
@@ -95,7 +95,7 @@ for k in 0..<Int(layout.seconds * Double(fps)) {
         ctx.fill(CGRect(x: 0, y: 0, width: W, height: H))
         ctx.interpolationQuality = .high
         NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
-        for (p, s) in zip(layout.panels, sources) {
+        for (p, s) in zip(layout.panels, sources) where t >= (p.from ?? 0) && t < (p.until ?? layout.seconds) {
             let at = (p.start ?? 0) + max(0, t - (p.delay ?? 0)) * (p.speed ?? 1)
             if let image = s.frame(at: at) {
                 let scale = min(p.w / Double(image.width), p.h / Double(image.height))
