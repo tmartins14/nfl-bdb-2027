@@ -89,7 +89,7 @@ def figF2() -> list[Path]:
                  ha="left", va="bottom", fontsize=8.2, color=S.REFERENCE)
         return save(fig, "f2_runway_coach")
     fig.text(0.02, 0.025,
-             f"Source: results/writeup-numbers.json, results/film-meter.json. {n_nothrow:,} reps had no throw and are not shown. "
+             f"{n_nothrow:,} reps had no throw and are not shown. "
              f"View clipped at +{X_MAX:.0f} s ({clipped} later reps off the right edge).\n"
              f"{n_other} reps threw early but were skipped for another reason; they are shaded here, not counted in the {n_exc:,}.",
              ha="left", va="bottom", fontsize=8.2, color=S.REFERENCE)

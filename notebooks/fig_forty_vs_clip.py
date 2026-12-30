@@ -75,7 +75,7 @@ def build(J: dict[str, Any]) -> Figure:
             transform=ax.transAxes, va="top", ha="left", fontsize=10.5, linespacing=1.4,
             bbox=dict(boxstyle="square,pad=0.5", fc=S.PAPER, ec=S.INK, lw=1), zorder=6)
     fig.text(0.02, 0.012,
-             f"Source: results/forty-vs-clip.json. Top speed: mean over usable clips. Correlation with the forty: WR {w['r']:.2f}, TE {t['r']:.2f}. "
+             f"Top speed: mean over usable clips. Correlation with the forty: WR {w['r']:.2f}, TE {t['r']:.2f}. "
              f"Same-forty pair: same position and class, forties within 0.02 s ({fp['n']} pairs). Combine data only.",
              fontsize=7.8, color=S.REFERENCE)
     return fig
