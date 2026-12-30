@@ -1,0 +1,7 @@
+{
+  "out": "dist/kaggle/video/week8_route.mp4", "width": 1920, "height": 1080, "seconds": 13,
+  "panels": [
+    {"file": "results/figures/f7_mcmillan_log.gif", "x": 40, "y": 150, "w": 900, "h": 780, "label": "McMillan's review log, then the rep beside his pacer"},
+    {"file": "data/film/mcmillan_week8.mp4", "x": 980, "y": 150, "w": 900, "h": 780, "start": 0, "delay": 3.7, "label": "Film: 2024 week 8, ATL at TB, Q4 11:59, 1st and 15"}
+  ]
+}
