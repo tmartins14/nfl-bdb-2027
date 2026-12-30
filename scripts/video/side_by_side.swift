@@ -2,15 +2,15 @@
 //
 // Run from the repo root:  swift scripts/video/side_by_side.swift scripts/video/<layout>.json
 // Layout JSON: out, width, height, seconds, and panels. Each panel: file, x, y, w, h (pixels from the top left), label, and optional
-// start (seconds into the source), delay (seconds before it starts moving), speed (1 = real time), and from / until (seconds it is on
-// screen). Sources are video files, GIFs or PNG stills; one that ends early holds its last frame. Panels keep their aspect ratio. Film goes in data/film/, which is gitignored: never commit it.
+// start (seconds into the source), delay (seconds before it starts moving), speed (1 = real time), from / until (seconds it is on
+// screen), and hold (source second to freeze on). Sources are video files, GIFs or PNG stills; one that ends early holds its last frame. Panels keep their aspect ratio. Film goes in data/film/, which is gitignored: never commit it.
 
 import AVFoundation
 import AppKit
 
 struct Panel: Decodable {
     let file: String, x: Double, y: Double, w: Double, h: Double, label: String
-    let start: Double?, delay: Double?, speed: Double?, from: Double?, until: Double?
+    let start: Double?, delay: Double?, speed: Double?, from: Double?, until: Double?, hold: Double?
 }
 struct Layout: Decodable { let out: String, width: Int, height: Int, seconds: Double, panels: [Panel] }
 
@@ -96,7 +96,7 @@ for k in 0..<Int(layout.seconds * Double(fps)) {
         ctx.interpolationQuality = .high
         NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
         for (p, s) in zip(layout.panels, sources) where t >= (p.from ?? 0) && t < (p.until ?? layout.seconds) {
-            let at = (p.start ?? 0) + max(0, t - (p.delay ?? 0)) * (p.speed ?? 1)
+            let at = min(p.hold ?? .infinity, (p.start ?? 0) + max(0, t - (p.delay ?? 0)) * (p.speed ?? 1))
             if let image = s.frame(at: at) {
                 let scale = min(p.w / Double(image.width), p.h / Double(image.height))
                 let w = Double(image.width) * scale, h = Double(image.height) * scale

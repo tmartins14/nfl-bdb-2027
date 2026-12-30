@@ -1,8 +1,9 @@
 {
   "out": "dist/kaggle/video/forties.mp4", "width": 1920, "height": 1080, "seconds": 16,
   "panels": [
-    {"file": "data/film/mcmillan_forty.mp4", "x": 0, "y": 0, "w": 956, "h": 538, "label": ""},
-    {"file": "data/film/thrash_forty.mp4", "x": 964, "y": 0, "w": 956, "h": 538, "label": ""},
-    {"file": "dist/kaggle/video/parts/race.gif", "x": 386, "y": 544, "w": 1148, "h": 536, "label": ""}
+    {"file": "data/film/mcmillan_set.png", "x": 0, "y": 0, "w": 956, "h": 538, "label": "", "until": 2.14},
+    {"file": "data/film/mcmillan_raw.mov", "x": 0, "y": 0, "w": 956, "h": 538, "label": "", "start": 3.37, "delay": 2.14, "from": 2.14, "hold": 9.6},
+    {"file": "data/film/thrash_raw.mov", "x": 964, "y": 0, "w": 956, "h": 538, "label": "", "start": 3.26, "delay": 1.0, "hold": 10.6},
+    {"file": "dist/kaggle/video/parts/race.gif", "x": 386, "y": 544, "w": 1148, "h": 536, "label": "", "delay": 1.245, "speed": 1.06}
   ]
 }
