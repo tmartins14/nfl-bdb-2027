@@ -6,13 +6,33 @@
 - **Pre-registered:** fixed before any Combine measure was joined to a game outcome, and run once under a code lock.
 - **Post-lock, exploratory:** computed after the lock. It describes; it doesn't confirm.
 
-Every number in this notebook is read from a `results/*.json` file written by a script in the repository. The cells below load those files; the scripts that write them are named in each section.
+**Where the numbers come from.** Section 2b recomputes the main result (0.42) and its comparisons from the raw Combine and game tracking, here in the notebook. Every other number is read from a `results/*.json` file, attached as a dataset and written by the script named in each section.
 
 ```python
 import json
+import os
 from pathlib import Path
-R = Path("results")
-J = lambda name: json.loads((R / name).read_text())
+
+def findFolder(marker, *places):
+    """The first folder that holds `marker`: the given places, then anything attached to this Kaggle notebook."""
+    for d in places:
+        if d and (Path(d) / marker).exists():
+            return Path(d)
+    for hit in sorted(Path("/kaggle/input").rglob(marker)):
+        return hit.parent
+    raise FileNotFoundError(f"{marker} not found: attach the dataset that holds it (see section 12)")
+
+R = findFolder("speed-carry.json", "results")
+
+def J(name):
+    return json.loads((R / name).read_text())
+
+def show(*names):
+    """Display figures from results/figures."""
+    from IPython.display import Image, display
+    for name in names:
+        display(Image(filename=str(R / "figures" / name), width=900))
+
 carry, meter, queue = J("speed-carry.json"), J("film-meter.json"), J("film-queue.json")
 validity, numbers, bh = J("queue-validity.json"), J("writeup-numbers.json"), J("bh-family.json")
 print("pre-registered code commit:", queue["code_commit"][:7])
@@ -37,17 +57,121 @@ print("pre-registered code commit:", queue["code_commit"][:7])
 | T2 Speed as he's used (T1 before round 9) | Top and bottom 5 by Speed Carry | `notebooks/leaderboard.py` | Post-lock, exploratory |
 | Notebook only (moved from the writeup in round 3): Wednesday table | Call pattern → film question → drill → lever | Football reasoning, no numbers | — |
 
+**The writeup's six figures, in order:**
+
+```python
+show("f1_race_sunday.gif", "f2_runway.png", "f3_combine_speed_carries.png",
+     "f4_what_carries.png", "f5_forty_vs_clip.png", "f7_mcmillan_log.gif")
+```
+
+**The main notebook-only figures:** the static two-day hero, the ghost race, the same-forty pairs, the Monday page, the season strip, meter stability and the "where they disagree" card.
+
+```python
+show("f1_same_forty_two_days.png", "f1_race_routes.gif", "f5_same_forty_pairs.png", "f5_monday_page.png",
+     "f7_season_strip.png", "f6_stability.png", "qe3_disagreement_pair.png")
+```
+
 ## 2. Data and who is in it
 
 - **Data.** NFL Big Data Bowl 2027: 10 Hz Combine tracking (2023–25 classes) and 10 Hz regular-season game tracking (2023–25).
 - **Who is tracked in games.** Game tracking includes only Combine-tracked players. Every player here is in his first three seasons, and most defenders on any play are not tracked.
 - **Who is in the sample.** Combine WR and TE with at least 2 usable forty attempts and at least 10 regular-season vertical routes (GO, POST, CORNER, WHEEL): **79 players** (58 WR, 21 TE). They ran **10,908** vertical routes.
 - **What counts as a route.** The play isn't nullified, the player is tracked at least 2 s after the snap, and the route-window peak is defined.
-- **Paths.** Data is read through `bowl.paths.rawDataDir()`, so the same code runs locally and on Kaggle.
+- **Paths.** The repository scripts read data through `bowl.paths.rawDataDir()`. This notebook finds the attached competition data itself.
 
 ```python
 p = carry["results"]["primary"]
 print("n =", p["n"], p["by_position"])
+```
+
+## 2b. The main result, recomputed from the tracking data
+
+These cells start from the competition's CSV files and use nothing saved. They follow the locked test's definitions and must land on the same 79 players and the same correlation; the last cell stops with an error if they don't.
+
+**Combine side.** For every forty clip: find the start (the last frame at or under 0.5 yd/s before he first passes 1 yd/s), smooth speed over 5 frames, and take the peak. Average his clips; he needs at least 2.
+
+```python
+import numpy as np
+import polars as pl
+
+RAW = findFolder("combine_tracking.csv", os.environ.get("BDB_DATA_DIR"), "data/raw")
+KEY, PLAY = ["game_id", "play_id", "nfl_id"], ["game_id", "play_id"]
+
+def clipTopSpeed(s):
+    """Peak of the 5-frame smoothed speed from the start of the run; None if he never starts."""
+    run = np.where(s >= 1.0)[0]
+    if len(s) < 5 or len(run) == 0:
+        return None
+    still = np.where(s[:run[0]] <= 0.5)[0]
+    start = int(still[-1]) if len(still) else 0
+    ones = np.ones(5)
+    smooth = np.convolve(s, ones, mode="same") / np.convolve(np.ones(len(s)), ones, mode="same")
+    return float(smooth[start:].max())
+
+forties = (pl.scan_csv(RAW / "combine_tracking.csv", null_values=["NA"], infer_schema_length=20000)
+           .filter((pl.col("entity_type") == "PLAYER") & (pl.col("drill_name") == "FORTY_YARD_DASH"))
+           .select("nfl_id", "event_id", "attempt", "time", "s").collect().sort("nfl_id", "event_id", "attempt", "time"))
+clips = [{"nfl_id": k[0], "top": clipTopSpeed(g["s"].to_numpy())}
+         for k, g in forties.group_by(["nfl_id", "event_id", "attempt"], maintain_order=True)]
+combine = (pl.DataFrame(clips).drop_nulls("top").group_by("nfl_id").agg(pl.len().alias("clips"), pl.col("top").mean().alias("clip_top_speed"))
+           .join(pl.read_csv(RAW / "combine_results.csv", null_values=["NA"]).select("nfl_id", "draft_year", "combine_position", "forty", "ten_yd_split", "ngs_athleticism_score"), on="nfl_id")
+           .join(pl.read_csv(RAW / "players.csv", null_values=["NA"]).select("nfl_id", "display_name", "draft_overall_pick"), on="nfl_id")
+           .filter(pl.col("combine_position").is_in(["WR", "TE"])))
+print(combine.height, "receivers and tight ends with a usable forty clip")
+```
+
+**Game side.** For every regular-season vertical route: his peak speed from the snap to the ball's arrival (snap + 6 s if there is no arrival). Speeds are put on a common scale within season and position, then averaged per player; he needs at least 10 routes. This reads about 2 GB, one season at a time.
+
+```python
+def seasonPeaks(season):
+    """Peak speed from snap to arrival for every tracked player on every play of a season."""
+    track = (pl.scan_csv(RAW / f"game_tracking_{season}.csv", null_values=["NA"], schema_overrides={"time": pl.Utf8, "event": pl.Utf8})
+             .select(*KEY, "s", "event", pl.col("time").str.to_datetime("%Y-%m-%dT%H:%M:%S%.f").alias("t")))
+    first = lambda name: pl.col("t").filter(pl.col("event") == name).min()
+    events = (track.filter(pl.col("event").is_in(["ball_snap", "pass_arrived"])).group_by(PLAY)
+              .agg(first("ball_snap").alias("snap"), first("pass_arrived").alias("arrived"))
+              .filter(pl.col("snap").is_not_null())
+              .with_columns(pl.coalesce("arrived", pl.col("snap") + pl.duration(seconds=6)).alias("end")).collect())
+    return (track.join(events.lazy(), on=PLAY).filter(pl.col("t") >= pl.col("snap")).group_by(KEY)
+            .agg(pl.col("s").filter(pl.col("t") <= pl.col("end")).max().alias("peak"),
+                 (pl.col("t").max() >= pl.col("snap").first() + pl.duration(seconds=2)).alias("tracked_2s"))
+            .filter(pl.col("tracked_2s") & pl.col("peak").is_not_null())
+            .with_columns(pl.lit(season).alias("season")).collect(engine="streaming"))
+
+regular = pl.read_csv(RAW / "games.csv", null_values=["NA"]).filter(pl.col("season_type") == "REG").select("game_id")
+routes = (pl.scan_csv(RAW / "player_play.csv", null_values=["NA"], infer_schema_length=20000)
+          .filter((pl.col("play_nullified_by_penalty") != "Y") & pl.col("route_ran").is_in(["GO", "POST", "CORNER", "WHEEL"]))
+          .select(KEY).collect().join(regular, on="game_id"))
+positions = pl.read_csv(RAW / "combine_results.csv", null_values=["NA"]).select("nfl_id", "combine_position").filter(pl.col("combine_position").is_in(["WR", "TE"]))
+verticals = pl.concat([seasonPeaks(y).join(routes, on=KEY).join(positions, on="nfl_id") for y in (2023, 2024, 2025)])
+verticals = verticals.filter(pl.len().over("nfl_id") >= 10)
+group = ["season", "combine_position"]
+sunday = (verticals.with_columns(((pl.col("peak") - pl.col("peak").mean().over(group)) / pl.col("peak").std().over(group)).alias("z"))
+          .group_by("nfl_id").agg(pl.len().alias("routes"), pl.col("z").mean().alias("sunday_peak")))
+players = combine.filter(pl.col("clips") >= 2).join(sunday, on="nfl_id").sort("nfl_id")
+print(players.height, "players,", players["routes"].sum(), "vertical routes")
+```
+
+**The link.** The correlation between the two, comparing players with others at the same position and from the same Combine class. The interval resamples players 2,000 times.
+
+```python
+def linkTo(feature, d, beyond=()):
+    """Correlation of `feature` with Sunday peak speed, given position, class and any columns in `beyond`."""
+    dummies = [(d[c] == v).cast(pl.Float64).to_numpy() for c in ("combine_position", "draft_year") for v in sorted(d[c].unique().to_list())[1:]]
+    F = np.column_stack([np.ones(d.height), *dummies, *[d[c].to_numpy().astype(float) for c in beyond]])
+    a, b = (v - F @ np.linalg.lstsq(F, v, rcond=None)[0] for v in (d[feature].to_numpy().astype(float), d["sunday_peak"].to_numpy()))
+    return float(a @ b / np.sqrt((a @ a) * (b @ b)))
+
+r = linkTo("clip_top_speed", players)
+rng = np.random.default_rng(20261118)
+draws = [linkTo("clip_top_speed", players[rng.integers(0, players.height, players.height).tolist()]) for _ in range(2000)]
+print(f"clip top speed -> Sunday peak speed: r = {r:.2f}, 95% range {np.percentile(draws, 2.5):.2f} to {np.percentile(draws, 97.5):.2f}")
+print(f"official forty -> Sunday peak speed: r = {-linkTo('forty', players):.2f} (sign flipped: faster is positive)")
+print(f"ten-yard split -> Sunday peak speed: r = {-linkTo('ten_yd_split', players):.2f} (sign flipped)")
+
+saved = carry["results"]["primary"]
+assert players.height == saved["n"] and abs(r - saved["r"]) < 1e-4, "the recomputed result differs from the locked one"
+print("matches the locked result:", saved["n"], "players, r", round(saved["r"], 4))
 ```
 
 ## 3. The pre-registration
@@ -77,8 +201,8 @@ print(carry["results"]["wording"])
 None of the ten earlier pre-registered tests reached its pre-written verdict or survived BH (VSP had raw p 0.043, C-prime 0.073). Tests listed at p = 1.0 died at a pre-registered gate (for example a feature-reliability gate) before an effect was estimated, and the pre-registration counts a test that dies at a gate as p = 1 (`docs/task-history/2026-11-11-vsrp-zrange-prereg.md`). They are listed with their p-values and adjusted together by Benjamini-Hochberg, at m = 11 for the confirmatory family, at m = 12 with the descriptive #12 shown alongside, at m = 13 adding the revision's separation check (§4, `notebooks/bh_family.py`), at m = 14 adding speed to completion (test 14, §10b), and at m = 16 adding Rule E's deep targets and completion (tests 15 and 16, §10b; Speed Carry's adjusted p is 0.016). The adjusted p is reported, not required.
 
 ```python
-for f in ("primary_family", "alongside_m12", "alongside_m13"):
-    fam = bh[f]
+ruleE = J("rule-e-outcomes.json")
+for f, fam in [(f, bh[f]) for f in ("primary_family", "alongside_m12", "alongside_m13")] + [("all 16 tests", ruleE["bh_family_m16"])]:
     print(f, "m =", fam["m"])
     for t in fam["tests"]:
         print(f"  {t['test']:<40} p={t['p']:.3f}  BH={t['bh_adjusted_p']:.3f}")
@@ -338,7 +462,30 @@ The forty adds little to the call: scored against his position group alone, the 
 
 **The same-forty pairs test** (`results/same-forty-pairs.json`, round 2): every same-position, same-class pair with official forties within 0.02 s (97 pairs, 64 players). The faster clip had the higher Sunday peak in 62 (64%, 95% player bootstrap 47% to 80%); mean within-pair difference +0.125 (−0.050 to +0.287) of a position group's spread. WR 54 of 86; TE 8 of 11 (descriptive). Not settled on its own. Tracked clips run a median 0.16 s slower than official forties (6 of 73 players within 0.05 s), so the Figure 1 clips are drawn by distance, not raced on a clock. Its figure (`f5_same_forty_pairs.png`) stays in this notebook; the writeup's Figure 5 is the forty-vs-clip scatter instead.
 
-**The same-forty board (writeup Table 1 since round 9; Table 2 before)** (`results/same-forty-board.json`, round 5, Combine data only; design in `docs/task-history/2026-11-24-r5-ghost-board.md`). Every 2023–25 Combine WR and TE with an official forty and a usable clip: 94 WR and 34 TE, of whom 36 WR and 13 TE are outside the 79. Residual = mean clip top speed minus the within-position line on the official forty (WR residual SD 0.157 yd/s). Round 6 (rule C): between-clip reliability 0.82 (0.70 to 0.90; single-clip ICC 0.70); rebuilt from the clip with the fastest tracked 40 yd as a stand-in for the official attempt, the WR board's rank correlation is 0.91 with 4 of each top and bottom 5 retained, verdict "holds" (TE 0.84). Per-player ranges are in `rule_c`. The full board is in the JSON.
+**The same-forty board (writeup Table 1 since round 9; Table 2 before)** (`results/same-forty-board.json`, round 5, Combine data only; design in `docs/task-history/2026-11-24-r5-ghost-board.md`). Every 2023–25 Combine WR and TE with an official forty and a usable clip: 94 WR and 34 TE, of whom 36 WR and 13 TE are outside the 79. Residual = mean clip top speed minus the within-position line on the official forty (WR residual SD 0.157 yd/s). Round 6 (rule C): between-clip reliability 0.82 (0.70 to 0.90; single-clip ICC 0.70); rebuilt from the clip with the fastest tracked 40 yd as a stand-in for the official attempt, the WR board's rank correlation is 0.91 with 4 of each top and bottom 5 retained, verdict "holds" (TE 0.84). Per-player ranges are in `rule_c`. The full board, 94 receivers:
+
+```python
+board = J("same-forty-board.json")
+spread = {p["nfl_id"]: p["range_ydps"] for p in board["rule_c"]["by_position"]["WR"]["players"]}
+print("rank  receiver                   class  forty   clip vs. forty (range over his clips)   scored Sunday")
+for p in sorted((p for p in board["players"] if p["position"] == "WR"), key=lambda p: p["rank_in_position"]):
+    s = spread[p["nfl_id"]]
+    text = f"({s[0]:+.2f} to {s[1]:+.2f})" if s else "(one clip)"
+    print(f"{p['rank_in_position']:>4}  {p['name']:<26} {p['class']}   {p['official_forty_s']:.2f}   {p['residual_ydps']:+.2f} {text:<32}  {'yes' if p['in_sunday_sample'] else 'no'}")
+```
+
+**What the board sorts (Rule F, round 10)** (`results/rule-f-why-care.json`; rule written before it ran, `docs/task-history/2026-12-30-r10-why-care.md`). Descriptive, and asked after the names were seen: well-known receivers sit at the bottom of the board. No part joins a player's Combine number to a game outcome, so the family of 16 tests is unchanged.
+- **My guess was wrong.** I expected the board to separate late speed from early burst. At the same forty, it doesn't: partial correlation with the ten-yard split −0.06 (−0.29 to 0.16), and the top and bottom thirds average 1.53 s and 1.54 s.
+- **It is unrelated to draft slot:** rank correlation 0.02 (−0.20 to 0.23), 94 receivers, undrafted counted as pick 260.
+- **Late vertical throws weren't worth more than early ones.** On 1,580 vertical targets to 75 WRs from these classes, 288 thrown after 3.65 s and 1,292 before: EPA per target 0.21 against 0.31 (difference −0.10, −0.36 to 0.17), and 24% against 26% gained 20 or more yards. This describes the throws, not the effect of speed.
+
+```python
+why = J("rule-f-why-care.json")
+print(json.dumps({k: v for k, v in why["board_meaning"].items() if k != "table_1"}, indent=1))
+print(json.dumps(why["draft_price"], indent=1))
+print(json.dumps(why["late_stakes"], indent=1))
+```
+
 **Change 1** (round 5, post-lock and exploratory; rules approved before they ran, `docs/task-history/2026-11-24-r5-change1.md`).
 - **Rule A, the reaction-allowance sensitivity** (`results/allowance-sensitivity.json`). Ball out before his top-speed time plus a:
   - 0.2 s: 7,562 (79.3% of 9,536 throws; 69.3% of 10,908 routes);
@@ -401,7 +548,7 @@ for end in ("top", "bottom"):
 
 ## 12. Reproducing
 
-- **On Kaggle:** attach this repository's `results/` folder as a dataset and set `R` in the first cell to its mount path. The locked Stage 2 scripts check a git commit, so they can't rerun on Kaggle; they run locally at `1b9e0a7`.
+- **On Kaggle:** attach two inputs, the competition data and the results dataset (built by `scripts/build_kaggle_bundle.py`). The notebook finds both. The locked Stage 2 scripts check a git commit, so they can't rerun on Kaggle; they run locally at `1b9e0a7`.
 - **Environment:** Python 3.12, with numpy, polars and matplotlib. Pillow is used for the GIF, and it ships with matplotlib.
 - **Order:**
   1. `notebooks/speed_carry_stage2.py --stage2`, `h2h_stage2.py --stage2` and `film_queue.py --run-post-lock`, at commit `1b9e0a7` with `SPEED_CARRY_STAGE2=1`. These are the locked runs.
