@@ -1,8 +1,9 @@
 {
-  "out": "dist/kaggle/video/forties.mp4", "width": 1920, "height": 1080, "seconds": 13,
+  "out": "dist/kaggle/video/forties.mp4", "width": 1920, "height": 1080, "seconds": 16,
   "panels": [
-    {"file": "data/film/mcmillan_forty.mp4", "x": 60, "y": 60, "w": 880, "h": 450, "start": 0, "label": "Jalen McMillan, official 4.47"},
-    {"file": "data/film/thrash_forty.mp4", "x": 980, "y": 60, "w": 880, "h": 450, "start": 0, "label": "Jamari Thrash, official 4.46"},
-    {"file": "results/figures/f1_race_sunday.gif", "x": 360, "y": 570, "w": 1200, "h": 500, "label": "Their tracking, drawn by yards run (not timed to the film)"}
+    {"file": "data/film/mcmillan_set.png", "x": 0, "y": 0, "w": 956, "h": 538, "label": "", "until": 2.14},
+    {"file": "data/film/mcmillan_raw.mov", "x": 0, "y": 0, "w": 956, "h": 538, "label": "", "start": 3.37, "delay": 2.14, "from": 2.14, "hold": 9.6},
+    {"file": "data/film/thrash_raw.mov", "x": 964, "y": 0, "w": 956, "h": 538, "label": "", "start": 3.26, "delay": 1.0, "hold": 10.6},
+    {"file": "dist/kaggle/video/parts/race.gif", "x": 386, "y": 544, "w": 1148, "h": 536, "label": "", "delay": 1.245, "speed": 1.06}
   ]
 }

@@ -1,8 +1,9 @@
 {
-  "out": "dist/kaggle/video/intro.mp4", "width": 1920, "height": 1080, "seconds": 23,
+  "out": "dist/kaggle/video/intro.mp4", "width": 1920, "height": 1080, "seconds": 19,
   "panels": [
-    {"file": "dist/kaggle/video/parts/open.png", "x": 0, "y": 0, "w": 1920, "h": 1080, "label": "", "until": 4},
-    {"file": "dist/kaggle/video/parts/race.gif", "x": 0, "y": 92, "w": 1920, "h": 896, "label": "", "from": 4, "delay": 4, "until": 16.5},
-    {"file": "dist/kaggle/video/parts/close.png", "x": 0, "y": 0, "w": 1920, "h": 1080, "label": "", "from": 16.5}
+    {"file": "dist/kaggle/video/parts/ask.png", "x": 0, "y": 0, "w": 1920, "h": 184, "label": "", "until": 8.6},
+    {"file": "dist/kaggle/video/parts/answer.png", "x": 0, "y": 0, "w": 1920, "h": 184, "label": "", "from": 8.6, "until": 14},
+    {"file": "dist/kaggle/video/parts/close.png", "x": 0, "y": 0, "w": 1920, "h": 184, "label": "", "from": 14},
+    {"file": "dist/kaggle/video/parts/race.gif", "x": 0, "y": 184, "w": 1920, "h": 896, "label": "", "delay": 3}
   ]
 }
